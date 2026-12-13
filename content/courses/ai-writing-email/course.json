@@ -1,0 +1,836 @@
+{
+  "slug": "ai-writing-email",
+  "track": "work",
+  "status": "live",
+  "title": "AI for Writing & Email: Clear Messages in Half the Time",
+  "subtitle": "Triage your inbox, draft in your own voice, handle tough emails with confidence and turn rough notes into polished reports.",
+  "level": "Beginner",
+  "outcomes": [
+    "Triage a crowded inbox and draft replies from your own decisions",
+    "Build a personal style guide so AI drafts sound like you",
+    "Write tough emails (saying no, feedback and apologies) that are clear and kind",
+    "Edit your own drafts with AI to cut length and sharpen clarity",
+    "Turn raw notes into a polished report with an outline, draft and polish workflow"
+  ],
+  "audience": [
+    "Professionals who spend hours a day in email",
+    "Managers who write feedback, updates and reports",
+    "Client-facing roles like account managers, consultants and customer success",
+    "Anyone whose AI drafts sound generic, or nothing like them"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Microsoft Copilot",
+    "Your email app"
+  ],
+  "prerequisites": "Comfort with a basic AI chat. AI Quickstart or Prompting That Works helps but is not required.",
+  "teacher": {
+    "name": "Iris",
+    "role": "Your AI writing coach",
+    "style": "Calm editor's eye, obsessed with clarity and tone",
+    "voice": "calm",
+    "color": "#E11D48"
+  },
+  "seo": {
+    "title": "AI for Email & Writing: Write Faster in Your Own Voice",
+    "description": "Use AI to write emails and reports in half the time: inbox triage, replies in your own voice, tough emails, sharper edits and polished reports.",
+    "keywords": [
+      "AI for email writing",
+      "how to write emails with ChatGPT",
+      "AI writing course",
+      "make AI write in my style",
+      "how to write a difficult email",
+      "AI report writing",
+      "AI email tips for work"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "inbox-triage-and-replies",
+      "title": "Triage your inbox and draft replies in your voice",
+      "minutes": 10,
+      "summary": "You'll sort a backlog of email into clear priorities and draft replies that sound like you, in a fraction of the usual time.",
+      "slides": [
+        {
+          "title": "Monday, 9am, 63 unread",
+          "points": [
+            "Triage first: what needs you, and when",
+            "Then draft replies from your own decisions"
+          ],
+          "narration": "I'm Iris, your AI writing coach, and I'm AI-generated. Picture Monday morning: sixty-three unread emails and a meeting at ten. Most people start at the top and reply in order, so the urgent client email waits behind a newsletter. In this lesson you'll do two things differently. First, triage: decide what needs you, and when. Then draft replies quickly, from your own decisions, in a voice that still sounds like you."
+        },
+        {
+          "title": "Triage in four buckets",
+          "points": [
+            "Reply today",
+            "Delegate or forward",
+            "Read later",
+            "Archive"
+          ],
+          "narration": "Triage means sorting before you act. Four buckets cover almost everything. Reply today, for anything urgent or blocking someone. Delegate, for things someone else should handle. Read later, for useful but not urgent. And archive, for everything else. AI can do a fast first pass if you give it senders, subject lines, and short previews. Many email apps now have built-in AI that does something similar. The principles are the same either way."
+        },
+        {
+          "title": "The triage prompt",
+          "points": [
+            "Define urgent for your role",
+            "Ask it to pull out the ask and the deadline"
+          ],
+          "code": "Sort these emails into: REPLY TODAY, DELEGATE,\nREAD LATER, ARCHIVE. I'm an account manager.\nUrgent = a client deadline in the next 48 hours,\nor someone blocked waiting on me.\nFor REPLY TODAY items, extract the ask and deadline.\nFormat: Sender | Subject | Bucket | Ask | Deadline\n\n[PASTE: sender, subject, first 2 lines of each]",
+          "narration": "Here's the prompt. The key line is your definition of urgent, because the AI can't know your priorities. For an account manager, that might be a client deadline in the next two days, or anyone blocked waiting on you. Ask it to pull out the actual ask and the deadline for each reply-today item. Then review the table. You know things it doesn't, like the fact that your manager's emails always go in the first bucket."
+        },
+        {
+          "title": "Replies: you decide, AI words it",
+          "points": [
+            "Paste the email you are answering",
+            "Write your intent in rough bullets",
+            "Add a short sample of your own writing"
+          ],
+          "narration": "Now the replies. The rule is the same as always. You decide what to say, and AI handles the wording. Paste the email you're answering, then write your intent in rough bullets. Yes to Thursday. No to the discount. Need final files by Monday. To make it sound like you, include a short sample of an email you wrote. In the next lesson, you'll turn that sample into a full style guide."
+        },
+        {
+          "title": "Privacy and the final read",
+          "points": [
+            "Use a tool approved for work email",
+            "Redact client details when you're unsure",
+            "Read every draft before sending"
+          ],
+          "narration": "Two cautions. Email is full of client names, prices, and personal details, so use a tool your company has approved for work email, and redact anything sensitive if you're unsure. And read every draft before it goes out. Check that the facts match your bullets, that it doesn't promise anything you didn't decide, and that it doesn't sound like a stranger wrote it."
+        },
+        {
+          "title": "Your turn: clear the top of your inbox",
+          "points": [
+            "Triage 10 to 20 emails",
+            "Draft three replies from bullets",
+            "Edit, then send"
+          ],
+          "narration": "Your turn. Take ten to twenty emails from your inbox, redacted if needed, and run the triage prompt. Check the buckets and fix any it got wrong. Then draft three replies from your reply-today pile, using rough bullets and a short sample of your own writing. Edit each until you'd sign it, and send them. Notice how long it all took compared with a usual Monday."
+        }
+      ],
+      "exercise": {
+        "title": "Triage your inbox and send three replies",
+        "instructions": "1. Copy the sender, subject and first line or two of 10–20 recent emails into a note. Redact names and details your company wouldn't want in an AI tool.\n2. Run the triage template with your own definition of urgent. Fix any bucket it got wrong.\n3. Pick three REPLY TODAY emails. For each, write your intent as 2–4 rough bullets.\n4. Run the reply template, including a short sample of your own writing.\n5. Edit each draft until you'd sign it, then send.",
+        "template": "TRIAGE\nSort these emails into REPLY TODAY, DELEGATE, READ LATER or ARCHIVE.\nI'm a [ROLE]. Urgent means [YOUR DEFINITION].\nFor REPLY TODAY items, extract the ask and any deadline.\nFormat: a table with Sender | Subject | Bucket | Ask | Deadline.\n[PASTE EMAILS]\n\nREPLY\nDraft a reply to the email below.\nWhat I want to say:\n- [POINT]\n- [POINT]\nMatch the tone and length of this sample of my writing:\n[PASTE 3-5 SENTENCES YOU WROTE]\nUnder [N] words. Don't add promises or details I haven't given.\n\nEmail:\n[PASTE EMAIL]",
+        "successCriteria": [
+          "Your triage used your own definition of urgent, and you corrected any wrong buckets",
+          "Each reply was drafted from your own bullet points, not the AI's decisions",
+          "The drafts contain no facts or promises you didn't supply",
+          "You sent three replies that sound like you"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "Your triage prompt keeps putting newsletters in REPLY TODAY. What is the most likely fix?",
+          "options": [
+            "Tell it to 'try harder'",
+            "Define what 'urgent' means for your role, such as a client deadline within 48 hours",
+            "Paste the full text of every email",
+            "Add 'be smart about it' to the prompt"
+          ],
+          "answer": 1,
+          "explanation": "The AI can't know your priorities. A concrete definition of urgent is what makes the sorting match your job."
+        },
+        {
+          "id": "l1q2",
+          "type": "mcq",
+          "prompt": "A client asks Summit Print Co. for a 15% discount, a Thursday call and the final proofs. Which prompt gets the best reply draft?",
+          "options": [
+            "'Reply to this email professionally.'",
+            "'Reply to this and decide on the discount for me.'",
+            "Paste the email plus your bullets: 'No discount, but we can include free proofs; yes to Thursday 2pm; proofs by Monday.'",
+            "'Write a reply that keeps the client happy.'"
+          ],
+          "answer": 2,
+          "explanation": "You make the decisions; the AI handles the wording. Without your bullets it has to guess, including on the discount."
+        },
+        {
+          "id": "l1q3",
+          "type": "multi",
+          "prompt": "Before sending an AI-drafted reply, what should you check?",
+          "options": [
+            "It sounds like you",
+            "It's as long as the email you're replying to",
+            "It doesn't promise anything you didn't decide",
+            "The facts match your bullets"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Promises, facts and voice are your responsibility. Matching the length of the incoming email is not a goal."
+        },
+        {
+          "id": "l1q4",
+          "type": "mcq",
+          "prompt": "Your company hasn't approved any AI tool for client email, and you want help replying about a pricing dispute. What's the best approach?",
+          "options": [
+            "Describe the situation with placeholders instead of pasting the client's email, and ask which tools are approved",
+            "Paste the thread into your personal AI account",
+            "Paste it in, then delete the chat afterward",
+            "Forward the whole thread to a colleague's AI tool"
+          ],
+          "answer": 0,
+          "explanation": "Placeholders keep the substance without the sensitive details. Deleting a chat afterward does not undo sending the data."
+        }
+      ]
+    },
+    {
+      "slug": "teach-ai-your-style",
+      "title": "Teach AI your writing style with a style guide prompt",
+      "minutes": 9,
+      "summary": "You'll turn samples of your own writing into a one-page style guide that makes AI drafts sound like you.",
+      "slides": [
+        {
+          "title": "Why AI drafts sound like nobody",
+          "points": [
+            "Default AI voice: polished, wordy, generic",
+            "Your voice: specific habits you can describe"
+          ],
+          "narration": "AI's default voice is polished, a bit wordy, and oddly enthusiastic. It sounds like nobody in particular, which is why people can often spot an AI-written email. Your voice isn't magic. It's a set of habits: how long your sentences are, how you greet people, which words you'd never use. And habits can be written down. In this lesson you'll turn your writing into a style guide the AI can follow."
+        },
+        {
+          "title": "Step one: gather your samples",
+          "points": [
+            "Three to five emails you're happy with",
+            "Mix situations: update, request, thanks, pushback",
+            "Remove names and confidential details"
+          ],
+          "narration": "Start with samples. Pick three to five emails or messages you wrote and are happy with. Mix the situations: a status update, a request, a thank-you, a bit of pushback. Variety matters. If all your samples are apologies, the AI will decide you're always apologetic. Strip out names and confidential details first. The AI needs your style, not your clients."
+        },
+        {
+          "title": "Step two: ask for an analysis",
+          "points": [
+            "Ask for specific, observable habits",
+            "Include 'do' and 'don't' rules"
+          ],
+          "code": "Analyze the writing samples below and create a\nstyle guide for me. Cover: sentence length,\nopenings and sign-offs, formality, structure,\nwords and phrases I use, words I avoid, and how\nI deliver bad news. Use short bullets.\nEnd with 3 'do' and 3 'don't' rules.\n\n[SAMPLES]",
+          "narration": "Next, paste your samples and ask the AI to analyze them and write a style guide. Ask for specific, observable habits, like typical sentence length, how you open and close, how formal you are, and how you deliver bad news. Ask for do and don't rules too. You'll likely be surprised how much it picks up. Many people learn something about their own writing in this step."
+        },
+        {
+          "title": "Step three: edit it like you mean it",
+          "points": [
+            "Delete anything that's exaggerated",
+            "Add your pet peeves and banned phrases",
+            "Keep it to about one page"
+          ],
+          "narration": "Now edit the guide. The AI tends to exaggerate quirks. If you used one dash, it might decide you love dashes. Delete anything that's not quite right. Then add what it couldn't see, like phrases you dislike, such as circling back, or rules like never using exclamation marks with clients. Keep it to about one page. A short guide gets followed. A long one gets diluted."
+        },
+        {
+          "title": "Step four: use it and test it",
+          "points": [
+            "Paste it at the top of writing prompts",
+            "Or save it as standing instructions",
+            "Blind test: can a colleague tell?"
+          ],
+          "narration": "Now put it to work. Paste the style guide at the top of any writing prompt, or save it in your assistant's custom instructions or a project, if your tool offers that. Then test it. Draft one email with the guide and one without, and see which needs fewer edits. For a tougher test, ask a colleague whether a draft sounds like you. If not, ask why, and add that to the guide."
+        },
+        {
+          "title": "Your turn: build your style guide",
+          "points": [
+            "Gather 3 to 5 samples",
+            "Generate and edit the guide",
+            "Test it on a real email"
+          ],
+          "narration": "Your turn. Gather three to five of your own emails, redact them, and run the analysis prompt. Edit the guide until it reads like an honest description of you, and add your pet peeves. Then use it on a real email you need to write today, and compare the result with a draft made without the guide. Save the guide somewhere handy. You'll use it in every lesson that follows."
+        }
+      ],
+      "exercise": {
+        "title": "Build and test your personal style guide",
+        "instructions": "1. Collect 3–5 emails or messages you wrote and like, covering different situations. Remove names and confidential details.\n2. Run the analysis template.\n3. Edit the guide: delete anything exaggerated or wrong, and add your pet peeves and banned phrases. Keep it to about one page.\n4. Write a real email twice: once with the style guide at the top of your prompt, once without.\n5. Compare the drafts, then save your guide where you'll find it (a note, or your assistant's custom instructions if it has them).",
+        "template": "Analyze the writing samples below and create a style guide that would let someone write emails exactly like me.\nCover: sentence length, openings and sign-offs, formality, structure, words and phrases I use, words I avoid, and how I deliver bad news.\nUse short bullets. End with 3 'do' rules and 3 'don't' rules.\n\nSample 1:\n[PASTE]\n\nSample 2:\n[PASTE]\n\nSample 3:\n[PASTE]",
+        "successCriteria": [
+          "Your samples cover at least three different situations",
+          "You edited the AI's guide, removing exaggerations and adding your own rules",
+          "The guide fits on about one page",
+          "A draft made with the guide needed fewer edits than one made without it"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "You build a style guide from five samples, all of them apology emails. What is the likely problem?",
+          "options": [
+            "Five samples are far too many",
+            "The guide will make you sound apologetic in every situation",
+            "AI can't analyze emails",
+            "Apology emails are too short to analyze"
+          ],
+          "answer": 1,
+          "explanation": "The guide can only describe what it sees. Mix situations so it learns your general style, not one mood."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "The AI's style guide says you 'frequently use dashes for emphasis,' but you used one dash once. What should you do?",
+          "options": [
+            "Start using more dashes to match the guide",
+            "Throw out the whole guide and start again",
+            "Delete or correct that rule, because AI analysis tends to exaggerate quirks",
+            "Add more samples that contain dashes"
+          ],
+          "answer": 2,
+          "explanation": "Edit the guide so it describes you accurately. Exaggerated quirks become caricatures in every draft."
+        },
+        {
+          "id": "l2q3",
+          "type": "multi",
+          "prompt": "Which items belong in a good personal style guide?",
+          "options": [
+            "Your clients' names, so it can personalize emails",
+            "How you typically open and sign off",
+            "Phrases you never use, like 'circling back'",
+            "How you deliver bad news"
+          ],
+          "answer": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Style guides describe habits. Client names are data that does not belong in a reusable guide."
+        },
+        {
+          "id": "l2q4",
+          "type": "mcq",
+          "prompt": "What is the best way to test whether your style guide works?",
+          "options": [
+            "Draft the same email with and without the guide and compare how many edits each needs",
+            "Ask the AI whether the guide is good",
+            "Keep adding rules until the guide feels complete",
+            "Use it once and assume it works"
+          ],
+          "answer": 0,
+          "explanation": "A side-by-side comparison on a real email shows whether the guide actually changes the output."
+        }
+      ]
+    },
+    {
+      "slug": "tough-emails",
+      "title": "Write tough emails: saying no, feedback and apologies",
+      "minutes": 10,
+      "summary": "You'll use proven structures and an AI 'recipient read' to write difficult emails that are clear, kind and hard to misread.",
+      "slides": [
+        {
+          "title": "The email you keep putting off",
+          "points": [
+            "Tough emails get delayed, then rushed",
+            "Structure plus a second opinion lowers the stakes"
+          ],
+          "narration": "Everyone has one. The email you've rewritten four times and still haven't sent. Telling a client no, giving a colleague hard feedback, apologizing for a mistake. These emails get delayed, then rushed at six in the evening, and that's when they go wrong. AI won't make the decision for you, and it shouldn't. But it's excellent at two things here: giving you a structure, and reading your draft the way the recipient will."
+        },
+        {
+          "title": "Saying no: the clear-no structure",
+          "points": [
+            "Acknowledge the request",
+            "Say no clearly, early",
+            "Give one honest reason",
+            "Offer what you can do"
+          ],
+          "narration": "Let's start with saying no. The structure is simple. Acknowledge the request. Say no clearly, in the first few lines, because a buried no causes more confusion than a direct one. Give one honest reason, not five defensive ones. Then offer what you can do, like a smaller scope, a later date, or someone else who can help. The alternative is what turns a rejection into a conversation."
+        },
+        {
+          "title": "Feedback: situation, behavior, impact",
+          "points": [
+            "Situation: when and where",
+            "Behavior: what they did, observably",
+            "Impact: the effect, then a clear request"
+          ],
+          "narration": "For feedback, use situation, behavior, impact. Situation is when and where it happened. Behavior is what the person actually did, described in observable terms, not judgments about their character. Impact is the effect it had. Then make a clear request for what happens next. This keeps feedback specific and fair. One note: serious feedback often deserves a conversation, not just an email. AI can help you prepare for that, too."
+        },
+        {
+          "title": "Apologies that actually land",
+          "points": [
+            "Own it: 'I' or 'we', and no 'if'",
+            "Be specific about what went wrong",
+            "State the fix and the prevention"
+          ],
+          "narration": "Apologies fail in predictable ways. Sorry if you were inconvenienced isn't really an apology. A good one owns it, using I or we, with no if. It names what went wrong specifically, and acknowledges the impact on the other person. Then it says what you're doing to fix it, by when, and what you're changing so it doesn't happen again. Short and specific beats long and emotional."
+        },
+        {
+          "title": "The recipient read",
+          "points": [
+            "AI reads your draft as the recipient",
+            "Feedback first; rewrite only if needed"
+          ],
+          "code": "Read this email as [RECIPIENT], who is\n[THEIR SITUATION AND MOOD]. Tell me:\n1. How will they likely feel after reading it?\n2. What could they misread or take badly?\n3. What's unclear about what happens next?\nDon't rewrite it. Just give feedback.",
+          "narration": "Here's where AI really shines on tough emails. After you've drafted, ask it to read your email as the recipient, given their situation and mood. Ask how they'll feel, what they might misread, and what's unclear. And tell it not to rewrite yet. You want feedback first, so you stay the author. It catches defensive phrasing and buried points you can't see because you're too close to the situation."
+        },
+        {
+          "title": "Your turn: send the one you're avoiding",
+          "points": [
+            "Pick the email you're putting off",
+            "Draft it with the right structure",
+            "Run the recipient read, then revise"
+          ],
+          "narration": "Your turn. Pick the tough email you've been putting off. Choose the structure that fits, whether that's saying no, feedback, or an apology, and draft it with AI's help or on your own. Redact names and sensitive details. Then run the recipient read, revise based on what you learn, and decide whether this should be an email at all, or a conversation. Then send it."
+        }
+      ],
+      "exercise": {
+        "title": "Write the email you've been avoiding",
+        "instructions": "1. Pick a tough email you need to send: a no, a piece of feedback or an apology. Replace names with roles and remove sensitive details.\n2. Choose the matching structure from the lesson.\n3. Draft it yourself, or with the template below.\n4. Run the recipient read on your draft. Don't let it rewrite yet.\n5. Revise based on the feedback, then decide: is this best as an email, or as a conversation followed by an email?\n6. Send it, or schedule the conversation.",
+        "template": "Help me draft a [SAYING NO / FEEDBACK / APOLOGY] email.\nRecipient: [ROLE AND RELATIONSHIP], who is [THEIR SITUATION AND LIKELY MOOD].\nSituation: [WHAT HAPPENED, WITH PLACEHOLDERS FOR NAMES]\nMy decision or message: [WHAT I NEED TO SAY]\nWhat I can offer: [ALTERNATIVE, FIX OR NEXT STEP]\nStructure: [clear no: acknowledge, no, one reason, alternative / feedback: situation, behavior, impact, request / apology: own it, specifics, impact, fix, prevention]\nTone: calm, direct and kind. Under [N] words. No 'sorry if'.\n\nThen read the draft as the recipient and tell me what they might misread.",
+        "successCriteria": [
+          "Your email follows the structure that fits its type",
+          "The key message (the no, the feedback or the apology) appears early and is unmistakable",
+          "You ran the recipient read and changed at least one thing because of it",
+          "You made a deliberate choice between an email and a conversation"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "A long-standing client asks Fieldstone Studio to add a full website redesign to a logo project at no extra cost. Which reply structure is best?",
+          "options": [
+            "List every reason the request is unreasonable",
+            "Agree to avoid conflict, then quietly deliver less",
+            "Thank them, say no clearly up front, give one honest reason, and offer a scoped quote or a later start",
+            "Explain the background in three paragraphs before saying no at the end"
+          ],
+          "answer": 2,
+          "explanation": "A clear, early no with one reason and a real alternative is respectful and keeps the relationship moving."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "Which sentence best follows situation, behavior, impact?",
+          "options": [
+            "'You're always rude in meetings.'",
+            "'Some people feel you could be a better listener.'",
+            "'You need to work on your attitude in client calls.'",
+            "'In Tuesday's client call, you interrupted the client three times while they explained the issue, and they told me afterward they felt unheard.'"
+          ],
+          "answer": 3,
+          "explanation": "It names when, what was observably done and the effect. The others are vague judgments the person can only argue with."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "Which is the strongest apology opening?",
+          "options": [
+            "'We sent your order to the wrong address, and I'm sorry: it cost you a day you didn't have.'",
+            "'We're sorry if you were inconvenienced.'",
+            "'Mistakes happen, and we appreciate your patience.'",
+            "'Unfortunately, there was an issue with the courier.'"
+          ],
+          "answer": 0,
+          "explanation": "It owns the mistake, is specific and acknowledges the impact. The others hedge, generalize or shift blame."
+        },
+        {
+          "id": "l3q4",
+          "type": "mcq",
+          "prompt": "You've drafted difficult feedback for a teammate. What's the best way to use AI next?",
+          "options": [
+            "Ask it to decide whether the feedback is fair",
+            "Ask it to read the draft as your teammate and say what they might misread, without rewriting it",
+            "Ask it to make the email as long and detailed as possible",
+            "Paste your teammate's HR file so it has full context"
+          ],
+          "answer": 1,
+          "explanation": "The recipient read surfaces tone problems while you stay the author. Judgment stays with you, and HR records stay out of the tool."
+        }
+      ]
+    },
+    {
+      "slug": "edit-dont-generate",
+      "title": "Edit, don't generate: tighten any draft with AI",
+      "minutes": 8,
+      "summary": "You'll use AI as an editor on your own drafts, cutting length and fixing clarity while keeping your ideas and your voice.",
+      "slides": [
+        {
+          "title": "Your first draft is better than you think",
+          "points": [
+            "Your draft holds your thinking",
+            "AI is a sharp editor, not just a ghostwriter"
+          ],
+          "narration": "Here's a habit change that'll make your writing better and more yours. Instead of asking AI to write from scratch, write a rough draft yourself, then use AI as your editor. Your draft contains your actual thinking, your judgment, and your voice. AI is excellent at what comes next: tightening, reordering, and catching unclear sentences. You stay the author, and the result sounds like you on a good day."
+        },
+        {
+          "title": "Four editing passes",
+          "points": [
+            "Structure: main point first",
+            "Cut: same meaning, fewer words",
+            "Clarity: plain words, active voice",
+            "Tone: right for this reader"
+          ],
+          "narration": "Good editors work in passes, and you can ask AI for each one. Structure: is the main point, or the ask, up front? Cut: can it say the same thing in fewer words? Clarity: is there jargon, or a sentence that needs a second read? Tone: is it right for this reader? You won't always need all four. Most emails need structure and cutting more than anything else."
+        },
+        {
+          "title": "The edit prompt",
+          "points": [
+            "Set a specific cut target",
+            "Forbid new claims",
+            "Ask for a list of changes"
+          ],
+          "code": "Edit my draft below. Put the main point and\nthe ask in the first two sentences. Cut length\nby about 40% without losing any facts.\nKeep my phrasing where it already works.\nDon't add new claims or information.\nThen list the main changes you made and why.\n\n[DRAFT]",
+          "narration": "Here's the prompt, and three details matter. First, a specific target, like cut by about forty percent, because vague asks like tighten this get timid results. Second, forbid new claims, so the AI can't slip in facts or promises you didn't make. Third, ask for a list of changes and why. That turns every edit into a mini writing lesson, and lets you reject any change you disagree with."
+        },
+        {
+          "title": "Review the edits, don't just accept",
+          "points": [
+            "Check that no facts or numbers changed",
+            "Restore phrases that were distinctly you",
+            "Reject edits that soften your point"
+          ],
+          "narration": "Now review, don't just accept. Compare the edited version with yours. Check that no facts, numbers, or dates changed. Restore any phrase that was distinctly you and got flattened. And watch for edits that soften your point. AI editors love hedging, and a firm deadline can turn into a gentle suggestion. If you include your style guide from lesson two, this happens far less often."
+        },
+        {
+          "title": "Your turn: edit a real draft",
+          "points": [
+            "Write a rough draft fast",
+            "Run the edit prompt",
+            "Review every change"
+          ],
+          "narration": "Your turn. Take an email or update you need to write today. Write a rough draft yourself, quickly, without polishing. Then run the edit prompt, with your style guide if you have one. Go through the change list, accept what helps, and reject what doesn't. Compare word counts before and after. Many people cut a third or more without losing a single fact."
+        }
+      ],
+      "exercise": {
+        "title": "Edit a real draft down by a third",
+        "instructions": "1. Write a rough draft of a real email or update yourself. Aim for speed, not polish.\n2. Note the word count.\n3. Run the edit template, with your style guide pasted above it if you have one.\n4. Review the change list. Check that no facts, numbers or dates changed. Restore any phrase that was distinctly yours, and reject any edit that softens a firm point.\n5. Compare the final word count with your original, then send it.",
+        "template": "[OPTIONAL: PASTE YOUR STYLE GUIDE]\n\nEdit my draft below.\n- Put the main point and any ask in the first two sentences\n- Cut length by about [40]% without losing any facts\n- Replace jargon and vague phrases with plain words\n- Keep my phrasing where it already works\n- Don't add new claims, facts or promises\nReturn the edited version, then a short list of the main changes and why.\n\nDraft:\n[PASTE YOUR DRAFT]",
+        "successCriteria": [
+          "You wrote the first draft yourself",
+          "The main point and the ask are in the first two sentences",
+          "The final version is at least 30% shorter, with no facts lost or changed",
+          "You rejected or adjusted at least one AI edit"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "Why write your own rough draft before asking AI for help?",
+          "options": [
+            "AI can't write first drafts at all",
+            "AI editing never makes mistakes",
+            "It removes the need to review the final version",
+            "Your draft carries your thinking and voice, and AI is strongest at tightening and clarifying it"
+          ],
+          "answer": 3,
+          "explanation": "Starting from your draft keeps the ideas and judgment yours. You still review every edit."
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "You asked AI to 'tighten this' and it cut only a few words. What's the best follow-up?",
+          "options": [
+            "'Cut it by about 40% without losing any facts, and put the ask in the first sentence.'",
+            "'Tighten it more.'",
+            "'Make it better.'",
+            "'Rewrite it from scratch in your own words.'"
+          ],
+          "answer": 0,
+          "explanation": "A specific, measurable target gets a real edit. Vague asks get timid ones; rewriting from scratch throws away your voice."
+        },
+        {
+          "id": "l4q3",
+          "type": "multi",
+          "prompt": "When reviewing AI edits to your draft, what should you check?",
+          "options": [
+            "Phrases that were distinctly yours weren't flattened",
+            "The edited version uses more formal vocabulary",
+            "No facts, numbers or dates changed",
+            "Firm points weren't softened into suggestions"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Accuracy, firmness and voice are what editing can quietly damage. More formal is not automatically better."
+        },
+        {
+          "id": "l4q4",
+          "type": "numeric",
+          "prompt": "Your draft is 240 words and you ask the AI to cut it by about 40%. Roughly how many words should the edited version have?",
+          "answer": 144,
+          "tolerance": 0.1,
+          "unit": "words",
+          "explanation": "240 × 0.6 = 144. Anything within about 10% of that is on target."
+        }
+      ]
+    },
+    {
+      "slug": "outline-draft-polish",
+      "title": "Turn notes into a polished report: outline, draft, polish",
+      "minutes": 11,
+      "summary": "You'll turn raw notes and numbers into a clear report in three separate steps (outline, draft and polish) without any invented facts.",
+      "slides": [
+        {
+          "title": "One prompt, one mediocre report",
+          "points": [
+            "'Write a report' skips the thinking",
+            "Three steps beat one giant prompt"
+          ],
+          "narration": "When people ask AI for a report, they often paste their notes and type, write a report. What comes back looks finished, but it's generic, padded, and sometimes contains numbers that weren't in the notes. The fix is to break the work into three steps, the way good writers do. Outline, then draft, then polish. Each step is a separate prompt, and you check the work in between."
+        },
+        {
+          "title": "Step one: outline first",
+          "points": [
+            "Give the goal, the audience and your raw notes",
+            "Ask for sections with one key message each",
+            "Approve the outline before drafting"
+          ],
+          "narration": "Step one is the outline. Give the AI the goal of the report, who's reading it, and your raw notes. Ask for an outline where each section has a one-sentence key message. Then stop and review. This is where you catch a missing section, the wrong emphasis, or a message you don't agree with. Fixing an outline takes a minute. Fixing a finished draft takes an hour."
+        },
+        {
+          "title": "Step two: draft from your notes only",
+          "points": [
+            "Use only facts from your notes",
+            "Mark gaps with placeholders",
+            "Draft long reports a section at a time"
+          ],
+          "code": "Draft the report from the approved outline.\nUse only facts and numbers from my notes.\nIf a section needs something I haven't given,\nwrite [NEEDS DATA: what's missing] instead.\nDraft sections 1 and 2, then stop so I can\ncheck the direction.",
+          "narration": "Step two is the draft, and this is where invented facts sneak in. So tell the AI to use only the facts and numbers in your notes, and to mark gaps with a placeholder like needs data, instead of filling them. For longer reports, draft a section or two at a time, so you can steer as you go. Placeholders are a gift. They show you exactly what you still need to find."
+        },
+        {
+          "title": "Step three: polish and check",
+          "points": [
+            "Edit pass: structure, cut, clarity",
+            "Write the executive summary last",
+            "Verify every number against the source"
+          ],
+          "narration": "Step three is the polish. Run the editing passes from the last lesson: structure, cutting, and clarity. Then ask for an executive summary, written last, because now it can summarize what the report actually says. Finally, the step you never skip: check every number in the report against your source. Percentages, totals, and dates. AI can mangle numbers even when you gave it the right ones."
+        },
+        {
+          "title": "Make it skimmable",
+          "points": [
+            "Lead with the so-what, not the background",
+            "Use headings that state a takeaway",
+            "Tables for numbers, bullets for actions"
+          ],
+          "narration": "A few formatting moves make any report better. Lead with the so-what, meaning what the reader should know or do, before the background. Use headings that say something, like response times fell by forty percent, rather than just results. Put numbers in a small table, and actions in bullets with owners. Busy readers skim. These moves make sure the skim tells them the right story."
+        },
+        {
+          "title": "Your turn: notes to report",
+          "points": [
+            "Gather the notes for a real report",
+            "Outline, approve, draft, polish",
+            "Verify every number"
+          ],
+          "narration": "Your turn, and it's the last exercise of the course. Gather the raw notes for a real report or document you owe someone. Run the outline prompt and fix the outline. Draft from your notes only, and fill any gaps the placeholders reveal. Then polish, add the summary, and verify every number. You'll finish with a report that's clear, accurate, and unmistakably yours."
+        }
+      ],
+      "exercise": {
+        "title": "Turn your notes into a finished report",
+        "instructions": "1. Gather the raw notes, numbers and bullet points for a real report, update or document you owe someone. Redact anything confidential.\n2. Run the outline prompt. Edit the outline until each section's key message is right.\n3. Run the draft prompt with your approved outline. Fill in every [NEEDS DATA] placeholder yourself.\n4. Run an editing pass (from Lesson 4), then ask for a 3-sentence executive summary.\n5. Check every number, date and name in the final version against your notes.",
+        "template": "OUTLINE\nI need a [REPORT TYPE] for [AUDIENCE], who will use it to [DECISION OR ACTION].\nCreate an outline: section headings that state a takeaway, each with a one-sentence key message. Don't write the report yet.\nNotes:\n[PASTE NOTES]\n\nDRAFT\nDraft the report from the approved outline. Use only facts and numbers from my notes. If something is missing, write [NEEDS DATA: what's missing]. Keep it under [N] words.\n\nPOLISH\nEdit for structure, length and clarity without changing any numbers. Then write a 3-sentence executive summary to go at the top.",
+        "successCriteria": [
+          "You approved or edited the outline before any drafting",
+          "The draft used only facts from your notes, with gaps marked rather than invented",
+          "The report opens with an executive summary and uses headings that state takeaways",
+          "You verified every number against your source"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "mcq",
+          "prompt": "Why review the outline before asking for a full draft?",
+          "options": [
+            "Fixing structure and key messages is much faster at the outline stage than in a finished draft",
+            "AI can't draft without an outline",
+            "Outlines never contain mistakes",
+            "It makes the final report longer"
+          ],
+          "answer": 0,
+          "explanation": "The outline is where emphasis and structure are decided. Changing them later means rewriting whole sections."
+        },
+        {
+          "id": "l5q2",
+          "type": "mcq",
+          "prompt": "Your notes don't include last quarter's customer satisfaction score, but the report has a section for it. Which instruction is best?",
+          "options": [
+            "'Estimate a reasonable score.'",
+            "'If a figure isn't in my notes, write [NEEDS DATA: last quarter's CSAT] instead of estimating.'",
+            "'Use a typical industry average.'",
+            "'Skip any section you're unsure about without mentioning it.'"
+          ],
+          "answer": 1,
+          "explanation": "Placeholders make gaps visible so you can fill them with real data. Estimates and silent omissions both mislead your reader."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "When should you write the executive summary?",
+          "options": [
+            "First, before the outline",
+            "Never, because busy readers prefer the full report",
+            "Last, after the report is polished, so it reflects what the report actually says",
+            "Halfway through drafting"
+          ],
+          "answer": 2,
+          "explanation": "A summary written last summarizes the real content; one written first summarizes what you hoped to say."
+        },
+        {
+          "id": "l5q4",
+          "type": "numeric",
+          "prompt": "Your notes say support tickets rose from 4,080 last quarter to 4,812 this quarter. The AI's draft says 'tickets rose 22%.' What's the actual increase, as a percentage to the nearest whole number?",
+          "answer": 18,
+          "tolerance": 0.03,
+          "unit": "%",
+          "explanation": "(4,812 − 4,080) ÷ 4,080 ≈ 0.179, so about 18%. The draft's 22% is wrong, which is exactly why you check every number against the source."
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "You paste 25 email previews and ask the AI to triage them. Which addition will most improve the result?",
+        "options": [
+          "'Be thorough.'",
+          "The full text and attachments of all 25 emails",
+          "A request to reply to all of them automatically",
+          "Your definition of urgent, e.g. 'a client deadline in the next 48 hours, or a teammate blocked on me'"
+        ],
+        "answer": 3,
+        "explanation": "Only you know your priorities. A concrete definition of urgent makes the sorting useful."
+      },
+      {
+        "id": "a2",
+        "type": "mcq",
+        "prompt": "A supplier asks to move a delivery from the 10th to the 14th. You can accept the 12th at the latest. Which prompt will give the best reply draft?",
+        "options": [
+          "Paste their email plus your bullets ('Can't do the 14th; the 12th is our latest; need confirmation by Friday') and a tone and length",
+          "'Reply to this supplier.'",
+          "'Negotiate the best date for us.'",
+          "'Write a firm reply.'"
+        ],
+        "answer": 0,
+        "explanation": "You decide the substance; AI handles the wording. Without your bullets, it has to guess your position."
+      },
+      {
+        "id": "a3",
+        "type": "multi",
+        "prompt": "Which choices will produce a more accurate personal style guide?",
+        "options": [
+          "Using a single long sample",
+          "Including clients' names so the samples feel realistic",
+          "Samples from several different situations",
+          "Editing out exaggerated quirks after it is generated",
+          "Adding phrases you never use"
+        ],
+        "answer": [
+          2,
+          3,
+          4
+        ],
+        "explanation": "Varied samples, your own edits and explicit dislikes make the guide accurate. One sample is too narrow, and client names are unnecessary data."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "Your AI drafts still sound generic even with a style guide pasted in. What is the most useful next step?",
+        "options": [
+          "Make the guide three times longer",
+          "Stop using a style guide",
+          "Compare a draft with your real emails, find the differences and add specific rules (e.g. 'greet with just the first name; no exclamation marks')",
+          "Add 'sound more human' to the prompt"
+        ],
+        "answer": 2,
+        "explanation": "Specific, observable rules close the gap. Vague instructions and longer guides usually do not."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "A client asks for a third round of revisions at no cost; the scope covers two. Which reply is best?",
+        "options": [
+          "'We'll see what we can do and get back to you at some point.'",
+          "'Per section 4.2 of the agreement you signed, additional revisions are billable. Please review the contract.'",
+          "'Of course, happy to help!' (without telling the team or adjusting the budget)",
+          "'Thanks for the notes on round two. We can't add a third free round, since our scope covers two. I can quote a third round at our usual rate, or fold these changes into next month's launch phase. Which works better?'"
+        ],
+        "answer": 3,
+        "explanation": "A clear, early no with one reason and real options. The others are vague, cold and legalistic, or a promise you cannot keep."
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "Your team sent a client an invoice with the wrong amount. Which apology approach is best?",
+        "options": [
+          "Own it with 'we', name the error and its impact, attach the corrected invoice and say what you've changed to prevent a repeat",
+          "'Sorry for any confusion this may have caused.'",
+          "Explain at length how the billing software caused the error",
+          "Send the corrected invoice without mentioning the mistake"
+        ],
+        "answer": 0,
+        "explanation": "Ownership, specifics, the fix and prevention. Hedging, blaming tools or staying silent all erode trust."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "What is the main purpose of the 'recipient read'?",
+        "options": [
+          "To have the AI decide whether to send the email",
+          "To see how the recipient might feel and what they could misread, before you send",
+          "To make the email longer and more formal",
+          "To check spelling only"
+        ],
+        "answer": 1,
+        "explanation": "It is a pre-send empathy check that catches defensive phrasing and buried points while you stay the author."
+      },
+      {
+        "id": "a8",
+        "type": "multi",
+        "prompt": "Which lines belong in a good 'edit my draft' prompt?",
+        "options": [
+          "'Feel free to add statistics that strengthen the argument.'",
+          "'Cut length by about 40% without losing any facts.'",
+          "'Don't add new claims or promises.'",
+          "'List the main changes and why.'"
+        ],
+        "answer": [
+          1,
+          2,
+          3
+        ],
+        "explanation": "A measurable target, a ban on new claims and a change list keep you in control. Inviting new statistics invites invented facts."
+      },
+      {
+        "id": "a9",
+        "type": "mcq",
+        "prompt": "You're writing a quarterly report with AI. What's the right sequence?",
+        "options": [
+          "Draft, then outline, then send",
+          "Ask for the final report in one prompt, then skim it",
+          "Polish, then outline, then draft",
+          "Outline and approve it, then draft from your notes only with gaps marked, then polish, summarize and verify every number"
+        ],
+        "answer": 3,
+        "explanation": "Outline → draft → polish, with checks between each step, keeps structure, accuracy and voice under your control."
+      },
+      {
+        "id": "a10",
+        "type": "numeric",
+        "prompt": "Your report says median first-response time fell from 3 hours 40 minutes to 2 hours 12 minutes. What's the percentage decrease, to the nearest whole number?",
+        "answer": 40,
+        "tolerance": 0.03,
+        "unit": "%",
+        "explanation": "3h40m = 220 minutes and 2h12m = 132 minutes. (220 − 132) ÷ 220 = 0.40, so a 40% decrease."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "Scenario: You're an account manager at Fieldstone Studio, a 12-person design agency. Your team missed last Friday's agreed delivery date for a client's new packaging designs: the assigned designer was out sick and nobody reassigned the work. Because of the delay, the client, Marlow Tea Co., has had to push back its print slot by a week. The designs will be delivered this Wednesday, and you've introduced a shared deadline board where every project has a backup owner. The client's marketing lead is frustrated.\n\nPaste: (1) the prompt(s) you used, including any style guidance and a recipient read, and (2) the final email you'd send to the marketing lead.",
+      "rubric": [
+        "The email owns the mistake specifically ('we missed...'), with no 'sorry if' and no excuses that shift blame (such as blaming the sick designer)",
+        "It acknowledges the concrete impact on the client: the print slot pushed back by a week",
+        "It states the fix with a date (Wednesday) and the prevention (deadline board with backup owners), without inventing facts, discounts or promises not in the scenario",
+        "The tone is calm, direct and concise, with the apology and fix near the top rather than buried",
+        "The prompt shows good practice: clear context and structure, style guidance, a recipient read, and placeholders instead of unnecessary client or personal details"
+      ],
+      "modelAnswer": "(1) Prompts\nPrompt 1: \"[My style guide: short sentences, first-name greeting, no exclamation marks, sign off 'Best, Sam'.]\nHelp me draft an apology email. Recipient: [CLIENT MARKETING LEAD], frustrated because we missed last Friday's delivery of their packaging designs and they've had to push their print slot back a week.\nWhat happened: the assigned designer was out sick and we didn't reassign the work. That's on us, not them.\nFix: designs delivered this Wednesday. Prevention: a shared deadline board where every project has a backup owner.\nStructure: own it, be specific, acknowledge the impact, give the fix with the date, state the prevention. Under 150 words. No 'sorry if', no excuses, and don't offer anything I haven't listed.\"\nPrompt 2 (recipient read): \"Read this as the client's marketing lead, who now has to explain a delayed print run to their boss. How will they feel? What could they misread? Is anything unclear about what happens next? Don't rewrite it.\"\nThe recipient read flagged that 'our designer was unexpectedly out' sounded like an excuse and that Wednesday had no time, so I cut that line and added 'by 12pm.'\n\n(2) Final email\nSubject: Your packaging designs: our miss, and the fix\n\nHi Dana,\n\nWe missed last Friday's delivery of your packaging designs, and I'm sorry. I know it's cost you your original print slot and put you in a tough spot with your own timeline.\n\nThe finished designs will be with you by 12pm this Wednesday. I'll send them myself and I'm free that afternoon to walk through them.\n\nThe root cause was ours: when a team member was out, nobody picked up the work. We've now set up a shared deadline board where every project has a named backup owner, so a single absence can't stall a delivery again.\n\nThank you for your patience while we put this right.\n\nBest,\nSam",
+      "explanation": "Strong answers own the miss, name the impact, give a dated fix and a real prevention step, and show a prompt with context, style guidance and a recipient read."
+    }
+  }
+}

@@ -1,0 +1,826 @@
+{
+  "slug": "ai-meetings-research",
+  "track": "work",
+  "status": "live",
+  "title": "AI for Meetings & Research: Summaries, Notes, Answers",
+  "subtitle": "Turn meetings into accountable notes, long documents into decision-ready briefs, and AI research into answers you can actually verify.",
+  "level": "Beginner",
+  "outcomes": [
+    "Turn meeting transcripts into decisions, owned action items and open questions, each backed by evidence",
+    "Summarize long documents around a reader's decision, with section references and gaps flagged",
+    "Frame AI research questions and verify sourced answers with a claim ledger",
+    "Compare options with weighted criteria and write decision memos that show their reasoning",
+    "Prepare for any meeting in 10 minutes with an AI-assembled, verified brief"
+  ],
+  "audience": [
+    "Managers and team leads",
+    "Consultants, analysts and researchers",
+    "Customer success and account managers",
+    "Anyone who spends half their week in meetings"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Microsoft Copilot",
+    "Meeting transcription tools",
+    "Google Sheets or Excel"
+  ],
+  "prerequisites": "None. Have a recent meeting transcript or notes and a long document from your work ready to practice on.",
+  "teacher": {
+    "name": "Kai",
+    "role": "Your AI research coach",
+    "style": "Curious, rigorous, always asks 'how do we know?'",
+    "voice": "crisp",
+    "color": "#0D9488"
+  },
+  "seo": {
+    "title": "AI for Meetings & Research: Notes, Summaries, Answers",
+    "description": "Use AI to turn meetings into action items, summarize long documents, verify sourced research, write decision memos and prep for any meeting in 10 minutes.",
+    "keywords": [
+      "ai meeting notes",
+      "ai meeting summary action items",
+      "summarize documents with ai",
+      "ai deep research verify sources",
+      "ai decision memo",
+      "meeting prep with ai",
+      "ai research assistant course"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "meeting-notes-to-decisions-and-action-items",
+      "title": "Turn meeting notes into decisions and action items",
+      "minutes": 9,
+      "summary": "You'll turn a raw transcript into decisions, owned action items and open questions, each backed by a timestamp you can check.",
+      "slides": [
+        {
+          "title": "The summary that invented a decision",
+          "points": [
+            "A question became a 'decision'",
+            "Generic summaries blur said, suggested and decided",
+            "That line is the whole point of notes"
+          ],
+          "narration": "Here's a very common failure. Dana at Cobalt Logistics pasted her ops meeting transcript into an AI tool, asked for a summary, and sent it out. It said the team had decided to credit a customer for late deliveries. Nobody decided that. Someone asked about it. Generic summaries blur what was said, what was suggested, and what was decided. So how do we know which is which? That's what this lesson fixes."
+        },
+        {
+          "title": "Ask for structure, not a summary",
+          "points": [
+            "Decisions: only what was clearly agreed",
+            "Action items: owner, task, due date",
+            "Open questions and risks",
+            "Evidence: a timestamp for every item"
+          ],
+          "narration": "Instead of asking for a summary, ask for a fixed structure. Decisions, meaning only what the group clearly agreed to. Action items, each with an owner, a task and a due date. Open questions that were raised but not settled. And risks or blockers. Then the most important addition: a timestamp or short quote for every single item. Evidence turns a summary you have to trust into one you can check."
+        },
+        {
+          "title": "Rules that stop over-helping",
+          "code": "- Use only what's in the transcript.\n- \"We should maybe...\" is not a decision.\n- No owner? Write UNASSIGNED.\n- No due date? Write \"not set\".\n- People disagree on a fact? Open question.\n- Give a timestamp for every item.",
+          "narration": "AI wants to be helpful, and in meeting notes that's dangerous. It'll upgrade a maybe into a decision, or hand a task to whoever spoke last. So add rules. Use only the transcript. Suggestions aren't decisions. If nobody owns a task, write unassigned. If no date was said, write not set. And if people disagree on a fact, list it as an open question instead of picking a side."
+        },
+        {
+          "title": "What the rules caught",
+          "points": [
+            "Decision: Harlow moves to the 6 a.m. slot (03:40)",
+            "The credits question stayed open",
+            "Pellam check flagged UNASSIGNED",
+            "Three versus four late deliveries surfaced"
+          ],
+          "narration": "Look at what those rules caught in Dana's transcript. The one real decision, moving Harlow Foods to the six a.m. slot, came with its timestamp. The credit question stayed a question. A task nobody owned, checking what was done for another customer last year, got flagged as unassigned instead of quietly dumped on someone. And when two people gave different late-delivery counts, both showed up. Now Dana knows exactly what to fix."
+        },
+        {
+          "title": "Two-minute check, then send",
+          "points": [
+            "Verify each decision against its timestamp",
+            "Scan names and numbers for transcription errors",
+            "Ask attendees to reply with corrections",
+            "Tell people when you're recording"
+          ],
+          "narration": "Before sending, spend two minutes checking. Verify every decision against its timestamp, because decisions are where mistakes hurt most. Scan names and numbers, since transcription often mangles both. Then send the notes with a line asking people to reply by a set time if anything's wrong. Attendees are your best fact-checkers. And always tell people when you're recording, and use the AI tools your company approves for meeting content."
+        },
+        {
+          "title": "Your turn: process a real transcript",
+          "narration": "Your turn. Take a transcript or detailed notes from a recent meeting, ideally one with a few decisions and some loose ends. Run the structured prompt with the rules, then check every decision against its timestamp. Count how many unassigned items and open questions show up. Those are the things that would have slipped through the cracks, and now they won't."
+        }
+      ],
+      "exercise": {
+        "title": "Turn one transcript into accountable notes",
+        "instructions": "1. Pick a recent meeting transcript or detailed notes (30+ minutes, with some decisions). Use an AI tool your company approves for meeting content.\n2. Paste it with the template prompt.\n3. Check every decision against its timestamp in the transcript. Move anything that was only a suggestion.\n4. Scan names, numbers and dates for transcription errors.\n5. Assign owners to UNASSIGNED items, or list them as questions for the group.\n6. Send or draft the notes with a line asking attendees to reply with corrections by a set time.",
+        "template": "Below is a meeting transcript from [MEETING NAME, DATE]. Produce:\n1. DECISIONS: only items the group clearly agreed to.\n2. ACTION ITEMS: table with Owner | Task | Due | Evidence (timestamp).\n3. OPEN QUESTIONS: raised but not resolved, with who raised them.\n4. RISKS / BLOCKERS.\n\nRules:\n- Use only what's in the transcript. Don't infer decisions from suggestions.\n- If no one owns a task, write UNASSIGNED. If no due date was said, write \"not set\".\n- If people disagree on a fact, list it under open questions.\n- Give a timestamp for every item.\n\nTRANSCRIPT:\n[PASTE]",
+        "successCriteria": [
+          "Every decision and action item has a timestamp or quote as evidence",
+          "No suggestion was recorded as a decision",
+          "Tasks without a clear owner or date are marked, not invented",
+          "Names and numbers were checked against the transcript",
+          "The notes ask attendees to confirm or correct them"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "In a transcript, Raj says, 'We should maybe look at moving their slot earlier.' Nobody responds. Where does it belong in the notes?",
+          "options": [
+            "Decisions",
+            "Action items, owned by Raj",
+            "Open questions or ideas raised, not a decision",
+            "Leave it out entirely"
+          ],
+          "answer": 2,
+          "explanation": "A tentative suggestion with no agreement is not a decision or an assigned task. Record it as raised, so it isn't lost."
+        },
+        {
+          "id": "l1q2",
+          "type": "mcq",
+          "prompt": "Which instruction best prevents invented owners in AI meeting notes?",
+          "options": [
+            "'If no one owns a task, write UNASSIGNED.'",
+            "'Be accurate.'",
+            "'Assign each task to the most senior person present.'",
+            "'Keep it short.'"
+          ],
+          "answer": 0,
+          "explanation": "It gives the AI an honest alternative to guessing, and makes ownerless tasks visible so you can fix them."
+        },
+        {
+          "id": "l1q3",
+          "type": "mcq",
+          "prompt": "Two attendees give different numbers for the same metric. With good rules, what should the notes show?",
+          "options": [
+            "The average of the two",
+            "The number from the more senior person",
+            "Whichever number was said last",
+            "Both numbers, listed as an open question to confirm"
+          ],
+          "answer": 3,
+          "explanation": "The AI can't know which is right. Surfacing the conflict gets it resolved instead of hidden."
+        },
+        {
+          "id": "l1q4",
+          "type": "multi",
+          "prompt": "Which steps belong in your check before sending AI-generated meeting notes? (Select all that apply.)",
+          "options": [
+            "Delete open questions so the notes look decisive",
+            "Send immediately, since the AI had the full transcript",
+            "Verify each decision against its timestamp",
+            "Scan names and numbers for transcription errors",
+            "Ask attendees to reply with corrections"
+          ],
+          "answer": [
+            2,
+            3,
+            4
+          ],
+          "explanation": "Timestamps, a scan for transcription errors and attendee corrections catch most problems. Hiding open questions defeats the purpose."
+        }
+      ]
+    },
+    {
+      "slug": "summarize-long-documents",
+      "title": "Summarize long documents without losing what matters",
+      "minutes": 10,
+      "summary": "You'll pull what a specific reader needs out of a long document, with section references, flagged gaps and a brief you can verify.",
+      "slides": [
+        {
+          "title": "A pleasant summary that missed everything",
+          "points": [
+            "42-page contract, one pleasant page",
+            "No auto-renewal, notice period or data terms",
+            "It answered the wrong question"
+          ],
+          "narration": "Dana's COO wanted the key points of a forty-two page software contract. The AI summary was pleasant. It talked about a comprehensive partnership covering support and security. It didn't mention that the contract auto-renews, how much notice it takes to cancel, or what happens to the data afterward. The summary wasn't wrong. It answered the AI's question instead of the reader's. So whose question should it answer?"
+        },
+        {
+          "title": "Start with the reader and decision",
+          "points": [
+            "Who will read the brief?",
+            "What will they decide?",
+            "What do they care about most?"
+          ],
+          "narration": "Before you prompt, write one line: who will read this, and what will they decide? For Dana, it's this. The COO decides whether to sign, and cares about cost exposure, lock-in and data risk. That single sentence changes everything the AI looks for. A brief for a lawyer, a finance lead and a new hire should look completely different, even when they come from the same document."
+        },
+        {
+          "title": "Extract with sections and quotes",
+          "code": "For each topic: what it says (plain English),\nsection number, short exact quote.\nIf the document doesn't address a topic,\nwrite NOT FOUND. Don't fill gaps with what\ndocuments like this usually say.\nTopics: auto-renewal; notice to cancel; price\nincreases; liability cap; data use; data deletion.",
+          "narration": "Next, turn the reader's concerns into specific topics, and ask for evidence. For each one: what the document says in plain English, the section number, and a short exact quote. Then the crucial rule: if it isn't there, write not found, and don't fill gaps with what contracts usually say. Section numbers and quotes are what let you check the work in seconds."
+        },
+        {
+          "title": "NOT FOUND is a finding",
+          "points": [
+            "Auto-renews; 90 days' notice to cancel (11.2)",
+            "Up to 7% price rise per renewal (6.4)",
+            "Data deletion after termination: NOT FOUND"
+          ],
+          "narration": "Here's what came back. A twelve-month auto-renewal with a ninety-day notice window. Price increases of up to seven percent at each renewal. And for data deletion after the contract ends, not found. That last line is the most valuable one in the table. What a document doesn't say can matter as much as what it does, and a free-form summary would never have told you. Now Dana knows what to negotiate."
+        },
+        {
+          "title": "Long documents: map, then reduce",
+          "points": [
+            "Summarize section by section against your questions",
+            "Combine section notes into the brief",
+            "Verify quotes in context, and every number",
+            "Contracts still need qualified review"
+          ],
+          "narration": "For very long documents, work in two passes. First, summarize each section against your questions. Then combine those notes into the final brief. Models can pay less attention to material buried in the middle of long inputs, so this misses far less. Finally, verify. Find each quoted section, read the paragraph around it, and check every number. And for contracts, this helps you ask better questions. It isn't legal advice."
+        },
+        {
+          "title": "Your turn: brief a real reader",
+          "narration": "Your turn. Pick a long document someone needs to act on: a contract, a policy, a report or an RFP. Write the reader-and-decision line, list six to eight topics, and run the extraction with section numbers and not found. Then write the one-page brief and verify three quotes in context. You'll see how much a generic summary would have hidden."
+        }
+      ],
+      "exercise": {
+        "title": "Brief one long document for one reader",
+        "instructions": "1. Pick a long document someone must act on: a contract, policy, report, RFP or proposal. If it's confidential, use an AI tool your company approves for that material.\n2. Write one line: who reads the brief and what they'll decide.\n3. List 6–8 topics that reader cares about.\n4. Run part 1 of the template. Require section numbers, short quotes and NOT FOUND.\n5. Run part 2 to write the brief.\n6. Verify at least three quotes by finding them in the document and reading the surrounding paragraph, and check every number.",
+        "template": "PART 1\nI've attached [DOCUMENT]. The reader is [ROLE], who must decide [DECISION].\nFor each topic below, give: what the document says (plain English), the section or page number, and a short exact quote. If the document doesn't address a topic, write NOT FOUND. Don't fill gaps with what documents like this usually say.\nTopics: [TOPIC 1]; [TOPIC 2]; [TOPIC 3]; [...]\n\nPART 2\nUsing only the table above, write a one-page brief for [ROLE]:\n- Bottom line (3 bullets)\n- Decisions or negotiation points needed\n- Risks, each with its section number\nKeep section numbers so anyone can check the source.",
+        "successCriteria": [
+          "The brief is built around a named reader and decision",
+          "Every key point has a section or page reference",
+          "Gaps are explicitly marked NOT FOUND",
+          "You verified at least three quotes in context and checked every number"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "Which prompt will best serve a CFO deciding whether to renew a vendor contract?",
+          "options": [
+            "Summarize this contract.",
+            "For renewal terms, price changes, termination rights and liability, give plain-English terms, section numbers and short quotes; write NOT FOUND if a topic is absent.",
+            "Give me the key points.",
+            "Explain this contract like I'm five."
+          ],
+          "answer": 1,
+          "explanation": "It targets the reader's decision, demands checkable references and exposes gaps."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "The extraction says 'Data deletion after termination: NOT FOUND.' What's the best next step?",
+          "options": [
+            "Assume the standard approach applies",
+            "Search the document for related terms, then raise it as a negotiation point if it's truly missing",
+            "Ask the AI what contracts usually say and add that to the brief",
+            "Ignore it; missing items don't matter"
+          ],
+          "answer": 1,
+          "explanation": "Confirm the gap with a quick search (\"delete\", \"return\", \"destroy\"), then treat it as something to negotiate."
+        },
+        {
+          "id": "l2q3",
+          "type": "mcq",
+          "prompt": "You need a brief on a 300-page report. Which approach misses the least?",
+          "options": [
+            "Paste it all and ask for a one-page summary",
+            "Ask for the 10 most important sentences",
+            "Read only the executive summary",
+            "Summarize section by section against your questions, then combine the notes"
+          ],
+          "answer": 3,
+          "explanation": "Map-then-reduce keeps each pass small and focused, so details in the middle are less likely to be skipped."
+        },
+        {
+          "id": "l2q4",
+          "type": "multi",
+          "prompt": "Which verification steps catch the most common errors in AI document summaries? (Select all that apply.)",
+          "options": [
+            "Trust any line that includes a section number",
+            "Find each quoted section and read the paragraph around it",
+            "Check every number against the original",
+            "Search for related terms to confirm NOT FOUND items",
+            "Ask the AI to rate its confidence, and skip checks if it's high"
+          ],
+          "answer": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Context, numbers and confirmed gaps are where errors hide. Self-rated confidence and section numbers alone aren't proof."
+        }
+      ]
+    },
+    {
+      "slug": "deep-research-with-sources",
+      "title": "Get sourced research answers and verify them",
+      "minutes": 11,
+      "summary": "You'll frame research questions that produce focused, cited reports, then verify the claims that matter with a claim ledger.",
+      "slides": [
+        {
+          "title": "Thirty-one citations, unknown reliability",
+          "points": [
+            "A polished report with 31 citations",
+            "Which claims are solid?",
+            "A citation is a claim, not proof"
+          ],
+          "narration": "Dana asked an AI research tool whether Cobalt should start moving to electric vans. In minutes, she had a twenty-five hundred word report with thirty-one citations. Impressive. But which claims are solid? Which come from a charger vendor's blog? Which cite a page that doesn't say what the report says? Here's the principle for this lesson: a citation is a claim that a source supports a statement. It isn't proof."
+        },
+        {
+          "title": "Frame it like a researcher",
+          "points": [
+            "The decision and your situation",
+            "Scope and timeframe",
+            "Source priorities; label vendor content",
+            "Demand: say where evidence is weak"
+          ],
+          "narration": "A vague question gets a general essay. A framed question gets something you can use. State the decision and your situation, like sixty vans on urban routes under a hundred twenty miles a day. Set the scope and timeframe. Say which sources count most, such as government pages and independent research, and ask for vendor content to be labeled. And demand honesty: say where the evidence is weak or conflicting."
+        },
+        {
+          "title": "Verify claims that change the decision",
+          "points": [
+            "You don't need to check all 31",
+            "Pick 5–10 decision-critical claims",
+            "Big numbers, costs, rules and money"
+          ],
+          "narration": "You don't need to check all thirty-one citations. Pick the five to ten claims that would change the decision if they were wrong. That means big numbers, cost comparisons, anything about regulations, and anything about money available. Those are the claims that end up on a slide in front of the CEO, so they're the ones that deserve fifteen minutes of your attention."
+        },
+        {
+          "title": "The claim ledger",
+          "code": "# | Claim             | Source says it?       | Verdict\n1 | Lower maintenance | Yes, urban light vans | Keep\n2 | 60% energy saving | \"Up to 60%\", 1 pilot  | Downgrade\n3 | Covers 95% routes | Figure not in source  | Unverified\n4 | State rebate      | Yes, but round closed | Update",
+          "narration": "For each critical claim, open the source and record what you find. Dana's ledger shows the patterns you'll meet. One claim checked out and matched her use case. One was a vendor's up to sixty percent from a single pilot, stretched into a general fact. One cited an article that didn't contain the number at all. And one was true once, but the funding round had closed. Four claims, four lessons."
+        },
+        {
+          "title": "Triangulate, then report confidence",
+          "points": [
+            "Two independent sources for key numbers",
+            "Go to the primary source",
+            "Five articles quoting one study is one source",
+            "Report: well supported, uncertain, changed"
+          ],
+          "narration": "For any number that drives the decision, find two independent sources, and ideally the primary one: the study, the regulator, the dataset. Watch for circular sourcing. Five articles quoting the same study are really one source. Then report by confidence: well supported, uncertain, or changed since the report. That's more useful than a confident essay, because your reader knows exactly what to trust."
+        },
+        {
+          "title": "Your turn: research and ledger",
+          "narration": "Your turn. Pick a real question you need answered for a decision at work. Frame it with the template, run it in a research or web-enabled mode, and choose the five claims that would change your decision. Build a claim ledger by opening each source. Then write three lines: what's well supported, what's uncertain, and what's changed. That's research you can defend when someone asks, how do we know?"
+        }
+      ],
+      "exercise": {
+        "title": "Research one question and verify five claims",
+        "instructions": "1. Choose a real question tied to a decision at work. Describe your situation generically if details are confidential.\n2. Fill in the template and run it in an AI tool with a research, web search or browsing mode.\n3. Pick the 5 claims that would most change the decision if they were wrong.\n4. For each, open the cited source and record in a ledger: does it say that (yes / partly / no), the date, primary or secondary, and independent or vendor.\n5. For the most important number, find a second independent source.\n6. Write a three-line summary: well supported, uncertain, changed or unverified.",
+        "template": "Research question: [THE DECISION, FRAMED AS A QUESTION]\nOur situation: [SIZE, CONTEXT, CONSTRAINTS, DESCRIBED GENERICALLY]\nCover: [SUBTOPIC 1], [SUBTOPIC 2], [SUBTOPIC 3]\nScope: [GEOGRAPHY], [TIMEFRAME, E.G. SOURCES FROM THE LAST 3 YEARS]\nSource priorities: [E.G. GOVERNMENT, REGULATOR, INDEPENDENT RESEARCH, OFFICIAL DOCS]. Label vendor or advocacy content as such.\nOutput: key findings first. For every claim, give the source, its date, and whether it's primary or secondary. Say clearly where evidence is weak, conflicting, or not specific to a situation like ours.",
+        "successCriteria": [
+          "The research prompt states the decision, scope, timeframe and source priorities",
+          "At least 5 decision-critical claims were checked by opening the source",
+          "The ledger records whether each source supports its claim, plus its date and type",
+          "The key number was triangulated with a second independent source",
+          "Your summary separates well-supported, uncertain and unverified findings"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "A report says 'Fleets cut energy costs by 60%,' citing a charger company's blog. The blog says 'up to 60% in one pilot.' What should you do?",
+          "options": [
+            "Downgrade it, label it as a vendor pilot, and look for the original data or independent sources",
+            "Use the 60% figure; it has a citation",
+            "Round it down to 50% to be safe",
+            "Throw out the whole report"
+          ],
+          "answer": 0,
+          "explanation": "The qualifier and the vendor source both matter. Keep the claim only at the strength the evidence supports."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "Five articles report the same striking statistic, and each cites the same single study. How many independent sources do you have?",
+          "options": [
+            "Five",
+            "Six, counting the study",
+            "One",
+            "None"
+          ],
+          "answer": 2,
+          "explanation": "Articles repeating one study add reach, not independence. Read the study itself and look for a separate source."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "Which research prompt will give the most decision-ready report?",
+          "options": [
+            "Tell me about electric vans.",
+            "Are electric vans worth it?",
+            "Write a persuasive report on why we should switch to electric vans.",
+            "For a 60-van urban delivery fleet, compare 5-year total cost of electric vs diesel vans using sources from the last 3 years; label vendor content and flag weak evidence."
+          ],
+          "answer": 3,
+          "explanation": "It sets the situation, scope, timeframe and source rules, and asks for honesty about weak evidence. A persuasive brief invites one-sided sourcing."
+        },
+        {
+          "id": "l3q4",
+          "type": "multi",
+          "prompt": "Which are common ways cited AI research goes wrong? (Select all that apply.)",
+          "options": [
+            "Qualifiers like 'up to' or 'in one study' disappear",
+            "Vendor marketing is presented as independent evidence",
+            "Citations always point to the exact supporting sentence, so errors are rare",
+            "The cited source doesn't contain the claim",
+            "The information was true once but is now out of date"
+          ],
+          "answer": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "explanation": "All four are common. Citations make checking possible, but they don't guarantee the source says what the report claims."
+        }
+      ]
+    },
+    {
+      "slug": "compare-options-decision-memos",
+      "title": "Compare options and write a decision memo",
+      "minutes": 10,
+      "summary": "You'll compare options with weighted criteria, stress-test the result, and write a decision memo that shows its reasoning.",
+      "slides": [
+        {
+          "title": "AI agreed with Dana. That's the problem.",
+          "points": [
+            "'Isn't RouteRight best for us?' Yes!",
+            "Leading questions get your opinion back",
+            "Ask neutrally; make the reasoning visible"
+          ],
+          "narration": "Dana had a gut feeling about RouteRight, a route-planning tool. So she asked an AI, isn't RouteRight the best choice for us? It agreed enthusiastically. Of course it did. AI models tend to go along with the framing you give them. Ask a leading question and you get your own opinion back, with better grammar. This lesson shows you how to get an honest comparison instead."
+        },
+        {
+          "title": "Frame the decision first",
+          "points": [
+            "What, who decides, and by when",
+            "Constraints: budget, integration, timing",
+            "Include the do-nothing option"
+          ],
+          "narration": "Start by framing the decision. What exactly are you deciding, who decides, and by when? What are the constraints, like budget, the systems it must work with, and the deadline? And list every option, including doing nothing. For Cobalt, staying with spreadsheets is a real option, and it deserves a fair score. It's often stronger than people expect, as you're about to see."
+        },
+        {
+          "title": "Criteria and weights before scoring",
+          "code": "We're choosing route-planning software for a\n60-van regional delivery company. Draft criteria:\ncost, ease of rollout, TMS integration, support.\nWhat important criteria might we be missing?\nDon't evaluate any vendors yet.",
+          "narration": "Set your criteria and weights before you look closely at the options. Otherwise it's tempting to pick criteria that make your favorite win. AI makes a good checklist here. Ask what you might be missing, and tell it not to evaluate any vendors yet. It might suggest data export or driver app usability. Dana settles on cost at thirty percent, rollout and integration at twenty-five each, and support at twenty."
+        },
+        {
+          "title": "Score with evidence, math in a sheet",
+          "code": "=SUMPRODUCT($B$2:$E$2, B3:E3)\n\n              Cost Roll TMS Supp  Score\nRouteRight      3    4   5    4   3.95\nWaypoint        5    3   3    3   3.60\nSpreadsheets    5    5   1    2   3.40",
+          "narration": "Now paste your demo notes and quotes, and ask the AI to draft a one-to-five score for each option on each criterion, with a one-line reason and its source. Then review every score yourself, because you were in the demos and the AI wasn't. Do the math in a spreadsheet with SUMPRODUCT, not in the chat. With Dana's weights, RouteRight comes out ahead at three point nine five."
+        },
+        {
+          "title": "Stress-test before you recommend",
+          "points": [
+            "Sensitivity: does the winner change with weights?",
+            "Cost 45%, TMS 10%: spreadsheets win",
+            "Devil's advocate against the leader",
+            "Pre-mortem: why did this fail?"
+          ],
+          "narration": "Now stress-test it. Change the weights. If cost were forty-five percent and integration only ten, spreadsheets would actually win. So the real question for the COO is how much integration matters, and the memo should say so. Then ask the AI for the strongest honest case against the leader, and run a pre-mortem: it's a year later and this failed. Why? Those answers become your risks section."
+        },
+        {
+          "title": "Your turn: one real decision",
+          "narration": "Your turn. Pick a decision you're facing, with at least two options plus doing nothing. Set criteria and weights first, score with evidence, and calculate in a sheet. Run one sensitivity test and one devil's advocate prompt. Then write a one-page memo that includes what would change your mind. You'll have a decision people can argue with on the merits, not on opinions."
+        }
+      ],
+      "exercise": {
+        "title": "Write one decision memo",
+        "instructions": "1. Pick a real decision with at least two options, and add \"do nothing\" or \"keep the current approach\" as an option.\n2. Write the decision, who decides, the deadline and the constraints.\n3. Ask AI what criteria you might be missing (no vendor evaluation yet). Set weights that add up to 100%.\n4. Paste your evidence and ask for draft scores (1–5), each with a reason and source. Review and adjust every score.\n5. Calculate weighted scores in a sheet with SUMPRODUCT. Change the weights once and note whether the winner changes.\n6. Run a devil's advocate prompt against the leader, then write the memo with the template.",
+        "template": "Write a one-page decision memo using only the material below:\n1. Decision needed (one sentence, with deadline)\n2. Recommendation and the main reason\n3. Options considered, including [DO-NOTHING OPTION]\n4. Comparison table with weights\n5. Key risks and mitigations\n6. What would change our mind\n7. Next steps with owners\n\nDECISION FRAME: [WHAT, WHO DECIDES, BY WHEN, CONSTRAINTS]\nSCORES AND WEIGHTS: [PASTE TABLE FROM YOUR SHEET]\nSENSITIVITY RESULT: [WHAT CHANGED WHEN YOU CHANGED THE WEIGHTS]\nDEVIL'S ADVOCATE NOTES: [PASTE]",
+        "successCriteria": [
+          "Criteria and weights were set before scoring, and the memo shows them",
+          "Every score has a reason tied to evidence",
+          "Weighted scores were calculated in a spreadsheet, not in the chat",
+          "The memo includes a do-nothing option, a sensitivity check and what would change your mind"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "Which prompt is most likely to produce an honest comparison?",
+          "options": [
+            "Isn't Option A clearly the best choice for us?",
+            "Tell me why Option A is great.",
+            "Here are our criteria, weights and notes on Options A, B and staying as-is. Draft scores with a reason and source for each.",
+            "Which option would you pick?"
+          ],
+          "answer": 2,
+          "explanation": "Neutral framing, stated criteria and evidence-backed scores reduce the pull toward agreeing with you."
+        },
+        {
+          "id": "l4q2",
+          "type": "numeric",
+          "prompt": "Weights: cost 30%, rollout 25%, integration 25%, support 20%. An option scores 4, 2, 5 and 3. What is its weighted score?",
+          "answer": 3.55,
+          "tolerance": 0.01,
+          "explanation": "4 × 0.30 + 2 × 0.25 + 5 × 0.25 + 3 × 0.20 = 1.20 + 0.50 + 1.25 + 0.60 = 3.55."
+        },
+        {
+          "id": "l4q3",
+          "type": "mcq",
+          "prompt": "When you raise the weight on cost, the winner changes from RouteRight to Spreadsheets. What should the memo do?",
+          "options": [
+            "Hide the sensitivity result to avoid confusion",
+            "Say the recommendation depends on how much integration matters, and ask the decider to weigh it",
+            "Pick the option with the highest average across both weightings",
+            "Rescore until RouteRight wins under both weightings"
+          ],
+          "answer": 1,
+          "explanation": "Sensitivity results reveal the real trade-off. Making it explicit lets the decider make the call with open eyes."
+        },
+        {
+          "id": "l4q4",
+          "type": "multi",
+          "prompt": "Which belong in a strong decision memo? (Select all that apply.)",
+          "options": [
+            "The criteria and their weights",
+            "What would change our mind",
+            "Only the winning option, to keep it short",
+            "The AI's overall opinion of which vendor is best",
+            "The do-nothing option"
+          ],
+          "answer": [
+            0,
+            1,
+            4
+          ],
+          "explanation": "Transparent options, weights and conditions for changing course make the memo checkable. The AI's opinion is not evidence."
+        }
+      ]
+    },
+    {
+      "slug": "prep-for-any-meeting-in-10-minutes",
+      "title": "Prep for any meeting in 10 minutes",
+      "minutes": 9,
+      "summary": "You'll use a 10-minute routine to build a verified one-page meeting brief with a clear goal, smart questions and honest answers to likely objections.",
+      "slides": [
+        {
+          "title": "Thirty minutes, three other deadlines",
+          "points": [
+            "A call with Harlow Foods in 30 minutes",
+            "Notes, emails and a report to skim",
+            "Ten minutes can buy a one-page brief"
+          ],
+          "narration": "Mei has a call in thirty minutes with Jordan Ellis, the operations manager at Harlow Foods, about four late deliveries. She has last week's meeting notes, a long email thread and a delivery report, plus three other deadlines today. She could skim and hope. Or she could spend ten minutes and walk in with a one-page brief. Let's walk through exactly how she does it."
+        },
+        {
+          "title": "Minutes 0–5: outcome and context",
+          "points": [
+            "What must be true when the meeting ends?",
+            "Last notes, latest emails, key numbers",
+            "Relevant public news about their company",
+            "Only what the brief needs"
+          ],
+          "narration": "The first two minutes are yours, not the AI's. Write what must be true when the meeting ends. For Mei: Jordan agrees to the new six a.m. slot, and they agree when Cobalt will answer on credits. If you can't write that, ask the organizer what the meeting is for. Then spend three minutes gathering context: last meeting's notes, the latest emails, the key numbers. Only what the brief needs."
+        },
+        {
+          "title": "Minutes 5–8: the brief prompt",
+          "code": "1. Situation in 3 bullets (facts, with source)\n2. What they probably care about (INFERENCES)\n3. Agenda: 3 items with minutes\n4. 5 questions to ask, most important first\n5. Likely objections + honest responses\n6. Facts and numbers to have at hand\n7. What NOT to promise",
+          "narration": "Now the AI assembles the brief: seven sections, one page. Two of them do the heavy lifting. Labeling inferences keeps guesses about the other person clearly separate from facts. And what not to promise protects you. Mei mustn't agree to credits on this call, because finance hasn't decided yet. The brief reminds her to say finance is reviewing it, and to give a date for an answer."
+        },
+        {
+          "title": "Minutes 8–10: verify and choose",
+          "points": [
+            "Check every fact against its source",
+            "Delete inferences posing as facts",
+            "Verify anything about people, or cut it",
+            "Pick your top three questions"
+          ],
+          "narration": "The last two minutes are verification. Check every fact against its source: counts, dates and names. Delete any inference that crept in as a fact. Be especially careful with information about people. AI can invent job titles or career histories, or confuse two people who share a name. Verify on the company's site or a professional profile, or leave it out. Then pick your top three questions."
+        },
+        {
+          "title": "Practice, then close the loop",
+          "points": [
+            "Optional: the AI plays them, you rehearse",
+            "After: decisions, actions, open questions",
+            "Those notes feed your next prep"
+          ],
+          "narration": "If you've got two spare minutes, ask the AI to play Jordan and push back with the toughest objection, then answer out loud. It's surprisingly good practice. And after the meeting, run your notes through the lesson one process: decisions, action items, open questions. Those notes become the context for your next prep. Every cycle makes the next one faster and sharper."
+        },
+        {
+          "title": "Your turn: prep your next meeting",
+          "narration": "Your turn. Pick a real meeting on your calendar in the next few days and set a ten-minute timer. Write the outcome, gather the context, run the brief prompt, and verify. Then choose your top three questions. After the meeting, note what the brief got right and what you'd change. Do this three times and it becomes a habit you'll keep."
+        }
+      ],
+      "exercise": {
+        "title": "Prep your next real meeting in 10 minutes",
+        "instructions": "1. Pick a meeting in the next few days. Set a 10-minute timer.\n2. Minutes 0–2: write what must be true when the meeting ends.\n3. Minutes 2–5: gather the last notes, latest emails, key numbers and any relevant public news. Leave out what the brief doesn't need, and use an approved AI tool for customer or confidential information.\n4. Minutes 5–8: run the template.\n5. Minutes 8–10: check every fact against its source, delete inferences presented as facts, verify or remove anything about people, and choose your top three questions.\n6. After the meeting, note one thing the brief got right and one thing to change next time.",
+        "template": "I have a [LENGTH] meeting with [NAME, ROLE, COMPANY].\nMy goal: [WHAT MUST BE TRUE WHEN THE MEETING ENDS].\nContext: [PASTE NOTES, EMAILS, KEY NUMBERS].\n\nWrite a one-page brief:\n1. Situation in 3 bullets (facts only, each with its source)\n2. What they probably care about. Label these as INFERENCES.\n3. Agenda: 3 items with minutes, ending with agreed next steps\n4. 5 questions to ask, most important first\n5. Likely objections and an honest response to each\n6. Facts and numbers to have at hand\n7. What NOT to promise\nUse only the context provided. Don't add facts about people or companies that aren't in it.",
+        "successCriteria": [
+          "The brief starts from a written outcome for the meeting",
+          "Facts are sourced and inferences are clearly labeled",
+          "The brief lists what not to promise",
+          "Facts about people were verified or removed",
+          "The whole routine took about 10 minutes"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "mcq",
+          "prompt": "What's the first step of the 10-minute prep routine?",
+          "options": [
+            "Write what must be true when the meeting ends",
+            "Paste everything you have into the AI",
+            "Look up the attendees online",
+            "Draft an agenda"
+          ],
+          "answer": 0,
+          "explanation": "The outcome tells you what context to gather and what the brief should help you achieve."
+        },
+        {
+          "id": "l5q2",
+          "type": "mcq",
+          "prompt": "Your brief says Jordan 'previously led logistics at a national grocery chain.' Nothing in your context says that. What should you do?",
+          "options": [
+            "Mention it early to build rapport",
+            "Keep it in the brief but don't mention it",
+            "Verify it on the company site or a professional profile, or delete it",
+            "Ask the AI if it's sure"
+          ],
+          "answer": 2,
+          "explanation": "AI can invent or mix up details about people. Unverified personal details can embarrass you, so verify or cut."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "A customer will likely ask for a refund you aren't authorized to approve. What should your brief include?",
+          "options": [
+            "Under 'What not to promise': the refund, plus an honest line on who decides and when you'll follow up",
+            "A promise to refund, to keep the relationship smooth",
+            "Nothing; avoid the topic entirely",
+            "A script for changing the subject"
+          ],
+          "answer": 0,
+          "explanation": "Naming what you can't promise, with an honest path to an answer, protects you and keeps trust."
+        },
+        {
+          "id": "l5q4",
+          "type": "multi",
+          "prompt": "Which make an AI meeting brief more trustworthy? (Select all that apply.)",
+          "options": [
+            "Each fact has a source (notes, email or report)",
+            "Guesses about the other side are labeled as inferences",
+            "The prompt says to use only the context provided",
+            "The AI fills in attendee bios from its general knowledge",
+            "It's long enough to cover every possible topic"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Sourced facts, labeled inferences and a closed context keep the brief honest. Invented bios and bloat do the opposite."
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "Your AI meeting notes say: 'Decision: Finance will credit the customer 5%.' In the transcript, the finance lead only asked whether they should. What went wrong, and what's the fix?",
+        "options": [
+          "Nothing; it's a reasonable summary",
+          "The finance lead should have spoken more clearly",
+          "The transcript was too long; shorten it next time",
+          "A question was upgraded to a decision. Add a rule that only clearly agreed items count as decisions, and require a timestamp for each"
+        ],
+        "answer": 3,
+        "explanation": "Rules against inference plus timestamp evidence stop questions and suggestions from becoming fake decisions."
+      },
+      {
+        "id": "a2",
+        "type": "multi",
+        "prompt": "Which belong in accountable meeting notes? (Select all that apply.)",
+        "options": [
+          "Owners guessed from who spoke the most",
+          "A polished paragraph instead of a table",
+          "Action items with owner, task and due date",
+          "UNASSIGNED where no owner was named",
+          "A timestamp or quote for each decision"
+        ],
+        "answer": [
+          2,
+          3,
+          4
+        ],
+        "explanation": "Clear ownership, visible gaps and evidence make notes checkable. Guessed owners and smooth prose hide problems."
+      },
+      {
+        "id": "a3",
+        "type": "mcq",
+        "prompt": "Your manager needs to know whether a new data processing agreement creates risks for your company. Which approach is best?",
+        "options": [
+          "Ask for a one-paragraph summary",
+          "Extract specific topics (data use, retention, breach notification, liability) with section numbers, quotes and NOT FOUND, then write a risk brief and verify the quotes",
+          "Ask the AI whether the agreement is safe to sign",
+          "Read only the first and last pages"
+        ],
+        "answer": 1,
+        "explanation": "Targeted extraction with references serves the decision and can be verified; involve a qualified reviewer for the final call."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "Which line from a document extraction is most valuable to act on?",
+        "options": [
+          "'The agreement covers a broad range of services.'",
+          "'Data deletion after termination: NOT FOUND.'",
+          "'This is a standard agreement.'",
+          "'The document is 42 pages long.'"
+        ],
+        "answer": 1,
+        "explanation": "A confirmed gap is a concrete negotiation point. The other lines are vague or irrelevant to the decision."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "A research report cites a page for the claim 'Range covers 95% of urban routes.' You open the page, and the 95% figure isn't there. What's the right verdict?",
+        "options": [
+          "Keep it; the source is on the right topic",
+          "Keep the citation; readers rarely check",
+          "Change it to 90% to be cautious",
+          "Mark it unverified and don't use it unless you find a source that supports it"
+        ],
+        "answer": 3,
+        "explanation": "A citation that doesn't contain the claim provides no support. Treat the claim as unverified."
+      },
+      {
+        "id": "a6",
+        "type": "multi",
+        "prompt": "Which make an AI research question more decision-ready? (Select all that apply.)",
+        "options": [
+          "Leaving the question open so the AI can explore broadly",
+          "Stating the decision and your situation",
+          "Setting the scope and timeframe",
+          "Asking for vendor content to be labeled and weak evidence to be flagged",
+          "Asking for a persuasive report supporting your preferred answer"
+        ],
+        "answer": [
+          1,
+          2,
+          3
+        ],
+        "explanation": "Framing narrows the search to what matters and makes uncertainty visible. Persuasive or open-ended prompts do the opposite."
+      },
+      {
+        "id": "a7",
+        "type": "numeric",
+        "prompt": "Weights: price 40%, quality 35%, delivery speed 25%. A supplier scores 3, 5 and 4. What is its weighted score?",
+        "answer": 3.95,
+        "tolerance": 0.01,
+        "explanation": "3 × 0.40 + 5 × 0.35 + 4 × 0.25 = 1.20 + 1.75 + 1.00 = 3.95."
+      },
+      {
+        "id": "a8",
+        "type": "mcq",
+        "prompt": "You set your criteria weights after scoring the options. What is the main risk?",
+        "options": [
+          "You may unconsciously choose weights that make your favorite win",
+          "The math will come out wrong",
+          "The AI can't handle weights set later",
+          "None, as long as the weights add up to 100%"
+        ],
+        "answer": 0,
+        "explanation": "Weights chosen after seeing scores tend to justify a preference. Set them first and show them in the memo."
+      },
+      {
+        "id": "a9",
+        "type": "mcq",
+        "prompt": "You have 10 minutes before a client call. Which sequence matches the prep routine?",
+        "options": [
+          "Ask AI to research the client from scratch, then join",
+          "Skim the email thread and improvise",
+          "Write the outcome, gather notes and numbers, run the brief prompt, then verify facts and pick top questions",
+          "Write a detailed script and read it during the call"
+        ],
+        "answer": 2,
+        "explanation": "Outcome, context, brief and verification, in that order, give you a focused and accurate one-pager."
+      },
+      {
+        "id": "a10",
+        "type": "mcq",
+        "prompt": "Your brief's 'likely objections' section suggests offering a discount to calm the client. You don't have authority to give discounts. What should you do?",
+        "options": [
+          "Offer it anyway; the brief suggested it",
+          "Ask the AI to rewrite the objection so it won't come up",
+          "Delete the objection from the brief",
+          "Move it to 'What not to promise' and prepare an honest line about who decides and when"
+        ],
+        "answer": 3,
+        "explanation": "The brief is a tool, not an authority. Plan an honest response that stays within what you can commit to."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "Scenario: You're an operations manager at Northline Clinics, a group of five outpatient clinics. Tomorrow you'll recommend to the COO whether to switch appointment-reminder vendors. You have (a) a 40-minute transcript of a team meeting where three options were discussed: stay with the current vendor, switch to RemindWell, or switch to CareNudge; and (b) each new vendor's 30-page contract.\n\nPaste: (1) the prompt you'd use to turn the transcript into decisions, action items and open questions; (2) the extraction prompt you'd run on each contract; (3) your criteria and weights, and how you'd score and stress-test the options; and (4) the steps you'd take to protect patient and confidential data and to verify the AI's output before meeting the COO.",
+      "rubric": [
+        "The transcript prompt asks for decisions, owned action items and open questions, with rules against inferring decisions or inventing owners, and a timestamp for each item",
+        "The contract extraction targets topics the COO cares about and requires section references, short quotes and NOT FOUND for gaps",
+        "Criteria and weights are set before scoring, the keep-current-vendor option is included, scores are calculated in a sheet, and there's at least one sensitivity or devil's-advocate test",
+        "Verification includes checking quotes and numbers against the contracts and confirming decisions against the transcript",
+        "Data protection is addressed: approved tools, no patient information in prompts, and qualified review of the contracts"
+      ],
+      "modelAnswer": "(1) Transcript prompt: \"Below is a transcript of our 40-minute vendor discussion. Produce: 1) DECISIONS: only items the group clearly agreed to; 2) ACTION ITEMS: Owner | Task | Due | Evidence (timestamp); 3) OPEN QUESTIONS, with who raised them; 4) RISKS. Rules: use only the transcript; suggestions are not decisions; write UNASSIGNED if no owner and 'not set' if no date; list factual disagreements as open questions; give a timestamp for every item.\"\n\n(2) Contract extraction (run once per contract): \"The reader is our COO, deciding which reminder vendor to use. For each topic give: plain-English terms, section number, short exact quote, or NOT FOUND. Don't fill gaps with what contracts usually say. Topics: term and auto-renewal; notice to cancel; pricing and price increases; uptime and message-delivery commitments with credits; patient data handling, storage location and subprocessors; breach notification timeline; data return and deletion at termination; liability cap; our termination rights.\"\n\n(3) Criteria and weights, set before scoring: patient data protection and compliance 30%, reliability 25%, total cost 20%, integration with our scheduling system 15%, ease of switching 10%. Options: stay with the current vendor, RemindWell, CareNudge. I'd paste demo notes, quotes and the extraction tables and ask for 1–5 draft scores with a reason and source each, review every score myself, and calculate with =SUMPRODUCT(weights, scores) in a sheet. Stress tests: shift 10 points from compliance to cost and see if the winner changes; ask the AI for the strongest honest case against the leading option; run a pre-mortem ('a year from now this switch failed; why?'). The memo includes what would change our mind, e.g., 'If RemindWell can't confirm the breach-notification timeline in writing, CareNudge becomes the recommendation.'\n\n(4) Data and verification: use only our approved AI tool; the transcript and contracts contain no patient information, and I'd remove any that appears before uploading. Check every decision against its timestamp; verify at least three quotes per contract in context and every number (prices, percentages, notice days); confirm each NOT FOUND with a keyword search; recheck the weighted scores in the sheet. Contract terms on patient data go to our compliance or legal reviewer before signing; the AI summary helps me ask the right questions, it doesn't replace that review.",
+      "explanation": "Reliable AI-assisted decisions combine structured extraction, evidence for every claim, transparent criteria and human verification."
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "slug": "ai-sales-success",
+  "track": "work",
+  "status": "soon",
+  "title": "AI for Sales & Customer Success",
+  "subtitle": "Research accounts, personalize outreach and handle tickets faster, without sounding like a robot.",
+  "level": "Beginner",
+  "outcomes": [
+    "Research an account in 10 minutes",
+    "Write personalized outreach at scale",
+    "Draft support replies with the right tone",
+    "Summarize calls into CRM-ready notes"
+  ],
+  "audience": [
+    "Account executives",
+    "SDRs",
+    "Customer success managers",
+    "Founders who sell"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Claude",
+    "Your CRM"
+  ],
+  "teacher": {
+    "name": "Milo",
+    "role": "Your AI sales coach",
+    "style": "Upbeat, customer-obsessed, practical",
+    "voice": "bright",
+    "color": "#0891B2"
+  },
+  "seo": {
+    "title": "AI for Sales & Customer Success (Coming Soon)",
+    "description": "Research accounts, personalize outreach and handle tickets faster, without sounding like a robot. Join the waitlist for early access and a founding-member disco",
+    "keywords": [
+      "ai for sales",
+      "chatgpt for sales",
+      "ai sales prospecting",
+      "ai customer success"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "account-research-in-10-minutes",
+      "title": "Account research in 10 minutes",
+      "minutes": 8,
+      "summary": "Account research in 10 minutes."
+    },
+    {
+      "slug": "personalized-outreach-that-gets-replies",
+      "title": "Personalized outreach that gets replies",
+      "minutes": 9,
+      "summary": "Personalized outreach that gets replies."
+    },
+    {
+      "slug": "call-prep-and-objection-handling",
+      "title": "Call prep and objection handling",
+      "minutes": 10,
+      "summary": "Call prep and objection handling."
+    },
+    {
+      "slug": "support-replies-fast-accurate-on-brand",
+      "title": "Support replies: fast, accurate, on-brand",
+      "minutes": 8,
+      "summary": "Support replies: fast, accurate, on-brand."
+    },
+    {
+      "slug": "call-notes-crm-in-one-step",
+      "title": "Call notes → CRM in one step",
+      "minutes": 9,
+      "summary": "Call notes → CRM in one step."
+    }
+  ]
+}

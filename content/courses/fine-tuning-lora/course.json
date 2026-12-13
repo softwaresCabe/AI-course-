@@ -1,0 +1,73 @@
+{
+  "slug": "fine-tuning-lora",
+  "track": "builder",
+  "status": "soon",
+  "title": "Fine-Tune Open Models with LoRA & DPO",
+  "subtitle": "Know when fine-tuning beats prompting, then train and evaluate a LoRA adapter end to end.",
+  "level": "Advanced",
+  "outcomes": [
+    "Decide between prompting, RAG and fine-tuning",
+    "Prepare a clean SFT dataset",
+    "Train a LoRA adapter",
+    "Align with DPO and evaluate"
+  ],
+  "audience": [
+    "ML engineers",
+    "Backend engineers",
+    "AI engineers"
+  ],
+  "tools": [
+    "Python",
+    "Hugging Face",
+    "PEFT"
+  ],
+  "teacher": {
+    "name": "Rho",
+    "role": "Your model training coach",
+    "style": "Rigorous, experiment-driven",
+    "voice": "crisp",
+    "color": "#4F46E5"
+  },
+  "seo": {
+    "title": "Fine-Tune Open Models with LoRA & DPO (Coming Soon)",
+    "description": "Know when fine-tuning beats prompting, then train and evaluate a LoRA adapter end to end. Join the waitlist for early access and a founding-member discount.",
+    "keywords": [
+      "lora fine tuning",
+      "fine tune llm",
+      "dpo training",
+      "peft tutorial"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "when-fine-tuning-is-worth-it",
+      "title": "When fine-tuning is worth it",
+      "minutes": 8,
+      "summary": "When fine-tuning is worth it."
+    },
+    {
+      "slug": "datasets-that-teach-the-right-thing",
+      "title": "Datasets that teach the right thing",
+      "minutes": 9,
+      "summary": "Datasets that teach the right thing."
+    },
+    {
+      "slug": "lora-training-run",
+      "title": "LoRA training run",
+      "minutes": 10,
+      "summary": "LoRA training run."
+    },
+    {
+      "slug": "preference-tuning-with-dpo",
+      "title": "Preference tuning with DPO",
+      "minutes": 8,
+      "summary": "Preference tuning with DPO."
+    },
+    {
+      "slug": "evaluate-and-ship-the-adapter",
+      "title": "Evaluate and ship the adapter",
+      "minutes": 9,
+      "summary": "Evaluate and ship the adapter."
+    }
+  ]
+}

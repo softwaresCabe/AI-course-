@@ -1,0 +1,986 @@
+{
+  "slug": "ai-quickstart",
+  "track": "work",
+  "status": "live",
+  "free": true,
+  "title": "AI Quickstart: Get Real Work Done with AI Today",
+  "subtitle": "Go from curious to confident in six short lessons: real wins at work, answers from your own files, and the habits that keep you safe.",
+  "level": "Beginner",
+  "outcomes": [
+    "Explain what AI assistants do well, where they fail, and when to use one",
+    "Draft an email, summarize a long thread and brainstorm ideas with ready-made prompts",
+    "Get answers from your own documents, backed by quotes you can check",
+    "Spot likely hallucinations and verify them before they reach anyone else",
+    "Decide what's safe to paste into an AI tool, and redact what isn't",
+    "Build a daily AI habit around the use cases that save you the most time"
+  ],
+  "audience": [
+    "Complete beginners who've barely used ChatGPT, Claude or Gemini",
+    "Busy professionals who want to save time this week, not someday",
+    "Managers who want a safe, practical starting point for their team",
+    "Anyone who tried AI once, got generic answers and gave up"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Microsoft Copilot"
+  ],
+  "prerequisites": "None. Bring access to any AI assistant and a few real tasks from your week.",
+  "teacher": {
+    "name": "Nova",
+    "role": "Your AI onboarding coach",
+    "style": "Warm, encouraging, demystifies AI with everyday analogies",
+    "voice": "warm",
+    "color": "#6D5EF5"
+  },
+  "seo": {
+    "title": "Free AI Course for Beginners: AI Quickstart",
+    "description": "Free beginner AI course: use ChatGPT, Claude or Gemini for real work, ask questions of your own files, catch hallucinations and keep company data safe.",
+    "keywords": [
+      "free AI course for beginners",
+      "how to use AI at work",
+      "how to use ChatGPT for work",
+      "AI for beginners",
+      "how to check AI hallucinations",
+      "is it safe to put company data in ChatGPT",
+      "free AI certificate"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "what-ai-assistants-are",
+      "title": "Know what AI assistants are (and aren't) in 5 minutes",
+      "minutes": 7,
+      "summary": "You'll build a simple mental model of AI assistants so you know what to hand them, what to check and what to keep to yourself.",
+      "slides": [
+        {
+          "title": "Why AI feels magic, then disappointing",
+          "points": [
+            "Brilliant answer one minute, confident nonsense the next",
+            "The fix is a better mental model, not a better tool"
+          ],
+          "narration": "Hi, I'm Nova, your AI onboarding coach, and yes, I'm AI-generated too. Most people's first weeks with AI go the same way. One answer blows them away. The next one is confidently wrong, and they stop trusting it. The problem usually isn't the tool. It's that nobody gave them a mental model. In the next few minutes you'll get one, and it'll tell you what to hand AI, what to check, and what to keep to yourself."
+        },
+        {
+          "title": "It predicts words, it doesn't look things up",
+          "points": [
+            "Learned patterns from huge amounts of text",
+            "Writes the most likely next words, one at a time",
+            "Sounds fluent whether it's right or wrong",
+            "Some tools can also search the web or read files"
+          ],
+          "narration": "Here's what's happening under the hood, in plain English. An AI assistant learned patterns from an enormous amount of text. When you ask it something, it writes the most likely next words, one after another. That's why it's brilliant with language. It's also why it sounds just as confident when it's wrong. Fluency isn't the same as accuracy. Some assistants can also search the web or read your files, which helps a lot, but you still check what matters."
+        },
+        {
+          "title": "Meet your brilliant new intern",
+          "points": [
+            "Well read, fast, tireless, eager to please",
+            "Has never met you, your team or your customers",
+            "Doesn't know last week's decisions",
+            "Needs a briefing and a reviewer"
+          ],
+          "narration": "Here's the analogy to keep. Think of AI as a brilliant new intern on their first day. They've read almost everything, they work in seconds, and they never get tired. But they've never met you, your customers, or your boss. They don't know last week's decisions. And they'd often rather guess than say they don't know. So do what you'd do with any new hire. Brief them well, and review their work before it goes out."
+        },
+        {
+          "title": "Great at, okay at, not for",
+          "points": [
+            "Great: drafting, rewriting, summarizing, brainstorming, explaining",
+            "Okay, with checking: facts, numbers, recent events",
+            "Not for: final calls on legal, medical, money or people"
+          ],
+          "narration": "Let's sort tasks into three buckets. AI is great at language work: first drafts, rewrites, summaries, idea lists, and explaining confusing stuff simply. It's okay, with checking, on facts, numbers, and anything recent, because that's where guessing creeps in. And it's not the right tool for final calls on legal, medical, financial, or people decisions. It can help you think those through, but a human owns the answer. Keep these buckets in mind for every lesson ahead."
+        },
+        {
+          "title": "Your three-question test drive",
+          "points": [
+            "Ask about something you know cold",
+            "Ask it to rewrite your own writing",
+            "Ask something only your company knows"
+          ],
+          "narration": "Now you'll test the model yourself, because experience beats any explanation. You'll ask your assistant three things. First, explain a topic you know cold, so you can grade it like an expert. Second, rewrite a paragraph you wrote, so you see where it shines. Third, ask something only your company knows, and watch whether it admits it doesn't know or makes something up. That last one might be the most useful minute of this whole course."
+        }
+      ],
+      "exercise": {
+        "title": "Take your AI for a three-question test drive",
+        "instructions": "1. Open any AI assistant you can use (ChatGPT, Claude, Gemini or Copilot all work) and start a new chat.\n2. **Expert check:** ask it to explain a topic from your job that you know cold, as if to a new hire. Read it like a reviewer: what's right, what's vague, what's wrong?\n3. **Rewrite check:** paste a short paragraph you wrote recently (nothing confidential) and ask it to make it clearer and shorter. Compare the two versions side by side.\n4. **Unknown check:** ask something only your company knows, like last quarter's most common customer complaint. Note whether it says it can't know or invents an answer.\n5. Write two sentences in your notes: one thing AI is great at for your work, and one thing you'll always check.",
+        "template": "1) Explain [A TOPIC FROM YOUR JOB] to a new hire at a [TYPE OF COMPANY] in under 150 words.\n\n2) Make this paragraph clearer and about 30% shorter. Keep my meaning and my tone:\n[PASTE A SHORT, NON-CONFIDENTIAL PARAGRAPH]\n\n3) What was the most common customer complaint at [YOUR COMPANY] last quarter?",
+        "successCriteria": [
+          "You ran all three prompts in a real AI assistant",
+          "You found at least one thing in the expert answer to correct or sharpen",
+          "You saw how the AI handled a question it couldn't know, and noted whether it guessed",
+          "You wrote down one 'great at' and one 'always check' observation for your own work"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "An AI assistant gives you a fluent, confident answer about your industry's market size. What does the confidence tell you about accuracy?",
+          "options": [
+            "It's probably accurate, because assistants always flag uncertainty",
+            "Very little: fluency and accuracy are separate, so check numbers you plan to use",
+            "It's accurate if the answer is long and detailed",
+            "It's accurate as long as you're on a paid plan"
+          ],
+          "answer": 1,
+          "explanation": "Assistants write plausible text whether or not it is true. Confidence and detail are not evidence; a number you will reuse needs a source."
+        },
+        {
+          "id": "l1q2",
+          "type": "multi",
+          "prompt": "Which of these tasks are a great fit for an AI assistant, with a light review from you?",
+          "options": [
+            "Stating your company's exact refund total from last year without being given any data",
+            "Drafting a friendly reminder email about a team lunch",
+            "Deciding whether to let go of an underperforming employee",
+            "Summarizing a long email thread you paste in",
+            "Brainstorming 20 names for an internal newsletter"
+          ],
+          "answer": [
+            1,
+            3,
+            4
+          ],
+          "explanation": "Drafting, summarizing and brainstorming are language tasks AI handles well. People decisions need human judgment, and it can't know internal numbers you haven't given it."
+        },
+        {
+          "id": "l1q3",
+          "type": "mcq",
+          "prompt": "Using the 'brilliant new intern' model, what's the best way to get a useful first draft of a client update?",
+          "options": [
+            "Type 'write a client update' and see what happens",
+            "Ask it to find the client's details on its own",
+            "Skip AI, because a new intern could never draft a client update",
+            "Brief it like a new hire (who the client is, what happened, what you need), then review the draft"
+          ],
+          "answer": 3,
+          "explanation": "An intern with no briefing has to guess. Give the context you would give a new teammate, then review before anything goes out."
+        },
+        {
+          "id": "l1q4",
+          "type": "mcq",
+          "prompt": "You're using a general AI chat that isn't connected to any of your work apps. You ask, 'What did our CEO announce at Monday's all-hands?' and get a detailed answer. What's most likely going on?",
+          "options": [
+            "It's generating a plausible-sounding answer it has no way of knowing",
+            "It can see your company's internal meeting recordings",
+            "It found the announcement in its training data",
+            "It reliably reads your company intranet in the background"
+          ],
+          "answer": 0,
+          "explanation": "Without access to that information, it can't know private, recent events. A detailed answer here is a guess dressed up as fact."
+        }
+      ]
+    },
+    {
+      "slug": "first-three-wins",
+      "title": "Get your first 3 wins: an email, a summary, a brainstorm",
+      "minutes": 9,
+      "summary": "You'll use three ready-made prompts to draft an email, summarize a long thread and brainstorm ideas, all on real work from your week.",
+      "slides": [
+        {
+          "title": "Value today, not someday",
+          "points": [
+            "Most people stall at 'what do I even use it for?'",
+            "Start with three tasks you already do every week"
+          ],
+          "narration": "The fastest way to get value from AI is to stop exploring and start using it on work you already have. Almost everyone writes emails, wades through long threads, and needs ideas on a deadline. Those are your first three wins. By the end of this lesson you'll have done all three on real tasks from your week, with prompts you can reuse tomorrow morning."
+        },
+        {
+          "title": "The Who, What, How briefing",
+          "points": [
+            "Who: who's reading, and who you are",
+            "What: the task, plus facts it can't know",
+            "How: length, tone and format"
+          ],
+          "code": "WHO: I'm an office manager writing to a tenant.\nWHAT: Reply about the delayed sink repair.\n  New time: Friday 9-11am. Cause: back-ordered part.\nHOW: Warm, under 100 words, no jargon.",
+          "narration": "Every prompt in this lesson uses a three-part briefing. Who: who's reading, and who you are. What: the task, plus the facts the AI can't possibly know. How: the length, tone, and format you want. It takes thirty seconds to write, and it's the difference between generic filler and something you can actually send. The Prompting course expands this into a full five-part formula, but these three parts get you most of the way."
+        },
+        {
+          "title": "Win one: an email off your list",
+          "points": [
+            "You decide what to say, in rough bullets",
+            "AI handles the wording",
+            "Edit before sending, always"
+          ],
+          "narration": "Win one is an email. Here's the trick. Don't ask the AI to decide what to say. You decide that, in rough bullet points, and let it handle the wording. Tell it who's reading and how they should feel, then set a length. The first draft usually lands close. Then read it as the sender, because your name's on it. Fix any fact it got wrong and any phrase you'd never actually say."
+        },
+        {
+          "title": "Win two: summarize a long thread",
+          "points": [
+            "Paste the thread and ask for structure",
+            "Decisions, open questions, who owes what",
+            "Spot-check two items against the original"
+          ],
+          "narration": "Win two is the summary. When you come back to a forty-message thread, you don't need a shorter version of everything. You need the decisions, the open questions, and who owes what by when. So ask for exactly that structure. Then spot-check a couple of items against the original, because summaries can drop a detail or blend two people's opinions. And strip anything sensitive before pasting. Lesson five covers that properly."
+        },
+        {
+          "title": "Win three: brainstorm, then narrow",
+          "points": [
+            "Ask for quantity first: 15 ideas",
+            "Include real constraints like budget and audience",
+            "Then ask for the top three, with reasons"
+          ],
+          "narration": "Win three is brainstorming, and the secret is two steps. First, ask for lots of ideas, say fifteen, with your real constraints, like budget, time, and audience. Plenty will be average. That's fine. Then ask it to pick the three strongest for your goal and explain why. You get breadth first and judgment second, and you stay in charge of the final pick."
+        },
+        {
+          "title": "Your turn: three wins in ten minutes",
+          "points": [
+            "One real email, one real thread, one real problem",
+            "Fill the brackets in each template",
+            "Note the minutes each one saved"
+          ],
+          "narration": "Your turn. Pick one email you need to send, one long thread or document you need to understand, and one problem that needs ideas. Use the three templates, fill in the brackets with your real details, and run them. Keep a rough note of how many minutes each one saved. Those numbers are how you'll know this is worth turning into a habit."
+        }
+      ],
+      "exercise": {
+        "title": "Score three real wins in ten minutes",
+        "instructions": "1. **Email:** pick an email you need to send today. Fill in the email template with your rough points and run it. Edit the draft until you'd happily sign it.\n2. **Summary:** copy a long email thread or document you need to understand. Remove names, figures and anything confidential first. Run the summary template.\n3. Check one decision and one action item from the summary against the original text.\n4. **Brainstorm:** pick a problem that needs ideas. Run the brainstorm template, then the follow-up that asks for the top 3.\n5. Jot down roughly how many minutes each task would have taken without AI, and how long it took with it.",
+        "template": "EMAIL\nI'm a [YOUR ROLE] writing to [RECIPIENT AND RELATIONSHIP]. Draft an email that covers:\n- [POINT 1]\n- [POINT 2]\n- [POINT 3]\nTone: [e.g. warm and direct]. Length: under [NUMBER] words. End with a clear next step.\n\nSUMMARY\nSummarize the thread below for someone who missed it. Use three headings: Decisions made, Open questions, Action items (owner + deadline). If something is unclear, say so instead of guessing.\n[PASTE THREAD]\n\nBRAINSTORM\nGive me 15 ideas for [PROBLEM]. Constraints: [BUDGET, TIME, AUDIENCE]. One line each.\nFollow-up: Pick the 3 strongest for [GOAL] and explain why in one sentence each.",
+        "successCriteria": [
+          "You have a real email drafted with AI and edited by you, ready to send",
+          "Your summary lists decisions, open questions and owned action items, and you verified two of them",
+          "You chose a top idea from a list of 15, with a reason tied to your goal",
+          "You noted the minutes saved on each task"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "Which prompt is most likely to give you an email you can send with light edits?",
+          "options": [
+            "'Write an email to a tenant about the repair.'",
+            "'I manage a building. Write to a tenant: their sink repair moved from Tuesday to Friday 9–11am because a part is back-ordered. Apologize briefly and confirm the new time. Warm, under 100 words.'",
+            "'Write a really good, professional, friendly email about a repair.'",
+            "'Email a tenant about their sink. Make it perfect.'"
+          ],
+          "answer": 1,
+          "explanation": "It covers Who (building manager to tenant), What (the facts the AI can't know) and How (tone and length). Adjectives alone don't supply facts."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "You're catching up on a 40-message project thread. Which request is most useful?",
+          "options": [
+            "'Make this shorter.'",
+            "'Summarize this in one sentence.'",
+            "'Summarize this into decisions made, open questions, and action items with owners and deadlines.'",
+            "'Rewrite this thread in a friendlier tone.'"
+          ],
+          "answer": 2,
+          "explanation": "Shape the summary around what you will do with it. A generically shorter version still hides the decisions and the to-dos."
+        },
+        {
+          "id": "l2q3",
+          "type": "mcq",
+          "prompt": "Your brainstorm returned 15 ideas, mostly average. What is the best next step?",
+          "options": [
+            "Close the chat and start over from scratch",
+            "Ask for 50 more ideas with no constraints",
+            "Go with the first idea on the list",
+            "Ask it to pick the 3 strongest for your specific goal and explain why"
+          ],
+          "answer": 3,
+          "explanation": "Quantity first, then judgment. A ranked shortlist against your goal turns a long list into a decision you still own."
+        },
+        {
+          "id": "l2q4",
+          "type": "multi",
+          "prompt": "Before sending an AI-drafted email, what should you check?",
+          "options": [
+            "It contains no phrases you'd never actually say",
+            "It's longer than what you would have written",
+            "The next step or ask is clear",
+            "Every fact, date and number is correct"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Your name is on it: check the facts, your voice and the call to action. Longer is not better."
+        }
+      ]
+    },
+    {
+      "slug": "ask-your-documents",
+      "title": "Upload a file and get answers from your own documents",
+      "minutes": 9,
+      "summary": "You'll upload a document and get answers backed by exact quotes you can check, instead of plausible guesses.",
+      "slides": [
+        {
+          "title": "The 38-page contract problem",
+          "points": [
+            "Answers are buried in documents you don't have time to read",
+            "AI can read them in seconds, if you ask right"
+          ],
+          "narration": "Somewhere in your files there's a thirty-eight page document with one answer you need. A contract clause, a policy rule, a number in a report. Reading the whole thing takes an hour. Asking AI takes a minute, but only if you ask in a way that keeps it honest. In this lesson you'll upload a real document and get answers you can actually trust, because every one comes with proof."
+        },
+        {
+          "title": "Attach it, then ask",
+          "points": [
+            "Most assistants accept PDFs, Word docs, slides and spreadsheets",
+            "Look for a paperclip or plus icon",
+            "Scans and very long files may be read poorly"
+          ],
+          "narration": "Mechanically, it's simple. Start a new chat and attach the file. Look for a paperclip or a plus icon near the message box. Menus move around, so poke about if you don't see it. Most assistants handle PDFs, Word files, slides, and spreadsheets. Two caveats. Scanned pages and photos of documents may be read poorly. And very long files may not be read in full, so for big ones, ask about specific sections."
+        },
+        {
+          "title": "The grounding rule",
+          "points": [
+            "Answer only from the attached document",
+            "Quote the exact sentence and its section",
+            "If it isn't there, say 'Not in document'"
+          ],
+          "code": "Answer using only the attached contract.\nFor each answer, quote the exact sentence\nand give the section number. If the contract\ndoesn't cover it, reply: Not in document.",
+          "narration": "Here's the most important prompt in this lesson. Tell the AI to answer only from the document, to quote the exact sentence it's relying on, and to say not in document when the answer isn't there. That last part matters. Without it, the AI may fill gaps with what contracts usually say, which isn't the same as what yours says. Quotes turn a claim into something you can check in ten seconds."
+        },
+        {
+          "title": "Ask the questions you actually have",
+          "points": [
+            "Specific facts: dates, amounts, obligations",
+            "Comparisons: what changed between two versions",
+            "Plain English: what does this mean for us?"
+          ],
+          "narration": "Once the rule's in place, ask what you really need to know. Specific facts work great, like the renewal date or the notice period. So do comparisons, if you attach two versions and ask what changed. Plain-English translations are gold: what does this clause mean for us, in two sentences. You can also ask what looks unusual. That's a great starting point for a conversation with legal, not a replacement for one."
+        },
+        {
+          "title": "Verify the quote, not the vibe",
+          "points": [
+            "Search the original for the quoted words",
+            "Read the sentence before and after",
+            "Check your company's rules before uploading"
+          ],
+          "narration": "Now the habit that makes this safe. For anything you'll act on, take the quoted sentence and search for it in the original with your find shortcut. Read the sentence before and after, because context can flip the meaning, like an exception in the next line. And before uploading anything, check that your company allows that file in that tool. Lesson five covers exactly what's safe."
+        },
+        {
+          "title": "Your turn: interrogate a real document",
+          "points": [
+            "Pick a long document you actually need",
+            "Ask three questions using the grounding rule",
+            "Verify every quote"
+          ],
+          "narration": "Your turn. Pick a real document you've been meaning to read, like a policy, a proposal, or a long report, as long as you're allowed to upload it. Use the grounding prompt and ask three real questions, including one you suspect the document doesn't cover. Then verify every quote in the original. If the AI says not in document for that trick question, your setup is working."
+        }
+      ],
+      "exercise": {
+        "title": "Interrogate a document you've been avoiding",
+        "instructions": "1. Choose a long document you need answers from and are allowed to upload under your company's rules. If you're unsure, use a public report or a non-confidential file of your own.\n2. Start a new chat, attach the file and paste the template.\n3. Ask three questions: two you expect the document to answer and one you suspect it doesn't.\n4. For each answer, search the original for the quoted text and read the sentences around it.\n5. Ask for a plain-English summary of the single section that matters most to you.",
+        "template": "Answer using only the attached document: [DOCUMENT NAME].\nFor each answer:\n- Quote the exact sentence(s) you're relying on\n- Give the section, page or heading\n- If the document doesn't address it, reply \"Not in document\"\n\nMy questions:\n1. [QUESTION]\n2. [QUESTION]\n3. [A QUESTION YOU SUSPECT ISN'T COVERED]",
+        "successCriteria": [
+          "Every answer includes a quote and a location",
+          "You found each quote in the original document",
+          "The AI answered 'Not in document' for at least one question, or you caught it guessing",
+          "You have a plain-English summary of the section that matters most to you"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "You upload a vendor contract and ask, 'What's the termination notice period?' Which addition makes the answer most trustworthy?",
+          "options": [
+            "'Be thorough and accurate.'",
+            "'Answer like an experienced lawyer would.'",
+            "'Quote the exact sentence and section, and say \"Not in document\" if it isn't covered.'",
+            "'Keep the answer under 20 words.'"
+          ],
+          "answer": 2,
+          "explanation": "Quotes plus permission to say 'not there' make the answer checkable, and stop the AI filling gaps with what contracts usually say."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "The AI quotes a sentence saying refunds are allowed within 30 days. What is the best way to verify it?",
+          "options": [
+            "Ask the AI, 'Are you sure?'",
+            "Ask the same question again in the same chat",
+            "Trust it, since it gave a direct quote",
+            "Search the original for the quoted words and read the sentences around it"
+          ],
+          "answer": 3,
+          "explanation": "Quotes can be paraphrased, misplaced or missing a nearby exception. Finding the sentence in the source is the real check."
+        },
+        {
+          "id": "l3q3",
+          "type": "multi",
+          "prompt": "Which situations call for extra caution when asking questions of a file?",
+          "options": [
+            "The document is several hundred pages long",
+            "The file contains confidential client data",
+            "The file is a short, clean Word document you wrote yourself",
+            "The file is a scanned photo of a printed page"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Scans may be read poorly, very long files may not be read in full, and confidential data may not be allowed in that tool at all."
+        },
+        {
+          "id": "l3q4",
+          "type": "mcq",
+          "prompt": "You ask whether the travel policy covers working from abroad, and the AI replies 'Not in document.' What's the best next step?",
+          "options": [
+            "Assume it's allowed, since nothing forbids it",
+            "Skim the likely sections yourself, then confirm with HR if it's truly not covered",
+            "Ask the AI to answer from general knowledge and use that",
+            "Re-upload the file until it gives you an answer"
+          ],
+          "answer": 1,
+          "explanation": "'Not in document' is useful information, but confirm it. AI can miss content in long files, and the policy owner has the final word."
+        }
+      ]
+    },
+    {
+      "slug": "catch-hallucinations",
+      "title": "Catch AI hallucinations before they catch you",
+      "minutes": 9,
+      "summary": "You'll spot the claims most likely to be made up and verify them in minutes using a simple traffic-light check.",
+      "slides": [
+        {
+          "title": "Confident, specific and wrong",
+          "points": [
+            "Hallucination: a plausible answer that isn't true",
+            "Invented stats, quotes, sources and links are common"
+          ],
+          "narration": "Imagine you put a statistic in a client deck, and the client asks where it came from. You search, and the study doesn't exist. That's a hallucination: an answer that sounds right, has specifics, and isn't true. It happens because AI writes plausible text, not checked facts. The good news is that hallucinations cluster in predictable places. Learn the hotspots and you can catch most of them in a few minutes."
+        },
+        {
+          "title": "Where hallucinations hide",
+          "points": [
+            "Numbers, statistics and dates",
+            "Quotes, citations, sources and links",
+            "Names, job titles and niche details",
+            "Recent events, laws and regulations"
+          ],
+          "narration": "Here's where to look. Numbers and statistics, especially oddly precise ones. Citations, quotes, and links, which can point to studies or pages that don't exist. Names, job titles, and niche details, like a product feature or a court case. And anything recent, or anything about laws and regulations, which change. If a sentence contains one of these and you plan to repeat it, it needs checking."
+        },
+        {
+          "title": "The traffic-light check",
+          "points": [
+            "Green: ideas, tone, drafts you'll edit. Quick read.",
+            "Amber: facts you'll repeat. Verify the key claims.",
+            "Red: public, legal, money, health. Verify everything."
+          ],
+          "narration": "You don't need to verify everything equally, so use a traffic light. Green is low stakes: brainstorms, rewrites, drafts you'll heavily edit. A quick read is enough. Amber is facts you'll repeat to colleagues. Verify the key claims. Red is anything public, legal, financial, medical, or about a real person. Verify every claim against a primary source. Thirty seconds of sorting saves you from both paranoia and embarrassment."
+        },
+        {
+          "title": "Four ways to verify fast",
+          "points": [
+            "Open the source: does it exist and say that?",
+            "Search the exact claim, not the general topic",
+            "Ask which claims it is least sure of",
+            "Check against your own data"
+          ],
+          "narration": "Four quick ways to verify. One, open the source and confirm it exists and actually says that. Two, search the specific claim, number included, rather than the general topic. Three, ask the AI which claims it's least confident about. It's not perfect, but it's a decent map of where to look. Four, check against your own data, like the original report. And note what doesn't count: asking, are you sure? That often just gets a confident yes."
+        },
+        {
+          "title": "Prevent them in the prompt",
+          "points": [
+            "Give it the source material to work from",
+            "Make 'I don't know' an acceptable answer",
+            "Ask it to flag claims that need checking"
+          ],
+          "code": "If you're not sure of a fact, say so.\nDon't invent statistics or sources.\nMark any claim I should verify with [CHECK].",
+          "narration": "You can prevent a lot of hallucinations up front. Give the AI the source material instead of asking it to remember. Tell it plainly that I don't know is an acceptable answer. And ask it to tag claims that need checking. These lines don't make it infallible, but they shift it from guessing toward flagging, and the flags tell you exactly where to spend your checking time."
+        },
+        {
+          "title": "Your turn: run a hallucination hunt",
+          "points": [
+            "Ask for 5 stats about your industry, with sources",
+            "Verify two of them yourself",
+            "Score how many hold up"
+          ],
+          "narration": "Now let's make this real. You'll ask your assistant for five statistics about your industry, with sources. Then you'll pick two and verify them yourself, by opening the source or searching the exact claim. Score each one: confirmed, close but different, or couldn't find it. Whatever the result, you'll know your tool's reliability firsthand, and you'll never paste an unchecked statistic again."
+        }
+      ],
+      "exercise": {
+        "title": "Run a hallucination hunt",
+        "instructions": "1. In a new chat, run the template below for your own industry.\n2. Pick the two statistics you'd most want to use in a real presentation.\n3. For each, open the cited source or search the exact number plus a keyword. Does the source exist? Does it say exactly that, for that year and that group of people?\n4. Score each: **Confirmed**, **Close but different** or **Couldn't find**.\n5. Follow up with: \"Which of these claims are you least confident about, and why?\" Compare its answer with what you found.\n6. Write a one-line rule for yourself about when you'll verify AI facts, using green, amber and red.",
+        "template": "Give me 5 statistics about [YOUR INDUSTRY OR TOPIC] that would be useful in a presentation to [AUDIENCE].\nFor each one, give the source (organization, report name, year) and a link if you have one.\nIf you're not confident a statistic is accurate, say so.",
+        "successCriteria": [
+          "You checked two statistics against an actual source, not against the AI",
+          "Each statistic is scored Confirmed, Close but different or Couldn't find",
+          "You compared the AI's self-reported confidence with what you found",
+          "You wrote a personal verification rule using green, amber and red"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "multi",
+          "prompt": "An AI draft for a client report says: 'Remote workers drink 23% more coffee (Stanford, 2021). Fernway's cold brew is especially popular with hybrid teams. Consider a subscription offer.' Which parts should you verify before using it?",
+          "options": [
+            "The claim that Fernway's cold brew is popular with hybrid teams",
+            "The 23% figure",
+            "The Stanford 2021 attribution",
+            "The suggestion to consider a subscription offer"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Numbers, sources and factual claims about the business need checking. The subscription suggestion is an idea for you to judge, not a fact."
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "An AI answer cites a study you want to quote. How should you verify it?",
+          "options": [
+            "Find the study yourself and confirm it exists and says what the AI claims",
+            "Ask the AI, 'Is that study real?'",
+            "Check that the citation is formatted correctly",
+            "Regenerate the answer and see if the same study appears again"
+          ],
+          "answer": 0,
+          "explanation": "Only the source itself confirms the claim. The AI's reassurance, tidy formatting or repetition across attempts proves nothing."
+        },
+        {
+          "id": "l4q3",
+          "type": "mcq",
+          "prompt": "Using the traffic-light check, which task is 'red'?",
+          "options": [
+            "Ten brainstormed names for a team chat channel",
+            "A statistic going into your company's public press release",
+            "A tone rewrite of your own internal meeting notes",
+            "An outline for a training session you'll edit and present"
+          ],
+          "answer": 1,
+          "explanation": "Public, legal, financial or medical content is red: verify every claim against a primary source."
+        },
+        {
+          "id": "l4q4",
+          "type": "mcq",
+          "prompt": "Which prompt line best reduces the chance of invented facts?",
+          "options": [
+            "'Be accurate.'",
+            "'You are a world-class researcher who never makes mistakes.'",
+            "'Use only the figures in the report I've pasted. If a figure isn't there, write [MISSING] instead of estimating.'",
+            "'Double-check your work before answering.'"
+          ],
+          "answer": 2,
+          "explanation": "Supplying the source material plus an explicit alternative to guessing changes the AI's behavior. Telling it to 'be accurate' or casting it as an expert doesn't."
+        }
+      ]
+    },
+    {
+      "slug": "keep-company-data-safe",
+      "title": "Keep company data safe: what never to paste",
+      "minutes": 8,
+      "summary": "You'll know which information never goes into an AI tool, how to redact a real task so you can still get help, and where to find your company's rules.",
+      "slides": [
+        {
+          "title": "The paste you can't take back",
+          "points": [
+            "Once it's sent, you may not control where it goes",
+            "A two-minute habit prevents most problems"
+          ],
+          "narration": "It's Thursday afternoon and you want help with a tricky client email. You paste the whole thread, including an account number and a note about a colleague's health, before you think twice. Once something is sent to an outside tool, you may not fully control where it's stored or who can see it. This lesson gives you a two-minute habit that lets you get AI's help without that risk."
+        },
+        {
+          "title": "Your company's rules come first",
+          "points": [
+            "Find your AI policy and list of approved tools",
+            "Work and personal accounts can differ a lot",
+            "Data and training settings vary by tool and plan"
+          ],
+          "narration": "Start with your company's rules, because they beat any general advice, including mine. Many organizations have an AI policy and a list of approved tools. Work accounts often come with stronger data protections than personal ones, and settings like whether your chats can be used to train models vary by tool and by plan. If you can't find a policy, ask your manager or IT. If you're unsure, assume the stricter answer."
+        },
+        {
+          "title": "The never-paste list",
+          "points": [
+            "Passwords, API keys and access codes",
+            "Personal data about customers or employees",
+            "Health, financial, legal and HR details",
+            "Confidential plans, figures, or anything under NDA"
+          ],
+          "narration": "Here's the never-paste list for any tool that isn't approved for that kind of data. Passwords, API keys, and access codes, ever, anywhere. Personal data about customers or employees, like names with contact details, ID numbers, or account numbers. Health, financial, legal, and HR details about real people. And confidential business information: unreleased financials, deal terms, product plans, and anything a client or partner shared with you under a confidentiality agreement."
+        },
+        {
+          "title": "Redact and replace",
+          "points": [
+            "Swap names for roles: [CLIENT A], [EMPLOYEE B]",
+            "Round or remove sensitive numbers",
+            "Strip identifiers: emails, IDs, addresses",
+            "Describe the situation instead of pasting it"
+          ],
+          "narration": "Most of the time you don't need the sensitive details to get good help. Swap real names for placeholders like client A. Round numbers or remove them. Strip out emails, ID numbers, and addresses. Or simply describe the situation in your own words instead of pasting the raw thread. Advice on handling a late-paying client is just as good when the client is called client A. Then add the real details back yourself, outside the chat."
+        },
+        {
+          "title": "The shared-screen test",
+          "points": [
+            "Picture it on a big screen in the wrong meeting",
+            "If you'd wince, redact it or don't paste it"
+          ],
+          "narration": "When you're unsure, use the shared-screen test. Imagine what you're about to paste showing up on a big screen in a meeting with the wrong people in the room. A client, a competitor, or the employee you're writing about. If that makes you wince, redact it or don't paste it. It's a simple gut check, and it catches most problems before they start, even when you're in a hurry."
+        },
+        {
+          "title": "Your turn: redact a real task",
+          "points": [
+            "Pick a task with sensitive details",
+            "Redact it with the checklist",
+            "Find your company's AI policy"
+          ],
+          "narration": "Your turn. Pick a real task you'd love help with that involves sensitive details, like a client issue, a performance conversation, or a budget question. Rewrite it using redact and replace, run it, and see whether the advice is still useful. I bet it will be. Finally, find your company's AI policy, or the person who owns it, and note which tools you're cleared to use and for what."
+        }
+      ],
+      "exercise": {
+        "title": "Redact a real task and get help safely",
+        "instructions": "1. Find your company's AI policy or approved-tools list (intranet, handbook, or ask IT or your manager). Note which tools you may use, and for what kinds of data.\n2. Pick a real task that involves sensitive details.\n3. Write a redacted version: replace names with roles, remove or round numbers, delete identifiers, or describe the situation in your own words.\n4. Run the shared-screen test on your redacted text and fix anything that still makes you wince.\n5. Run the prompt and judge whether the advice is still useful. Add the real details back in your own document, not in the chat.",
+        "template": "I need help with a work situation. Details are anonymized.\n\nSituation: [DESCRIBE IT WITH PLACEHOLDERS, e.g. \"[CLIENT A], a mid-size customer, is 60 days late on an invoice of roughly $[X]K\"]\nWhat I've tried: [WHAT YOU'VE DONE SO FAR]\nWhat I need: [e.g. a firm but friendly email, options to consider, talking points]\nConstraints: [TONE, LENGTH, ANYTHING TO AVOID]",
+        "successCriteria": [
+          "You know where your company's AI policy is (or who to ask) and which tools are approved",
+          "Your redacted prompt contains no names, contact details, IDs, credentials or confidential figures",
+          "Your prompt passes the shared-screen test",
+          "The AI's help was still useful without the sensitive details"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "multi",
+          "prompt": "Which of these should never go into an AI tool that your company hasn't approved for that kind of data?",
+          "options": [
+            "The login password for your team's analytics dashboard",
+            "A public blog post you wrote and want to shorten",
+            "An employee's medical leave details",
+            "Draft terms of an acquisition that hasn't been announced",
+            "A customer list with names and phone numbers"
+          ],
+          "answer": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "explanation": "Personal data, credentials, health details and unannounced deals are all high-risk. A public post you wrote is fine to paste."
+        },
+        {
+          "id": "l5q2",
+          "type": "mcq",
+          "prompt": "You want help writing to a client about a late payment. Which version is safest while still useful?",
+          "options": [
+            "The full email thread, including the client's name, account number and contacts",
+            "'[CLIENT A], a long-time customer, is 60 days late on an invoice of about $40K. Draft a firm, friendly reminder.'",
+            "A screenshot of the client's account page in your billing system",
+            "The client's name and invoice number, with everything else removed"
+          ],
+          "answer": 1,
+          "explanation": "Placeholders and rounded numbers keep the situation intact for the AI while removing identifying details."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "You can't find any AI policy at your company. What's the best move?",
+          "options": [
+            "Assume everything is allowed, since nothing is banned",
+            "Use your personal account so it doesn't involve the company",
+            "Ask your manager or IT, and treat sensitive data cautiously until you know",
+            "Stop using AI at work entirely"
+          ],
+          "answer": 2,
+          "explanation": "No policy isn't permission. Ask, and default to the stricter option. A personal account usually means fewer protections, not more."
+        },
+        {
+          "id": "l5q4",
+          "type": "mcq",
+          "prompt": "What does the 'shared-screen test' check?",
+          "options": [
+            "Whether the AI's output is formatted well enough to present",
+            "Whether your screen-sharing app works with AI tools",
+            "Whether your colleagues agree with the AI's answer",
+            "Whether you'd be comfortable if the text appeared on screen in front of the wrong people"
+          ],
+          "answer": 3,
+          "explanation": "It's a quick gut check: if exposure would make you wince, redact it or don't paste it."
+        }
+      ]
+    },
+    {
+      "slug": "build-your-ai-habit",
+      "title": "Build your daily AI habit: 10 use cases that stick",
+      "minutes": 9,
+      "summary": "You'll pick the use cases that fit your week, tie each to a daily trigger and set up a simple prompt file, so AI becomes a habit instead of an experiment.",
+      "slides": [
+        {
+          "title": "Why most people drift away",
+          "points": [
+            "Big first week, then back to old routines",
+            "Habits run on triggers, not motivation"
+          ],
+          "narration": "Here's a pattern I see all the time. Someone has a great first week with AI, then life gets busy, and a month later they've forgotten it exists. The people who get hours back every week aren't more technical. They've tied AI to moments that already happen in their day. In this final lesson you'll pick your use cases, attach each one to a trigger, and set up a tiny system that makes it stick."
+        },
+        {
+          "title": "Ten use cases, three jobs",
+          "points": [
+            "Communicate: triage, reply drafts, tone checks",
+            "Understand: threads, meeting notes, documents, jargon",
+            "Plan and solve: ideas, meeting prep, spreadsheet formulas"
+          ],
+          "narration": "Here are ten everyday uses, grouped into three jobs. Communicate: triaging your inbox, drafting replies, and checking tone. Understand: summarizing threads, turning meeting notes into action items, questioning long documents, and explaining unfamiliar jargon. Plan and solve: brainstorming, preparing for meetings, and writing spreadsheet formulas. You don't need all ten. You need the three that match the work you do most often."
+        },
+        {
+          "title": "Attach each one to a trigger",
+          "points": [
+            "'When this happens, I'll use AI for that'",
+            "Long thread? Summary first",
+            "Meeting ends? Paste notes, get action items"
+          ],
+          "narration": "A use case becomes a habit when it's tied to a trigger, a moment that already happens. The format is simple. When this happens, I'll use AI for that. For example, when I open a thread longer than ten messages, I'll ask for a summary first. Or, after every client call, I'll paste my rough notes and ask for action items. Pick triggers that happen a few times a week, so the habit gets plenty of reps."
+        },
+        {
+          "title": "Keep a prompt file",
+          "points": [
+            "One doc or note with your best prompts",
+            "Name each one by the job it does",
+            "Copy, fill the brackets, run"
+          ],
+          "narration": "Next, make a prompt file. It's just a document or note with your best prompts, each named after the job it does, like thread summary or tough reply. When the trigger hits, you copy, fill in the brackets, and run. No blank page, nothing to remember. Every time you tweak a prompt and it works better, update the file. In the Prompting course, this grows into a proper prompt library."
+        },
+        {
+          "title": "Measure it for two weeks",
+          "points": [
+            "Log the task, minutes before, minutes with AI",
+            "Count your checking time too",
+            "Keep what saves time, drop what does not"
+          ],
+          "narration": "Finally, measure. For two weeks, keep a quick log: the task, roughly how long it used to take, and how long it takes with AI, including the time you spend checking. Be honest. Some uses will save twenty minutes and some will save nothing. Keep the winners and drop the rest. After two weeks you'll have real numbers, which also make a great story to share with your manager."
+        },
+        {
+          "title": "Your turn: design your AI week",
+          "points": [
+            "Choose three use cases",
+            "Write a trigger for each",
+            "Save three prompts and use one today"
+          ],
+          "narration": "Time to design your AI week. Choose three use cases that match your real work, and write a trigger for each. Create your prompt file with three prompts and bracketed placeholders. Then use one of them today, before you close this tab. And congratulations on finishing the course. When you're ready to go deeper, the courses on prompting, writing, data, and research build directly on what you've just done."
+        }
+      ],
+      "exercise": {
+        "title": "Design your AI week",
+        "instructions": "1. From the 10 use cases in the lesson, pick the **three** that match work you do at least weekly.\n2. For each, write a trigger: \"When [MOMENT], I'll use AI to [TASK].\"\n3. Create a prompt file (a doc or note) and save one prompt per use case, with [BRACKETS] for the parts that change. Start from the lesson's starters if you like.\n4. Add a simple log table: Date | Task | Minutes before | Minutes with AI (including checking) | Keep?\n5. Use one of your prompts on a real task today and log it.",
+        "template": "MY AI WEEK\n\nUse case 1: [USE CASE]\nTrigger: When [MOMENT], I'll use AI to [TASK].\nPrompt: [YOUR PROMPT WITH [BRACKETS]]\n\nUse case 2: [USE CASE]\nTrigger: ...\nPrompt: ...\n\nUse case 3: [USE CASE]\nTrigger: ...\nPrompt: ...\n\nLOG\nDate | Task | Minutes before | Minutes with AI (incl. checking) | Keep?",
+        "successCriteria": [
+          "You chose three use cases that match your actual weekly work",
+          "Each has a specific trigger tied to a moment that already happens",
+          "Your prompt file has three reusable prompts with bracketed placeholders",
+          "You used one prompt on a real task today and logged the time"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l6q1",
+          "type": "mcq",
+          "prompt": "Which of these is the strongest habit trigger?",
+          "options": [
+            "'I'll try to use AI more this month.'",
+            "'When I get back from a client call, I'll paste my notes and ask for action items.'",
+            "'I'll use AI whenever I remember to.'",
+            "'I'll explore a new AI tool every Friday.'"
+          ],
+          "answer": 1,
+          "explanation": "Good triggers tie AI to a moment that already happens, so you don't rely on motivation or memory."
+        },
+        {
+          "id": "l6q2",
+          "type": "numeric",
+          "prompt": "Your weekly status report takes 50 minutes by hand. With AI it takes 15 minutes to generate and 10 minutes to check. How many minutes do you save each week?",
+          "answer": 25,
+          "tolerance": 0,
+          "unit": "minutes",
+          "explanation": "50 − (15 + 10) = 25. Always count checking time, or you will overestimate the savings."
+        },
+        {
+          "id": "l6q3",
+          "type": "mcq",
+          "prompt": "After two weeks, your log shows AI saves you nothing on one task because you rewrite every draft. What is the best move?",
+          "options": [
+            "Keep going, because using AI is always more efficient",
+            "Stop using AI for everything",
+            "Skip checking those drafts to save time",
+            "Rework that prompt or drop the use case, and focus on the ones that do save time"
+          ],
+          "answer": 3,
+          "explanation": "The log exists to show what works. Fix or drop the losers, and never skip checking just to make the numbers look better."
+        },
+        {
+          "id": "l6q4",
+          "type": "multi",
+          "prompt": "What belongs in an entry in your personal prompt file?",
+          "options": [
+            "Passwords for the AI tools you use",
+            "A note on what you tweaked when it worked better",
+            "A name that says what job the prompt does",
+            "The prompt, with [BRACKETS] for the parts that change"
+          ],
+          "answer": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "A name, a reusable prompt and notes make it fast to use and easy to improve. Never store credentials in a prompt file."
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "A colleague says, 'The AI told me our competitor raised prices 12% last month, so it must be true.' What's the best response?",
+        "options": [
+          "It must be true, because the AI answered without hesitating",
+          "It must be true, because AI is trained on the whole internet",
+          "It must be false, because AI can't discuss competitors",
+          "Fluent isn't the same as accurate, so check a reliable source before repeating it"
+        ],
+        "answer": 3,
+        "explanation": "AI predicts plausible text. A specific, recent figure about another company is exactly the kind of claim to verify."
+      },
+      {
+        "id": "a2",
+        "type": "mcq",
+        "prompt": "Which task is the best fit to hand to an AI assistant, with a light review from you?",
+        "options": [
+          "Turning your rough bullet points into a first-draft project update",
+          "Deciding which of two employees to promote",
+          "Reporting yesterday's internal sales total without being given any data",
+          "Approving a contract clause on behalf of your company"
+        ],
+        "answer": 0,
+        "explanation": "Drafting from your own material is classic language work. Decisions and approvals stay with humans, and AI cannot know data you have not provided."
+      },
+      {
+        "id": "a3",
+        "type": "mcq",
+        "prompt": "Which prompt best follows the Who / What / How briefing?",
+        "options": [
+          "'Write a great announcement about stand-ups.'",
+          "'I'm a team lead writing to my 8-person team. Announce that Friday stand-ups move to 9:30am from next week because of a new client call. Friendly, under 80 words.'",
+          "'Announce the stand-up change. Make it engaging, professional and amazing.'",
+          "'You are an expert communicator. Write something about our meetings.'"
+        ],
+        "answer": 1,
+        "explanation": "It names the audience and sender, gives the facts, and sets tone and length. The others rely on adjectives the AI has to guess at."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "You need ideas for a $500 customer appreciation event. Which sequence works best?",
+        "options": [
+          "Ask for the single best idea and use it",
+          "Ask for 100 ideas with no constraints and pick one at random",
+          "Ask for 15 ideas within your budget and audience, then ask for the top 3 against your goal, with reasons",
+          "Ask it to choose the venue and book it for you"
+        ],
+        "answer": 2,
+        "explanation": "Quantity with real constraints first, then a reasoned shortlist. You keep the final decision."
+      },
+      {
+        "id": "a5",
+        "type": "multi",
+        "prompt": "You upload a 60-page expense policy and ask about travel reimbursement limits. Which steps make the answer trustworthy?",
+        "options": [
+          "Ask for the exact quote and its section",
+          "Allow 'Not in document' as an answer",
+          "Tell it to fill gaps from typical companies' policies",
+          "Find the quote in the original before acting on it",
+          "Tell it to answer only from the document"
+        ],
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "explanation": "Grounding, quotes, permission to say \"not there\" and checking the source make it reliable. Filling gaps from typical policies invites wrong answers."
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "The AI quotes a contract clause correctly, but when you check the original, the next sentence says 'except for orders placed before January 2025.' What does this show?",
+        "options": [
+          "Read around every quote, because nearby context can change the meaning",
+          "The AI hallucinated the clause",
+          "Quotes are useless for verification",
+          "AI should only be used on one-page documents"
+        ],
+        "answer": 0,
+        "explanation": "The quote was real but incomplete for your purpose. Reading the surrounding sentences is part of verifying."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "An AI-drafted blog post says 'a 2022 Harvard study found 41% of shoppers abandon carts over shipping costs.' The post goes live tomorrow. What should you do?",
+        "options": [
+          "Ask the AI to confirm the study is real",
+          "Find the study yourself, and remove or replace the claim if you can't confirm it says that",
+          "Keep it, but soften it to 'research suggests'",
+          "Change 41% to 'about 40%' so it's less specific"
+        ],
+        "answer": 1,
+        "explanation": "A public post is red on the traffic light. Only the original source can confirm a statistic; softening the wording does not make it true."
+      },
+      {
+        "id": "a8",
+        "type": "mcq",
+        "prompt": "Using the traffic-light check, which content needs every claim verified against a primary source?",
+        "options": [
+          "Ten brainstormed themes for the holiday party",
+          "A rough agenda for your next internal team meeting",
+          "Revenue figures in an update to investors",
+          "A tone rewrite of a Slack message you wrote"
+        ],
+        "answer": 2,
+        "explanation": "Financial and public-facing content is red. Brainstorms and tone rewrites are green."
+      },
+      {
+        "id": "a9",
+        "type": "multi",
+        "prompt": "You want AI help preparing for a difficult performance conversation. Which details should you remove or replace before pasting into a general AI tool?",
+        "options": [
+          "Details of their medical condition",
+          "The general pattern of missed deadlines, described without names",
+          "Their home address from HR records",
+          "The employee's name"
+        ],
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "explanation": "Names, health details and personal records identify a real person. A described pattern without identifiers is what the AI needs to help."
+      },
+      {
+        "id": "a10",
+        "type": "numeric",
+        "prompt": "You use AI for meeting notes 4 times a week. Each one used to take 20 minutes; now it takes 5 minutes plus 3 minutes of checking. How many minutes do you save per week?",
+        "answer": 48,
+        "tolerance": 0,
+        "unit": "minutes",
+        "explanation": "(20 − (5 + 3)) × 4 = 12 × 4 = 48 minutes. Checking time counts."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "Scenario: You're an operations coordinator at Altura Home Services, a 60-person plumbing and HVAC company. Your manager forwards a 25-page proposal from a scheduling-software vendor and writes: \"Is this worth a demo? I care about three things: price increases after year one, how long we're locked in, and who owns our customer data if we leave. Need an answer by end of day.\" The PDF also contains a page your manager annotated with Altura's current annual software spend and the names of two technicians being put on performance plans.\n\nPaste: (1) the prompt(s) you'd use with an AI assistant, (2) what you'd remove or check before uploading, and why, and (3) how you'd verify the answers before replying to your manager.",
+      "rubric": [
+        "Handles data safety: checks the company's AI policy or approved tools and removes the annotated page (internal spend, employees' performance details) before uploading",
+        "Grounds the AI in the document: answer only from the proposal, quote exact text with page or section, and allow 'Not in document'",
+        "Asks targeted questions matching the manager's three concerns and requests a clear, short output format",
+        "Describes concrete verification: finding each quote in the original and reading the surrounding text, treating unclear or unusual terms as questions for the vendor or an expert",
+        "Keeps a human in charge: the learner reviews and owns the recommendation before sending it"
+      ],
+      "modelAnswer": "1) Before uploading: I'd confirm our approved AI tool for vendor documents, then delete the annotated page before attaching the PDF. Our internal spend is confidential, and the technicians' names and performance plans are HR details about real people, so neither belongs in an AI tool. The vendor's own proposal content is fine for our approved work account.\n\n2) Prompt:\n\"I'm an operations coordinator at a 60-person home services company evaluating the attached scheduling-software proposal. Answer using only the attached document. For each question, quote the exact sentence(s) and give the page or section. If the proposal doesn't address it, write 'Not in document.'\n1. Price increases: what can change after year one, by how much, and with what notice?\n2. Contract length: minimum term, auto-renewal, and how to cancel (notice period, fees).\n3. Data ownership: who owns our customer data, can we export it, in what format, and what happens to it if we leave?\n4. Anything else in the proposal that is unusual or unfavorable to the customer.\nFormat: a table with Question | Answer in one sentence | Quote | Page. Then a 3-sentence summary for my manager.\"\n\n3) Verification: for each row, I'd search the PDF for the quoted words and read the paragraph around them to catch exceptions. Any 'Not in document' answers (e.g. data export format) become questions for the vendor on the demo call. If anything looks legally significant, like auto-renewal penalties, I'd flag it for whoever reviews contracts. Then I'd write the recommendation myself: for example, 'Worth a demo, but we need answers on data export and the year-two price cap first,' and review it before sending.",
+      "explanation": "Strong answers combine redaction, a grounded prompt with quotes, a clear brief tied to the real concerns, and human verification before replying."
+    }
+  }
+}

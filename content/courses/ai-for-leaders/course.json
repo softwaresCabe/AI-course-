@@ -1,0 +1,73 @@
+{
+  "slug": "ai-for-leaders",
+  "track": "work",
+  "status": "soon",
+  "title": "AI Strategy for Managers: ROI, Rollout & Teams",
+  "subtitle": "Find the highest-ROI AI use cases on your team, roll them out and measure the results.",
+  "level": "Intermediate",
+  "outcomes": [
+    "Map AI opportunities across a team",
+    "Estimate ROI before investing",
+    "Run a 30-day AI pilot",
+    "Measure adoption and impact"
+  ],
+  "audience": [
+    "Managers",
+    "Directors",
+    "Founders",
+    "Ops leaders"
+  ],
+  "tools": [
+    "Spreadsheets",
+    "Any AI assistant"
+  ],
+  "teacher": {
+    "name": "Sage",
+    "role": "Your AI strategy coach",
+    "style": "Executive-brief style, numbers-minded, candid",
+    "voice": "calm",
+    "color": "#B45309"
+  },
+  "seo": {
+    "title": "AI Strategy for Managers: ROI, Rollout & Teams (Coming Soon)",
+    "description": "Find the highest-ROI AI use cases on your team, roll them out and measure the results. Join the waitlist for early access and a founding-member discount.",
+    "keywords": [
+      "ai strategy for managers",
+      "ai roi",
+      "ai adoption plan",
+      "ai transformation"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "the-ai-opportunity-map",
+      "title": "The AI opportunity map",
+      "minutes": 8,
+      "summary": "The AI opportunity map."
+    },
+    {
+      "slug": "estimating-roi-honestly",
+      "title": "Estimating ROI honestly",
+      "minutes": 9,
+      "summary": "Estimating ROI honestly."
+    },
+    {
+      "slug": "running-a-30-day-pilot",
+      "title": "Running a 30-day pilot",
+      "minutes": 10,
+      "summary": "Running a 30-day pilot."
+    },
+    {
+      "slug": "change-management-and-training",
+      "title": "Change management and training",
+      "minutes": 8,
+      "summary": "Change management and training."
+    },
+    {
+      "slug": "measuring-impact",
+      "title": "Measuring impact",
+      "minutes": 9,
+      "summary": "Measuring impact."
+    }
+  ]
+}

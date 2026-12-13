@@ -1,0 +1,790 @@
+{
+  "slug": "how-llms-work",
+  "track": "builder",
+  "status": "live",
+  "title": "How LLMs Actually Work (for Engineers)",
+  "subtitle": "Build intuition and working NumPy code for tokens, attention and transformer blocks, then connect training and inference to the behavior and bills you see.",
+  "level": "Intermediate",
+  "outcomes": [
+    "Explain how tokenizers and embeddings turn text into vectors, and predict token-driven cost quirks",
+    "Implement scaled dot-product attention with a causal mask in NumPy",
+    "Assemble a pre-norm transformer block and estimate a model's parameter count",
+    "Connect pretraining, SFT, RLHF, DPO and RL with verifiable rewards to behaviors like hallucination and sycophancy",
+    "Reason about sampling, temperature, the KV cache and what drives inference cost and latency"
+  ],
+  "audience": [
+    "Software engineers building with LLM APIs",
+    "Developers who want real intuition, not just API calls",
+    "Tech leads evaluating models and vendors",
+    "Engineers preparing for AI engineering interviews"
+  ],
+  "tools": [
+    "Python 3",
+    "NumPy",
+    "Jupyter or any Python REPL",
+    "Hugging Face transformers (optional)"
+  ],
+  "prerequisites": "You should be comfortable reading Python and basic linear algebra (vectors and matrix multiplication); no ML background is required.",
+  "teacher": {
+    "name": "Vera",
+    "role": "Your AI fundamentals coach",
+    "style": "Clear explainer, intuition first then math, no hand-waving",
+    "voice": "warm",
+    "color": "#9333EA"
+  },
+  "seo": {
+    "title": "How LLMs Work: Tokens, Attention and Transformers",
+    "description": "How large language models work, for engineers: tokens, embeddings, attention in NumPy, transformer blocks, RLHF and DPO, sampling and the KV cache.",
+    "keywords": [
+      "how llms work",
+      "transformer architecture explained",
+      "attention mechanism numpy",
+      "tokenization bpe explained",
+      "rlhf vs dpo",
+      "kv cache explained",
+      "llm temperature sampling"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "tokens-and-embeddings",
+      "title": "Turn text into tokens and embeddings",
+      "minutes": 10,
+      "summary": "You'll train a tiny byte-pair tokenizer, measure how tokenization affects cost, and compare meanings with embedding vectors.",
+      "slides": [
+        {
+          "title": "It all starts at the tokenizer",
+          "points": [
+            "Why some languages cost more",
+            "Why long numbers trip models up",
+            "Why a stray space changes output"
+          ],
+          "narration": "Why does the same paragraph cost more in some languages than in English? Why did models long struggle with digit-by-digit arithmetic? Why can a stray space at the end of a prompt change the output? All three answers start before the model does any thinking, at the tokenizer. In this lesson you'll see how text becomes integer tokens and then vectors called embeddings, and you'll train a tiny tokenizer yourself in a few lines of Python."
+        },
+        {
+          "title": "Subwords: the compromise that won",
+          "points": [
+            "Characters: tiny vocabulary, very long sequences",
+            "Words: short sequences, but can't handle new words",
+            "Subwords: common words whole, rare words split",
+            "English averages roughly four characters per token"
+          ],
+          "narration": "Models need numbers, so text gets split into pieces with integer IDs. Splitting into characters gives a tiny vocabulary but very long sequences, and attention cost grows with length. Splitting into words gives short sequences, but a huge vocabulary and no way to handle a word you've never seen. Modern tokenizers use subwords. Frequent words become one token, rare ones split into pieces. For English, that averages roughly four characters per token."
+        },
+        {
+          "title": "Byte-pair encoding in one loop",
+          "code": "vocab = Counter(tuple(w) for w in corpus)   # words as character tuples\nfor _ in range(num_merges):\n    pairs = Counter()\n    for word, freq in vocab.items():\n        for a, b in zip(word, word[1:]):\n            pairs[(a, b)] += freq\n    best = max(pairs, key=pairs.get)          # most frequent adjacent pair\n    merges.append(best)\n    vocab = merge_pair(vocab, best)           # e.g. 'e' + 's' -> 'es'",
+          "narration": "Byte-pair encoding builds that subword vocabulary from data. Start with every word split into single symbols. Count every adjacent pair across the corpus, merge the most frequent pair into a new symbol, and record the merge. Repeat until the vocabulary reaches its target size, often tens or hundreds of thousands. Real tokenizers start from raw bytes, so any string can be encoded. To tokenize new text, you replay the learned merges in order."
+        },
+        {
+          "title": "Quirks you'll actually hit",
+          "points": [
+            "Leading spaces are part of tokens",
+            "Numbers split into irregular chunks",
+            "Code and many languages use more tokens",
+            "Each model family has its own tokenizer"
+          ],
+          "narration": "These choices leak into your product. A token for 'hello' with a leading space differs from one without, which is why trailing spaces in templates can matter. Long numbers get chopped into irregular chunks, one reason digit-level tasks were historically hard. Code and many non-English languages need more tokens for the same content, which means higher cost and less room in the context. And tokenizers differ between model families, so always count with the right one."
+        },
+        {
+          "title": "Embeddings: IDs become meaning",
+          "code": "E = rng.normal(size=(vocab_size, d_model))   # learned during training\nx = E[token_ids]                              # (T,) -> (T, d_model)\n\ndef cosine(a, b):\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n# similar meaning -> vectors point the same way -> cosine near 1",
+          "narration": "A token ID is just a row number. The model looks up that row in an embedding table, a learned matrix with one vector per token. Training nudges those vectors so that tokens used in similar ways end up near each other. Separate embedding models apply the same idea to whole sentences, producing one vector per passage. Compare two vectors with cosine similarity, and similar meanings score close to one. That's the engine behind semantic search and retrieval."
+        },
+        {
+          "title": "Your turn: train and measure",
+          "narration": "Here's your exercise. Run the tiny byte-pair encoder on a corpus from your own domain, like product names or support phrases, and look at which merges appear first. Then count tokens for the same sentence in English and in another language, and for a long number, using a real tokenizer. Finally, compare a few sentences with an embedding model and check that paraphrases score higher than unrelated text. You'll see every quirk from this lesson firsthand."
+        }
+      ],
+      "exercise": {
+        "title": "Train a toy tokenizer and measure real token counts",
+        "instructions": "1. Copy the BPE code from the lesson into `bpe.py` and replace the corpus with 30–100 words from your own domain (product names, support phrases, code identifiers). Run it with 10 merges and note which merges appear first.\n2. Install a real tokenizer: `pip install tiktoken` (or use your LLM provider's token-counting endpoint, which is the right tool for that provider's models).\n3. Use the template to count tokens for: one sentence in English, the same sentence in another language, a 12-digit number, and a line of code.\n4. Optional: `pip install sentence-transformers` and compute cosine similarity between two paraphrases and one unrelated sentence.\n5. Write two sentences on what surprised you and what it means for your prompts or costs.",
+        "template": "# pip install tiktoken\nimport tiktoken\n\nenc = tiktoken.get_encoding(\"cl100k_base\")   # one public tokenizer; other models differ\n\nsamples = {\n    \"english\": \"[A SENTENCE FROM YOUR PRODUCT]\",\n    \"other_language\": \"[THE SAME SENTENCE TRANSLATED]\",\n    \"number\": \"[A 12-DIGIT NUMBER]\",\n    \"code\": \"[A LINE OF CODE FROM YOUR REPO]\",\n}\n\nfor name, text in samples.items():\n    ids = enc.encode(text)\n    pieces = [enc.decode([i]) for i in ids]\n    print(f\"{name:15} chars={len(text):3} tokens={len(ids):3} chars/token={len(text)/len(ids):.1f}  {pieces}\")",
+        "successCriteria": [
+          "Your BPE run shows the first merges for your own corpus and you can explain why those pairs won",
+          "You measured token counts for all four samples and compared characters per token",
+          "You can name at least one way tokenization affects cost or behavior in your product",
+          "If you ran the embedding step, paraphrases scored higher than the unrelated sentence"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "Your app's system prompt translated into Japanese uses noticeably more input tokens than the English original. What's the most likely reason?",
+          "options": [
+            "The same content splits into more tokens with this model's tokenizer",
+            "The API bills Unicode text per byte instead of per token",
+            "Non-English requests are automatically routed to a larger model",
+            "Providers add a per-language surcharge to non-English requests"
+          ],
+          "answer": 0,
+          "explanation": "Tokenizers trained mostly on English text represent other languages with more, shorter tokens. Cost and context use follow token count."
+        },
+        {
+          "id": "l1q2",
+          "type": "mcq",
+          "prompt": "What does each step of byte-pair encoding training do?",
+          "options": [
+            "Assigns each whole word a random integer ID",
+            "Merges the most frequent adjacent symbol pair into a new symbol",
+            "Removes the least frequent word from the vocabulary",
+            "Splits every word back into individual characters"
+          ],
+          "answer": 1,
+          "explanation": "BPE grows the vocabulary bottom-up, one most-frequent-pair merge at a time."
+        },
+        {
+          "id": "l1q3",
+          "type": "numeric",
+          "prompt": "A tokenizer averages about 4 characters per token on your English text. Roughly how many tokens is a 2,400-character prompt?",
+          "answer": 600,
+          "tolerance": 0.1,
+          "unit": "tokens",
+          "explanation": "2,400 / 4 = 600. Treat it as an estimate; count with the real tokenizer when it matters."
+        },
+        {
+          "id": "l1q4",
+          "type": "mcq",
+          "prompt": "Two tickets, 'I want my money back' and 'Please refund my order', share almost no words. Why can embedding search still match them?",
+          "options": [
+            "Search engines ignore the words and match on sentence length",
+            "Embeddings measure how many characters the two texts share",
+            "Their embeddings point in similar directions because they mean similar things",
+            "The tokenizer maps both sentences to the same token IDs"
+          ],
+          "answer": 2,
+          "explanation": "Embedding models are trained so that similar meanings get nearby vectors, measured with cosine similarity."
+        }
+      ]
+    },
+    {
+      "slug": "attention-in-numpy",
+      "title": "Understand attention, then build it in NumPy",
+      "minutes": 11,
+      "summary": "You'll build intuition for queries, keys and values, then implement causal scaled dot-product attention in about 15 lines of NumPy.",
+      "slides": [
+        {
+          "title": "What does 'it' refer to?",
+          "points": [
+            "Each token must gather context from others",
+            "Attention is how transformers do it"
+          ],
+          "narration": "Read this: 'The bike was returned late because it had a flat tire.' You instantly know 'it' means the bike, not the lateness. To do that, a model needs a way for each token to look back at the others and pull in whatever is relevant. That mechanism is attention, and it's the core idea behind every modern LLM. Today you'll build the intuition with an analogy, then write it yourself in about fifteen lines of NumPy."
+        },
+        {
+          "title": "A soft dictionary lookup",
+          "points": [
+            "Query: what this token is looking for",
+            "Key: what each token offers to match on",
+            "Value: the content that gets passed along",
+            "Blend values, weighted by query–key match"
+          ],
+          "narration": "Think of a Python dictionary. You give it a key and get back exactly one value. Attention is a soft version. Each token produces a query, what it's looking for, a key, what it offers, and a value, what it'll hand over. Every query is compared with every key. Instead of returning a single exact match, attention returns a blend of all the values, weighted by how well each key matched. Good matches contribute a lot, poor ones almost nothing."
+        },
+        {
+          "title": "The formula, piece by piece",
+          "code": "Q, K, V = X @ W_q, X @ W_k, X @ W_v   # learned projections of the same input\nscores  = Q @ K.T / np.sqrt(d_k)       # (T, T): every query vs every key\nweights = softmax(scores)              # each row sums to 1\noutput  = weights @ V                  # (T, d_v): weighted blend of values",
+          "narration": "Here's the whole thing. Queries, keys and values are three learned linear projections of the same input. Multiplying queries by the transposed keys gives a square matrix of match scores, one row per token. Divide by the square root of the key dimension. Without that, dot products grow with dimension, softmax saturates into near one-hot weights, and gradients vanish. Softmax turns each row into weights that sum to one, and multiplying by values produces the blended output."
+        },
+        {
+          "title": "No peeking at the future",
+          "code": "T = scores.shape[0]\nmask = np.triu(np.ones((T, T), dtype=bool), k=1)   # True above the diagonal\nscores = np.where(mask, -np.inf, scores)           # exp(-inf) = 0 after softmax\nweights = softmax(scores)                          # lower-triangular",
+          "narration": "A language model predicts the next token, so position five must not see positions six onward. Otherwise the answer would be sitting in its input. The fix is a causal mask. Set every score above the diagonal to minus infinity before the softmax, and those weights become exactly zero. The neat consequence is that one forward pass trains on every position at once, each predicting its own next token, which is a big reason transformers train so efficiently."
+        },
+        {
+          "title": "Why long context is expensive",
+          "points": [
+            "The score matrix is T × T per head",
+            "Double the context, quadruple the scores",
+            "FlashAttention avoids storing the full matrix",
+            "Many heads, many layers: costs multiply"
+          ],
+          "narration": "Look at the shape of that score matrix. It's T by T, so doubling the context length quadruples the number of scores, for every head in every layer. That's why long contexts cost more compute and memory, and why techniques like FlashAttention matter. FlashAttention computes exactly the same result in tiles that fit in fast on-chip memory, without ever storing the full matrix. Same math, far less memory traffic."
+        },
+        {
+          "title": "Your turn: implement and inspect",
+          "narration": "Your exercise. Implement attention with the causal mask from the template, run it on four random token vectors, and print the weights. Check that the matrix is lower-triangular and that every row sums to one. Then experiment. Remove the square-root scaling with a large key dimension and watch the weights collapse toward one-hot. Finally, time it at a few sequence lengths and see the quadratic growth for yourself."
+        }
+      ],
+      "exercise": {
+        "title": "Implement causal attention and probe its behavior",
+        "instructions": "1. `pip install numpy`, then complete the template in `attention.py` (or a notebook).\n2. Run it and confirm the printed weights are **lower-triangular** and each row sums to 1.\n3. Set `d_k = 256`, remove `/ np.sqrt(d_k)`, and print the weights again. Describe what happens to the rows.\n4. Time `attention` for T = 512, 1024 and 2048 with `time.perf_counter()`. How does the time grow?\n5. Write 2–3 sentences explaining both observations in your own words.",
+        "template": "import numpy as np\n\ndef softmax(x, axis=-1):\n    x = x - x.max(axis=axis, keepdims=True)   # numerical stability\n    e = np.exp(x)\n    return e / e.sum(axis=axis, keepdims=True)\n\ndef attention(Q, K, V, causal=True):\n    d_k = Q.shape[-1]\n    scores = [YOUR CODE: query-key scores, scaled]\n    if causal:\n        [YOUR CODE: set scores above the diagonal to -np.inf]\n    weights = softmax(scores)\n    return weights @ V, weights\n\nrng = np.random.default_rng(0)\nT, d_model, d_k = 4, 8, [D_K]\nX = rng.normal(size=(T, d_model))\nW_q, W_k, W_v = (rng.normal(size=(d_model, d_k)) for _ in range(3))\n\nout, w = attention(X @ W_q, X @ W_k, X @ W_v)\nprint(np.round(w, 2))\nprint(w.sum(axis=1))",
+        "successCriteria": [
+          "Your attention function returns an output of shape (T, d_k) and a T × T weights matrix",
+          "The weights are lower-triangular and every row sums to 1",
+          "You observed and explained the near one-hot weights without the √d_k scaling",
+          "Your timings show roughly quadratic growth with sequence length, and you explained why"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "Why are attention scores divided by √d_k before the softmax?",
+          "options": [
+            "To make each row of attention weights sum to exactly 1",
+            "To reduce the memory used by the KV cache during inference",
+            "To keep dot products from growing with dimension and saturating the softmax",
+            "To prevent tokens from attending to future positions"
+          ],
+          "answer": 2,
+          "explanation": "Large scores push softmax toward one-hot outputs with tiny gradients; scaling keeps them in a healthy range."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "In the causal attention weights for a 5-token sequence (rows are queries), which entries are forced to zero?",
+          "options": [
+            "All entries above the diagonal, where a token would look at later tokens",
+            "All entries below the diagonal, where a token looks at earlier tokens",
+            "The first column, so no token attends to the start of the sequence",
+            "The diagonal, so no token attends to itself"
+          ],
+          "answer": 0,
+          "explanation": "Row i may only attend to positions 0..i. Masked scores of -inf become weights of 0."
+        },
+        {
+          "id": "l2q3",
+          "type": "numeric",
+          "prompt": "Context grows from 4,000 to 16,000 tokens. By what factor does the number of attention scores grow, per head per layer?",
+          "answer": 16,
+          "tolerance": 0.01,
+          "unit": "×",
+          "explanation": "The score matrix is T × T. 4× the length gives 4² = 16× the scores."
+        },
+        {
+          "id": "l2q4",
+          "type": "multi",
+          "prompt": "Which statements about self-attention are true? Select all that apply.",
+          "options": [
+            "Q, K and V are all computed from the same input sequence",
+            "Attention weights are fixed after training, whatever the input",
+            "Each row of the attention weights sums to 1",
+            "Each token's output is a weighted mix of value vectors"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "The projection matrices are fixed after training, but the weights are computed fresh from each input."
+        }
+      ]
+    },
+    {
+      "slug": "transformer-block",
+      "title": "Assemble a transformer block and count its parameters",
+      "minutes": 11,
+      "summary": "You'll write a pre-norm transformer block in NumPy and estimate any model's parameter count from its hidden size and layer count.",
+      "slides": [
+        {
+          "title": "From one mechanism to a model",
+          "points": [
+            "Attention alone is not a language model",
+            "One repeating block, stacked dozens of times"
+          ],
+          "narration": "Attention alone isn't a language model. Combine it with a few other parts, repeat the unit dozens of times, and you get the architecture behind essentially every modern LLM. The good news is that the repeating unit, the transformer block, fits in about twenty lines. Once you can read it, model cards stop being mysterious. You'll know what layers, hidden size and heads actually mean, and roughly how many parameters they add up to."
+        },
+        {
+          "title": "The forward pass, end to end",
+          "code": "token ids          (T,)\n-> embedding lookup  (T, d)       + position information\n-> N transformer blocks (T, d)    same shape in and out\n-> final norm\n-> LM head           (T, vocab)   logits for every position\n-> softmax           probability of each possible next token",
+          "narration": "Here's the full journey. Token IDs become vectors through the embedding lookup. Those flow through a stack of identical blocks, each keeping the same shape, so you can stack as many as you like. A final normalization and a projection called the language-model head turn each position's vector into one score per vocabulary token. Softmax turns scores into probabilities. During training, every position predicts its next token at once, so one sequence yields thousands of training signals."
+        },
+        {
+          "title": "Inside one pre-norm block",
+          "code": "def transformer_block(x, p, n_heads):\n    x = x + multi_head_attention(layer_norm(x), p, n_heads)  # mix across tokens\n    x = x + gelu(layer_norm(x) @ p[\"W_1\"]) @ p[\"W_2\"]        # per-token MLP\n    return x",
+          "narration": "This is the whole block. Think of x as the residual stream, a running working memory for each token. The attention sublayer reads a normalized copy, moves information between positions, and adds its result back. Then the feed-forward network, a small two-layer MLP, transforms each position on its own and adds that back too. Normalizing the input of each sublayer, called pre-norm, is what most modern models use, because it trains more stably in deep stacks."
+        },
+        {
+          "title": "Many heads, and where order comes from",
+          "points": [
+            "Split d into h heads of size d / h",
+            "Heads learn different relationships",
+            "Attention ignores order; positions must be added",
+            "Modern models rotate Q and K (RoPE)"
+          ],
+          "narration": "Multi-head attention splits the hidden dimension into several smaller heads that run in parallel. Each can specialize, one tracking the previous token, another linking pronouns to nouns. Their outputs are concatenated and projected back. One catch: attention by itself ignores order, so 'dog bites man' and 'man bites dog' would look identical. Position information fixes that. Many modern models use rotary embeddings, which rotate queries and keys so scores depend on relative distance."
+        },
+        {
+          "title": "Count the parameters",
+          "points": [
+            "Attention: four d × d matrices = 4d²",
+            "FFN with hidden size 4d: 8d²",
+            "Per block ≈ 12d², plus embeddings",
+            "GPT-2 small: about 124 million"
+          ],
+          "narration": "Now you can estimate model size. Attention has query, key, value and output matrices, each d by d, so four d squared. A feed-forward network with an inner size of four d has two matrices, eight d squared. That's about twelve d squared per block. Multiply by the layer count, add vocabulary times d for embeddings, and you're close. For GPT-2 small, with a hidden size of 768 and 12 layers, that lands at about 124 million."
+        },
+        {
+          "title": "Your turn: build and count",
+          "narration": "Your exercise. Run the block from the lesson on random inputs and confirm the output shape matches the input. Count the parameters in your weight dictionary and check it equals twelve d squared. Then pick an open model whose card lists its hidden size, layer count and vocabulary, estimate its size with the formula, and compare with the official number. If you're off, figure out why. Grouped-query attention and different feed-forward sizes are the usual suspects."
+        }
+      ],
+      "exercise": {
+        "title": "Run a transformer block and estimate a real model’s size",
+        "instructions": "1. Copy the full block code from the lesson into `block.py` and run it. Confirm the output shape equals the input shape.\n2. Confirm the printed parameter count equals `12 * d * d`.\n3. Pick an open-weight model and find its config (hidden size, number of layers, feed-forward size, vocabulary size, number of key/value heads).\n4. Use the template to estimate its parameter count, then compare with the published total.\n5. If your estimate is off by more than about 10%, explain why: for example grouped-query attention (smaller K and V), a gated FFN with three matrices, or untied input and output embeddings.",
+        "template": "def estimate_params(d_model, n_layers, d_ff, vocab, n_heads, n_kv_heads, gated_ffn=False, tied_embeddings=True):\n    d_head = d_model // n_heads\n    attn = 2 * d_model * d_model + 2 * d_model * (n_kv_heads * d_head)   # Q, O full; K, V may be smaller (GQA)\n    ffn = (3 if gated_ffn else 2) * d_model * d_ff\n    embeddings = vocab * d_model * (1 if tied_embeddings else 2)\n    return n_layers * (attn + ffn) + embeddings\n\nprint(f\"{estimate_params(d_model=[D], n_layers=[N], d_ff=[D_FF], vocab=[V], n_heads=[H], n_kv_heads=[KV], gated_ffn=[True/False], tied_embeddings=[True/False]) / 1e9:.2f} B\")",
+        "successCriteria": [
+          "The block runs and returns the same shape it received",
+          "Your parameter count for the toy block equals 12·d²",
+          "You estimated a real model’s size from its config and compared it with the published number",
+          "You explained any gap using specific architecture details"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "numeric",
+          "prompt": "A model has d_model = 4,096 and 32 layers, with a standard FFN (d_ff = 4·d_model). Using 12·N·d², roughly how many billion parameters are in the transformer blocks?",
+          "answer": 6.44,
+          "tolerance": 0.05,
+          "unit": "billion",
+          "explanation": "12 × 32 × 4,096² ≈ 6.44 billion, before adding embeddings."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "What is the main division of labor between the attention and feed-forward sublayers?",
+          "options": [
+            "Attention stores facts; the FFN decides the order of tokens",
+            "Both do the same thing at different scales of the model",
+            "Attention moves information between positions; the FFN transforms each position on its own",
+            "Attention normalizes activations; the FFN predicts the next token"
+          ],
+          "answer": 2,
+          "explanation": "Attention is the only place tokens exchange information. The FFN is applied per position."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "Without any positional information, what could a transformer not distinguish?",
+          "options": [
+            "'dog bites man' from 'man bites dog'",
+            "Uppercase letters from lowercase letters",
+            "Long words from short words",
+            "English text from French text"
+          ],
+          "answer": 0,
+          "explanation": "Attention treats its input as an unordered set. Positional encodings or rotary embeddings supply order."
+        },
+        {
+          "id": "l3q4",
+          "type": "mcq",
+          "prompt": "Why do residual connections (x = x + sublayer(x)) matter in a deep stack of blocks?",
+          "options": [
+            "They enforce the causal mask between positions",
+            "They give information and gradients a direct path through dozens of layers",
+            "They cut the parameter count of each block roughly in half",
+            "They make attention cost linear in sequence length"
+          ],
+          "answer": 1,
+          "explanation": "Each block adds to the residual stream instead of replacing it, which keeps deep networks trainable."
+        }
+      ]
+    },
+    {
+      "slug": "pretraining-and-post-training",
+      "title": "Trace model behavior back to how it was trained",
+      "minutes": 11,
+      "summary": "You'll walk through pretraining, SFT, preference tuning and RL with verifiable rewards, and use them to explain and work around hallucination and sycophancy.",
+      "slides": [
+        {
+          "title": "Quirks have a training history",
+          "points": [
+            "Confident made-up facts",
+            "Agreeing when you are wrong",
+            "Long thinking before math answers"
+          ],
+          "narration": "Why do assistants sometimes agree with you when you're wrong? Why do they state made-up facts in a confident tone? Why do some models think for a long time before answering a math question? These aren't random personality quirks. Each one traces back to a specific training stage. In this lesson you'll walk the pipeline from raw text to helpful assistant, and you'll leave with a mental model that explains these behaviors and helps you work around them."
+        },
+        {
+          "title": "Pretraining: predict the next token",
+          "points": [
+            "Trillions of tokens of text and code",
+            "Objective: predict the next token, everywhere",
+            "Result: a document completer, not an assistant",
+            "Filtering and deduplication matter enormously"
+          ],
+          "narration": "Pretraining is next-token prediction over an enormous amount of text and code. It sounds simple, but predicting text well forces the model to absorb grammar, facts, coding patterns and a lot of reasoning structure. The result is a base model, which is a document completer, not an assistant. Ask it a question and it might continue with more questions, because that's what quiz pages look like. Labs spend huge effort filtering, deduplicating and mixing this data."
+        },
+        {
+          "title": "Compute: the 6ND rule",
+          "code": "N = 7e9           # parameters\nD = 2e12          # training tokens\nC = 6 * N * D     # ~8.4e22 FLOPs: forward ~2ND + backward ~4ND\n\neffective = 1e15 * 0.4        # ~1e15 FLOP/s peak x 40% utilization (rough)\nprint(C / effective / 3600)   # ~58,000 GPU-hours",
+          "narration": "Here's a back-of-envelope rule worth memorizing. Training a dense transformer costs about six times parameters times tokens in floating-point operations. Two for the forward pass, four for the backward pass. A seven-billion-parameter model on two trillion tokens comes to around eight times ten to the twenty-two. At a realistic fraction of a modern accelerator's peak speed, that's tens of thousands of GPU-hours, which is why pretraining is the expensive part."
+        },
+        {
+          "title": "SFT: learn the assistant format",
+          "points": [
+            "Fine-tune on prompt and ideal-response pairs",
+            "Chat template marks system, user, assistant turns",
+            "Quality of examples beats quantity",
+            "Teaches confident tone, not new knowledge"
+          ],
+          "narration": "Supervised fine-tuning turns the completer into an assistant. The model trains on examples of prompts paired with ideal responses, formatted with a chat template that marks system, user and assistant turns. The loss usually covers only the assistant's tokens. A modest set of excellent examples goes a long way. There's a catch. If the examples answer confidently about facts the model doesn't actually know, it learns the confident tone without the knowledge. That's one root of hallucination."
+        },
+        {
+          "title": "Preferences and verifiable rewards",
+          "points": [
+            "RLHF: reward model plus RL, kept near a reference",
+            "DPO: learn directly from preference pairs",
+            "RL on checkable tasks builds long reasoning",
+            "Side effects: sycophancy, verbosity, reward hacking"
+          ],
+          "narration": "Next comes preference tuning. In classic RLHF, people compare responses, a reward model learns their preferences, and reinforcement learning pushes the model toward higher reward, with a penalty for drifting far from the starting model. DPO skips the separate reward model and learns directly from preference pairs. Then there's reinforcement learning on tasks with checkable answers, like math and code tests, which produces long step-by-step reasoning. Each optimizes a proxy, and proxies create side effects like agreeing too readily."
+        },
+        {
+          "title": "From training to your prompts",
+          "points": [
+            "Hallucination: a fluent guess beats silence",
+            "Sycophancy: hide your opinion, ask for critique",
+            "Ground answers in sources and tools",
+            "Give it a way to check its work"
+          ],
+          "narration": "Now turn that into practice. Because fluent guesses were often rewarded, give the model the facts in context and explicit permission to say it doesn't know. Because agreeable answers tend to win human comparisons, avoid leading questions. Ask for critique, or present options without revealing your favorite. And because reasoning models learned on checkable tasks, they shine when they can verify their work, so give them tests, tools and sources wherever you can."
+        },
+        {
+          "title": "Your turn: base versus assistant",
+          "narration": "Your exercise. Run a small base model, GPT-2, locally on a question and watch it continue a document instead of answering. Ask a modern assistant the same question and compare. Then estimate training compute with the six N D rule for a model whose size and token count are public. Finally, write one prompt change for your own product that counters a training side effect, like a leading question that invites agreement."
+        }
+      ],
+      "exercise": {
+        "title": "Compare a base model with an assistant",
+        "instructions": "1. Install the libraries: `pip install transformers torch` (GPT-2 is small enough to run on a laptop CPU).\n2. Run the template with a question from your own domain. Note how the base model continues the text instead of answering.\n3. Ask the same question to any modern chat assistant and compare format, tone and accuracy.\n4. Pick a model with a published parameter count and training-token count, and estimate its training compute with `6 * N * D`.\n5. Find one prompt in your product that leads the model (\"Isn't X the best option?\") and rewrite it to resist sycophancy, for example by asking for pros and cons or a critique.",
+        "template": "from transformers import pipeline\n\nbase = pipeline(\"text-generation\", model=\"gpt2\")   # pretrained only: a document completer\nprompt = \"[A QUESTION FROM YOUR DOMAIN, E.G. 'Q: How do I reset my password?\\nA:']\"\nout = base(prompt, max_new_tokens=60, do_sample=True, temperature=0.8)\nprint(out[0][\"generated_text\"])\n\n# Training compute estimate for a model with published numbers\nN = [PARAMETERS]        # e.g. 7e9\nD = [TRAINING_TOKENS]   # e.g. 2e12\nprint(f\"~{6 * N * D:.2e} FLOPs\")",
+        "successCriteria": [
+          "You ran a base model and described how its output differs from an assistant’s",
+          "You produced a 6ND compute estimate with the inputs you used",
+          "You linked at least one observed behavior to a specific training stage",
+          "You rewrote one real prompt to counter sycophancy or hallucination"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "You prompt a base, pretrained-only model with 'What is the capital of France?' and it replies with three more quiz questions. Why?",
+          "options": [
+            "It's a document completer, and a list of quiz questions is a likely continuation",
+            "Its temperature is set too high to produce an answer",
+            "Its training data ends before the question could be answered",
+            "Base models cannot store factual knowledge at all"
+          ],
+          "answer": 0,
+          "explanation": "Pretraining teaches continuation. Following instructions and answering comes from post-training."
+        },
+        {
+          "id": "l4q2",
+          "type": "numeric",
+          "prompt": "Using C ≈ 6·N·D, how much compute does it take to train a 1-billion-parameter model on 100 billion tokens? Answer in units of 10^20 FLOPs.",
+          "answer": 6,
+          "tolerance": 0.02,
+          "unit": "×10^20 FLOPs",
+          "explanation": "6 × 1e9 × 1e11 = 6e20 FLOPs."
+        },
+        {
+          "id": "l4q3",
+          "type": "mcq",
+          "prompt": "Your assistant agrees with a customer's incorrect claim about your refund window. What's the likely training cause and a practical fix?",
+          "options": [
+            "Too little pretraining data; raise the temperature for more variety",
+            "Tokenization errors; switch the model to a different tokenizer",
+            "A full KV cache; shorten the conversation history",
+            "Sycophancy from preference tuning; put the policy in context and tell it to check claims against it"
+          ],
+          "answer": 3,
+          "explanation": "Agreeable answers tend to win human comparisons. Grounding in the real policy gives the model something to check against."
+        },
+        {
+          "id": "l4q4",
+          "type": "multi",
+          "prompt": "Which statements about DPO compared with classic RLHF using PPO are true? Select all that apply.",
+          "options": [
+            "It is simpler and more stable to run, much like supervised training",
+            "It keeps the model close to a reference model through its β term",
+            "It requires an online RL loop that samples new responses during training",
+            "It trains directly on preference pairs without a separate reward model"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "DPO is an offline objective on fixed preference pairs. Online RL methods can explore; DPO cannot."
+        }
+      ]
+    },
+    {
+      "slug": "inference-sampling-kv-cache",
+      "title": "Control sampling and estimate inference cost",
+      "minutes": 11,
+      "summary": "You'll implement temperature and top-p sampling, size a KV cache, and explain what drives the latency and cost of every request you send.",
+      "slides": [
+        {
+          "title": "One token at a time",
+          "points": [
+            "The model outputs probabilities, not words",
+            "Decoding choices shape variety and speed"
+          ],
+          "narration": "The model doesn't output words. At every step it outputs a score for every token in its vocabulary, and something has to pick one. That choice, plus how the hardware handles each step, explains why the same prompt can give different answers, why the first token arrives quickly while long answers take a while, and why output tokens cost more than input. Let's open up generation, one token at a time."
+        },
+        {
+          "title": "From logits to a token",
+          "points": [
+            "Greedy: always take the top token",
+            "Temperature: sharpen or flatten the distribution",
+            "Top-p: sample from the smallest likely set",
+            "Constrained decoding: block tokens that break a schema"
+          ],
+          "narration": "Greedy decoding always takes the most likely token. It's predictable, but can be bland or repetitive. Temperature divides the scores before the softmax. Below one sharpens the distribution, above one flattens it. Top-p keeps only the smallest set of tokens whose probabilities add up to p, so unlikely junk can't be picked. Constrained decoding masks tokens that would break a grammar or schema. One caution: some hosted APIs fix or restrict these settings on newer models, so check the docs."
+        },
+        {
+          "title": "Sampling in NumPy",
+          "code": "def sample(logits, temperature=1.0, top_p=1.0, rng=np.random.default_rng()):\n    if temperature == 0:\n        return int(np.argmax(logits))                       # greedy\n    z = logits / temperature\n    probs = np.exp(z - z.max()); probs /= probs.sum()\n    order = np.argsort(probs)[::-1]                         # most likely first\n    keep = np.cumsum(probs[order]) - probs[order] < top_p   # nucleus\n    kept = order[keep]\n    return int(rng.choice(kept, p=probs[kept] / probs[kept].sum()))",
+          "narration": "Here's the whole sampler. Temperature zero falls back to greedy. Otherwise, divide the logits by the temperature and apply a stable softmax. Sort tokens from most to least likely, keep the smallest prefix whose probability reaches top p, renormalize, and draw. Run it a thousand times at different temperatures and count the picks. Low temperatures pile onto the favorite. Higher ones spread out. And top p quietly keeps nonsense tokens at zero."
+        },
+        {
+          "title": "Prefill, then decode",
+          "points": [
+            "Prefill: the whole prompt in parallel",
+            "Decode: one token per step, in sequence",
+            "Decode is limited by memory bandwidth",
+            "Batching many users keeps GPUs efficient"
+          ],
+          "narration": "Generation has two phases. Prefill processes your entire prompt in parallel, with big matrix multiplications that keep the GPU busy, and it largely sets time to first token. Decode then produces one token per step, and each step must read all the model's weights from memory to do a small amount of math. So decode is limited by memory bandwidth, not raw compute. Serving systems batch many users together so every weight read serves many tokens at once."
+        },
+        {
+          "title": "The KV cache",
+          "code": "def kv_bytes_per_token(n_layers, n_kv_heads, d_head, bytes_per_value=2):\n    return 2 * n_layers * n_kv_heads * d_head * bytes_per_value   # 2 = K and V\n\nper_token = kv_bytes_per_token(32, 8, 128)   # 131,072 bytes = 128 KB\nprint(per_token * 32_000 / 1e9)              # ~4.2 GB for one 32k-token context",
+          "narration": "During decode, each new token attends to all earlier ones, so their keys and values are stored rather than recomputed. That's the KV cache. Its size per token is two, for keys and values, times layers, times key-value heads, times head size, times bytes per number. For a typical mid-size configuration that's about a hundred and twenty-eight kilobytes per token, or roughly four gigabytes for one long conversation. The cache, not the weights, often limits how many users a GPU can serve."
+        },
+        {
+          "title": "What drives your bill",
+          "points": [
+            "Output tokens: sequential, usually priced higher",
+            "Input tokens: parallel prefill, cacheable prefixes",
+            "Long contexts: more cache memory, more attention",
+            "Bigger models: more bytes to read per token"
+          ],
+          "narration": "Now the pricing makes sense. Output tokens are generated one by one in the bandwidth-bound decode phase, so they're usually priced higher than input. Input tokens go through parallel prefill, and repeated prefixes can be cached, which is why providers discount cached input. Long contexts need more cache memory and more attention work per step. And bigger models read more bytes per token. Every cost lever you'll use traces back to these mechanics."
+        },
+        {
+          "title": "Your turn: sample and size",
+          "narration": "Your exercise. Run the sampler on a small set of logits at four temperatures and with two top p values, and record how the picks shift. Then size the KV cache for a real open model from its config, at your product's typical context length, and work out how many concurrent conversations would fit in the memory left after the weights on one GPU. You'll never look at a context-window number the same way again."
+        }
+      ],
+      "exercise": {
+        "title": "Run the sampler and size a KV cache",
+        "instructions": "1. Copy the sampler from the lesson and run the template's experiment at temperatures 0, 0.5, 1.0 and 1.5, first with `top_p=1.0`, then with `top_p=0.9`. Record the counts.\n2. Explain in one or two sentences what temperature and top-p each changed.\n3. Find an open model's config: number of layers, number of key/value heads, and head dimension.\n4. Compute its KV cache per token (16-bit values), and for your product's typical context length.\n5. Assume a GPU with [X] GB of memory and weights taking [Y] GB. Estimate how many full-length conversations fit in the remaining memory.",
+        "template": "import numpy as np\n# paste the sample() function from the lesson here\n\nvocab = [\"[LIKELY TOKEN]\", \"[PLAUSIBLE TOKEN]\", \"[LESS LIKELY]\", \"[RARE]\", \"[NONSENSE]\"]\nlogits = np.array([3.0, 2.5, 1.5, 1.0, -2.0])\nrng = np.random.default_rng(42)\n\nfor top_p in [1.0, 0.9]:\n    for t in [0, 0.5, 1.0, 1.5]:\n        picks = [vocab[sample(logits, t, top_p, rng)] for _ in range(1000)]\n        print(top_p, t, {w: picks.count(w) for w in vocab})\n\ndef kv_bytes_per_token(n_layers, n_kv_heads, d_head, bytes_per_value=2):\n    return 2 * n_layers * n_kv_heads * d_head * bytes_per_value\n\nper_token = kv_bytes_per_token([N_LAYERS], [N_KV_HEADS], [D_HEAD])\ncontext = [TYPICAL_CONTEXT_TOKENS]\nprint(per_token / 1024, \"KB/token;\", per_token * context / 1e9, \"GB per conversation\")",
+        "successCriteria": [
+          "Your counts show picks concentrating at low temperature and spreading at high temperature",
+          "You explained the separate effects of temperature and top-p",
+          "You computed KV cache size per token and per conversation for a real model config",
+          "You estimated concurrent conversations per GPU and stated your assumptions"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "mcq",
+          "prompt": "You need the same classification for the same input as consistently as possible. Best approach?",
+          "options": [
+            "Add 'please be deterministic' to the system prompt",
+            "Raise top_p to 1.0 so every token is considered",
+            "Use temperature 1.5 and take the majority answer of three samples",
+            "Constrain output to an enum and use greedy or low-temperature decoding if the API allows it"
+          ],
+          "answer": 3,
+          "explanation": "Low temperature concentrates probability on the top token and an enum limits the output space. Expect rare variation anyway, since batching and floating-point effects can introduce nondeterminism."
+        },
+        {
+          "id": "l5q2",
+          "type": "numeric",
+          "prompt": "A model has 40 layers, 8 KV heads, a head dimension of 128 and stores its KV cache in 16-bit values (2 bytes). How many KB (1 KB = 1,024 bytes) of KV cache does each token need?",
+          "answer": 160,
+          "tolerance": 0.01,
+          "unit": "KB",
+          "explanation": "2 × 40 × 8 × 128 × 2 = 163,840 bytes = 160 KB per token."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "Why does the first token often arrive quickly while a long answer still takes many seconds?",
+          "options": [
+            "Providers throttle every response after the first token is sent",
+            "The KV cache is rebuilt from scratch for every new token",
+            "Streaming adds a fixed network delay to each later token",
+            "Prefill handles the prompt in parallel, but decode generates output one token at a time"
+          ],
+          "answer": 3,
+          "explanation": "Decode is sequential and memory-bandwidth-bound, so total time scales with output length."
+        },
+        {
+          "id": "l5q4",
+          "type": "multi",
+          "prompt": "Which changes reduce inference cost or latency for a chat feature? Select all that apply.",
+          "options": [
+            "Routing simple requests to a smaller model",
+            "Asking for shorter answers",
+            "Adding a 2,000-token examples section to every request",
+            "Caching a long, stable system-prompt prefix"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Fewer output tokens, cached prefixes and smaller models all help. Extra prompt tokens add prefill cost."
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "An LLM struggles to reverse the digits of a 12-digit order number reliably. Which tokenizer fact helps explain why?",
+        "options": [
+          "Tokenizers convert numbers into English words before encoding",
+          "Long numbers are split into irregular multi-digit chunks, so the model never sees individual digits directly",
+          "Each digit is stored in a separate embedding table that is not trained",
+          "Tokenizers remove all digits before the text reaches the model"
+        ],
+        "answer": 1,
+        "explanation": "Digit-level tasks are harder when digits are grouped into tokens of varying length."
+      },
+      {
+        "id": "a2",
+        "type": "mcq",
+        "prompt": "Which property of embeddings makes semantic search work?",
+        "options": [
+          "Embeddings compress text losslessly so it can be reconstructed",
+          "Texts with similar meanings map to vectors with high cosine similarity",
+          "The same word always gets the same vector in every model",
+          "Each dimension of an embedding corresponds to one dictionary word"
+        ],
+        "answer": 1,
+        "explanation": "Embedding models are trained to place similar meanings close together."
+      },
+      {
+        "id": "a3",
+        "type": "mcq",
+        "prompt": "In self-attention, what does applying softmax to each row of QKᵀ / √d_k produce?",
+        "options": [
+          "Weights saying how much each token attends to every other token, summing to 1 per row",
+          "The key vectors that each position offers to the others",
+          "A binary mask that marks which positions are allowed",
+          "The probability of each vocabulary token being generated next"
+        ],
+        "answer": 0,
+        "explanation": "The attention weights mix value vectors; next-token probabilities come from the LM head."
+      },
+      {
+        "id": "a4",
+        "type": "numeric",
+        "prompt": "How many entries are in the attention score matrix for a 2,048-token sequence, per head per layer? Answer in millions.",
+        "answer": 4.19,
+        "tolerance": 0.02,
+        "unit": "million",
+        "explanation": "2,048 × 2,048 = 4,194,304, about 4.19 million."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "A model card lists d_model = 2,048, 24 layers, d_ff = 4·d_model and a 32,000-token vocabulary. Roughly how many parameters does it have, including embeddings?",
+        "options": [
+          "About 13 billion",
+          "About 300 million",
+          "About 1.3 billion",
+          "About 100 million"
+        ],
+        "answer": 2,
+        "explanation": "12 × 24 × 2,048² ≈ 1.21B in blocks, plus 32,000 × 2,048 ≈ 66M embeddings, about 1.27B."
+      },
+      {
+        "id": "a6",
+        "type": "multi",
+        "prompt": "Which statements about a pre-norm transformer block are true? Select all that apply.",
+        "options": [
+          "Input and output shapes match, so blocks can be stacked",
+          "Normalization is applied to the input of each sublayer",
+          "The feed-forward network mixes information across positions",
+          "Attention and FFN outputs are added back into the residual stream"
+        ],
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Only attention mixes across positions; the FFN works per position."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "Your support bot confidently invents a return policy for a product category its instructions do not cover. Which fix targets the root cause?",
+        "options": [
+          "Put the real policy in context and instruct it to say it doesn't know when the policy doesn't cover a case",
+          "Fine-tune it on more general web text about retail",
+          "Shorten the system prompt so it is easier to follow",
+          "Raise the temperature so it explores more possible answers"
+        ],
+        "answer": 0,
+        "explanation": "Training rewards fluent answers; grounding plus explicit permission to abstain counters the guess."
+      },
+      {
+        "id": "a8",
+        "type": "mcq",
+        "prompt": "Why are models trained with RL on math and code especially strong at those tasks?",
+        "options": [
+          "Answers can be checked automatically, giving a reliable reward for long reasoning",
+          "They use a special tokenizer that understands digits",
+          "Math and code always use fewer tokens than prose",
+          "They were pretrained exclusively on math and code"
+        ],
+        "answer": 0,
+        "explanation": "Verifiable rewards (correct answers, passing tests) make RL on reasoning practical."
+      },
+      {
+        "id": "a9",
+        "type": "mcq",
+        "prompt": "With the same top_p, what changes when you lower temperature from 1.2 to 0.2 (where the API allows it)?",
+        "options": [
+          "The model uses fewer parameters for each token",
+          "Only latency changes; the outputs stay the same",
+          "Probability concentrates on the top tokens, so outputs vary less between runs",
+          "The model becomes more knowledgeable about facts"
+        ],
+        "answer": 2,
+        "explanation": "Temperature reshapes the distribution; it does not add knowledge or change model size."
+      },
+      {
+        "id": "a10",
+        "type": "numeric",
+        "prompt": "A model needs 128 KB of KV cache per token. How many GB does it need for 8 concurrent conversations of 16,000 tokens each? Use 1 GB = 1,000,000 KB.",
+        "answer": 16.4,
+        "tolerance": 0.03,
+        "unit": "GB",
+        "explanation": "128 KB × 16,000 × 8 = 16,384,000 KB ≈ 16.4 GB, on top of the model weights."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "Scenario: a teammate proposes pasting a 100,000-token product manual into every chat request 'because the model can handle it'. Paste (1) a NumPy implementation of causal scaled dot-product attention for a single head, and (2) a short explanation of 4–6 sentences for your teammate covering how attention cost grows with context length, what the KV cache stores and why it limits how many users a GPU can serve, and what the proposal means for latency and cost.",
+      "rubric": [
+        "The code computes Q·Kᵀ / √d_k, applies softmax row-wise and multiplies by V",
+        "The causal mask sets scores above the diagonal to -inf (or an equivalent) before the softmax, and the softmax is numerically stable",
+        "The explanation states that attention scores grow quadratically with context length",
+        "The explanation says the KV cache stores keys and values for every past token in every layer, grows linearly with context, and consumes GPU memory that limits concurrency",
+        "The explanation connects the proposal to concrete consequences, such as slower time to first token, higher input cost, and caching or retrieval as alternatives"
+      ],
+      "modelAnswer": "import numpy as np\n\ndef softmax(x):\n    x = x - x.max(axis=-1, keepdims=True)      # stable\n    e = np.exp(x)\n    return e / e.sum(axis=-1, keepdims=True)\n\ndef causal_attention(Q, K, V):\n    T, d_k = Q.shape\n    scores = Q @ K.T / np.sqrt(d_k)             # (T, T)\n    future = np.triu(np.ones((T, T), dtype=bool), k=1)\n    scores = np.where(future, -np.inf, scores)  # no attending to later tokens\n    return softmax(scores) @ V                  # (T, d_v)\n\nExplanation: Attention compares every token with every earlier token, so the score work grows with the square of the context: 100,000 tokens is 100x the pairs of a 10,000-token prompt, in every head of every layer. Prefill of that manual happens on every request, so time to first token and input cost go up for every single message. During generation the model keeps a KV cache, the keys and values of every past token in every layer, which grows linearly with context; for a mid-size model that can be on the order of 100 KB per token, so a 100k-token context needs gigabytes of GPU memory per conversation, which caps how many users one GPU can serve. If we really need the whole manual, we should put it first and use prompt caching so the prefix is reused; better still, retrieve only the few relevant sections per question, which cuts cost and latency and often improves accuracy.",
+      "explanation": "A strong answer pairs a correct causal attention implementation with a quantitative explanation of quadratic attention, KV cache memory and their cost consequences."
+    }
+  }
+}

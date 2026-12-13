@@ -1,55 +1,85 @@
-# AIE 600 — AI Engineering: From First Principles to Production
+# SkillSprint
 
-A 13-week (~3-month), graduate-level course in how modern AI systems work and how to build them — packaged as a web app with lectures, labs, graded quizzes, a timed midterm and final, topic checklists, spaced review, a gradebook, and an AI teaching assistant.
+**Learn an AI skill in minutes. Use it today.** Short, hands-on AI courses taught by AI teachers, with AI-coached exercises and verifiable certificates. There are two tracks:
 
-## What's inside
+- **AI at Work:** for non-coders (marketing, ops, sales, managers, founders).
+- **AI Builder:** for developers (LLM APIs, RAG, agents, evals, AI coding assistants).
 
-| | |
+> "SkillSprint" is a working name. Change it in `lib/brand.ts` once trademark and domain checks pass.
+
+## What's in this repo
+
+| Path | What it is |
 |---|---|
-| **13 weeks** | Foundations (math, ML, neural nets, tokens/attention) → Transformers & LLM internals (architecture, pretraining & scaling, post-training, inference) → AI engineering (prompting & tools, RAG on Postgres/pgvector, agents & MCP, evals/security/alignment/LLMOps) → Frontiers, capstone & career |
-| **Lectures** | Written lecture notes per week with worked examples and code (Python + TypeScript) |
-| **12 labs + capstone** | From a NumPy toolkit and a from-scratch autograd engine, through nanoGPT, LoRA/DPO fine-tuning, a vLLM load test, a Next.js tool-using agent, multi-tenant RAG on pgvector, an MCP server, to a full eval/red-team harness. Each has a points rubric. |
-| **Assessment** | 13 weekly quizzes (MC, select-all, numeric, written), a 90-min midterm, a 150-min cumulative final. Objective questions auto-grade; written answers are graded against a rubric by the AI TA (or self-graded against a model answer when AI isn't available). |
-| **Review** | Per-week flashcards + spaced-retrieval review sets drawn from earlier weeks, weighted toward questions you've missed |
-| **Checklists** | A "topics covered" checklist for every week |
-| **Gradebook** | Weighted grade (quizzes 20%, labs 25%, midterm 15%, final 20%, capstone 20%), letter grade, certificate requirements |
-| **Future of AI** | Eight concrete paths to contribute (reliable agents, eval science, interpretability, alignment, security, efficient/local AI, applied AI for underserved industries, governance) with first projects |
+| `app/`, `components/`, `lib/` | The Next.js platform (details below) |
+| `content/courses/<slug>/` | Courses: `course.json` (slides, exercises, quizzes, exam) plus `lessons/*.md` |
+| `content/guides/` | Free SEO guides that funnel into courses |
+| `content/CONTENT_GUIDE.md`, `content/CATALOG.md` | The content quality bar, schema, and launch catalog |
+| `company/` | Business plan, pricing, unit economics and financial model, KPIs, operations, B2B playbook, founder checklist, and legal drafts (`company/legal/` is rendered at `/legal/*`) |
+| `marketing/` | Brand, social playbook, 60-second video scripts, LinkedIn posts, 30-day calendar, email sequences, SEO plan, and launch plan |
+| `ops/` | How the company runs day to day: weekly owner check-in, scheduled runs and their runbooks, decision log, backlog, and the access setup steps (`ops/access-setup.md`) |
+| `legacy/` | The previous 13-week AIE 600 course, kept as source material for the Builder track |
 
-## Stack
+## The product
 
-**Next.js 16 (App Router) + TypeScript + Tailwind CSS + Postgres**, with the Anthropic SDK for the AI teaching assistant.
+- **AI teacher player:** narrated, animated slides per lesson, with captions, speed control and keyboard navigation. Narration uses pre-generated neural-voice MP3s (`npm run voice`) when they exist, and falls back to the browser's built-in speech. Every teacher is clearly labeled as AI.
+- **Lesson flow:** teacher walkthrough → written lesson → hands-on exercise with **AI coach feedback** → quick-check quiz. An **AI tutor** chat on every lesson knows that lesson's content.
+- **Certificates:** a scenario-based exam (auto-graded on the server) plus a practical project graded against a rubric by Claude. Each certificate gets a public verification page, a one-click LinkedIn "Add certification" link, a social share image and a print-to-PDF option.
+- **Monetization:**
+  - **Free:** the full AI Quickstart course and its certificate, plus lesson 1 of every course.
+  - **Pro:** $29/mo or $199/yr, with an optional Founding Member coupon.
+  - **Teams:** $25/seat/mo billed annually, with invite links and an admin progress table.
+  - Payments use Stripe Checkout, the billing portal and webhooks.
+  - Referral reward is "give a month, get a month" as Stripe credit.
+- **Growth plumbing:**
+  - SEO: server-rendered course and guide pages, JSON-LD, sitemap, robots and OG images.
+  - UTM and referral attribution, "coming soon" waitlists to measure demand, and magic-link email sign-in.
+- **CEO dashboard (`/admin`):** MRR, subscribers, learners, weekly actives, the funnel, signup sources, waitlist demand, top lessons and 30-day AI cost.
 
-| Piece | What it does |
-|---|---|
-| `app/` | Next.js app: the course UI (client component) plus API routes |
-| `app/api/progress` | Saves/loads your progress as JSONB in Postgres (`db/schema.sql`) |
-| `app/api/ai` | AI TA chat (streamed) and rubric grading of written answers via the Anthropic API |
-| `app/api/health` | Tells the UI which server features are configured |
-| `src/content/` | All course material as typed data: `weeks/wNN.md` lectures + `weeks/wNN.ts` (objectives, lab, readings, checklist, flashcards, quiz), `exams.ts`, `future.ts`, `course.ts` |
-| `src/lib/` | Auto-grading (MC, partial-credit select-all, numeric tolerance), gradebook math, progress store |
-| `src/views/`, `src/components/` | Pages and UI (QuizRunner, TutorChat, Markdown) |
-
-Every server feature is optional: with no `DATABASE_URL`, progress stays in the browser; with no `ANTHROPIC_API_KEY`, written answers are self-graded against the model answer and rubric.
-
-```
-src/content/weeks/wNN.md  ──(npm run content)──▶  lectures.generated.ts  ──▶  Next.js app / artifact build
-```
-
-## Run it
+## Run it locally
 
 ```bash
 npm install
-cp .env.example .env.local          # fill in DATABASE_URL and ANTHROPIC_API_KEY (both optional)
-npm run db:init                     # creates the course_progress table
-npm run dev                         # http://localhost:3000
+cp .env.example .env.local     # everything is optional locally
+npm run dev                    # http://localhost:3000
 ```
 
-Deploy: push to GitHub → import into **Vercel** → add the env vars (use a Railway/Neon Postgres for `DATABASE_URL`) → set `COURSE_ACCESS_TOKEN` and enter it once in the Gradebook on each device.
+With no environment variables set, the app still runs. It uses an embedded Postgres (PGlite) stored in `.data/`, and shows sign-in links on screen instead of emailing them. The AI tutor shows a "not configured" message. Set `DEV_FAKE_BILLING=1` to test Pro without Stripe, and `ADMIN_EMAILS=you@x.com` to open `/admin`.
 
-### Single-file build (Claude artifact)
+Content commands:
 
-`npm run build:artifact` uses Vite to emit `dist/index.html`, the whole course as one self-contained page. When opened as a Claude artifact it uses the artifact runtime for sync and the AI TA instead of the API routes.
+```bash
+npm run content          # validate + compile content (fails on any error)
+npm run content:check    # validate only
+node scripts/build-content.mjs --only <course-slug>
+```
 
-## Academic honesty
+## Deploy (about 30 minutes)
 
-Exams are closed-book and AI-free by design — the interview won't let you use notes either. Labs: use any tools you like, but be able to explain every line, and write the eval before the feature.
+1. **Neon:** create a Postgres database and copy `DATABASE_URL`. The schema applies itself on first request, or run `npm run db:init`.
+2. **Stripe:** create three recurring prices:
+   - Pro Monthly: $29.
+   - Pro Annual: $199.
+   - Teams Annual: $300 per seat.
+   - Optionally, a $50-off-once coupon for Founding Members.
+
+   Add a webhook to `https://<domain>/api/stripe/webhook` with these events:
+   - `checkout.session.completed`
+   - `customer.subscription.created`
+   - `customer.subscription.updated`
+   - `customer.subscription.deleted`
+   - `invoice.payment_failed`
+
+   Turn on the customer portal.
+3. **Resend:** verify your domain and get `RESEND_API_KEY`.
+4. **Anthropic:** get `ANTHROPIC_API_KEY`. The tutor and grader default to `claude-opus-5-5`. Set `TUTOR_MODEL` and/or `TUTOR_OVERFLOW_MODEL` to cheaper models to lower costs; see `company/unit-economics.md`.
+5. **Vercel:** import this repo, add every variable from `.env.example` (including `SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL` and `ADMIN_EMAILS`), then deploy.
+6. **Optional:**
+   - Run `npm run voice` locally with ElevenLabs keys to generate the narration MP3s, then commit `public/audio` and `content/audio-manifest.json`.
+   - Set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` for privacy-friendly analytics.
+
+`company/founder-checklist.md` has the full list of accounts, legal steps and costs.
+
+## Adding a course
+
+Read `content/CONTENT_GUIDE.md`, then copy an existing course folder and rewrite it. Run `node scripts/build-content.mjs --only <slug>` until there are no errors, set `"status": "live"`, and add the slug to `content/catalog-order.json`. Courses with `"status": "soon"` show a waitlist instead of lessons. Use the waitlist counts in `/admin` to decide what to build next.

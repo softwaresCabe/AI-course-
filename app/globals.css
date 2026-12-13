@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { @apply bg-canvas text-ink antialiased; font-feature-settings: 'cv11', 'ss01'; }
+::selection { background: #d9d3ff; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-brand text-white shadow-pop hover:bg-brand-deep; }
+  .btn-dark { @apply btn bg-ink text-white hover:bg-ink-soft; }
+  .btn-ghost { @apply btn border border-canvas-line bg-white text-ink hover:border-ink/20 hover:bg-canvas; }
+  .card { @apply rounded-2xl border border-canvas-line bg-white shadow-card; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-canvas-line bg-white px-2.5 py-1 text-xs font-medium text-ink-soft; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.14em] text-brand; }
+  .h-display { @apply font-display font-extrabold tracking-tight text-ink; }
+  .input { @apply w-full rounded-xl border border-canvas-line bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-mute focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20; }
+}
+
+/* Long-form lesson + guide typography */
+.prose-ss { @apply text-[1.02rem] leading-[1.75] text-ink-soft; }
+.prose-ss > * + * { @apply mt-4; }
+.prose-ss h2 { @apply mt-10 font-display text-2xl font-bold tracking-tight text-ink; }
+.prose-ss h3 { @apply mt-8 font-display text-lg font-bold text-ink; }
+.prose-ss strong { @apply font-semibold text-ink; }
+.prose-ss a { @apply font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand; }
+.prose-ss ul { @apply list-disc space-y-1.5 pl-6 marker:text-brand; }
+.prose-ss ol { @apply list-decimal space-y-1.5 pl-6 marker:font-semibold marker:text-ink-mute; }
+.prose-ss blockquote { @apply rounded-r-xl border-l-4 border-brand bg-brand-soft/60 px-5 py-3 text-ink; }
+.prose-ss code { @apply rounded-md bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[0.86em] text-ink; }
+.prose-ss pre { @apply overflow-x-auto rounded-xl bg-[#14162B] p-4 text-[0.84rem] leading-relaxed text-[#E7E9FF]; }
+.prose-ss pre code { @apply bg-transparent p-0 text-inherit; }
+.prose-ss table { @apply block w-full overflow-x-auto border-collapse text-sm; }
+.prose-ss th { @apply border-b-2 border-canvas-line px-3 py-2 text-left font-semibold text-ink; }
+.prose-ss td { @apply border-b border-canvas-line px-3 py-2 align-top; }
+.prose-ss hr { @apply my-8 border-canvas-line; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}

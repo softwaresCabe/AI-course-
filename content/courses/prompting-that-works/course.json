@@ -1,0 +1,854 @@
+{
+  "slug": "prompting-that-works",
+  "track": "work",
+  "status": "live",
+  "title": "Prompting That Works: The 5-Part Formula",
+  "subtitle": "Write prompts that get usable output on the first try, then fix, reuse and share them like a pro.",
+  "level": "Beginner",
+  "outcomes": [
+    "Write prompts with a role, task, context, format and constraints that work on the first try",
+    "Steer tone, structure and labels with two or three well-chosen examples",
+    "Fix weak output in one or two targeted follow-ups instead of starting over",
+    "Get the AI to interview you before it tackles complex tasks",
+    "Build a prompt library that you and your team reuse every week"
+  ],
+  "audience": [
+    "Professionals who use AI but keep getting generic results",
+    "Team leads who want everyone getting consistent, high-quality output",
+    "Marketers, operators, recruiters and analysts who write a lot",
+    "AI Quickstart graduates ready for the next step"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Microsoft Copilot"
+  ],
+  "prerequisites": "Basic familiarity with any AI chat assistant; AI Quickstart covers this if you're brand new.",
+  "teacher": {
+    "name": "Theo",
+    "role": "Your AI prompting coach",
+    "style": "Crisp, practical, loves before/after comparisons",
+    "voice": "crisp",
+    "color": "#0EA5E9"
+  },
+  "seo": {
+    "title": "Prompt Writing Course: The 5-Part Prompt Formula",
+    "description": "Learn to write AI prompts that work: a 5-part formula, few-shot examples, smart follow-ups and a reusable prompt library for ChatGPT, Claude and Gemini.",
+    "keywords": [
+      "prompt engineering course",
+      "how to write better AI prompts",
+      "ChatGPT prompts for work",
+      "prompt formula",
+      "few-shot prompting examples",
+      "prompt library template",
+      "prompt writing course with certificate"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "the-5-part-prompt",
+      "title": "Write prompts that work on the first try",
+      "minutes": 10,
+      "summary": "You'll write prompts with a role, task, context, format and constraints, and get usable output on the first try.",
+      "slides": [
+        {
+          "title": "Same tool, very different results",
+          "points": [
+            "Vague prompt in, generic output out",
+            "The gap is the brief, not the model"
+          ],
+          "narration": "I'm Theo, your AI prompting coach, and I'm AI-generated. Let's start with a comparison. Two people ask the same assistant for the same email. One gets bland filler that needs a full rewrite. The other gets something they send two minutes later. Same tool, same day. The difference is the prompt. In this lesson you'll learn a five-part formula that closes that gap, and you'll use it on a real task before we're done."
+        },
+        {
+          "title": "The five parts",
+          "points": [
+            "Role: the expertise and perspective to use",
+            "Task: the exact deliverable, starting with a verb",
+            "Context: audience, goal and facts",
+            "Format and constraints: the shape and the limits"
+          ],
+          "narration": "Here's the formula. Role tells the AI what expertise and perspective to bring. Task is the specific deliverable, starting with a verb. Context is everything a smart outsider would need: who it's for, why it matters, and the facts. Format is the shape of the output, like a table or three bullets. And constraints are the limits: length, tone, words to avoid, and things not to do. Five parts, about a minute to write."
+        },
+        {
+          "title": "Context does the heavy lifting",
+          "points": [
+            "Audience: who reads it, and what they care about",
+            "Goal: what should happen after they read it",
+            "Facts: the details the AI can't know"
+          ],
+          "narration": "If you only add one part, add context. It's where most of the quality comes from. Tell the AI who the audience is and what they care about. Tell it the goal, meaning what you want to happen after someone reads this. And give it the facts it can't know, like dates, numbers, and names. A role without context is just a costume. Context is what makes the output about your situation instead of anyone's."
+        },
+        {
+          "title": "Before and after",
+          "code": "BEFORE: Write an email about our price change.\n\nAFTER:\nROLE: You're a customer success lead at Tallyroo,\n  an invoicing app for freelancers.\nTASK: Write an email announcing a price change.\nCONTEXT: Pro plan goes from $12 to $15/month on\n  March 1. Current users keep $12 until June 1.\n  New in Pro: recurring invoices, multi-currency.\nFORMAT: Subject line + email under 150 words.\nCONSTRAINTS: No hype words. Don't over-apologize.",
+          "narration": "Here's a real before and after. The before prompt gives the AI nothing, so it invents a price, a date, and a reason, then wraps them in corporate fluff. The after prompt takes about sixty seconds longer to write. It names the role, the exact change, the dates, what customers get for the money, the format, and two constraints. The output is something you can send after a quick read. One minute of briefing saves twenty minutes of rewriting."
+        },
+        {
+          "title": "Not every prompt needs all five",
+          "points": [
+            "Quick tasks: the task plus one or two parts",
+            "High-stakes tasks: all five, in detail",
+            "Completeness matters more than order"
+          ],
+          "narration": "One clarification. You don't need all five parts every time. Asking for a synonym needs a task and nothing else. A quick rewrite might need a task and a constraint. But anything going to a customer, a boss, or a big audience deserves all five. And don't stress about order or labels. Writing role, task, and the rest in capitals just helps you check you haven't skipped anything."
+        },
+        {
+          "title": "Your turn: rebuild a real prompt",
+          "points": [
+            "Pick a prompt that gave you generic output",
+            "Rewrite it with all five parts",
+            "Compare the two outputs side by side"
+          ],
+          "narration": "Your turn. Find a prompt you used recently that gave you something generic, or pick a task you'll do this week. Rewrite it using the template, with all five parts. Run both versions in separate chats and compare the outputs side by side. Count how many edits each would need before you'd use it. That count is your proof that the formula works."
+        }
+      ],
+      "exercise": {
+        "title": "Rebuild one real prompt with the 5-part formula",
+        "instructions": "1. Pick a real task you'll do this week, or a prompt that recently gave you generic output.\n2. Write the one-line version you'd normally type, run it in a new chat and save the output.\n3. Fill in the 5-part template below. Spend most of your effort on CONTEXT.\n4. Run it in a separate new chat.\n5. Compare the two outputs and count the edits each would need before you'd use it.\n6. Save the 5-part version somewhere you can reuse it.",
+        "template": "ROLE: You are [ROLE / EXPERTISE].\nTASK: [VERB + SPECIFIC DELIVERABLE].\nCONTEXT:\n- Audience: [WHO READS IT AND WHAT THEY CARE ABOUT]\n- Goal: [WHAT SHOULD HAPPEN AFTER THEY READ IT]\n- Facts: [DATES, NUMBERS, NAMES, DETAILS IT CAN'T KNOW]\nFORMAT: [e.g. subject line + 3 short paragraphs, or a table with columns X / Y / Z]\nCONSTRAINTS: [LENGTH, TONE, WORDS TO AVOID, THINGS NOT TO DO]",
+        "successCriteria": [
+          "All five parts are present and specific to your task",
+          "Context includes the audience, the goal and at least two facts the AI couldn't know",
+          "The 5-part output needed noticeably fewer edits than the one-liner",
+          "You saved the prompt somewhere you can reuse it"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "Which addition most improves this prompt: 'Write a product update for our customers'?",
+          "options": [
+            "'Make it amazing and engaging.'",
+            "Who the customers are, what changed and why it matters to them, plus a length and format",
+            "'You are the world's best copywriter.'",
+            "Writing the prompt in all caps so it's taken seriously"
+          ],
+          "answer": 1,
+          "explanation": "Context (audience, facts, why it matters) plus a format removes the guessing. Adjectives and grand roles don't give the AI any information."
+        },
+        {
+          "id": "l1q2",
+          "type": "multi",
+          "prompt": "A prompt reads: 'You are an experienced recruiter. Write a job post for a night-shift warehouse lead at Cobalt Ridge Outfitters in Denver, paying $24–27/hour. Audience: experienced warehouse staff who value steady hours.' Which parts of the formula are missing?",
+          "options": [
+            "Role",
+            "Task",
+            "Context",
+            "Format",
+            "Constraints"
+          ],
+          "answer": [
+            3,
+            4
+          ],
+          "explanation": "It has a role, a task and solid context. It doesn't say how the output should be shaped (sections, bullets, length) or what limits apply (tone, words to avoid)."
+        },
+        {
+          "id": "l1q3",
+          "type": "mcq",
+          "prompt": "You need a quick synonym for 'streamline.' How much of the formula should you use?",
+          "options": [
+            "All five parts, every time",
+            "Role and constraints only",
+            "A full page of context",
+            "Just the task: it's quick and low stakes"
+          ],
+          "answer": 3,
+          "explanation": "Match the effort to the stakes. Simple requests need only a clear task; save the full formula for work that matters."
+        },
+        {
+          "id": "l1q4",
+          "type": "mcq",
+          "prompt": "Your prompt opens with a detailed role ('You are a senior B2B copywriter with 20 years' experience'), but the output is still generic. What's the most likely fix?",
+          "options": [
+            "Add context: the audience, the goal and the specific facts",
+            "Make the role even more impressive",
+            "Send the exact same prompt again",
+            "Switch to a different AI tool"
+          ],
+          "answer": 0,
+          "explanation": "A role without context is just a costume. Specifics about audience, goal and facts are what make the output fit your situation."
+        }
+      ]
+    },
+    {
+      "slug": "examples-beat-adjectives",
+      "title": "Steer output with examples, not adjectives",
+      "minutes": 9,
+      "summary": "You'll add two or three well-chosen examples to a prompt to get exactly the tone, structure or labels you want.",
+      "slides": [
+        {
+          "title": "What does 'punchy' mean, exactly?",
+          "points": [
+            "Adjectives mean different things to different readers",
+            "Examples show tone, length and structure at once"
+          ],
+          "narration": "Punchy. Professional. Engaging. Friendly but not too casual. We pile on adjectives, hoping the AI will get it, and it still misses. That's because adjectives are vague. Your punchy and the AI's punchy are different things. Examples aren't vague. One good example shows tone, length, structure, and word choice all at once. This lesson is about showing instead of describing, a technique called few-shot prompting."
+        },
+        {
+          "title": "Few-shot prompting in one slide",
+          "points": [
+            "Zero-shot: instructions only",
+            "Few-shot: instructions plus 2 or 3 examples",
+            "The AI copies the pattern, not just the words"
+          ],
+          "narration": "Here's the jargon decoded. Zero-shot means instructions only. Few-shot means you add a few examples of what good looks like. The AI spots the pattern, like the length, the structure, and the voice, and applies it to your new input. Two or three examples are usually plenty. A single example tends to get cloned too literally, and ten examples mostly eat space without adding much."
+        },
+        {
+          "title": "Use case one: match a style",
+          "points": [
+            "Paste 2 or 3 past pieces you liked",
+            "Label them clearly as examples",
+            "Say what to copy: tone, length, structure"
+          ],
+          "code": "Write release notes for the new feature below.\nMatch the tone, length and structure of these\nexamples. Don't reuse their topics.\n\nExample 1:\nRecurring invoices are here. Set one up once and\nTallyroo sends it on schedule, every month.\n\nExample 2: [ANOTHER PAST NOTE]\n\nNew feature: [DETAILS]",
+          "narration": "The first use is matching a style. Say Tallyroo's product team writes short, plain release notes. Instead of describing that style, paste two or three past notes the team liked, labeled as examples. Then say what to copy, like the tone, the length, and the structure, and give the new feature details. The result sounds like your team wrote it, because it's following their actual writing, not a guess at it."
+        },
+        {
+          "title": "Use case two: sort things consistently",
+          "points": [
+            "Show one labeled example per category",
+            "Include a tricky edge case",
+            "Ask for one label per line"
+          ],
+          "code": "Classify each ticket: BILLING, BUG, HOW-TO\nor FEATURE REQUEST.\n\n\"I was charged twice this month\" -> BILLING\n\"PDF export crashes on Safari\" -> BUG\n\"Can I add my logo to invoices?\" -> HOW-TO\n\"Please add Swiss franc support\" -> FEATURE REQUEST\n\nNow classify, one label per line:\n[PASTE TICKETS]",
+          "narration": "The second use is sorting, like tagging support tickets, feedback, or leads. Show one labeled example per category, and include a tricky one, like a message that sounds like a bug but is really a how-to question. Then ask for one label per line. Examples make the AI's choices far more consistent than definitions alone, and consistency is what counts when you're tallying results in a spreadsheet afterward."
+        },
+        {
+          "title": "Four example traps",
+          "points": [
+            "One example gets cloned",
+            "Errors in examples get copied",
+            "Vary topics so it copies style, not content",
+            "Strip private data from examples"
+          ],
+          "narration": "A few traps to avoid. With a single example, the AI often copies it almost word for word, so use two or three that differ. Any mistake in your examples, like a typo or a wrong label, gets copied too. If all your examples share a topic, the AI may drag that topic into everything, so vary them. And remember that examples are data, so strip customer names and confidential details before pasting."
+        },
+        {
+          "title": "Your turn: build a few-shot prompt",
+          "points": [
+            "Pick a task you repeat",
+            "Find 2 or 3 examples you like",
+            "Test it on a brand-new input"
+          ],
+          "narration": "Your turn. Pick a writing or sorting task you repeat, like social posts, status updates, or tagging feedback. Dig up two or three past examples you genuinely liked, and make sure they vary. Build the prompt with the template, labeling the examples and saying what to copy. Then run it on a brand-new input, and compare it with what you get from adjectives alone."
+        }
+      ],
+      "exercise": {
+        "title": "Build a few-shot prompt for a task you repeat",
+        "instructions": "1. Pick a task you do repeatedly: release notes, social posts, status updates, or sorting feedback into categories.\n2. Collect 2–3 past examples you like. Make sure they differ in topic, and remove names and confidential details.\n3. Fill in the template. Say explicitly what to copy (tone, length, structure) and what not to copy (the topics and specific facts).\n4. Run it on a new input.\n5. In a separate chat, run an adjective-only version (\"Write a punchy, friendly...\"). Note which output needed fewer edits.",
+        "template": "Write [OUTPUT TYPE] for the input below.\nMatch the [TONE / LENGTH / STRUCTURE] of these examples. Don't reuse their topics or specific facts.\n\nExample 1:\n[EXAMPLE]\n\nExample 2:\n[EXAMPLE]\n\nExample 3:\n[EXAMPLE]\n\nInput:\n[NEW DETAILS]",
+        "successCriteria": [
+          "Your prompt has 2–3 clearly labeled examples that differ from each other",
+          "You stated what to copy and what not to copy",
+          "The output matches the examples' style without reusing their content",
+          "It needed fewer edits than the adjective-only version"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "Your team's newsletter intros keep coming out stiff, even though your prompt says 'casual and punchy.' What's the best fix?",
+          "options": [
+            "Add more adjectives, like 'super casual, fun and breezy'",
+            "Paste 2–3 past intros you liked as labeled examples and ask it to match their tone and length",
+            "Write 'CASUAL' in all caps",
+            "Ask it to pretend to be a stand-up comedian"
+          ],
+          "answer": 1,
+          "explanation": "Examples show the exact tone and length you mean. More adjectives are still open to interpretation."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "You gave one example product description, and the AI's new descriptions reuse half its sentences. What should you change?",
+          "options": [
+            "Remove the example and go back to adjectives",
+            "Make the single example longer",
+            "Add 1–2 more examples on different products and say to copy the style, not the wording",
+            "Ask it to 'be more original'"
+          ],
+          "answer": 2,
+          "explanation": "A single example gets cloned. Varied examples plus an instruction about what to copy teach the pattern instead of the words."
+        },
+        {
+          "id": "l2q3",
+          "type": "multi",
+          "prompt": "You want the AI to tag customer feedback as PRAISE, COMPLAINT or IDEA. Which steps improve consistency?",
+          "options": [
+            "Including the customers' email addresses for context",
+            "One labeled example per category",
+            "A tricky example, such as a complaint phrased as a suggestion",
+            "Asking for exactly one label per item"
+          ],
+          "answer": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Labeled examples, an edge case and a fixed output format all reduce inconsistency. Email addresses add privacy risk and don't help with labeling."
+        },
+        {
+          "id": "l2q4",
+          "type": "mcq",
+          "prompt": "You plan to paste five real customer emails as examples of 'great replies.' What should you do first?",
+          "options": [
+            "Remove names, contact details and anything confidential from them",
+            "Nothing, because examples are never stored",
+            "Paste them as screenshots instead of text",
+            "Use all five unedited so the AI sees the full context"
+          ],
+          "answer": 0,
+          "explanation": "Examples are data like any other paste. Strip personal and confidential details first; the style comes through without them."
+        }
+      ]
+    },
+    {
+      "slug": "iterate-with-follow-ups",
+      "title": "Fix weak output with targeted follow-ups",
+      "minutes": 9,
+      "summary": "You'll diagnose what's wrong with an AI draft and fix it in one or two precise follow-ups instead of starting over.",
+      "slides": [
+        {
+          "title": "'Make it better' doesn't work",
+          "points": [
+            "Vague feedback gets a random rewrite",
+            "Specific feedback gets a specific fix"
+          ],
+          "narration": "The first draft is off, so you type, make it better. The AI rewrites everything, fixes nothing in particular, and breaks the one paragraph you liked. Sound familiar? Follow-ups are where prompting skill really shows. A good editor doesn't say make it better. They say, the second paragraph buries the deadline, so move it up. In this lesson you'll learn to give feedback like that editor."
+        },
+        {
+          "title": "Diagnose before you fix",
+          "points": [
+            "Content: wrong, missing or invented facts",
+            "Shape: structure, length or format",
+            "Voice: tone, formality, word choice",
+            "Fit: wrong audience or goal"
+          ],
+          "narration": "Before you type a follow-up, name the problem. Most weak outputs fail in one of four ways. Content: something's wrong, missing, or made up. Shape: the structure, length, or format is off. Voice: the tone or word choice doesn't fit. Or fit: it's aimed at the wrong audience or goal. Each needs a different fix. Naming it takes five seconds and saves you three rounds of guessing."
+        },
+        {
+          "title": "Keep, Change, Add",
+          "points": [
+            "Keep protects what's working",
+            "Change targets exactly what's wrong",
+            "Add supplies what was missing"
+          ],
+          "code": "KEEP: the opening line and the bullet list.\nCHANGE: cut paragraph 2 to one sentence;\n  make the tone warmer and less salesy.\nADD: the start date (June 3) and who to\n  contact with questions (Priya in HR).",
+          "narration": "Here's my favorite follow-up pattern: keep, change, add. Keep tells the AI what's already working, so it doesn't wreck it. Change names exactly what's wrong and how to fix it. Add supplies anything that was missing. It's quick to write, and it turns a random rewrite into a precise edit. If you take only one technique from this lesson, take this one."
+        },
+        {
+          "title": "Three more power moves",
+          "points": [
+            "Point at the exact spot: 'In the subject line...'",
+            "Give the reason: 'Our readers are skeptical CFOs'",
+            "Ask for options: '3 versions of the opener'"
+          ],
+          "narration": "Three more moves. Point at the exact spot, like the subject line or the third bullet, so the AI changes only that. Give the reason behind your feedback, like, our readers are skeptical CFOs, because a reason helps the AI fix similar problems you haven't spotted yet. And when you're not sure what you want, ask for options, like three versions of the opening line, then pick one."
+        },
+        {
+          "title": "Know when to start fresh",
+          "points": [
+            "Three or four rounds of drift? Restart",
+            "Fold your fixes into a better first prompt",
+            "Your v2 prompt is reusable next time"
+          ],
+          "narration": "Sometimes a chat goes sideways. After three or four rounds, the AI may be juggling contradictory instructions, and each fix creates a new problem. That's your cue to start fresh. Take everything your follow-ups taught you, fold it into the original prompt, and run that version two in a new chat. Bonus: that improved prompt gets it right the first time next week, too."
+        },
+        {
+          "title": "Your turn: three follow-ups, one v2",
+          "points": [
+            "Run a prompt and diagnose the output",
+            "Fix it with Keep, Change, Add",
+            "Write and test the v2 prompt"
+          ],
+          "narration": "Your turn. Run a prompt for a real task, and read the output like an editor. Name the problem: content, shape, voice, or fit. Fix it with no more than three targeted follow-ups, using keep, change, add at least once. Then write the version two prompt that would've gotten it right the first time, and test it in a fresh chat."
+        }
+      ],
+      "exercise": {
+        "title": "Fix it in three follow-ups, then write v2",
+        "instructions": "1. Run a prompt for a real task, or reuse one from an earlier lesson.\n2. Diagnose the output: is the main problem **content**, **shape**, **voice** or **fit**? Write it down.\n3. Send up to three targeted follow-ups. Use Keep / Change / Add at least once, and give a reason at least once.\n4. When the output is good, write a v2 prompt that folds every fix into the original.\n5. Run v2 in a new chat and check whether it gets close on the first try.",
+        "template": "KEEP: [WHAT'S WORKING]\nCHANGE: [EXACT PART] - [HOW TO CHANGE IT], because [REASON]\nADD: [MISSING FACT OR SECTION]",
+        "successCriteria": [
+          "You named the problem type before writing a follow-up",
+          "Each follow-up targeted a specific part instead of saying 'make it better'",
+          "You reached a usable output in three follow-ups or fewer",
+          "Your v2 prompt produced a near-final result in a fresh chat"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "The draft has the right facts and structure but reads like an ad. Which follow-up is best?",
+          "options": [
+            "'Make it better.'",
+            "'Rewrite this.'",
+            "'Keep the structure and facts. Change the tone to plainer and less salesy, because our readers are skeptical finance managers.'",
+            "'Try again, but good this time.'"
+          ],
+          "answer": 2,
+          "explanation": "It protects what works, names the exact change and gives a reason the AI can apply elsewhere."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "A job post draft reads well, but it's missing the pay range and start date. What type of problem is this, and what's the fix?",
+          "options": [
+            "Voice: ask for a friendlier tone",
+            "Shape: ask for bullet points",
+            "Fit: change the target audience",
+            "Content: supply the missing facts with an ADD instruction"
+          ],
+          "answer": 3,
+          "explanation": "Missing facts are a content problem. The AI can't know them, so you add them."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "You're five follow-ups in, and every fix breaks something else. What's the best move?",
+          "options": [
+            "Fold what you learned into an improved original prompt and run it in a new chat",
+            "Keep sending follow-ups until it works",
+            "Accept the current version as it is",
+            "Type 'start over' in the same chat"
+          ],
+          "answer": 0,
+          "explanation": "Long, contradictory chats drift. A clean v2 prompt in a fresh chat usually lands faster and is reusable next time."
+        },
+        {
+          "id": "l3q4",
+          "type": "multi",
+          "prompt": "Which of these follow-ups are well targeted?",
+          "options": [
+            "'Make it more good.'",
+            "'Shorten the third bullet to under 10 words; keep everything else.'",
+            "'In the subject line, mention the March 1 deadline.'",
+            "'Give me 3 alternative opening sentences.'"
+          ],
+          "answer": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Targeted follow-ups point at a specific part, say what to change, or ask for options. 'Make it more good' gives the AI nothing to work with."
+        }
+      ]
+    },
+    {
+      "slug": "let-ai-ask-questions",
+      "title": "Make the AI interview you before it writes",
+      "minutes": 8,
+      "summary": "You'll get the AI to ask you the right questions first, so complex tasks come out right without you having to think of every detail upfront.",
+      "slides": [
+        {
+          "title": "You don't know what you forgot",
+          "points": [
+            "Big tasks hide dozens of details",
+            "The AI fills every gap with a guess"
+          ],
+          "narration": "The five-part formula works great when you know what to include. But bigger tasks, like a proposal, a plan, or a policy, involve dozens of details, and you'll forget some. The AI quietly fills each gap with a guess, and you only discover the guesses when you read the output. There's a simple fix. Before it writes anything, have the AI interview you."
+        },
+        {
+          "title": "The interview prompt",
+          "points": [
+            "Cap the number of questions",
+            "Tell it to wait before writing"
+          ],
+          "code": "Before you start, ask me up to 5 questions\nthat would most improve the result.\nNumber them, ask them all at once,\nthen wait for my answers before writing.",
+          "narration": "Here's the prompt. Add it to the end of any big request. Before you start, ask me up to five questions that would most improve the result, then wait for my answers. The cap matters. Without one, you might get fifteen questions, half of them trivial. Asking it to wait matters too. Otherwise it may ask the questions and then write a draft anyway, full of guesses."
+        },
+        {
+          "title": "Answer fast, not perfectly",
+          "points": [
+            "Short fragments are fine",
+            "'Not sure, you decide' is a valid answer",
+            "Then tell it to go ahead"
+          ],
+          "narration": "When the questions arrive, answer them quickly. Short fragments are fine. If you don't know or don't care, say so, like, not sure, use your judgment. That's still useful, because now the AI knows that choice is flexible. Then tell it to go ahead. You'll often notice the draft reflects details you'd never have thought to include. That's the point. AI is good at knowing what a task needs, even when you aren't sure yet."
+        },
+        {
+          "title": "Short on time? Ask for assumptions",
+          "points": [
+            "One round instead of two",
+            "Scan the list, correct the wrong ones"
+          ],
+          "code": "Before the draft, list the key assumptions\nyou're making about audience, goal and scope.\nThen write the draft. I'll correct any wrong\nassumptions afterward.",
+          "narration": "Sometimes you don't want a back and forth. In that case, ask the AI to list its assumptions first and then write the draft anyway. You get output right away, plus a list of the guesses it made, like assuming the audience is executives or the budget is flexible. Scan the list, correct the wrong ones in a single follow-up, and you're done. It's the interview, compressed into one round."
+        },
+        {
+          "title": "When to use it, and when not",
+          "points": [
+            "Use it for proposals, plans and policies",
+            "Use it when you're unsure what good looks like",
+            "Skip it for quick rewrites and simple emails"
+          ],
+          "narration": "This technique isn't for everything. Use it for complex or high-stakes work, like proposals, project plans, job descriptions, and policies, and whenever you're not sure what good looks like yet. Skip it for quick rewrites and simple emails, where answering questions takes longer than fixing a draft. Here's a rule of thumb. If you'd normally have a short kickoff chat with a colleague before starting, have one with the AI."
+        },
+        {
+          "title": "Your turn: get interviewed",
+          "points": [
+            "Pick a complex task from your week",
+            "Add the interview prompt",
+            "Compare with a no-questions draft"
+          ],
+          "narration": "Your turn. Pick a complex task on your plate, something with lots of moving parts. Write a short request, add the interview prompt, and answer its questions. Then, in a separate chat, run the same request without the interview. Compare the two drafts. Look for details in the interviewed version that you wouldn't have thought to include. Those are the guesses you just avoided."
+        }
+      ],
+      "exercise": {
+        "title": "Get interviewed before the first draft",
+        "instructions": "1. Pick a complex task from your week: a proposal, a plan, a job description, a policy or an important announcement.\n2. Write a 2–3 sentence request, then add the interview prompt from the template.\n3. Answer the AI's questions. Short answers and \"you decide\" are fine.\n4. Let it write the draft.\n5. In a separate new chat, run the same 2–3 sentence request without the interview. Compare the drafts and list at least two details the interview surfaced.",
+        "template": "[YOUR 2–3 SENTENCE REQUEST]\n\nBefore you start, ask me up to [5] questions that would most improve the result. Number them, ask them all at once, and wait for my answers before writing anything.",
+        "successCriteria": [
+          "The AI asked numbered questions and waited before drafting",
+          "You answered every question, even if only with 'you decide'",
+          "The interviewed draft includes at least two specifics the other draft lacked or guessed",
+          "You can say when you'd use the assumptions-list version instead"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "You need a two-page proposal for a corporate catering client, and you're not sure which details matter. What's the best first prompt?",
+          "options": [
+            "Ask for the proposal immediately and fix it later",
+            "Ask for the longest proposal possible so nothing is missed",
+            "Ask it to work out the client's needs on its own",
+            "Describe the request briefly and ask the AI to ask you up to 5 questions before writing"
+          ],
+          "answer": 3,
+          "explanation": "When you don't know what you don't know, let the AI surface the missing details before it drafts."
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "You added 'ask me questions first,' and the AI asked 14 questions and then wrote a draft anyway. What should you change?",
+          "options": [
+            "Cap the questions (e.g. 'up to 5') and tell it to wait for your answers before writing",
+            "Remove the request for questions entirely",
+            "Answer all 14 questions in full detail",
+            "Switch to a different AI tool"
+          ],
+          "answer": 0,
+          "explanation": "A cap keeps the questions to the ones that matter, and an explicit wait instruction stops it from drafting on guesses."
+        },
+        {
+          "id": "l4q3",
+          "type": "mcq",
+          "prompt": "You're short on time but still want to avoid hidden guesses in a project plan. Which approach fits best?",
+          "options": [
+            "Ask for the final version and skip any checking",
+            "Ask it to list its key assumptions, write the draft, then correct any wrong assumptions",
+            "Ask for 10 questions and answer them tomorrow",
+            "Tell it 'don't make any assumptions'"
+          ],
+          "answer": 1,
+          "explanation": "The assumptions list gives you output immediately while exposing the guesses, so one follow-up fixes them. 'Don't assume' is impossible to obey."
+        },
+        {
+          "id": "l4q4",
+          "type": "multi",
+          "prompt": "For which tasks is the interview technique worth the extra step?",
+          "options": [
+            "A one-line reply confirming a meeting time",
+            "A job description for a role you've never hired for",
+            "Fixing a typo in one sentence",
+            "A rollout plan for a new expense policy"
+          ],
+          "answer": [
+            1,
+            3
+          ],
+          "explanation": "Use the interview for complex or unfamiliar work. For tiny tasks, the questions take longer than the fix."
+        }
+      ]
+    },
+    {
+      "slug": "build-a-prompt-library",
+      "title": "Build a reusable prompt library you'll actually use",
+      "minutes": 9,
+      "summary": "You'll turn your best prompts into named, reusable templates in a simple library that you and your team can grab in seconds.",
+      "slides": [
+        {
+          "title": "Stop rewriting your best prompts",
+          "points": [
+            "Great prompts get lost in chat history",
+            "A library turns one-off wins into assets"
+          ],
+          "narration": "You've written some great prompts in this course. Where are they now? Probably buried in a chat history you'll never scroll back through. That means next week you'll rewrite them from memory, slightly worse. A prompt library fixes that. It's a simple collection of your best prompts, turned into templates you can grab in seconds. It's also the easiest way to share what works with your team."
+        },
+        {
+          "title": "Anatomy of a library entry",
+          "points": [
+            "Name: the job it does",
+            "Use when: the situation that calls for it",
+            "Prompt: with [BRACKETED] variables",
+            "Notes: tips, sample output, last updated"
+          ],
+          "narration": "Each entry has four parts. A name that describes the job, like customer price-change email, not prompt number seven. A use-when line describing the situation it's for. The prompt itself, with brackets around everything that changes each time. And notes: tips, a sample output, and when you last updated it. That structure makes it obvious which prompt to grab, and quick to fill in."
+        },
+        {
+          "title": "Turn a prompt into a template",
+          "points": [
+            "Bracket anything that changes next time",
+            "Keep everything that is always true"
+          ],
+          "code": "ROLE: You're a customer success lead at Tallyroo.\nTASK: Write an email announcing [CHANGE].\nCONTEXT: [WHAT CHANGES], effective [DATE].\n  Who's affected: [CUSTOMER SEGMENT].\n  What they gain: [BENEFIT].\nFORMAT: Subject line + email under [N] words.\nCONSTRAINTS: No hype words. Don't over-apologize.",
+          "narration": "Turning a prompt into a template is quick. Take a prompt that worked, and find everything specific to that one time, like dates, prices, names, and the particular feature. Replace each with a bracketed placeholder. Keep the parts that are always true, like your role, your tone rules, and the format. Now one good prompt covers every future price change, plan update, or policy announcement."
+        },
+        {
+          "title": "Store it where you already work",
+          "points": [
+            "A shared doc or notes page works fine",
+            "Some assistants can save standing instructions",
+            "Text-expander shortcuts for daily prompts"
+          ],
+          "narration": "Where should the library live? Wherever you'll actually open it. A shared doc or a page in your team's notes tool works perfectly. Many assistants also let you save custom instructions or set up projects with standing instructions, which is handy for prompts you use daily, though features vary by tool. Some people use a text-expander app, so a short code pastes the whole prompt. Start simple. A doc beats a perfect system you never build."
+        },
+        {
+          "title": "Keep it alive",
+          "points": [
+            "Start with five prompts for recurring tasks",
+            "Fold every useful fix back into the template",
+            "Review monthly; retire what nobody uses"
+          ],
+          "narration": "A library only helps if it stays fresh. Start small, with five prompts for tasks you do every week. Whenever a follow-up fixes something, fold that fix back into the template. That's the version two habit from lesson three. Once a month, skim the library, merge duplicates, and retire anything nobody uses. If you share it with your team, name an owner so it doesn't turn into a junk drawer."
+        },
+        {
+          "title": "Your turn: start your library",
+          "points": [
+            "Create the doc with the four-part structure",
+            "Add three templates from real tasks",
+            "Test one on a real task today"
+          ],
+          "narration": "Your turn, and it's the last exercise of the course. Create your library document. Add three entries using the four-part structure, built from prompts that have already worked for you, including ones from earlier lessons. Then test one template on a real task today by filling in the brackets. If it needs a fix, update the entry. That's how a library gets better every single week."
+        }
+      ],
+      "exercise": {
+        "title": "Start your prompt library with three templates",
+        "instructions": "1. Create a document or notes page called \"Prompt Library\" somewhere you'll open every day.\n2. Pick three recurring tasks, using prompts that already worked for you (from this course or your chat history).\n3. Turn each into a template: replace one-off details with [BRACKETED] variables and keep the parts that are always true.\n4. Write each entry with Name, Use when, Prompt and Notes.\n5. Use one template on a real task today. If you needed a follow-up, fold the fix back into the template.",
+        "template": "NAME: [THE JOB IT DOES, e.g. Customer change announcement]\nUSE WHEN: [THE SITUATION]\nPROMPT:\n[ROLE / TASK / CONTEXT / FORMAT / CONSTRAINTS, with [VARIABLES]]\nNOTES: [TIPS, SAMPLE OUTPUT, KNOWN ISSUES]\nLAST UPDATED: [DATE]",
+        "successCriteria": [
+          "Your library has three entries, each with Name, Use when, Prompt and Notes",
+          "Every one-off detail is a [BRACKETED] variable",
+          "Each template is built from a prompt that has already worked",
+          "You used one template today and updated it if it needed a fix"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "mcq",
+          "prompt": "Which is the best name for a library entry?",
+          "options": [
+            "'Weekly client status update (agency accounts)'",
+            "'Prompt 7'",
+            "'Good email prompt'",
+            "'The one from March'"
+          ],
+          "answer": 0,
+          "explanation": "Name entries by the job they do, so anyone can find the right one at a glance."
+        },
+        {
+          "id": "l5q2",
+          "type": "mcq",
+          "prompt": "You're turning this into a template: 'Write a reminder to Bramble & Co that invoice #4471 for $2,300 is 15 days overdue.' What should become variables?",
+          "options": [
+            "Only the client name",
+            "The client name, invoice number, amount and days overdue",
+            "Nothing; a template should be an exact copy",
+            "The entire sentence, as one variable"
+          ],
+          "answer": 1,
+          "explanation": "Bracket everything that changes next time and keep the stable instructions, so the template is reusable but still specific."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "Your 'meeting recap' template always needs the same follow-up: 'put the action items in a table.' What should you do?",
+          "options": [
+            "Keep sending the follow-up each time",
+            "Delete the template and start over",
+            "Update the template's format section to ask for the table, and note the change",
+            "Create a second, almost identical template"
+          ],
+          "answer": 2,
+          "explanation": "Fold recurring fixes back into the template. That is how a library improves instead of accumulating near-duplicates."
+        },
+        {
+          "id": "l5q4",
+          "type": "multi",
+          "prompt": "Which habits keep a team prompt library useful?",
+          "options": [
+            "Reviewing it monthly and retiring unused entries",
+            "Adding every prompt anyone has ever written",
+            "Folding fixes from follow-ups back into the templates",
+            "Naming an owner"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Ownership, pruning and continuous improvement keep it trustworthy. Dumping in every prompt turns it into a junk drawer."
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "Which part of the 5-part formula is missing from this prompt? 'Summarize the attached Q3 support report for our VP of Operations, who cares most about response times. Use 3 bullets, under 60 words total.'",
+        "options": [
+          "Task",
+          "Context",
+          "Format",
+          "Role"
+        ],
+        "answer": 3,
+        "explanation": "It has a task (summarize), context (the audience and what they care about), a format (3 bullets) and a constraint (under 60 words). There's no role, which is often fine for a task like this, but it's the missing part."
+      },
+      {
+        "id": "a2",
+        "type": "mcq",
+        "prompt": "You need to announce a new returns process to 40 store managers at Bramble & Co. Which prompt will produce the most usable first draft?",
+        "options": [
+          "'You're Bramble & Co's operations manager. Write an announcement to store managers about the new returns process. Context: starts May 1; receipts now required for all refunds; managers have asked for fewer policy changes, so explain why this one matters. Format: subject line, 3 short paragraphs, then a 3-step checklist. Under 200 words, no corporate jargon.'",
+          "'Write an announcement about our new returns process.'",
+          "'Write a clear, engaging, professional announcement about returns that managers will love.'",
+          "'You are the best internal communicator in the world. Announce the returns change.'"
+        ],
+        "answer": 0,
+        "explanation": "Only this one gives the role, task, context (facts and audience concerns), format and constraints. The others leave the AI to guess."
+      },
+      {
+        "id": "a3",
+        "type": "mcq",
+        "prompt": "Your AI-written social posts don't sound like your brand, even though your prompt says 'witty, warm and confident.' What's the most effective change?",
+        "options": [
+          "Add more adjectives to the prompt",
+          "Add 2–3 of your best past posts as labeled examples and say what to copy",
+          "Ask it to use more emojis",
+          "Tell it 'sound exactly like our brand'"
+        ],
+        "answer": 1,
+        "explanation": "Examples show the voice directly. Adjectives and 'sound like our brand' leave the AI guessing what your brand sounds like."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "You're tagging 200 survey responses by theme, and the AI labels near-identical comments differently. What's most likely to improve consistency?",
+        "options": [
+          "Ask it to 'think harder'",
+          "Describe each theme with more adjectives",
+          "Add one labeled example per theme, including an edge case, and ask for exactly one label per response",
+          "Ask it to invent new themes as needed"
+        ],
+        "answer": 2,
+        "explanation": "Labeled examples and a fixed output format are the most reliable way to get consistent categorization."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "A vendor email draft is accurate but 400 words long. You need it under 150 words with the same key points. Which follow-up is best?",
+        "options": [
+          "'Too long.'",
+          "'Make it better, shorter and nicer.'",
+          "Start a new chat with the same original prompt",
+          "'Keep the three key points and the closing ask. Change: cut to under 150 words by removing the background section.'"
+        ],
+        "answer": 3,
+        "explanation": "Keep / Change protects what works and gives a precise, measurable change. Rerunning the same prompt won't fix a known problem."
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "An AI-written onboarding guide for new nurses is accurate but full of software-industry jargon. Which type of problem is this?",
+        "options": [
+          "Fit: it's aimed at the wrong audience",
+          "Content: the facts are invented",
+          "Shape: the format is wrong",
+          "Length: the guide is too long"
+        ],
+        "answer": 0,
+        "explanation": "The facts are fine; the audience is wrong. Fix it by restating who the readers are and what they already know."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "You're asked to draft a hybrid-work policy for a 120-person company and you're not sure what it should cover. What's the best approach?",
+        "options": [
+          "Ask for a complete policy immediately",
+          "Describe the task briefly and ask the AI to ask you up to 5 key questions before it writes",
+          "Ask for a policy that covers every possible situation",
+          "Copy another company's policy into the chat and ask for a rewrite"
+        ],
+        "answer": 1,
+        "explanation": "When you don't know what you don't know, the interview surfaces the decisions that matter before the AI guesses at them."
+      },
+      {
+        "id": "a8",
+        "type": "mcq",
+        "prompt": "You need a project kickoff email in 10 minutes and don't want a back-and-forth. How do you avoid hidden guesses?",
+        "options": [
+          "Ask it to make no assumptions at all",
+          "Skip review and send the first draft",
+          "Ask it to list its key assumptions, then write the draft, and correct any wrong assumptions in one follow-up",
+          "Ask 10 clarifying questions of your own first"
+        ],
+        "answer": 2,
+        "explanation": "The assumptions list is the one-round version of the interview: you get a draft immediately and can see the guesses behind it."
+      },
+      {
+        "id": "a9",
+        "type": "multi",
+        "prompt": "Which of these belong in a good prompt library entry?",
+        "options": [
+          "A 'use when' line",
+          "Bracketed variables for details that change",
+          "A client's real account details, so it's ready to go",
+          "A last-updated date",
+          "A name describing the job it does"
+        ],
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "explanation": "Name, use-when, variables and a date make entries findable and maintainable. Real client data does not belong in a shared template."
+      },
+      {
+        "id": "a10",
+        "type": "numeric",
+        "prompt": "Six people on your team each use the 'weekly client update' template once a week, saving 15 minutes per use. How many hours does the team save over a 4-week month?",
+        "answer": 6,
+        "tolerance": 0,
+        "unit": "hours",
+        "explanation": "6 people × 15 minutes × 4 weeks = 360 minutes = 6 hours."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "Scenario: You're the operations manager at Bramble & Co, a home-goods retailer with 14 stores. From April 1, the returns window shrinks from 60 to 30 days for all items except furniture (which stays at 90 days), and refunds after day 14 are given as store credit instead of cash. Store managers are frustrated by frequent policy changes. You need (a) an announcement email to store managers and (b) a 5-line script they can use with customers at the register.\n\nPaste: (1) your full prompt, (2) one follow-up you'd use to fix a likely problem in the first draft, and (3) the reusable template version you'd save to your prompt library, with its name and 'use when' line.",
+      "rubric": [
+        "The prompt includes all five parts (role, task, context, format, constraints) and the policy facts match the scenario exactly",
+        "Context addresses the audience and goal: managers' frustration with changes and what they need to do or say",
+        "Uses at least one technique beyond the formula appropriately: examples of the desired style, an interview step or an assumptions list",
+        "The follow-up is targeted (e.g. Keep / Change / Add with a reason), not 'make it better'",
+        "The template brackets the one-off details, keeps stable instructions, and has a clear name and 'use when' line"
+      ],
+      "modelAnswer": "(1) Prompt:\nROLE: You're the operations manager at Bramble & Co, a 14-store home-goods retailer, writing to your store managers.\nTASK: Write (a) an announcement email about our returns policy change and (b) a 5-line script managers can use with customers at the register.\nCONTEXT:\n- Change, effective April 1: returns window goes from 60 to 30 days for all items except furniture, which stays at 90 days. Refunds requested after day 14 are given as store credit, not cash.\n- Audience: store managers who are frustrated by frequent policy changes. Acknowledge that once, briefly, and explain why this change matters (fewer late returns of used items).\n- Goal: managers understand the change, brief their teams before April 1, and feel equipped for customer questions.\nFORMAT: Email = subject line + 3 short paragraphs + a 3-item checklist for before April 1. Script = 5 short lines a cashier can say naturally.\nCONSTRAINTS: Under 200 words for the email. Plain, respectful tone; no corporate jargon; don't over-apologize. The script must never sound defensive.\nBefore writing, list your key assumptions in 3 bullets, then write both pieces.\n\n(2) Follow-up: \"KEEP the email structure and checklist. CHANGE the script: line 3 sounds defensive ('That's our policy'). Rewrite it to explain the benefit to customers, because our customers are mostly loyal repeat shoppers. ADD a line on what to do if a customer has a receipt from before April 1.\"\n\n(3) Template:\nNAME: Policy change announcement + customer script (stores)\nUSE WHEN: Any customer-facing policy changes and store managers need to brief staff.\nPROMPT: ROLE: You're the operations manager at Bramble & Co writing to store managers. TASK: Write (a) an announcement email about [POLICY CHANGE] and (b) a [N]-line customer script. CONTEXT: Change, effective [DATE]: [DETAILS AND EXCEPTIONS]. Why it matters: [REASON]. Audience concerns: [CONCERNS]. Goal: [WHAT MANAGERS SHOULD DO BY WHEN]. FORMAT: subject line + 3 short paragraphs + [N]-item checklist; script of [N] short lines. CONSTRAINTS: under [WORD COUNT] words; plain and respectful; no jargon; script never defensive. List your key assumptions first.\nNOTES: Check the script for defensive phrasing; always include a line on transition cases.\nLAST UPDATED: [DATE]",
+      "explanation": "Strong answers use the full formula with accurate facts, add a technique that fits, fix problems precisely, and save the result as a clean, reusable template."
+    }
+  }
+}
