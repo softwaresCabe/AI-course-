@@ -1,0 +1,921 @@
+{
+  "slug": "ai-spreadsheets-data",
+  "track": "work",
+  "status": "live",
+  "title": "AI for Spreadsheets & Data: Analysis Without Code",
+  "subtitle": "Write formulas, clean messy data, analyze files and ship a weekly report with AI, then check the math so you can trust every number.",
+  "level": "Beginner",
+  "outcomes": [
+    "Write correct Excel and Google Sheets formulas by describing the result in plain English",
+    "Clean messy exports with AI-written helper formulas and clear cleaning rules",
+    "Analyze a CSV with an AI assistant and get precise, checkable answers",
+    "Turn numbers into charts with takeaway headlines a busy reader understands",
+    "Verify any AI analysis in five minutes with the Count, Total, Spot, Sense routine",
+    "Build a repeatable weekly report that runs in about 15 minutes"
+  ],
+  "audience": [
+    "Operations and sales ops managers",
+    "Marketers and founders who live in spreadsheets",
+    "Team leads who report numbers every week",
+    "Anyone who avoids formulas and pivot tables"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Microsoft Excel",
+    "Google Sheets"
+  ],
+  "prerequisites": "Basic spreadsheet use: you can enter data, sort and filter. No formulas or code required.",
+  "teacher": {
+    "name": "Sol",
+    "role": "Your AI data coach",
+    "style": "Patient, numerate, makes formulas feel easy",
+    "voice": "calm",
+    "color": "#16A34A"
+  },
+  "seo": {
+    "title": "AI for Excel & Google Sheets: Formulas and Data Analysis",
+    "description": "Use AI to write Excel and Google Sheets formulas, clean messy data, analyze CSVs, build clear charts and check the math. Short hands-on lessons.",
+    "keywords": [
+      "ai for excel",
+      "chatgpt excel formulas",
+      "ai google sheets formulas",
+      "analyze csv with ai",
+      "ai data analysis without code",
+      "clean data with ai",
+      "ai weekly report spreadsheet"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "write-formulas-by-describing-them",
+      "title": "Write any formula by describing it in plain English",
+      "minutes": 9,
+      "summary": "You'll get working Excel or Google Sheets formulas by describing your sheet and the result you want, then prove they're right.",
+      "slides": [
+        {
+          "title": "Formula paralysis is a description problem",
+          "points": [
+            "You know the result you want",
+            "You don't remember the syntax",
+            "AI knows syntax, but not your sheet"
+          ],
+          "narration": "You know exactly what you want the sheet to do. Total West sales for October. Commission by tier. Then you stare at an empty cell and start searching for SUMIFS syntax. Here's the good news: AI knows every function's syntax by heart. What it doesn't know is your sheet. In the next few minutes you'll learn to describe your sheet so well that the formula comes back right the first time."
+        },
+        {
+          "title": "The five-part formula request",
+          "points": [
+            "App and version: Excel 365, older Excel, or Sheets",
+            "Layout: tabs, column letters, headers, plus sample rows",
+            "The result you want and the target cell",
+            "Edge cases: blanks, boundaries, missing matches"
+          ],
+          "narration": "A good formula request has five parts. First, the app, because older Excel doesn't have newer functions like XLOOKUP. Second, the layout: tab names, column letters and headers. Third, a few sample rows, so the AI can see whether your dates are real dates or text. Fourth, the exact result and the cell it goes in. And fifth, the edge cases. What should happen with a blank, a boundary date, or a name that isn't on the list?"
+        },
+        {
+          "title": "Vague request versus precise request",
+          "code": "Google Sheets. Tab \"Orders\", headers in row 1:\nB = Date, C = Region, E = Revenue.\nIn Summary!B2: total Revenue where Region is\n\"West\" and Date is in October 2026.\nExplain each argument and give me a hand-check.",
+          "narration": "Compare two requests. The vague one says, sumifs formula for west region october. You'll get a formula with invented ranges that you then have to debug. The precise one names the app, the tab, the columns, the target cell and the date range. It also asks for an explanation and a hand-check. That last line matters more than it looks, because it turns the answer into something you can verify instead of something you have to trust."
+        },
+        {
+          "title": "Read the logic, not just the syntax",
+          "code": "=SUMIFS(Orders!E:E, Orders!C:C, \"West\",\n        Orders!B:B, \">=\"&DATE(2026,10,1),\n        Orders!B:B, \"<\"&DATE(2026,11,1))\n\n=IFS(B5>=10000, B5*0.10, B5>=5000, B5*0.08, TRUE, B5*0.05)",
+          "points": [
+            "On or after Oct 1, and before Nov 1",
+            "Highest tier first, TRUE as the catch-all",
+            "Whole-amount or marginal tiers? You must say"
+          ],
+          "narration": "Here's what came back. Look at the date logic: on or after October first, and before November first. That catches every October date, even ones with a time attached. The commission formula tests the highest tier first and uses TRUE as the catch-all. But notice something. Tiered commission can mean the rate applies to the whole amount, or only to the part above each threshold. The AI can't know which you mean unless you tell it."
+        },
+        {
+          "title": "Prove it on rows you can check",
+          "points": [
+            "Filter to a few rows and add them yourself",
+            "Break it on purpose: boundary date, blank, missing name",
+            "Usual suspects: version, separators, text-numbers"
+          ],
+          "narration": "Before you trust any formula, test it on rows small enough to add up in your head. On our four sample rows, West in October should be three thousand three hundred fifty-five. Then break it on purpose. Add a November first order, a blank revenue cell, a rep who isn't on the list. If it errors right away, check three usual suspects: an older Excel version, semicolon separators in your region, or numbers stored as text."
+        },
+        {
+          "title": "Your turn: the formula you've avoided",
+          "narration": "Now it's your turn. Think of a calculation you've been doing by hand, or a formula you keep putting off. You'll write a five-part request, get the formula, and prove it on a handful of rows plus one edge case. If you don't have a sheet handy, use the Fernhill orders sample from the lesson. Either way, you'll finish with a working formula and a habit you'll use every week."
+        }
+      ],
+      "exercise": {
+        "title": "Get one real formula working",
+        "instructions": "1. Open a sheet you use at work, or paste the Fernhill sample from the lesson into a new sheet.\n2. Pick one calculation you currently do by hand: a conditional total, a lookup, a tiered rate, or a count.\n3. Fill in the template and paste it into ChatGPT, Claude, Gemini, or your spreadsheet's built-in AI assistant.\n4. Paste the formula into your sheet. Test it on 3–5 rows you can check in your head, plus one edge case (a blank, a boundary date, or a missing match).\n5. If it fails, paste the exact error or wrong result back to the AI with your sample rows and ask it to fix the logic, not just the syntax.\n6. Save the working prompt in a notes doc for next time.",
+        "template": "I'm using [EXCEL FOR MICROSOFT 365 / OLDER EXCEL / GOOGLE SHEETS].\nTab \"[TAB NAME]\" has headers in row 1: [COLUMN LETTER = HEADER, ...].\nHere are 3 sample rows:\n[PASTE ROWS]\n\nIn cell [TARGET CELL], I want [THE RESULT IN PLAIN ENGLISH].\nEdge cases: [BLANKS / BOUNDARY DATES / MISSING MATCHES, AND WHAT SHOULD HAPPEN].\n\nGive me the formula, a one-line explanation of each part, and one way to check the answer by hand.",
+        "successCriteria": [
+          "Your request names the app, the columns, the target cell and at least one edge case",
+          "The formula returns the right answer on rows you checked by hand",
+          "You tested at least one edge case on purpose",
+          "You can explain in one sentence what each part of the formula does"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "Your October SUMIFS misses orders dated 10/31/2026 that include a time (e.g., 4:15 PM). Which pair of date criteria fixes it?",
+          "options": [
+            "\">=\"&DATE(2026,10,1) and \"<\"&DATE(2026,11,1)",
+            "\">=\"&DATE(2026,10,1) and \"<=\"&DATE(2026,10,31)",
+            "\">\"&DATE(2026,9,30) and \"<\"&DATE(2026,10,31)",
+            "\"=October\""
+          ],
+          "answer": 0,
+          "explanation": "\"Before November 1\" includes every moment of October 31. DATE(2026,10,31) means midnight at the start of October 31, so \"<=\" that date drops anything later in the day."
+        },
+        {
+          "id": "l1q2",
+          "type": "mcq",
+          "prompt": "Which request is most likely to return a working lookup formula on the first try?",
+          "options": [
+            "Write a lookup formula for my sales sheet.",
+            "Excel 365. Orders tab: D = Rep. Reps tab: A = Rep, B = Team. In Orders!G2, return the rep's team, or 'Not found' if the rep is missing. Explain each part.",
+            "You are the world's best Excel expert. Write a perfect lookup formula.",
+            "Quick lookup formula for the team column please."
+          ],
+          "answer": 1,
+          "explanation": "It gives the app and version, both layouts, the target cell and the edge case. Flattery and urgency add nothing the AI can use."
+        },
+        {
+          "id": "l1q3",
+          "type": "multi",
+          "prompt": "A formula you pasted from AI errors immediately or returns 0. Which are likely causes worth checking? (Select all that apply.)",
+          "options": [
+            "Your Excel version doesn't include the function (e.g., XLOOKUP)",
+            "Your regional settings use semicolons instead of commas between arguments",
+            "The numbers or dates in your data are stored as text",
+            "The column headers are formatted in bold",
+            "The sheet has more than 1,000 rows"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Version gaps, separator differences and text-formatted numbers are the classic causes. Bold headers and ordinary sheet sizes don't break formulas."
+        },
+        {
+          "id": "l1q4",
+          "type": "mcq",
+          "prompt": "Commission is 5% under $5,000, 8% from $5,000, and 10% from $10,000, applied to the whole amount. Which formula is correct for a total in B5?",
+          "options": [
+            "=IFS(B5>=10000, B5*0.10, B5>=5000, B5*0.08, TRUE, B5*0.05)",
+            "=IFS(B5>=5000, B5*0.08, B5>=10000, B5*0.10, TRUE, B5*0.05)",
+            "=IFS(B5<5000, B5*0.05, B5>5000, B5*0.08, B5>10000, B5*0.10)",
+            "=B5*0.10"
+          ],
+          "answer": 0,
+          "explanation": "IFS returns the first true condition, so the highest threshold must come first. Option B pays 8% on $12,000; option C also pays 8% on $12,000 and errors at exactly $5,000."
+        }
+      ]
+    },
+    {
+      "slug": "clean-messy-data",
+      "title": "Clean messy data with AI-written rules and formulas",
+      "minutes": 10,
+      "summary": "You'll turn a messy export into a clean, trustworthy table using AI-written cleaning rules and helper-column formulas.",
+      "slides": [
+        {
+          "title": "Messy data breaks everything downstream",
+          "points": [
+            "Stray spaces and mixed capitals",
+            "Dates in four different formats",
+            "Duplicates hiding in plain sight"
+          ],
+          "narration": "Every analysis has the same enemy: messy data. Customer names with stray spaces. Dates in four formats. The same person entered twice, once with a capital letter in their email. Your formulas can be perfect and still give wrong answers, because the input is wrong. In this lesson you'll use AI to plan the clean-up and write the formulas that do it, while keeping every change visible."
+        },
+        {
+          "title": "Two routes: formulas or direct clean",
+          "points": [
+            "Route A: AI writes formulas, your sheet cleans",
+            "Route B: AI hands back a cleaned table",
+            "Default to A: repeatable, auditable, scalable",
+            "Use B only for small, non-sensitive lists"
+          ],
+          "narration": "There are two ways to clean with AI. In route A, the AI writes formulas and your spreadsheet does the cleaning. Every change is visible, it works on fifty thousand rows, and next month you just paste new data. In route B, you hand the AI the table and get a clean one back. It's fast, but the AI can quietly merge or drop rows. So make route A your default, and save route B for small, harmless lists."
+        },
+        {
+          "title": "Agree on rules before formulas",
+          "code": "Act as a careful data analyst. List every\ndata-quality problem in these 5 rows, then propose\none cleaning rule per column. Flag anything\nambiguous as a question for me instead of guessing.",
+          "narration": "Start with rules, not formulas. Paste a few sample rows and ask the AI to list every problem it sees and propose one rule per column. The key instruction is the last one: flag anything ambiguous as a question instead of guessing. With Brightline's signups, a good answer asks whether zero three slash zero two is March second or February third. That question is worth more than any formula, because a wrong guess corrupts every date."
+        },
+        {
+          "title": "One helper column per rule",
+          "code": "F  =PROPER(TRIM(A2))\nG  =LOWER(TRIM(B2))\nH  =REGEXREPLACE(C2&\"\", \"[^0-9]\", \"\")\nI  =IF(ISNUMBER(D2), D2, IFERROR(DATEVALUE(D2), \"CHECK\"))\nK  =IF(COUNTIF($G$2:G2, G2)>1, \"Duplicate\", \"\")",
+          "narration": "Once the rules are agreed, ask for one formula per helper column. Names get trimmed and capitalized. Emails go lowercase so duplicates match. Phones keep digits only. Now look at the date formula: if it can't convert a value, it writes CHECK instead of guessing. The duplicate check uses a growing range, so the first copy stays unmarked and only repeats get flagged. And your raw columns stay untouched."
+        },
+        {
+          "title": "Verify, and protect personal data",
+          "points": [
+            "Row count unchanged until you delete on purpose",
+            "Count the CHECK flags and fix them by hand",
+            "Spot-check five rows, including the weirdest",
+            "Design formulas on fake sample rows"
+          ],
+          "narration": "Now verify. The row count shouldn't change until you deliberately remove duplicates. Count the CHECK flags and fix those by hand. Spot-check five rows, especially the strange ones. And think about privacy. Names, emails and phone numbers are personal data. Here's a quiet advantage of route A: the AI only needs a few sample rows to write formulas, so you can make those rows up and keep real customers out of the chat entirely."
+        },
+        {
+          "title": "Your turn: clean a real export",
+          "narration": "Your turn. Grab a messy export from your own work, or use the Brightline sample from the lesson. You'll ask the AI for a cleaning spec, get helper-column formulas, and run the three checks. Use fake sample rows if the data is about real people. By the end you'll have a clean table, and a set of formulas you can reuse the next time that export lands in your inbox."
+        }
+      ],
+      "exercise": {
+        "title": "Clean one messy export",
+        "instructions": "1. Pick a messy list: a CRM export, event signups, survey results or a vendor list. Or paste the Brightline sample into a new sheet.\n2. If it contains personal data, write 5 fake sample rows that copy the same messy formats.\n3. Use the template to get a cleaning spec. Answer any questions the AI asks you, especially about date formats.\n4. Ask for one helper-column formula per rule, for your app (Excel or Google Sheets).\n5. Add the helper columns next to your raw data. Don't overwrite the originals.\n6. Run the checks: row count, number of CHECK or blank results, and a spot-check of 5 rows.",
+        "template": "I'm cleaning a list in [EXCEL / GOOGLE SHEETS]. Columns: [LETTER = HEADER, ...].\nHere are 5 sample rows (fake but realistic):\n[PASTE ROWS]\n\nAct as a careful data analyst.\n1. List every data-quality problem you see.\n2. Propose one cleaning rule per column.\n3. Flag anything ambiguous as a question for me instead of guessing.\n\nAfter I confirm the rules, give me one helper-column formula per rule, starting in row 2. Anything a formula can't clean should show \"CHECK\".",
+        "successCriteria": [
+          "You agreed on written cleaning rules before applying any formulas",
+          "Raw columns are untouched; cleaning happens in helper columns",
+          "Values that couldn't be cleaned are flagged, not guessed",
+          "The row count matches the original, and 5 spot-checked rows are correct",
+          "No real personal data went into an AI tool your company hasn't approved"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "You get a 30,000-row CRM export every month and it's always messy in the same ways. What's the best way to clean it with AI?",
+          "options": [
+            "Paste all 30,000 rows into a chat and ask for a clean table",
+            "Ask the AI for cleaning rules and helper-column formulas, then apply them in the sheet",
+            "Ask the AI to delete any rows that look wrong",
+            "Clean it by hand; AI can't help with large files"
+          ],
+          "answer": 1,
+          "explanation": "Formulas scale to any size, keep every change visible, and work again next month. Pasting huge, sensitive tables is slow, risky and hard to audit."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "Your signup dates include values like 04/05/2026 from several sources. What should you do before asking for a date-cleaning formula?",
+          "options": [
+            "Let the AI decide which format is most common",
+            "Tell the AI the source format (e.g., US month/day) and ask it to flag anything it can't convert",
+            "Delete every ambiguous date",
+            "Convert all dates to text so they can't break"
+          ],
+          "answer": 1,
+          "explanation": "04/05 is April 5 in the US and May 4 in much of the world. Only you know the source; flagging failures keeps errors visible."
+        },
+        {
+          "id": "l2q3",
+          "type": "mcq",
+          "prompt": "Cleaned emails are in column G from row 2. Which formula marks only the second and later appearances of each email?",
+          "options": [
+            "=IF(COUNTIF($G$2:G2, G2)>1, \"Duplicate\", \"\")",
+            "=IF(COUNTIF(G:G, G2)>1, \"Duplicate\", \"\")",
+            "=IF(G2=G3, \"Duplicate\", \"\")",
+            "=UNIQUE(G2)"
+          ],
+          "answer": 0,
+          "explanation": "The growing range counts only rows up to the current one, so the first copy stays unmarked. Option B marks every copy, including the first; option C only catches neighbors."
+        },
+        {
+          "id": "l2q4",
+          "type": "multi",
+          "prompt": "Which checks belong in your clean-up verification? (Select all that apply.)",
+          "options": [
+            "Compare row counts before and after",
+            "Count how many values were flagged CHECK",
+            "Spot-check a few rows against the original, including odd ones",
+            "Ask the AI 'Is this clean now?' and accept its answer",
+            "Sort the raw data so duplicates sit together and delete them by eye"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Counts, flags and spot-checks are independent evidence. The AI's own opinion isn't a check, and editing raw data by eye destroys your audit trail."
+        }
+      ]
+    },
+    {
+      "slug": "upload-a-csv-and-ask-questions",
+      "title": "Upload a CSV and get answers you can trust",
+      "minutes": 10,
+      "summary": "You'll upload a CSV to an AI assistant, confirm it read the file correctly, and ask precise questions that return checkable answers.",
+      "slides": [
+        {
+          "title": "An analyst on call, if it reads right",
+          "points": [
+            "AI assistants can load and analyze files",
+            "The math usually runs in code",
+            "The real risk: how the file was read"
+          ],
+          "narration": "Imagine handing a CSV to an analyst and getting answers in minutes. That's what AI assistants with file analysis can do. Most of them write and run a small program to crunch the numbers, so the arithmetic is usually solid. The real risk is quieter: a file that was misread, cut short, or filtered in a way you didn't expect. This lesson shows you how to catch that before it costs you."
+        },
+        {
+          "title": "Prepare: strip, then explain",
+          "points": [
+            "Delete columns the question doesn't need",
+            "Follow your company's AI data policy",
+            "Write a one-line-per-column data dictionary"
+          ],
+          "narration": "Before you upload anything, spend two minutes preparing. Delete columns your question doesn't need, especially names, emails and addresses. Check which AI tools your company allows for business data. Then write a tiny data dictionary: one line per column saying what it means and its format. It feels like extra work, but it prevents the most common misreads, like the AI assuming revenue already includes discounts."
+        },
+        {
+          "title": "Make it describe the data first",
+          "code": "Before any analysis:\n1. How many rows and columns did you load?\n2. Each column: data type and blank count.\n3. Min and max order_date.\n4. Anything odd? Don't analyze yet.",
+          "narration": "Your first prompt isn't a question. It's a check. Ask the AI to report how many rows it loaded, the type of each column, the blanks, and the date range. Then compare with what you know. Leo's file has four thousand eight hundred twelve rows, running from July first to September thirtieth. If the AI reports fewer rows, or dates that end in August, stop and fix it. This single step catches most bad analyses."
+        },
+        {
+          "title": "Ask precise questions with definitions",
+          "points": [
+            "Define every metric: what counts as revenue?",
+            "Ask for a sorted table",
+            "Ask it to state assumptions and filters"
+          ],
+          "narration": "Now ask real questions, and define your terms. Don't ask how categories did. Say net revenue means gross minus discount, excluding returned orders, then ask for a table by month with the percent change, sorted. Definitions matter because revenue can mean three different things, and if you don't choose, the AI will, often without telling you. Always ask it to state its assumptions and the filters it applied."
+        },
+        {
+          "title": "Drill down; treat \"why\" as a hypothesis",
+          "points": [
+            "Split changes: more orders or bigger orders?",
+            "Split by channel, region or product",
+            "Causes need evidence from outside the file"
+          ],
+          "narration": "When something stands out, like Bedding growing almost twenty-eight percent, drill down with splittable questions. Did it grow because of more orders or bigger orders? Which channel drove it? And be careful when the AI starts explaining why. If it says Bedding grew because of fall weather, that's a guess. The file shows what changed. Causes need other evidence, like your promo calendar or pricing history."
+        },
+        {
+          "title": "Your turn: question a real CSV",
+          "narration": "Your turn. Take a CSV from your own work, with sensitive columns removed. You'll run the describe step, check the row count and date range yourself, then ask two precise questions with defined metrics. Finish by asking the AI to show its filters, and reproduce one number in your spreadsheet. That's the whole loop, and you'll use it every time you analyze a file with AI."
+        }
+      ],
+      "exercise": {
+        "title": "Ask three good questions of a CSV",
+        "instructions": "1. Export a CSV you know well (sales, tickets, signups, expenses). Delete personal or confidential columns your question doesn't need, and use only AI tools your company approves for this data.\n2. Write a short data dictionary: one line per column.\n3. Upload the file to an assistant that can analyze files (ChatGPT, Claude, Gemini, or your spreadsheet's AI feature) and run the describe prompt from the template.\n4. Compare the row count and date range with your own sheet. Fix any mismatch before continuing.\n5. Ask two precise questions with defined metrics, requesting a table and stated assumptions.\n6. Ask to see the filters it used, then reproduce one number yourself with SUMIFS, COUNTIFS or a pivot table.",
+        "template": "I've attached [FILE NAME]. Data dictionary:\n[COLUMN: MEANING AND FORMAT, ONE PER LINE]\n\nBefore any analysis:\n1. Tell me how many rows and columns you loaded.\n2. List each column with its type and number of blanks.\n3. Give the min and max of [DATE COLUMN].\n4. Point out anything odd. Don't analyze yet.\n\nThen: Define [METRIC] as [DEFINITION]. Show [METRIC] by [DIMENSION] for [PERIODS] as a table with % change, sorted by % change. State your assumptions and the filters you applied.",
+        "successCriteria": [
+          "The AI's row count and date range match your own sheet",
+          "Each question defines its metric explicitly",
+          "Answers came back as tables, with assumptions and filters stated",
+          "You reproduced at least one number yourself and it matched",
+          "Sensitive columns were removed before upload"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "You upload a 12,000-row file. In the describe step, the AI says it loaded 9,850 rows. What's the best next step?",
+          "options": [
+            "Carry on; 9,850 rows is a big enough sample",
+            "Stop and find out why rows are missing (parsing errors, blank lines, size limits) before analyzing",
+            "Ask the AI to estimate what the missing rows would say",
+            "Re-ask your analysis question until the numbers look right"
+          ],
+          "answer": 1,
+          "explanation": "Every answer built on a partial file is quietly wrong. Resolve the gap first; it is often a parsing issue you can fix."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "Which question about an orders file will give the most reliable answer?",
+          "options": [
+            "How are sales going?",
+            "What's our revenue by region?",
+            "Define net revenue as gross_revenue minus discount, excluding returned = Y. Show net revenue by region for each month in Q3 as a table, and state your filters.",
+            "Analyze this data and tell me the key insights."
+          ],
+          "answer": 2,
+          "explanation": "It defines the metric, the grouping, the period and the output, and asks for filters so you can check the work."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "The AI says: 'Bedding grew 28% because customers are preparing for colder weather.' How should you treat this?",
+          "options": [
+            "As a finding: put it in the report",
+            "As a hypothesis to test against other evidence, such as promotions, pricing or stock levels",
+            "As proof the AI understood the data",
+            "As an error: the AI should never comment on causes"
+          ],
+          "answer": 1,
+          "explanation": "The file shows what changed, not why. A plausible cause is a starting point for checking, not a conclusion."
+        },
+        {
+          "id": "l3q4",
+          "type": "multi",
+          "prompt": "Before uploading a customer orders file to ask 'which category grew fastest?', what should you do? (Select all that apply.)",
+          "options": [
+            "Remove customer names and emails",
+            "Check your company's policy on which AI tools may see this data",
+            "Add a short data dictionary",
+            "Include your login details so the AI can refresh the data later",
+            "Rename every column to a single letter"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Strip what the question doesn't need, follow policy, and explain the columns. Never share credentials, and meaningful column names help the AI."
+        }
+      ]
+    },
+    {
+      "slug": "charts-and-insights-your-boss-will-read",
+      "title": "Turn numbers into charts and insights your boss will read",
+      "minutes": 9,
+      "summary": "You'll use AI to find the story in a table, choose the right chart, and write a takeaway headline with three crisp bullets.",
+      "slides": [
+        {
+          "title": "Your boss reads one sentence",
+          "points": [
+            "Accurate charts can still say nothing",
+            "The reader shouldn't do the analysis",
+            "A title plus three bullets is the product"
+          ],
+          "narration": "Here's an uncomfortable truth. Your boss won't read your spreadsheet. They'll read a chart title and maybe three bullets. Priya's first chart was called Revenue by Region, Q2 versus Q3. Perfectly accurate, and it made the reader find the story alone. In this lesson you'll use AI to find the story fast, pick the chart that shows it, and write a title that says the takeaway out loud."
+        },
+        {
+          "title": "Match the chart to the question",
+          "points": [
+            "Change over time: line chart",
+            "Biggest or smallest: sorted bar chart",
+            "Share of total: stacked bar, or a small pie",
+            "Two things moving together: scatter plot"
+          ],
+          "narration": "Start with the question your reader has, then choose the chart that answers it. Change over time is a line. Which is biggest is a sorted bar. Share of a whole is a stacked bar, or a pie only when there are a few slices. Two things moving together is a scatter plot. And skip 3D effects and dual axes. They make charts busier and make it easy to mislead, even by accident."
+        },
+        {
+          "title": "Titles are takeaways, not labels",
+          "points": [
+            "Label: Revenue by Region",
+            "Headline: Q3 grew 1.4%, held back by West's 12% drop",
+            "Then three bullets: What, So what, Now what"
+          ],
+          "narration": "The title is the most-read line on your slide, so make it the takeaway. Revenue by Region is a label. Q3 revenue grew one point four percent, held back by a twelve percent drop in West, is a headline. Under it go three bullets. What happened. So what, meaning why it matters. And now what, the next step. If a reader only sees the title, they should still know the story."
+        },
+        {
+          "title": "Ask AI for options, with the math",
+          "code": "Calculate % change for each region and the total.\nPropose 3 headlines (max 15 words), each with a\nspecific number. Show the calculation under each.\nRecommend one chart type and say why.\nDraft What / So what / Now what bullets.\nDon't invent causes.",
+          "narration": "Let AI do the scanning and keep the judgment for yourself. Paste the table and ask for three candidate headlines, each with a number and the calculation behind it, plus a chart recommendation and draft bullets. Seeing the calculation lets you check it in your sheet in seconds. And notice the last line: don't invent causes. If nobody knows why West fell yet, the slide should say what you'll check, not guess."
+        },
+        {
+          "title": "Have it critique your slide",
+          "points": [
+            "Ask: what would an executive misread?",
+            "Bar charts start at zero",
+            "Every percentage needs its base"
+          ],
+          "narration": "Before you send, flip roles and make the AI your skeptical reader. Paste your title, chart description and bullets, and ask what a busy executive might misread or question. It's good at catching bar charts that don't start at zero, a percentage without the dollars behind it, or a bullet that hints at a cause you haven't proven. Two minutes of critique can save you an awkward meeting."
+        },
+        {
+          "title": "Your turn: one chart, one headline",
+          "narration": "Your turn. Take a small table from your own work, or use Priya's regional numbers. You'll ask the AI for three headline options with the math shown, pick the best one, build the chart in your spreadsheet, and get a critique. You'll finish with a slide-ready chart, a takeaway title and three bullets you'd be comfortable presenting tomorrow morning."
+        }
+      ],
+      "exercise": {
+        "title": "Build one slide-ready chart",
+        "instructions": "1. Pick a small table (2–4 columns, under 20 rows) from your work, or use the Fernhill regional data from the lesson.\n2. Write down who will read it and the question they have.\n3. Run the template prompt. Check every number it shows against your sheet.\n4. Choose one headline and build the recommended chart in Excel or Google Sheets, or have the AI draw it and then check the axes and labels.\n5. Paste your title, chart description and bullets back into the AI and ask what a busy executive would misread. Fix what's valid.",
+        "template": "You're a business analyst preparing one slide for [READER AND ROLE], who wants to know [THEIR QUESTION].\nData: [PASTE TABLE]\n\n1. Calculate [% CHANGE / SHARE / DIFFERENCE] for each row and the total.\n2. Propose 3 headlines (max 15 words each), each stating a specific number. Show the calculation under each.\n3. Recommend one chart type for the strongest headline and say why.\n4. Draft 3 bullets: What, So what, Now what. Don't invent causes; if a cause is unknown, say what we'd need to check.",
+        "successCriteria": [
+          "The chart title states a takeaway with a specific number",
+          "The chart type matches the reader's question",
+          "Every number on the slide matches your spreadsheet",
+          "The bullets cover What, So what and Now what, with no unproven causes"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "Your VP asks, 'Which of our 8 products sold the most last quarter?' Which chart works best?",
+          "options": [
+            "A pie chart with 8 slices",
+            "A bar chart sorted from largest to smallest",
+            "A line chart with one line per product",
+            "A 3D column chart in alphabetical order"
+          ],
+          "answer": 1,
+          "explanation": "Ranking questions need easy comparison. Sorted bars make the order obvious; eight pie slices are hard to compare."
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "Which is the strongest chart title for a VP?",
+          "options": [
+            "Q3 Regional Revenue",
+            "Revenue by Region, Q2 vs Q3",
+            "Q3 revenue grew 1.4%, held back by a 12% drop in West",
+            "Interesting trends in our regional data"
+          ],
+          "answer": 2,
+          "explanation": "It states the takeaway with specific numbers, so the reader gets the story even if they read nothing else."
+        },
+        {
+          "id": "l4q3",
+          "type": "numeric",
+          "prompt": "Priya's North, South and East regions made $548,000 together in Q2 and $582,200 in Q3. What's their combined growth, in percent? (One decimal place.)",
+          "answer": 6.2,
+          "tolerance": 0.02,
+          "unit": "%",
+          "explanation": "(582,200 − 548,000) ÷ 548,000 = 34,200 ÷ 548,000 ≈ 0.062, or 6.2%."
+        },
+        {
+          "id": "l4q4",
+          "type": "mcq",
+          "prompt": "The AI drafts: 'Now what: West fell because of weaker demand, so cut West's ad budget.' Nobody has investigated the drop yet. What's the best edit?",
+          "options": [
+            "Keep it; the AI analyzed the data",
+            "Replace it with a next step: 'Check whether the drop is concentrated in a few accounts or spread across all before deciding.'",
+            "Delete the Now what bullet entirely",
+            "Make it punchier: 'West is failing.'"
+          ],
+          "answer": 1,
+          "explanation": "An unproven cause in a slide gets repeated as fact. A concrete next check keeps the slide honest and still useful."
+        }
+      ]
+    },
+    {
+      "slug": "check-the-math",
+      "title": "Check the math: verify AI analysis in five minutes",
+      "minutes": 9,
+      "summary": "You'll catch the most common AI analysis errors with a five-minute Count, Total, Spot, Sense routine before anyone else sees the numbers.",
+      "slides": [
+        {
+          "title": "Polished, confident, and wrong",
+          "points": [
+            "Downtown: 100 orders averaging $50",
+            "Online: 900 orders averaging $80",
+            "The AI said $65. The truth is $77."
+          ],
+          "narration": "Here's how AI analysis usually fails. Not with an error message, but with a clean, confident answer that's wrong. Leo asked for the combined average order value across two stores. The AI averaged the two averages and said sixty-five dollars. But the online store has nine times more orders. The real answer is seventy-seven. Twelve dollars off, on the headline metric, with no warning sign at all."
+        },
+        {
+          "title": "The routine: Count, Total, Spot, Sense",
+          "points": [
+            "Count: did it use the right rows?",
+            "Total: does the grand total match your source?",
+            "Spot: recompute key numbers a different way",
+            "Sense: magnitudes, shares, denominators"
+          ],
+          "narration": "So you need a routine, not a gut feeling. Count: did the AI use the rows you think it did? Total: does its grand total match a simple SUM on your source data? Spot: rebuild the headline number, and one random number, with a different method like a pivot table or SUMIFS. And Sense: are the magnitudes plausible, do shares add to about a hundred percent, and is it dividing by the right thing?"
+        },
+        {
+          "title": "Independent methods catch errors",
+          "points": [
+            "Asking 'are you sure?' isn't a check",
+            "Recompute from the original data",
+            "Ask the AI for formulas that reproduce its numbers"
+          ],
+          "narration": "The spot check only works if it's independent. Asking the same AI, are you sure, isn't a check. It might confirm a wrong answer, or change a right one. Instead, recompute with your own tools on the original export, not a copy you've already filtered. Here's a neat trick: ask the AI for SUMIFS or COUNTIFS formulas that reproduce its two most important numbers. Paste them in and see if they match."
+        },
+        {
+          "title": "Know the usual suspects",
+          "points": [
+            "Averaging averages",
+            "Percent versus percentage points",
+            "Wrong denominators and silent filters",
+            "Date misreads and double counting"
+          ],
+          "narration": "When a check fails, it's usually one of a handful of mistakes. Averaging averages, like our sixty-five dollar example. Mixing up percent and percentage points: a conversion rate going from four to five percent is up one point, which is a twenty-five percent increase. Dividing by the wrong total. Silently dropping blank rows. Reading March fourth as April third. And double counting after combining two files."
+        },
+        {
+          "title": "A five-minute check in action",
+          "code": "Count: 611 Sept Bedding orders (AI) = 611 (COUNTIFS)\nTotal: Q3 total matches SUM of net revenue\nSpot:  SUMIFS Sept Bedding = $52,700\n       (52700-41200)/41200 = 27.9%\nSense: Bedding = 38% of Sept revenue. Plausible.",
+          "narration": "Here's what it looks like in practice. The AI says September Bedding revenue was fifty-two thousand seven hundred dollars, up almost twenty-eight percent from July. Leo checks the order count with COUNTIFS, and it matches. The quarter's total matches a plain SUM. A SUMIFS reproduces September and July, and the percent change agrees. Bedding at thirty-eight percent of the month is plausible. Four ticks, five minutes."
+        },
+        {
+          "title": "Your turn: audit an AI answer",
+          "narration": "Your turn. Take an AI analysis you've received, from the last lesson or from your real work, and run all four checks against the original data. Record each one as a tick or a cross. If you find a cross, figure out which usual suspect caused it. Most people find at least one surprise the first time they do this, and that's exactly the point of the routine."
+        }
+      ],
+      "exercise": {
+        "title": "Run Count, Total, Spot, Sense",
+        "instructions": "1. Take an AI-generated analysis with at least three numbers in it, from lesson 3 or from your real work. Have the original data file open.\n2. **Count:** ask the AI how many rows it included and which filters it applied. Reproduce the count with COUNTIFS or a filter.\n3. **Total:** compare its grand total with a SUM on the original data.\n4. **Spot:** use the template to get reproduction formulas, then recompute the headline number and one random number yourself.\n5. **Sense:** check magnitudes, shares and denominators.\n6. Write a one-line verdict per check (tick or cross). For any cross, name the likely cause from the usual-suspects table.",
+        "template": "For each number in your previous answer, show the calculation used, the number of rows included, and any filters or assumptions.\nThen give me [SUMIFS / COUNTIFS / AVERAGEIFS] formulas for [EXCEL / GOOGLE SHEETS] that reproduce [HEADLINE NUMBER] and [ONE OTHER NUMBER] from my original data, which has these columns: [COLUMN LETTER = HEADER, ...].",
+        "successCriteria": [
+          "All four checks were run and recorded",
+          "At least two numbers were recomputed with an independent method",
+          "Checks used the original data, not a filtered copy",
+          "Any mismatch is traced to a specific cause or clearly flagged as unresolved"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "numeric",
+          "prompt": "Store A had 200 orders averaging $40. Store B had 800 orders averaging $90. What is the true combined average order value, in dollars?",
+          "answer": 80,
+          "tolerance": 0.01,
+          "unit": "$",
+          "explanation": "Total revenue is 200 × $40 + 800 × $90 = $80,000 across 1,000 orders, so $80. Averaging the averages gives a wrong $65."
+        },
+        {
+          "id": "l5q2",
+          "type": "mcq",
+          "prompt": "Your email click rate went from 2% to 3%. Which statement is correct?",
+          "options": [
+            "It rose 1%",
+            "It rose 1 percentage point, a 50% increase",
+            "It rose 3%",
+            "It rose 150%"
+          ],
+          "answer": 1,
+          "explanation": "The rate moved by 1 percentage point. Relative to the starting 2%, that is a 50% increase."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "You doubt one number in an AI analysis. What is the most reliable check?",
+          "options": [
+            "Ask the AI, 'Are you sure?'",
+            "Ask a different AI tool the same question and compare",
+            "Recompute it from the original data with a pivot table or SUMIFS",
+            "Check that the table is formatted consistently"
+          ],
+          "answer": 2,
+          "explanation": "An independent method on the original data is real evidence. Another AI can make the same misread, and \"are you sure?\" invites agreement."
+        },
+        {
+          "id": "l5q4",
+          "type": "mcq",
+          "prompt": "After combining an orders file with a line-items file, the AI reports revenue 2.6× higher than last quarter. Nothing else changed. Which usual suspect is most likely?",
+          "options": [
+            "Averaging averages",
+            "Double counting: order totals repeated on every line item",
+            "Percent versus percentage points",
+            "A date format misread"
+          ],
+          "answer": 1,
+          "explanation": "Merging one-per-order data with many-per-order data repeats order totals. Check totals before and after any merge."
+        }
+      ]
+    },
+    {
+      "slug": "build-a-repeatable-weekly-report",
+      "title": "Build a weekly report that runs in 15 minutes",
+      "minutes": 11,
+      "summary": "You'll build a reusable weekly report: a sheet that calculates itself and a saved prompt that writes a consistent, verified summary.",
+      "slides": [
+        {
+          "title": "Improvising every week saves nothing",
+          "points": [
+            "New prompt and new format every Monday",
+            "Readers can't compare week to week",
+            "Fix: same input, same math, same output"
+          ],
+          "narration": "The first AI-assisted report saves you an hour. But if you're improvising prompts and rebuilding formulas every Monday, the tenth one saves almost nothing, and every week looks a little different. Marcus at Tidewater Bike Rentals was losing his Monday mornings that way. The fix isn't a cleverer prompt. It's a fixed pipeline: same input, same calculations, same output. Let's build one together."
+        },
+        {
+          "title": "Three tabs: Raw, Calc, Notes",
+          "points": [
+            "Raw: paste the export, never edit it",
+            "Calc: formulas driven by one start-date cell",
+            "Notes: context only a human knows"
+          ],
+          "narration": "The structure is three tabs. Raw is where you paste the weekly export, same columns every time, and you never edit it by hand. Calc holds formulas that read from Raw and key off a single cell, the week's start date. Change that date and everything recalculates. And Notes holds the context the data can't know: a closure, a promotion, a staffing gap. That's where the why comes from."
+        },
+        {
+          "title": "Formulas keyed to one date",
+          "code": "Rentals this week:\n=COUNTIFS(Raw!C:C, $A4, Raw!B:B, \">=\"&$B$1,\n          Raw!B:B, \"<\"&$B$1+7)\nRevenue last week:\n=SUMIFS(Raw!F:F, Raw!C:C, $A4, Raw!B:B, \">=\"&$B$1-7,\n        Raw!B:B, \"<\"&$B$1)\nChange: =IFERROR((D4-E4)/E4, \"n/a\")",
+          "narration": "Here's the heart of the Calc tab. Cell B1 holds the Monday the week starts. This week means on or after B1 and before B1 plus seven. Last week just shifts both ends back seven days. The change formula divides the difference by last week, and IFERROR stops a brand-new location with no history from breaking the sheet. You can get all of these from AI with the five-part request from lesson one."
+        },
+        {
+          "title": "A saved prompt with strict rules",
+          "code": "DATA (week starting [WEEK START]): [CALC TABLE]\nNOTES: [NOTES]\n1. Headline: total revenue and % change\n2. Location table\n3. Flags: any location moving more than 10%;\n   context ONLY from Notes, else \"Cause unknown\"\n4. One recommended action\nUse only these numbers. Don't invent causes.",
+          "narration": "Now the prompt, written once and reused every week. It gets the Calc table and your notes, and it must produce the same four sections in the same order. The rules do the heavy lifting. Use only these numbers means the AI writes but doesn't recalculate. Context only from notes means it can't invent a reason Lakeside dropped. Formulas do the math, AI does the writing, and you do the judgment."
+        },
+        {
+          "title": "The fifteen-minute Monday",
+          "points": [
+            "Paste export; check row count and dates",
+            "Set the start date; scan Calc for errors",
+            "Run the prompt; verify two numbers",
+            "Add your judgment, then send"
+          ],
+          "narration": "Here's the Monday routine. Paste the export and check the row count and date range. Set the start date and scan for errors. Update your notes and run the saved prompt. Then verify the headline and one flagged number against Calc, add a sentence of your own judgment, and send. For Marcus, that's fifteen minutes. Keep the prompt somewhere you'll find it, like a pinned doc or a saved project in your AI tool."
+        },
+        {
+          "title": "Your turn: build version one",
+          "narration": "Your turn to build version one of your own weekly report. Pick a report you produce regularly. Set up Raw, Calc and Notes, get the formulas from AI, and write your saved prompt with a fixed format and strict rules. Then run it once on last week's data. It won't be perfect, and that's fine. Version one is the hardest, and every week after gets faster."
+        }
+      ],
+      "exercise": {
+        "title": "Build version one of your weekly report",
+        "instructions": "1. Pick a report you produce at least monthly (sales, support tickets, pipeline, operations).\n2. Create three tabs: Raw, Calc and Notes. Paste a recent export into Raw, including the previous period so comparisons work.\n3. Put the period start date in Calc!B1. Use a five-part request to get COUNTIFS/SUMIFS formulas for this period and the previous one, plus a % change column wrapped in IFERROR.\n4. Adapt the template into your saved prompt. Keep the fixed sections and the rules.\n5. Run it with your Calc table and two or three notes. Verify the headline number and one flagged number against Calc.\n6. Save the prompt somewhere reusable and note how long the run took.",
+        "template": "You're writing the [WEEKLY / MONTHLY] [REPORT NAME] for [READERS], who read it in [TIME] on [DEVICE].\n\nDATA (from our Calc tab, period starting [DATE]):\n[PASTE CALC TABLE]\n\nNOTES from [YOUR NAME]:\n[PASTE NOTES]\n\nWrite exactly this structure:\n1. Headline: one sentence with [KEY METRIC] and % change vs last period.\n2. Table: [COLUMNS].\n3. Flags: any [ROW TYPE] where [METRIC] moved more than [THRESHOLD]% either way. Give context ONLY if it appears in the Notes; otherwise write \"Cause unknown, [OWNER] to check.\"\n4. One recommended action.\n\nRules: use only the numbers above, don't recalculate them, don't invent causes, keep it under [WORD LIMIT] words.",
+        "successCriteria": [
+          "The Calc formulas recalculate correctly when you change the start date",
+          "The saved prompt has a fixed structure, a flag threshold and a 'don't invent causes' rule",
+          "Every number in the AI summary matches the Calc tab",
+          "You verified two numbers and added at least one line of your own judgment"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l6q1",
+          "type": "mcq",
+          "prompt": "In the weekly report system, what should do the calculations?",
+          "options": [
+            "The AI, working from the raw export each week",
+            "Spreadsheet formulas in the Calc tab; the AI only writes the summary",
+            "You, by hand, for accuracy",
+            "Whichever is faster that week"
+          ],
+          "answer": 1,
+          "explanation": "Formulas are deterministic and auditable. Keeping the AI to writing makes the output consistent and easy to verify."
+        },
+        {
+          "id": "l6q2",
+          "type": "mcq",
+          "prompt": "Calc!B1 holds Monday, September 14, 2026. Which criteria pair selects LAST week's rows?",
+          "options": [
+            "\">=\"&$B$1 and \"<\"&$B$1+7",
+            "\">=\"&$B$1-7 and \"<\"&$B$1",
+            "\">\"&$B$1-7 and \"<=\"&$B$1",
+            "\"=\"&$B$1-7"
+          ],
+          "answer": 1,
+          "explanation": "Last week runs from Monday, September 7 (B1−7) up to, but not including, September 14. Option C skips September 7 and wrongly includes September 14."
+        },
+        {
+          "id": "l6q3",
+          "type": "mcq",
+          "prompt": "Lakeside revenue fell 26% and the Notes tab says nothing about Lakeside. What should a well-written saved prompt make the AI do?",
+          "options": [
+            "Suggest the most likely cause, such as the weather",
+            "Flag it and write 'Cause unknown, Marcus to check'",
+            "Leave it out, since there's no explanation",
+            "Recalculate the number to double-check it"
+          ],
+          "answer": 1,
+          "explanation": "The prompt allows context only from Notes. Flagging an unknown cause keeps the report honest and assigns the follow-up."
+        },
+        {
+          "id": "l6q4",
+          "type": "numeric",
+          "prompt": "This week's revenue is $32,390 and last week's was $33,130. What is the % change? (One decimal place; use a minus sign for a decrease.)",
+          "answer": -2.2,
+          "tolerance": 0.03,
+          "unit": "%",
+          "explanation": "(32,390 − 33,130) ÷ 33,130 = −740 ÷ 33,130 ≈ −0.022, or −2.2%."
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "A colleague asked AI, 'Give me a VLOOKUP for my sheet,' and the formula returns #N/A on every row. What's the most effective next prompt?",
+        "options": [
+          "'That didn't work. Try again.'",
+          "One that names the app and version, both tabs' columns, sample rows from each, the target cell, and what to show when there is no match",
+          "'Use XLOOKUP instead.'",
+          "'You are an expert. Be more careful this time.'"
+        ],
+        "answer": 1,
+        "explanation": "The AI failed because it guessed the layout. Describing the sheets, samples and edge case removes the guessing."
+      },
+      {
+        "id": "a2",
+        "type": "mcq",
+        "prompt": "You need total Revenue (column E) for Region 'East' (column C) in Q1 2026. Column B holds real dates. Which formula is correct?",
+        "options": [
+          "=SUMIFS(E:E, C:C, \"East\", B:B, \">=\"&DATE(2026,1,1), B:B, \"<\"&DATE(2026,4,1))",
+          "=SUMIFS(C:C, E:E, \"East\", B:B, \">=\"&DATE(2026,1,1), B:B, \"<\"&DATE(2026,4,1))",
+          "=SUMIF(C:C, \"East\", E:E)",
+          "=SUMIFS(E:E, C:C, \"East\", B:B, \">=\"&DATE(2026,1,1), B:B, \"<=\"&DATE(2026,3,1))"
+        ],
+        "answer": 0,
+        "explanation": "SUMIFS takes the sum range first, then criteria pairs. Q1 is on or after January 1 and before April 1. Option C ignores dates; option D stops at March 1."
+      },
+      {
+        "id": "a3",
+        "type": "mcq",
+        "prompt": "You need to clean 2,000 customer records with names, emails and phone numbers. Your company hasn't approved any AI tool for customer data. What's the best approach?",
+        "options": [
+          "Paste the records anyway; it's only 2,000 rows",
+          "Write a few fake rows that copy the messy formats, get cleaning formulas from AI, and apply them in your sheet",
+          "Upload the file after deleting the header row",
+          "Ask the AI to promise not to store the data"
+        ],
+        "answer": 1,
+        "explanation": "Formulas only need the pattern, not the people. Fake samples keep real customer data out of unapproved tools."
+      },
+      {
+        "id": "a4",
+        "type": "multi",
+        "prompt": "Which are signs of a trustworthy AI-assisted clean-up? (Select all that apply.)",
+        "options": [
+          "Raw data is untouched and changes live in helper columns",
+          "Values that couldn't be cleaned are flagged (e.g., 'CHECK') rather than guessed",
+          "The row count only changes when duplicates are deliberately removed",
+          "The AI confirmed the data is now clean",
+          "All dates were converted to text for consistency"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Visible changes, flagged failures and stable counts are checkable. The AI's say-so isn't evidence, and text dates break date math."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "You upload a CSV of 2025 support tickets. In the describe step, the AI reports dates from January 1 to June 30, 2025, but your export covered the whole year. What do you do?",
+        "options": [
+          "Analyze the first half and double the results",
+          "Stop and resolve why half the year is missing before any analysis",
+          "Ask the AI to fill in the missing months",
+          "Carry on; date ranges are often reported wrong"
+        ],
+        "answer": 1,
+        "explanation": "A wrong date range means a truncated or misread file. Every answer after this point would be built on half the data."
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "Which question about an uploaded orders file will give the most reliable answer?",
+        "options": [
+          "What's interesting in this data?",
+          "Which channel is best?",
+          "Define AOV as net revenue (gross minus discount) divided by number of orders, excluding returned orders. Show AOV by channel for each month as a table and state your filters.",
+          "Tell me everything you can about AOV."
+        ],
+        "answer": 2,
+        "explanation": "A defined metric, grouping, period, output format and stated filters make the answer precise and checkable."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "Your manager wants to see how weekly signups changed over the last six months. Signups doubled, but nobody has analyzed why yet. Which chart and title are best?",
+        "options": [
+          "A pie chart titled 'Signups'",
+          "A line chart titled 'Weekly signups doubled since June, driven by the referral launch'",
+          "A line chart titled 'Weekly signups doubled since June'",
+          "A 3D bar chart titled 'H1 signup data'"
+        ],
+        "answer": 2,
+        "explanation": "A line chart shows change over time, and the title states the takeaway. Option B claims a cause nobody has checked."
+      },
+      {
+        "id": "a8",
+        "type": "numeric",
+        "prompt": "Team A closed 30 deals averaging $2,000. Team B closed 10 deals averaging $6,000. What is the true average deal size across both teams, in dollars?",
+        "answer": 3000,
+        "tolerance": 0.01,
+        "unit": "$",
+        "explanation": "(30 × $2,000 + 10 × $6,000) ÷ 40 deals = $120,000 ÷ 40 = $3,000. Averaging the two averages gives a wrong $4,000."
+      },
+      {
+        "id": "a9",
+        "type": "mcq",
+        "prompt": "Trial-to-paid conversion went from 10% to 12%. Which sentence belongs in your report?",
+        "options": [
+          "Conversion rose 2%.",
+          "Conversion rose 2 percentage points (from 10% to 12%), a 20% relative increase.",
+          "Conversion rose 12%.",
+          "Conversion rose 120%."
+        ],
+        "answer": 1,
+        "explanation": "The rate moved 2 percentage points; relative to 10%, that is a 20% increase. Stating both avoids confusion."
+      },
+      {
+        "id": "a10",
+        "type": "multi",
+        "prompt": "Which elements make a weekly AI-assisted report reliable? (Select all that apply.)",
+        "options": [
+          "Calc formulas driven by a single period-start cell",
+          "A saved prompt with a fixed structure and a 'use only these numbers' rule",
+          "Letting the AI recalculate totals from the raw export each week as a second opinion",
+          "Verifying the headline number against the Calc tab before sending",
+          "Writing a fresh prompt each week so the summary stays interesting"
+        ],
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Fixed formulas, a constrained saved prompt and a quick verification give the same trustworthy output every week."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "Scenario: You run operations at Lumen Fitness, a gym chain with three locations (Riverside, Midtown, Northgate). Each month you export a CSV to a Raw tab with columns: A Date, B Location, C Membership Type (Monthly, Annual, Day Pass), D Revenue, E Refunded (Y/N). Leadership wants a monthly summary showing revenue by location versus last month, with anything unusual flagged.\n\nPaste: (1) the formula request you'd send to an AI to build revenue-by-location formulas for your Calc tab, (2) the formula you'd expect back for this month's revenue at one location (Excel or Google Sheets), (3) your saved monthly summary prompt, and (4) the checks you'd run before sending the summary.",
+      "rubric": [
+        "The formula request names the app, the Raw columns, the target cell, the period logic and at least one edge case (e.g., refunds or missing data)",
+        "The formula is correct: a SUMIFS on Revenue by Location with an on-or-after start and before-next-period end (excluding refunds if the learner chose to)",
+        "The saved prompt has a fixed structure, a flag threshold, and rules against recalculating numbers or inventing causes",
+        "The checks include reconciling a total or recomputing a key number independently against the original data",
+        "The answer is specific to Lumen's columns and locations rather than generic"
+      ],
+      "modelAnswer": "(1) Formula request:\n\"I'm using Google Sheets. Tab 'Raw' has headers in row 1: A = Date (real dates), B = Location (Riverside, Midtown, Northgate), C = Membership Type, D = Revenue (numbers), E = Refunded (Y/N). On my Calc tab, B1 holds the first day of the month I'm reporting on, and A4:A6 hold the location names. In B4, I want this month's Revenue for the location in A4, excluding refunded rows. In C4, the same for last month. In D4, the % change, showing 'n/a' if last month is zero. Formulas must fill down. Explain each part and give me a way to check one by hand.\"\n\n(2) Expected formula for B4:\n=SUMIFS(Raw!D:D, Raw!B:B, $A4, Raw!E:E, \"N\", Raw!A:A, \">=\"&$B$1, Raw!A:A, \"<\"&EDATE($B$1,1))\nLast month (C4): =SUMIFS(Raw!D:D, Raw!B:B, $A4, Raw!E:E, \"N\", Raw!A:A, \">=\"&EDATE($B$1,-1), Raw!A:A, \"<\"&$B$1)\nChange (D4): =IFERROR((B4-C4)/C4, \"n/a\")\n\n(3) Saved prompt:\n\"You're writing the monthly revenue summary for Lumen Fitness leadership, who read it in 2 minutes. DATA (Calc tab, month starting [MONTH]): [PASTE CALC TABLE]. NOTES from operations: [PASTE NOTES]. Write exactly: 1) Headline with total revenue and % change vs last month. 2) Table: Location | This month | Last month | % change. 3) Flags: any location that moved more than 10% either way; give context only if it is in the Notes, otherwise write 'Cause unknown, ops to check.' 4) One recommended action. Rules: use only these numbers, don't recalculate them, don't invent causes, under 150 words.\"\n\n(4) Checks before sending: confirm the Raw row count and date range match the export; confirm the Calc total equals a plain SUMIFS of non-refunded revenue for the month on the Raw tab; recompute one flagged location with a filter on the Raw tab; make sure every number in the AI summary matches Calc; add one line of my own context.",
+      "explanation": "A reliable report splits the work: formulas calculate, a constrained prompt writes, and you verify before sending."
+    }
+  }
+}

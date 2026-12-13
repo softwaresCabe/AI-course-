@@ -1,0 +1,74 @@
+{
+  "slug": "ai-presentations-visuals",
+  "track": "work",
+  "status": "soon",
+  "title": "AI for Slides, Images & Video",
+  "subtitle": "Turn ideas into decks, visuals and short videos with AI, and know where the legal lines are.",
+  "level": "Beginner",
+  "outcomes": [
+    "Outline a persuasive deck with AI",
+    "Generate on-brand images",
+    "Script and assemble a short video",
+    "Understand copyright and disclosure basics"
+  ],
+  "audience": [
+    "Marketers",
+    "Consultants",
+    "Managers",
+    "Educators"
+  ],
+  "tools": [
+    "AI image tools",
+    "AI slide tools",
+    "Canva"
+  ],
+  "teacher": {
+    "name": "Zara",
+    "role": "Your AI visual storytelling coach",
+    "style": "Creative, visual, concise",
+    "voice": "bright",
+    "color": "#E879F9"
+  },
+  "seo": {
+    "title": "AI for Slides, Images & Video (Coming Soon)",
+    "description": "Turn ideas into decks, visuals and short videos with AI, and know where the legal lines are. Join the waitlist for early access and a founding-member discount.",
+    "keywords": [
+      "ai presentation maker",
+      "ai slides",
+      "ai image prompts",
+      "ai video creation"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "from-messy-notes-to-a-deck-outline",
+      "title": "From messy notes to a deck outline",
+      "minutes": 8,
+      "summary": "From messy notes to a deck outline."
+    },
+    {
+      "slug": "prompting-image-models",
+      "title": "Prompting image models",
+      "minutes": 9,
+      "summary": "Prompting image models."
+    },
+    {
+      "slug": "on-brand-visuals-and-consistency",
+      "title": "On-brand visuals and consistency",
+      "minutes": 10,
+      "summary": "On-brand visuals and consistency."
+    },
+    {
+      "slug": "short-videos-with-ai",
+      "title": "Short videos with AI",
+      "minutes": 8,
+      "summary": "Short videos with AI."
+    },
+    {
+      "slug": "rights-disclosure-and-brand-safety",
+      "title": "Rights, disclosure and brand safety",
+      "minutes": 9,
+      "summary": "Rights, disclosure and brand safety."
+    }
+  ]
+}

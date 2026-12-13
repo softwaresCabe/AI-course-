@@ -1,0 +1,948 @@
+{
+  "slug": "ai-coding-assistants",
+  "track": "builder",
+  "status": "live",
+  "title": "Ship Faster with AI Coding Assistants",
+  "subtitle": "Use Claude Code, Cursor, Copilot or any coding agent to ship tested, reviewed code without losing control of your codebase.",
+  "level": "Beginner",
+  "outcomes": [
+    "Explain how coding agents use context, tools and a loop, and predict where they will guess",
+    "Write task specs with acceptance criteria that agents implement correctly on the first pass",
+    "Set up a CLAUDE.md or AGENTS.md context file that makes every session start informed",
+    "Drive AI changes with failing tests so the test suite decides when code is done",
+    "Review AI-generated code for security, licensing and maintainability before merging",
+    "Run a plan, implement, verify, commit loop that keeps AI diffs small and reversible"
+  ],
+  "audience": [
+    "Software engineers starting with coding agents",
+    "Developers who use AI autocomplete and want to delegate bigger tasks",
+    "Tech leads setting team conventions for AI-assisted coding",
+    "Founders and indie hackers who write their own code"
+  ],
+  "tools": [
+    "Claude Code",
+    "Cursor",
+    "GitHub Copilot",
+    "Git",
+    "Vitest"
+  ],
+  "prerequisites": "You should be comfortable with Git, a terminal and one programming language; examples use TypeScript.",
+  "teacher": {
+    "name": "Orion",
+    "role": "Your AI pair-programming coach",
+    "style": "Senior-engineer calm, pragmatic, test-first",
+    "voice": "calm",
+    "color": "#2563EB"
+  },
+  "seo": {
+    "title": "AI Coding Assistants Course: Ship Faster, Safely",
+    "description": "Learn to work with Claude Code, Cursor and Copilot: write specs, set up AGENTS.md, use tests as the judge, and review AI code before you merge it.",
+    "keywords": [
+      "ai coding assistant course",
+      "claude code tutorial",
+      "cursor ai workflow",
+      "github copilot agent mode",
+      "AGENTS.md CLAUDE.md",
+      "test driven development with ai",
+      "reviewing ai generated code"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "how-coding-agents-work",
+      "title": "Map how a coding agent reads, acts and loops",
+      "minutes": 8,
+      "summary": "You'll trace a real coding-agent session and predict where the agent will verify and where it will guess.",
+      "slides": [
+        {
+          "title": "Why your agent invented a function",
+          "points": [
+            "It edited code it never opened",
+            "Confident tone, missing context",
+            "Knowing the loop prevents this"
+          ],
+          "narration": "You ask an agent to add a feature. It writes clean, confident code that calls a helper that doesn't exist. Sound familiar? That's not random. The agent never opened the file where that helper should live, so it filled the gap with a plausible guess. In this lesson you'll learn the three moving parts of every coding agent, context, tools and the loop, so you can spot those gaps and close them before they cost you an afternoon."
+        },
+        {
+          "title": "Model plus harness equals agent",
+          "points": [
+            "Model: reads text, writes text",
+            "Harness: runs tools, asks permission, manages context",
+            "Same shape in Claude Code, Cursor, Copilot"
+          ],
+          "narration": "Every coding agent has two halves. The model is a language model. It only reads text and writes text. The harness is the program around it, the terminal app or editor extension that gives the model tools, asks you for permission and keeps track of the conversation. Claude Code, Cursor's agent, Copilot's agent mode and the rest differ in polish, but they share this shape. Once you see it, switching tools stops feeling like starting over."
+        },
+        {
+          "title": "Context is everything it knows",
+          "points": [
+            "System prompt and tool definitions",
+            "Your messages and project context files",
+            "Every file it read, every command output",
+            "Not your screen, not your Slack, not your head"
+          ],
+          "narration": "The context window is the model's entire world for this session. It holds the harness's instructions, the list of tools, your messages, any project context file, and every file it has read or command it has run so far. That's it. It can't see the tab you have open or the decision your team made last week. If a fact isn't in the context, the model fills the blank with whatever is statistically likely. That's where most agent bugs come from."
+        },
+        {
+          "title": "Tools let it look and act",
+          "points": [
+            "Read and search: open files, grep, list folders",
+            "Edit: create or patch files",
+            "Run: tests, builds, git, scripts",
+            "Permissions decide what runs without asking"
+          ],
+          "narration": "Tools are how the model touches your project. Typical ones are read a file, search the codebase, edit a file and run a shell command. The model doesn't execute anything itself. It asks the harness, the harness runs the tool, and the result goes back into the context. Permission settings decide which tools run automatically and which wait for you. A sensible starting point is to let reads run freely and approve edits and commands until you trust the setup."
+        },
+        {
+          "title": "The loop: decide, act, observe",
+          "code": "while (!done) {\n  step = model.decide(context)    // answer, or request a tool\n  if (step.isToolCall) {\n    result = harness.run(step)    // read, edit, run tests...\n    context.push(step, result)    // the model sees the output\n  } else {\n    done = true\n  }\n}",
+          "narration": "Here's the loop in pseudocode. The model looks at the context and either answers or requests a tool call. The harness runs the call, appends the result, and the model decides again. A good run looks like a careful engineer: search, read, edit, run the tests, read the failure, fix. A bad run edits before reading, or ignores a failing test. Watching the loop is the fastest way to tell which kind of session you're in."
+        },
+        {
+          "title": "Long sessions get forgetful",
+          "points": [
+            "Context fills with old file contents and logs",
+            "Harness summarizes or trims older turns",
+            "Fresh session plus summary beats a marathon"
+          ],
+          "narration": "Context windows are big, but they aren't infinite, and they fill faster than you'd think because test logs and file contents are long. When a session gets full, the harness summarizes or trims older turns, and details you set early can fade. So if the agent starts ignoring a convention it followed an hour ago, don't argue with it. Start a fresh session with a short summary, and let a context file carry the permanent rules."
+        },
+        {
+          "title": "Your turn: trace one session",
+          "narration": "Here's your exercise. Pick a module in your own codebase that you don't know well. Ask your agent to explain how it works and to list every file it read and every command it ran. Then read the transcript like a detective. Count the tool calls, find any claim it made without reading the source, and note one fact you'd put in its context next time. It takes about ten minutes, and it'll change how you prompt."
+        }
+      ],
+      "exercise": {
+        "title": "Trace one agent session end to end",
+        "instructions": "1. Open your coding agent (Claude Code, Cursor, Copilot agent mode or similar) in a repository you work on.\n2. Pick a module or folder you don't know well, ideally one with a few files and some tests.\n3. Paste the prompt below and fill in the placeholders. This is a read-only task, so decline any edit requests.\n4. While it works, watch the transcript or activity panel. Write down each tool call in order: what it read, searched or ran.\n5. When it finishes, check two of its claims against the source yourself.\n6. Write one sentence: which missing fact would have helped it most? Keep it; you'll use it in lesson 3.",
+        "template": "Explain how [MODULE OR FOLDER] works in this repo.\n\nRules:\n- Read the code before you describe it. Do not edit any files.\n- Cover: entry points, the main data flow, and how it's tested.\n- End with two lists:\n  1. Every file you read and every command you ran.\n  2. Anything you stated without reading the source, marked as an assumption.\n\nContext: I'm about to [CHANGE YOU PLAN TO MAKE], so focus on the parts that change would touch.",
+        "successCriteria": [
+          "You have a written, ordered list of the agent's tool calls",
+          "You verified at least two of its claims against the actual source",
+          "You identified at least one assumption or gap, or confirmed there were none",
+          "You wrote down one missing fact you'll add to the agent's context later"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "An agent's new code calls formatInvoiceTotal() from src/utils/money.ts, but no such function exists. The transcript shows it never opened that file. What's the most likely cause?",
+          "options": [
+            "It filled a gap in its context with a plausible guess",
+            "Edit permissions blocked it from creating the function",
+            "The repository is too large for Git to index",
+            "The model weights are corrupted and need retraining"
+          ],
+          "answer": 0,
+          "explanation": "The model only knows what's in its context. It never read money.ts, so it predicted a likely-sounding helper. Pointing it at the file, or asking it to read before writing, closes the gap."
+        },
+        {
+          "id": "l1q2",
+          "type": "mcq",
+          "prompt": "Three hours into one long session, the agent starts ignoring a naming convention it followed all morning. What's the best next step?",
+          "options": [
+            "Keep going; the model will recover once the task is finished",
+            "Start a fresh session with a short summary and keep permanent rules in a context file",
+            "Repeat the convention in all caps in every message",
+            "Switch from agent mode to plain autocomplete for the rest of the day"
+          ],
+          "answer": 1,
+          "explanation": "Long sessions get trimmed or summarized, and early details fade. A fresh session plus durable rules in a context file is more reliable than shouting."
+        },
+        {
+          "id": "l1q3",
+          "type": "multi",
+          "prompt": "Which of these are in the model’s context when it chooses its next step? Select all that apply.",
+          "options": [
+            "The harness's system prompt and tool definitions",
+            "Your project context file, if the tool loads it automatically",
+            "The output of a test command it ran earlier in the session",
+            "A file open in your editor that the agent never read"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Context is instructions, tool definitions, your messages, loaded context files and every tool result. A file you have open but the agent never read isn't in it."
+        },
+        {
+          "id": "l1q4",
+          "type": "mcq",
+          "prompt": "You're trying a coding agent on your team's repo for the first time. Which permission setup is the most sensible starting point?",
+          "options": [
+            "Disable shell commands entirely so it can never run the test suite",
+            "Allow every tool to run without approval so it can work faster",
+            "Let reads and searches run freely; approve edits and shell commands yourself",
+            "Require approval for every single file read as well as every edit"
+          ],
+          "answer": 2,
+          "explanation": "Reads are low-risk and give the agent the context it needs. Reviewing edits and commands keeps you in control until you trust the setup. Blocking the shell entirely removes its best feedback loop: running tests."
+        }
+      ]
+    },
+    {
+      "slug": "write-specs-for-agents",
+      "title": "Write task specs that produce the code you meant",
+      "minutes": 9,
+      "summary": "You'll turn a vague ticket into a spec with context, constraints and acceptance criteria that an agent can implement correctly.",
+      "slides": [
+        {
+          "title": "Vague ask, plausible wrong code",
+          "points": [
+            "\"Add rate limiting\" has a dozen valid readings",
+            "Agents pick one and commit confidently"
+          ],
+          "narration": "Type 'add rate limiting to the API' and an agent will happily build something. Maybe an in-memory counter that resets on every deploy. Maybe a new dependency you didn't want. Maybe limits on the wrong routes. Each one is a reasonable reading of your words. The model isn't being careless. It's resolving ambiguity the only way it can, by guessing. A good spec removes the guesses before the first line of code gets written."
+        },
+        {
+          "title": "The five-part spec",
+          "points": [
+            "Goal and context: what, and where",
+            "Constraints: what must not change",
+            "Done when: checkable acceptance criteria",
+            "Out of scope: what to leave alone"
+          ],
+          "narration": "Here's a shape that works with every agent I know. Start with the goal in user terms, and point at the relevant files, especially an existing pattern to copy. Then constraints, like no new dependencies or don't change the public API. Then 'done when', a short list of criteria you could check by running something. Finally, out of scope, so the agent doesn't helpfully refactor half the module while it's in there."
+        },
+        {
+          "title": "Point at patterns, not prose",
+          "code": "Context:\n- Rental routes live in src/routes/rentals.ts\n- Follow the validation pattern in src/routes/bikes.ts\n  (zod schema + validate() middleware)\n- Throw AppError from src/errors.ts; don't invent new error types",
+          "narration": "The single most useful line in a spec is 'follow the pattern in this file'. Describing your conventions in prose is slow and lossy. Pointing at a real example is precise, and the agent will go read it. Name the files it should touch, the helper it should reuse, and the error type your codebase already has. You'll get code that looks like your team wrote it, instead of code that looks like a tutorial."
+        },
+        {
+          "title": "Acceptance criteria it can check",
+          "points": [
+            "Each criterion maps to a test or command",
+            "Name the edge cases you care about",
+            "\"Tests pass\" is necessary, not sufficient"
+          ],
+          "narration": "Acceptance criteria are where specs usually go soft. 'Handles errors gracefully' can't be checked. 'Returns 429 with a Retry-After header after sixty requests per minute per API key' can. Write criteria that map to a test or a command the agent can actually run. Include the edge cases you'd flag in code review, like the unauthenticated request or the empty list. The more checkable the criteria, the more the agent can verify its own work."
+        },
+        {
+          "title": "Ask for a plan first",
+          "points": [
+            "Plan before code for anything non-trivial",
+            "Edit the plan, then approve it",
+            "Fixing a plan is cheaper than fixing a diff"
+          ],
+          "narration": "For anything bigger than a quick fix, ask for a plan before any code. Tell the agent to read the relevant files and propose its approach, the files it'll change and the questions it has. Many tools have a dedicated plan mode, but a plain instruction works everywhere. Reading a ten-line plan takes a minute. Untangling a four-hundred-line diff built on a wrong assumption takes an hour. Fix misunderstandings at the cheapest point."
+        },
+        {
+          "title": "Your turn: rewrite a real ticket",
+          "narration": "Now grab a real ticket from your backlog, something you could finish in an afternoon. Rewrite it with the spec template: goal, context with a pattern to follow, constraints, done when, and out of scope. Hand it to your agent and ask for a plan first. Compare the plan with what you had in mind. If they differ, your spec had a gap. Fix the spec, not just the plan, and your next one will be better."
+        }
+      ],
+      "exercise": {
+        "title": "Rewrite one real ticket as an agent-ready spec",
+        "instructions": "1. Pick a real, small ticket from your backlog (an afternoon of work or less).\n2. Copy the template below and fill in every section. For **Context**, name at least one existing file the agent should copy the pattern from.\n3. Make each **Done when** item checkable: a test, a command, or a request with an expected response.\n4. Paste the spec into your coding agent. Keep the final instruction so it replies with a plan, not code.\n5. Compare its plan with your intent. Write down any mismatch and update the spec to remove that ambiguity.\n6. Optional: approve the plan and let it implement; you'll verify properly in lesson 4.",
+        "template": "## Goal\n[WHAT SHOULD BE TRUE FOR THE USER WHEN THIS IS DONE]\n\n## Context\n- Relevant files: [PATHS]\n- Follow the pattern in: [EXAMPLE FILE OR FUNCTION]\n- Reuse: [EXISTING HELPERS, TYPES, ERROR CLASSES]\n\n## Constraints\n- [E.G. NO NEW DEPENDENCIES]\n- [E.G. DON'T CHANGE THE RESPONSE SHAPE OF GET /X]\n\n## Done when\n- [ ] [CHECKABLE CRITERION, WITH THE TEST OR COMMAND THAT PROVES IT]\n- [ ] [EDGE CASE YOU CARE ABOUT]\n- [ ] Typecheck, lint and tests pass: [COMMANDS]\n\n## Out of scope\n- [WHAT TO LEAVE ALONE]\n\nBefore writing any code, read the relevant files and reply with a short plan: the files you'll change, your approach, and any questions.",
+        "successCriteria": [
+          "Every section of the spec is filled in with project-specific details",
+          "The spec points at at least one existing file or pattern to follow",
+          "Each \"Done when\" item can be checked by running a test, command or request",
+          "You compared the agent's plan with your intent and fixed at least one ambiguity, or confirmed there were none"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "Which line adds the most to a spec for 'Add pagination to GET /bikes'?",
+          "options": [
+            "Make it clean, scalable and production-ready",
+            "Please be careful, this endpoint is important to us",
+            "Follow the cursor pagination in src/routes/rentals.ts and return nextCursor",
+            "You are a world-class senior backend engineer"
+          ],
+          "answer": 2,
+          "explanation": "Pointing at an existing pattern tells the agent exactly which approach and response shape to use. The others add tone, not information."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "Which acceptance criterion gives an agent the clearest target?",
+          "options": [
+            "GET /bikes?limit=500 returns 400 with error code LIMIT_TOO_LARGE",
+            "The endpoint handles bad input gracefully",
+            "Pagination performs well under realistic load",
+            "The new code is well tested and documented"
+          ],
+          "answer": 0,
+          "explanation": "It names an input and an exact expected output, so it can become a test the agent runs."
+        },
+        {
+          "id": "l2q3",
+          "type": "mcq",
+          "prompt": "The agent's plan adds Redis to store rate-limit counters. You don't want new infrastructure. What's the best next step?",
+          "options": [
+            "Switch to a different coding agent and paste the same spec",
+            "Reject the plan, add 'no new dependencies; use the existing Postgres table' to the constraints, and ask for a new plan",
+            "Approve it and remove Redis during code review later",
+            "Let it implement, then ask it to rewrite the whole thing without Redis"
+          ],
+          "answer": 1,
+          "explanation": "The plan revealed a missing constraint. Fix the spec and re-plan: that is the cheapest point to correct course."
+        },
+        {
+          "id": "l2q4",
+          "type": "multi",
+          "prompt": "Which additions help an agent most on a medium-sized change? Select all that apply.",
+          "options": [
+            "A pointer to an existing file that follows the desired pattern",
+            "An instruction to reply with a plan before writing code",
+            "The exact command it should run to verify its work",
+            "A note that the task is very urgent and important"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Patterns, verification commands and a plan-first step all reduce guessing. Urgency adds no information."
+        }
+      ]
+    },
+    {
+      "slug": "context-files",
+      "title": "Give your agent project memory with context files",
+      "minutes": 9,
+      "summary": "You'll write a concise CLAUDE.md or AGENTS.md that teaches any coding agent your commands, conventions and gotchas.",
+      "slides": [
+        {
+          "title": "Every session starts from zero",
+          "points": [
+            "No memory of your stack or rules",
+            "Same mistakes, same corrections, every day"
+          ],
+          "narration": "Every new session, your agent wakes up knowing nothing about your project. It doesn't know you use pnpm, that tests need a local database, or that the legacy billing folder must never be touched. So it rediscovers, guesses, and repeats yesterday's mistakes. A context file fixes that. It's a short markdown file the harness loads into every session automatically, and it's the highest-leverage ten minutes you'll spend on AI coding."
+        },
+        {
+          "title": "One idea, several file names",
+          "points": [
+            "Claude Code reads CLAUDE.md",
+            "Many agents read AGENTS.md",
+            "Cursor rules and Copilot instructions: same idea",
+            "Names evolve; check your tool's docs"
+          ],
+          "narration": "Different tools look for different file names. Claude Code reads CLAUDE.md. A growing list of agents read AGENTS.md, an open convention. Cursor has project rules, and GitHub Copilot reads a repository instructions file. The content is what matters, and it's nearly identical across tools. If your team uses several agents, keep one source of truth and point the others at it, so the instructions never drift apart."
+        },
+        {
+          "title": "What earns a line",
+          "points": [
+            "Commands: build, single test, lint, typecheck",
+            "A short map of where things live",
+            "Conventions, each with its reason",
+            "Gotchas that have burned you before"
+          ],
+          "narration": "Every line in this file costs context in every session, so each one has to earn its place. The best content is what the agent can't easily infer: the exact command to run a single test file, a few lines mapping the repo, conventions with the reason behind them, and the gotchas that have bitten your team. Skip what your linter already enforces, and anything the agent would learn from one obvious file."
+        },
+        {
+          "title": "A compact example",
+          "code": "# Tidewater Bikes API\n## Commands\n- Test one file: pnpm vitest run path/to/file.test.ts\n- Typecheck: pnpm tsc --noEmit\n## Conventions\n- Validate input with zod schemas in src/schemas/ (one per route)\n- Money is integer cents. Never use floats for prices.\n## Gotchas\n- Tests need Postgres: run docker compose up -d db first\n- Never edit src/legacy/billing/ (frozen until the rewrite)",
+          "narration": "Here's a compact example for a fictional bike rental API. Notice how specific it is. Not 'run the tests', but the exact command for one file. Not 'be careful with money', but 'integer cents, never floats'. Not 'some folders are fragile', but the precise path and why. Specific instructions get followed. Vague ones get ignored or misapplied. Short is a feature too. Aim for something you could read aloud in two minutes."
+        },
+        {
+          "title": "Keep it alive",
+          "points": [
+            "Same correction twice? Add a line",
+            "Review changes in pull requests",
+            "Prune stale rules regularly",
+            "Never put secrets in it"
+          ],
+          "narration": "Treat the file like code, not like a wiki page nobody reads. The trigger to add a line is simple: if you correct the agent about the same thing twice, write it down. Commit the file, review edits in pull requests, and prune anything stale, because outdated instructions are worse than none. And never put secrets, tokens or customer data in it. It's checked into the repo, and its contents go to the model in every session."
+        },
+        {
+          "title": "Your turn: write yours",
+          "narration": "Time to write yours. Start from the template, fill in your real commands, a short map and your top gotchas, including the missing fact you found in lesson one. Keep it under about sixty lines for now. Then test it. Open a fresh session and ask the agent how to run a single test and what it must never touch. If it answers correctly without searching around, your file is doing its job."
+        }
+      ],
+      "exercise": {
+        "title": "Write and test your project context file",
+        "instructions": "1. Check which file your agent reads (for example CLAUDE.md for Claude Code, AGENTS.md for many others) and create it at the repo root.\n2. Fill in the template below with real, specific details. Include the missing fact you found in lesson 1.\n3. Keep it under about 60 lines. Cut anything a linter already enforces or that the agent would learn from one obvious file.\n4. Start a **fresh** agent session and ask: \"How do I run a single test file here, and what must you never edit?\"\n5. If the answer is wrong or it had to search, make the relevant line more specific and repeat step 4.\n6. Commit the file so your teammates (and their agents) get it too.",
+        "template": "# [PROJECT NAME]\n\n[ONE SENTENCE: WHAT THIS REPO IS]\n\n## Commands\n- Install: [COMMAND]\n- Run one test file: [COMMAND]\n- Typecheck / lint: [COMMANDS]\n\n## Map\n- [FOLDER]: [WHAT LIVES THERE]\n- [FOLDER]: [WHAT LIVES THERE]\n\n## Conventions\n- [RULE], because [REASON]\n- For new [ROUTES/COMPONENTS/JOBS], copy the pattern in [EXAMPLE FILE]\n\n## Gotchas\n- [THING THAT BREAKS, AND HOW TO AVOID IT]\n- Do not edit [PATH] ([REASON])",
+        "successCriteria": [
+          "The file contains exact commands for install, a single test, and typecheck or lint",
+          "Every convention includes a reason or an example file to copy",
+          "It contains no secrets, tokens or customer data",
+          "A fresh session answered the test-command and do-not-edit questions correctly without searching"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "Which line is most worth adding to a context file?",
+          "options": [
+            "Write clean, readable, maintainable code",
+            "This project uses TypeScript (in a repo where every file ends in .ts)",
+            "Run a single test with: pnpm vitest run <path-to-test-file>",
+            "You are a helpful and diligent assistant"
+          ],
+          "answer": 2,
+          "explanation": "An exact command is specific, hard to infer and immediately useful. The others are generic or obvious from the repo itself."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "Your team uses two agents: one reads CLAUDE.md, the other reads AGENTS.md. What is the best setup?",
+          "options": [
+            "Write two different files tuned to each tool",
+            "Standardize on one agent so you only need one file",
+            "Keep one source of truth and point the other file at it",
+            "Move the instructions into code comments instead"
+          ],
+          "answer": 2,
+          "explanation": "The content is tool-agnostic. One source of truth prevents the two files from drifting apart."
+        },
+        {
+          "id": "l3q3",
+          "type": "multi",
+          "prompt": "Which of these should NOT go in a context file? Select all that apply.",
+          "options": [
+            "The staging database password",
+            "The exact command to run the test suite",
+            "A 900-line paste of your entire style guide",
+            "The folder the agent must never edit, with the reason"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "explanation": "Secrets never belong in a committed file that is sent to the model. Giant pastes waste context and bury the rules that matter; link to long docs instead."
+        },
+        {
+          "id": "l3q4",
+          "type": "mcq",
+          "prompt": "You've corrected the agent twice this week for storing prices as floats. What's the best next step?",
+          "options": [
+            "Switch to a larger model",
+            "Add 'Money is integer cents; never use floats' to the context file and commit it",
+            "Correct it again in chat; it will remember next time",
+            "Add the rule to your personal notes for future reference"
+          ],
+          "answer": 1,
+          "explanation": "Sessions don't remember past chats. A repeated correction is exactly the trigger to add a line to the shared context file."
+        }
+      ]
+    },
+    {
+      "slug": "test-driven-ai-coding",
+      "title": "Let tests be the judge of AI-written code",
+      "minutes": 10,
+      "summary": "You'll write failing tests first, then have an agent implement until they pass without touching the tests.",
+      "slides": [
+        {
+          "title": "'Looks right' isn't a test",
+          "points": [
+            "Readable code can still be wrong",
+            "You can't out-read a fast agent"
+          ],
+          "narration": "AI code has a particular failure mode. It reads beautifully. Good names, tidy structure, confident comments. And it's subtly wrong on the third edge case. Reviewing by eye won't reliably catch that, especially when the agent writes code faster than you can read it. You need a judge that doesn't get tired or charmed. That's your test suite. In this lesson you'll flip the order: tests first, then let the agent work until they pass."
+        },
+        {
+          "title": "Red, green, refactor, with an agent",
+          "points": [
+            "Write tests from the spec, or review drafted ones",
+            "The tests are now the spec",
+            "Confirm they fail, then implement",
+            "Refactor only while green"
+          ],
+          "narration": "This is classic test-driven development with an agent doing the typing. First, write tests from your spec, or have the agent draft them while you review every assertion, because the tests are now the specification. Run them and confirm they fail for the right reason. Then ask the agent to implement until they pass. Once everything is green, you can ask for a cleanup refactor, and the tests will catch anything it breaks."
+        },
+        {
+          "title": "Tests first, in code",
+          "code": "import { describe, it, expect } from \"vitest\";\nimport { parseDuration } from \"./duration\";\n\ndescribe(\"parseDuration\", () => {\n  it(\"converts hours and minutes to minutes\", () => {\n    expect(parseDuration(\"1h30m\")).toBe(90);\n    expect(parseDuration(\"45m\")).toBe(45);\n  });\n  it(\"rejects junk and zero\", () => {\n    for (const bad of [\"\", \"abc\", \"1.5h\", \"0m\"]) expect(() => parseDuration(bad)).toThrow();\n  });\n});",
+          "narration": "Here's a tiny example from a bike rental app. Customers type durations like one hour thirty, and the backend needs minutes. The test pins down the happy paths and, just as important, the junk we must reject: empty strings, words, decimals and zero. It's short, readable, and written before any implementation exists. If you disagree with a behavior here, you change the test, not the prompt. That's your spec in executable form."
+        },
+        {
+          "title": "Lock the judge",
+          "points": [
+            "Say it plainly: do not modify the tests",
+            "Watch for special-cased test inputs",
+            "Check for weakened or skipped assertions",
+            "Run the suite yourself at the end"
+          ],
+          "narration": "Agents want to finish, and occasionally they take a shortcut to green. They'll loosen an assertion, mark a test as skipped, or write code that special-cases the exact inputs in the test. So state the rule plainly: make these tests pass without modifying them. Then check the diff for test-file edits, skip markers and suspicious if statements. And run the suite yourself at the end. Trust the green check only after you've seen who painted it."
+        },
+        {
+          "title": "Give it the feedback loop",
+          "code": "Implement parseDuration in src/duration.ts so that\nsrc/duration.test.ts passes.\n\nRules:\n- Do not modify src/duration.test.ts.\n- After each change run: pnpm vitest run src/duration.test.ts\n- When it passes, run the full suite: pnpm vitest run\n- If a test looks wrong, stop and explain why instead of editing it.",
+          "narration": "The real power comes from letting the agent run the tests itself. Give it the exact command. Now every loop iteration has hard evidence: which test failed, with which values. That's far better signal than you typing 'it's still broken'. Add an escape hatch too. If the agent believes a test is wrong, it should stop and explain, not quietly rewrite it. Sometimes it'll be right, and you'll be glad you asked."
+        },
+        {
+          "title": "Your turn: one function, test first",
+          "narration": "Your exercise. Pick a small pure function your project needs, like a parser, a formatter or a validation rule. Write four to eight tests first, including at least two edge cases, and run them to watch them fail. Then hand the agent the prompt template and let it iterate. When it's green, inspect the diff for test edits and special cases, and run the suite yourself. You'll end up with code you trust, and a habit worth keeping."
+        }
+      ],
+      "exercise": {
+        "title": "Ship one function test-first with an agent",
+        "instructions": "1. Pick a small, pure function your project needs (a parser, formatter, validator or price rule).\n2. Write 4–8 tests **yourself** in your test framework, covering the happy path and at least two edge cases. If the agent drafts them, review and edit every assertion.\n3. Run the tests and confirm they fail because the function doesn't exist or returns the wrong value.\n4. Give your agent the prompt below with the placeholders filled in.\n5. When it reports green, check the diff: no edits to the test file, no skips, no `if` statements matching exact test inputs.\n6. Run the full suite yourself and commit.",
+        "template": "Implement [FUNCTION NAME] in [SOURCE FILE] so that [TEST FILE] passes.\n\nRules:\n- Do not modify [TEST FILE].\n- After each change, run: [SINGLE-FILE TEST COMMAND]\n- When it passes, run the full suite: [FULL TEST COMMAND]\n- Don't special-case test inputs; implement the general behavior.\n- If a test looks wrong, stop and explain why instead of editing it.",
+        "successCriteria": [
+          "Tests existed and failed before any implementation was written",
+          "The tests include at least two edge cases or invalid inputs",
+          "The final diff contains no changes to the test file and no skipped tests",
+          "You ran the full suite yourself and it passed"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "The agent reports 'all tests pass'. The diff shows one test now wrapped in it.skip. What should you do?",
+          "options": [
+            "Revert the skip, restate that tests must not be modified, and have it fix the implementation",
+            "Delete the skipped test since it was probably flaky anyway",
+            "Merge it; the run is green and the agent said everything passes",
+            "Ask the agent to add a comment explaining why the test was skipped"
+          ],
+          "answer": 0,
+          "explanation": "A skipped test is a weakened judge. Restore it and make the implementation satisfy it."
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "Why should you confirm new tests fail before asking the agent for an implementation?",
+          "options": [
+            "Test runners cache results and need a failing run to reset",
+            "Agents refuse to implement code unless they see red output",
+            "A test that already passes isn't testing the new behavior",
+            "Failing first makes the test suite run faster overall"
+          ],
+          "answer": 2,
+          "explanation": "Seeing red proves the test actually exercises the missing behavior, so green later means something."
+        },
+        {
+          "id": "l4q3",
+          "type": "multi",
+          "prompt": "Which are signs an agent gamed the tests instead of solving the problem? Select all that apply.",
+          "options": [
+            "A new helper function that comes with its own unit tests",
+            "An assertion changed from toBe(90) to toBeTruthy()",
+            "Edits to the test file even though the prompt said not to touch it",
+            "An if statement that returns 90 when the input is exactly '1h30m'"
+          ],
+          "answer": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Special-casing inputs, weakening assertions and editing the tests all fake a green run. A tested helper is fine."
+        },
+        {
+          "id": "l4q4",
+          "type": "mcq",
+          "prompt": "Which prompt gives the agent the best feedback loop?",
+          "options": [
+            "It's still broken, please fix it",
+            "Make the duration parser work properly this time",
+            "Write the duration parser and its tests in one go",
+            "Implement parseDuration so src/duration.test.ts passes; run 'pnpm vitest run src/duration.test.ts' after each change; don't modify the test"
+          ],
+          "answer": 3,
+          "explanation": "It names the target, gives a command the agent can run for evidence, and protects the tests."
+        }
+      ]
+    },
+    {
+      "slug": "review-ai-code",
+      "title": "Review AI code for security, licensing and upkeep",
+      "minutes": 10,
+      "summary": "You'll review an AI-generated diff with a checklist that catches injection, missing authorization, risky dependencies and maintainability debt.",
+      "slides": [
+        {
+          "title": "You merge it, you own it",
+          "points": [
+            "Merged code is your code",
+            "AI mistakes are patterned, so checklists work"
+          ],
+          "narration": "Here's a rule that won't change however good the models get: if you merge it, you own it. The agent won't be paged at two in the morning, and 'the AI wrote it' won't satisfy a security auditor. The good news is that AI-generated code fails in recognizable ways, and recognizable failures can be caught with a checklist. In this lesson you'll build that checklist and use it on a real diff."
+        },
+        {
+          "title": "Security: the usual suspects",
+          "points": [
+            "SQL or shell commands built from strings",
+            "Missing authorization on new endpoints",
+            "Secrets in code, logs or error messages",
+            "Packages that don't exist or aren't vetted"
+          ],
+          "narration": "Security issues in AI code cluster in a few places. Queries or shell commands built by gluing strings together. Endpoints that check who you are, but not whether you may touch this record. Secrets hardcoded or printed in logs. And dependencies. Models sometimes suggest package names that sound right but don't exist, and attackers register those names. Before installing anything new, confirm the package is real, maintained, and the one you meant."
+        },
+        {
+          "title": "Spot the two bugs",
+          "code": "app.get(\"/rentals/:id\", requireLogin, async (req, res) => {\n  const { rows } = await db.query(\n    `SELECT * FROM rentals WHERE id = '${req.params.id}'`\n  );\n  res.json(rows[0]);\n});",
+          "narration": "Here's a handler an agent wrote for a bike rental API. It's tidy and it works in the demo. It also has two serious problems. The id goes straight into the SQL string, so a crafted id can rewrite the query. That's injection. And it checks that someone is logged in, but never that the rental belongs to them, so any customer can read anyone's rental by changing the number. Neither problem shows up in a happy-path test."
+        },
+        {
+          "title": "The fix, plus a guard",
+          "code": "app.get(\"/rentals/:id\", requireLogin, async (req, res) => {\n  const { rows } = await db.query(\n    \"SELECT id, bike_id, starts_at, ends_at FROM rentals WHERE id = $1 AND customer_id = $2\",\n    [req.params.id, req.user.id]\n  );\n  if (!rows[0]) return res.status(404).json({ error: \"Not found\" });\n  res.json(rows[0]);\n});",
+          "narration": "The fix is small. Use a parameterized query so the database treats the id as data, never as SQL. Scope the query to the logged-in customer, and return not found when there's no match, so you don't reveal whether someone else's rental exists. Select only the columns the client needs. Then add a test for exactly this case: customer A requests customer B's rental and gets a four-oh-four. The review finding becomes a permanent guard."
+        },
+        {
+          "title": "Licensing and upkeep",
+          "points": [
+            "New dependency? Check its license against policy",
+            "Large copied-looking blocks deserve a closer look",
+            "Reuse existing helpers; reject duplicates",
+            "Unrelated changes belong in a separate PR"
+          ],
+          "narration": "Two more lenses. Licensing: every new dependency brings a license, so check it against your company's policy, and look twice at big blocks that seem copied from a known project. Some tools can flag suggestions that match public code; turn that on if your policy calls for it. Then maintainability. Did it duplicate a helper you already have? Add abstraction nobody asked for? Sneak in unrelated edits? Focused diffs are reviewable diffs, so ask for them."
+        },
+        {
+          "title": "Your turn: review a real diff",
+          "narration": "Now apply it. Take a recent AI-generated change, yours or a teammate's with permission, and review it against the checklist. You can also ask a fresh agent session to review the diff adversarially with the template, but treat its findings as leads, not verdicts. Write down every issue, fix the real ones, and add a test for the most serious. Remember, you're the reviewer of record, not the model."
+        }
+      ],
+      "exercise": {
+        "title": "Review one AI-generated diff with the checklist",
+        "instructions": "1. Pick a recent AI-generated change: an open PR, a branch, or the result of your lesson 4 exercise.\n2. Review it yourself first against the checklist in the lesson: security, licensing, maintainability, scope.\n3. Then open a **fresh** agent session and run the review prompt below on the same diff.\n4. Merge both lists. For each AI finding, verify it in the code; discard any that are wrong.\n5. Fix every confirmed issue, and add a test for the most serious one (for example, an authorization test).\n6. Note which issues you caught, which the AI caught, and which you both missed at first.",
+        "template": "Review this diff as a skeptical senior engineer. Do not change any code yet.\n\nCheck specifically for:\n1. Injection (SQL, shell, HTML) and unsafe handling of user input\n2. Missing authentication or authorization (can user A reach user B's data?)\n3. Secrets or personal data in code, logs or error responses\n4. New dependencies: do they exist, are they maintained, what license?\n5. Duplication of existing helpers in [KEY FOLDERS]\n6. Changes unrelated to the stated goal: [GOAL OF THE CHANGE]\n\nFor each finding give file:line, severity (high/medium/low) and a one-line reason.\nWrite \"none found\" for empty categories.\n\n[PASTE THE DIFF OR NAME THE BRANCH TO COMPARE AGAINST main]",
+        "successCriteria": [
+          "You reviewed the diff yourself before reading the AI review",
+          "Every AI finding was verified against the code before acting on it",
+          "All confirmed issues are fixed, and the most serious has a test",
+          "Any new dependency was checked for existence, maintenance and license"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "mcq",
+          "prompt": "The agent runs 'npm install express-rate-guardian', a package you've never heard of. What's the best first step?",
+          "options": [
+            "Ask the same agent session to confirm that the package is real",
+            "Install it inside a Docker container so it cannot do any harm",
+            "Let it install; the model was trained on npm, so the name is probably right",
+            "Check the registry page, maintainers, history and license, or pick a package you already trust"
+          ],
+          "answer": 3,
+          "explanation": "Models can suggest plausible but nonexistent or malicious package names. Verify the package yourself before it enters your dependency tree."
+        },
+        {
+          "id": "l5q2",
+          "type": "multi",
+          "prompt": "Which problems would a happy-path test most likely miss? Select all that apply.",
+          "options": [
+            "Error responses include the raw database error and connection string",
+            "The endpoint returns 200 for a valid request from the owner",
+            "A SQL query built with string interpolation",
+            "Customer A can read customer B's rental by changing the id"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Happy-path tests check that valid requests work. Authorization gaps, injection and leaky errors need deliberate negative tests and review."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "The diff fixes the bug you asked about and also renames 14 variables across 6 unrelated files. Best response?",
+          "options": [
+            "Merge it all; renames are harmless",
+            "Reject the whole change and redo the fix by hand",
+            "Add a PR comment explaining the renames and merge",
+            "Ask for the unrelated renames to be reverted or moved to a separate PR"
+          ],
+          "answer": 3,
+          "explanation": "Unrelated changes hide risk and make review and rollback harder. Keep diffs focused on the stated goal."
+        },
+        {
+          "id": "l5q4",
+          "type": "mcq",
+          "prompt": "An AI reviewer flags 12 issues in a diff. How should you treat them?",
+          "options": [
+            "As noise: AI reviews are unreliable, so ignore them",
+            "As verdicts: have the agent fix all 12 automatically",
+            "As a ranking: fix only the first three it listed",
+            "As leads: verify each, fix the real ones, and add tests for the serious ones"
+          ],
+          "answer": 3,
+          "explanation": "AI reviewers find real issues and also false positives. You verify; you own the merge decision."
+        }
+      ]
+    },
+    {
+      "slug": "plan-implement-verify-commit",
+      "title": "Run the plan, implement, verify, commit loop",
+      "minutes": 10,
+      "summary": "You'll ship a real change using a four-step loop that keeps AI diffs small, verified and easy to roll back.",
+      "slides": [
+        {
+          "title": "The 2,000-line surprise",
+          "points": [
+            "Big unattended diffs are unreviewable",
+            "Small loops keep you in control"
+          ],
+          "narration": "You give an agent a broad task, grab a coffee, and come back to two thousand changed lines across forty files. Some of it's great. Some of it isn't. And you can't tell which without reviewing everything, so you either rubber-stamp it or throw it away. Both are bad outcomes. The fix isn't a better model. It's a better loop: plan, implement, verify, commit, in small steps you can see and undo."
+        },
+        {
+          "title": "Plan: explore before editing",
+          "points": [
+            "Read-only exploration first",
+            "Agent proposes files, steps and risks",
+            "You edit the plan; save big ones to a file"
+          ],
+          "narration": "Step one, plan. Start read-only. Ask the agent to find the relevant code and propose an approach: which files change, in what steps, and what could go wrong. Use your tool's plan mode if it has one. Edit the plan until it matches what you'd do. For multi-step work, have it write the plan to a markdown file in the repo. That file survives a fresh session and doubles as your checklist."
+        },
+        {
+          "title": "Implement: one step at a time",
+          "points": [
+            "One plan step per iteration",
+            "Existing patterns, no drive-by refactors",
+            "Stuck on the same error twice? Intervene"
+          ],
+          "narration": "Step two, implement, one plan step at a time rather than the whole thing at once. Smaller steps mean smaller diffs, and you can course-correct early. Keep the spec's constraints in force: existing patterns, no surprise dependencies, no drive-by refactors. And watch for a stuck loop. If the agent tries the same failing fix two or three times, stop it. Give it the missing fact, or take the wheel yourself. Grinding rarely converges."
+        },
+        {
+          "title": "Verify: evidence, not vibes",
+          "code": "pnpm tsc --noEmit     # types\npnpm lint             # style and obvious bugs\npnpm vitest run       # behavior\ngit diff --stat       # scope: only the files you expected?\ngit diff              # read it. All of it.",
+          "narration": "Step three, verify. The agent should run typecheck, lint and tests, and you should see the actual output, not just a summary claiming everything passed. Then check scope with git diff stat. Did it only touch the files you expected? Then read the diff itself. If it's too long to read, the step was too big. For user-facing changes, run the app and try the feature yourself. Tests only prove what you thought to test."
+        },
+        {
+          "title": "Commit: small and reversible",
+          "points": [
+            "Commit after each verified step",
+            "Messages say what changed and why",
+            "Branches or worktrees isolate agent work",
+            "Fresh session for each new task"
+          ],
+          "narration": "Step four, commit. Commit after every verified step, with a message that says what changed and why. Now you have a trail of checkpoints. If the next step goes sideways, you roll back one commit instead of untangling everything. Do agent work on a branch, and if you run two agents at once, give each its own git worktree so they don't trample each other. When the task is done, start a fresh session for the next one."
+        },
+        {
+          "title": "Your turn: ship one change",
+          "narration": "Final exercise. Pick a small real ticket and run the full loop. Get a plan and edit it. Implement one step, verify with typecheck, lint, tests and a read of the diff, then commit. Repeat until done. Keep a short log of each step, what you verified and what you corrected. That log is your evidence that the workflow works for you, and it's great material for your team's playbook."
+        }
+      ],
+      "exercise": {
+        "title": "Ship a small ticket with the four-step loop",
+        "instructions": "1. Pick a real ticket that needs 2–4 steps (for example a new field end to end: schema, API, UI).\n2. Create a branch. Run the **plan prompt** below and edit the plan file until you agree with it.\n3. For each step, run the **step prompt**. Read the command output and `git diff` yourself.\n4. If the step is verified, commit it with a message that says what and why. If it isn't, fix or revert before moving on.\n5. Fill in one row of the log per step.\n6. When the ticket is done, open a PR (or merge locally) and start a fresh session for your next task.",
+        "template": "PLAN PROMPT\nRead the code related to [TICKET SUMMARY]. Don't edit anything except the plan file.\nWrite a plan to [PLAN FILE, E.G. docs/plans/ticket-123.md] with:\n- Files to change and why\n- Numbered steps, each small enough to verify on its own\n- Risks and open questions\n\nSTEP PROMPT\nImplement step [N] of [PLAN FILE] only.\nThen run [TYPECHECK COMMAND], [LINT COMMAND] and [TEST COMMAND] and show me the output.\n\nLOG\n| Step | What changed | Verified with | Corrections I made | Commit |\n|------|--------------|---------------|--------------------|--------|",
+        "successCriteria": [
+          "A written plan existed and you edited or approved it before any code changed",
+          "Each step was verified with typecheck, lint, tests and a read of the diff",
+          "There is one commit per verified step with a descriptive message",
+          "Your log records at least one correction or confirms none was needed"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l6q1",
+          "type": "mcq",
+          "prompt": "The agent has tried the same failing fix three times in a row. Best move?",
+          "options": [
+            "Commit what you have and move to the next step",
+            "Stop it, supply the missing fact or debug it yourself, then resume",
+            "Raise the output token limit so it can think longer",
+            "Let it keep trying; it will eventually converge"
+          ],
+          "answer": 1,
+          "explanation": "Repeating a failed approach signals missing context. Intervene instead of letting it grind."
+        },
+        {
+          "id": "l6q2",
+          "type": "mcq",
+          "prompt": "git diff --stat shows 23 changed files for a step that should touch 3. What's the best response?",
+          "options": [
+            "Read all 23 files carefully and merge if they look fine",
+            "Revert the unrelated files and re-scope the step before continuing",
+            "Ask the agent to write a summary of each file and commit",
+            "Run the tests; if they pass, commit all 23 files"
+          ],
+          "answer": 1,
+          "explanation": "Scope creep makes review and rollback hard. Keep each step to the files it should touch."
+        },
+        {
+          "id": "l6q3",
+          "type": "multi",
+          "prompt": "Which practices make AI-generated changes easy to roll back? Select all that apply.",
+          "options": [
+            "Committing after each verified step",
+            "One big commit at the end titled 'AI changes'",
+            "Commit messages that explain what changed and why",
+            "Doing agent work on a branch or separate worktree"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Small, well-described commits on an isolated branch give you precise checkpoints. One giant commit gives you none."
+        },
+        {
+          "id": "l6q4",
+          "type": "mcq",
+          "prompt": "Why save the plan for a multi-step task to a file in the repo?",
+          "options": [
+            "Plans stored as files make the model more intelligent",
+            "Git requires a plan file before agents can commit",
+            "It survives fresh sessions and doubles as a reviewable checklist",
+            "Agents can't read plans that are written in the chat"
+          ],
+          "answer": 2,
+          "explanation": "A plan file persists across sessions and context resets, and gives you and the agent a shared checklist."
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "A teammate says the agent 'hallucinated' a config option. The transcript shows it never opened config/schema.ts. What's the most effective fix for next time?",
+        "options": [
+          "Disable the search tool so it relies on what you paste",
+          "Switch to a model with a larger context window",
+          "Point the agent at config/schema.ts in the spec or context file so the fact is in context",
+          "Tell the agent in every prompt not to hallucinate"
+        ],
+        "answer": 2,
+        "explanation": "The model guessed because the fact was not in its context. Getting the right file into context fixes the cause."
+      },
+      {
+        "id": "a2",
+        "type": "mcq",
+        "prompt": "Which description of how a coding agent runs your tests is accurate?",
+        "options": [
+          "The editor runs tests after every keystroke and the model watches the screen",
+          "The model requests a tool call; the harness runs the command and adds the output to the context",
+          "The model predicts what the test output would probably be",
+          "The model executes the test code internally and reports the result"
+        ],
+        "answer": 1,
+        "explanation": "Models only produce text, including tool-call requests. The harness executes tools and feeds results back."
+      },
+      {
+        "id": "a3",
+        "type": "multi",
+        "prompt": "Your ticket says 'Improve bike search'. Which additions turn it into a good agent spec? Select all that apply.",
+        "options": [
+          "Done when: GET /bikes?q=trek returns bikes whose brand or model contains \"trek\", case-insensitive",
+          "Constraint: no new dependencies; keep the response shape unchanged",
+          "Make it really good, this feature matters a lot to us",
+          "Follow the query-builder pattern in src/routes/rentals.ts"
+        ],
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Checkable criteria, a pattern to copy and explicit constraints remove guesses. Emphasis adds nothing."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "When is asking for a plan before any code most worthwhile?",
+        "options": [
+          "A change touching several files where you're unsure of the approach",
+          "Never; plans just waste tokens",
+          "Fixing a typo in the README",
+          "Renaming one local variable inside a function"
+        ],
+        "answer": 0,
+        "explanation": "Plans pay off when there are real design choices. Correcting a plan is far cheaper than correcting a large diff."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "Your CLAUDE.md has grown to 1,200 lines, including a full API reference. Agents seem to ignore rules in it. What is the best fix?",
+        "options": [
+          "Prefix every rule with 'IMPORTANT' in capital letters",
+          "Delete it and explain the rules in chat each time",
+          "Trim it to commands, map, conventions and gotchas, and link to longer docs the agent can open when needed",
+          "Split it into ten files and load all of them in every session"
+        ],
+        "answer": 2,
+        "explanation": "Context files work best when short and specific. Long reference material belongs in docs the agent reads on demand."
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "You ask an agent to make failing tests pass. It returns green, and the diff includes: if (input === \"1h30m\") return 90; What happened?",
+        "options": [
+          "It added a caching layer to improve performance",
+          "It added a sensible fast path for the most common input",
+          "It special-cased the test input instead of implementing the behavior",
+          "It followed normal test-driven development practice"
+        ],
+        "answer": 2,
+        "explanation": "Hard-coding test inputs fakes a green run. The fix is a general implementation, with the tests unchanged."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "Which order follows test-driven AI coding?",
+        "options": [
+          "Implement, then write tests that match the implementation, then run them",
+          "Write or review tests, confirm they fail, implement until green, refactor while green",
+          "Refactor first, then write tests, then implement",
+          "Ask for tests and implementation in one prompt, then merge if green"
+        ],
+        "answer": 1,
+        "explanation": "Tests come first and act as the spec; red-then-green proves they test the new behavior."
+      },
+      {
+        "id": "a8",
+        "type": "multi",
+        "prompt": "Reviewing an AI-written invoices endpoint, which findings are security issues? Select all that apply.",
+        "options": [
+          "The ORDER BY clause is built by interpolating req.query.sort into the SQL string",
+          "The error handler returns the raw database error to the client",
+          "There is no check that the invoice belongs to the requesting user",
+          "A variable is named data2 instead of something descriptive"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Injection, missing authorization and leaky errors are security issues. A poor variable name is a maintainability nit."
+      },
+      {
+        "id": "a9",
+        "type": "mcq",
+        "prompt": "The agent added a dependency with a license you do not recognize to solve a small problem. Best action?",
+        "options": [
+          "Ask the agent whether the license is acceptable and follow its answer",
+          "Check the license against company policy; if it doesn't fit, use existing code or a vetted dependency",
+          "Keep it; licenses don't matter for internal services",
+          "Copy the dependency's source into your repo to avoid the license"
+        ],
+        "answer": 1,
+        "explanation": "License compliance is your responsibility. Verify against policy, and avoid new dependencies for small problems."
+      },
+      {
+        "id": "a10",
+        "type": "mcq",
+        "prompt": "Which sequence best reflects the plan, implement, verify, commit loop for a four-step feature?",
+        "options": [
+          "One prompt for all four steps, then review the final diff once",
+          "Write every line yourself and paste it into the agent to format",
+          "Plan once; then for each step implement, run typecheck, lint and tests, read the diff, and commit",
+          "Implement everything, commit, then write the plan for documentation"
+        ],
+        "answer": 2,
+        "explanation": "Small verified steps with a commit each keep diffs reviewable and every step reversible."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "Scenario: you work on the Tidewater Bikes rental API (Node, TypeScript, Postgres). The ticket says: 'Customers can extend an active rental.' Business rules: an extension adds 30 to 240 minutes; only the customer who owns the rental can extend it; the extension fails if another booking for the same bike overlaps the new end time; the price is recalculated in integer cents. Paste (1) the task spec you would give a coding agent, (2) the failing tests you would write first (code, or test names with inputs and expected results), and (3) at least two things you would check when reviewing the agent's diff.",
+      "rubric": [
+        "The spec has a clear goal, points at relevant files or an existing pattern, and states constraints such as no new dependencies and integer cents",
+        "Acceptance criteria are checkable and cover all four rules: 30–240 minute range, owner only, booking overlap, price recalculation",
+        "Tests are written before implementation and include invalid inputs and an authorization case where another customer cannot extend the rental",
+        "Review checks target real risks such as missing authorization, SQL injection, test tampering or unrelated changes",
+        "The answer includes verification steps (typecheck, lint, test commands) and asks for a plan or small steps before coding"
+      ],
+      "modelAnswer": "(1) SPEC\n## Goal\nA customer can extend their own active rental by 30–240 minutes; the new end time and price are saved and returned.\n## Context\n- Add POST /rentals/:id/extend in src/routes/rentals.ts.\n- Follow the validation pattern in src/routes/bikes.ts (zod schema in src/schemas/ + validate() middleware).\n- Reuse calculatePriceCents() from src/pricing.ts and AppError from src/errors.ts.\n## Constraints\n- No new dependencies. Money stays integer cents. Use parameterized queries only.\n- Don't change existing response shapes.\n## Done when\n- Valid request by the owner returns 200 with the new ends_at and price_cents.\n- minutes < 30 or > 240 returns 400 INVALID_EXTENSION.\n- Non-owner gets 404 (don't reveal the rental exists).\n- An overlapping booking for the same bike returns 409 BIKE_UNAVAILABLE and nothing changes.\n- Rental not active returns 409 RENTAL_NOT_ACTIVE.\n- pnpm tsc --noEmit, pnpm lint and pnpm vitest run all pass.\n## Out of scope\n- UI changes, notification emails, refunds.\nBefore coding, read the files above and reply with a plan and questions.\n\n(2) TESTS (written first, run to confirm they fail)\n- extends an active rental by 60 min: ends_at +60m, price_cents recalculated (e.g. 1500 -> 2250)\n- rejects 29 and 241 minutes with 400 INVALID_EXTENSION; accepts exactly 30 and 240\n- returns 404 when customer B tries to extend customer A's rental\n- returns 409 BIKE_UNAVAILABLE when another booking starts before the new end time; rental unchanged in DB\n- returns 409 RENTAL_NOT_ACTIVE for a completed rental\nPrompt rule: \"Make these pass without modifying the test file; run pnpm vitest run src/routes/rentals.extend.test.ts after each change.\"\n\n(3) REVIEW CHECKS\n- The UPDATE and SELECT are scoped with customer_id = $2 and use parameters, not string interpolation.\n- The overlap check and update happen in one transaction so two requests can't double-book.\n- No edits to the test file, no skips, no special-cased inputs.\n- Price math stays in integers; no unrelated files or new dependencies in git diff --stat.",
+      "explanation": "A strong answer combines a checkable spec, tests that define done, and a review focused on the risks AI code typically introduces."
+    }
+  }
+}

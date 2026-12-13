@@ -1,0 +1,109 @@
+'use client';
+import { useState } from 'react';
+import Link from 'next/link';
+import { AiText, streamText } from './ai-text';
+
+export default function ExerciseBlock({
+  course,
+  lesson,
+  title,
+  instructionsHtml,
+  template,
+  criteria,
+  signedIn,
+  teacherName,
+}: {
+  course: string;
+  lesson: string;
+  title: string;
+  instructionsHtml: React.ReactNode;
+  template?: string;
+  criteria: string[];
+  signedIn: boolean;
+  teacherName: string;
+}) {
+  const [copied, setCopied] = useState(false);
+  const [attempt, setAttempt] = useState('');
+  const [feedback, setFeedback] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+
+  async function getFeedback() {
+    setBusy(true);
+    setErr('');
+    setFeedback('');
+    try {
+      await streamText('/api/exercise-feedback', { course, lesson, attempt }, setFeedback);
+    } catch (e) {
+      setErr((e as Error).message);
+    }
+    setBusy(false);
+  }
+
+  return (
+    <div className="card overflow-hidden">
+      <div className="border-b border-canvas-line bg-spark-soft/60 px-6 py-4">
+        <div className="eyebrow !text-ink">Your turn · 5–10 min</div>
+        <h3 className="mt-1 font-display text-xl font-bold">{title}</h3>
+      </div>
+      <div className="space-y-5 p-6">
+        {instructionsHtml}
+        {template && (
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-widest text-ink-mute">Template</span>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(template);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1500);
+                }}
+                className="text-xs font-semibold text-brand"
+              >
+                {copied ? 'Copied ✓' : 'Copy'}
+              </button>
+            </div>
+            <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-xl bg-[#14162B] p-4 font-mono text-[13px] leading-relaxed text-[#E7E9FF]">{template}</pre>
+          </div>
+        )}
+        <div>
+          <div className="text-xs font-bold uppercase tracking-widest text-ink-mute">You’ve nailed it when…</div>
+          <ul className="mt-2 space-y-1.5 text-sm text-ink-soft">
+            {criteria.map((c) => (
+              <li key={c} className="flex gap-2">
+                <span className="text-mint">○</span>
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-dashed border-canvas-line p-4">
+          <div className="text-sm font-semibold">Get feedback from {teacherName}, your AI coach</div>
+          {signedIn ? (
+            <>
+              <textarea
+                value={attempt}
+                onChange={(e) => setAttempt(e.target.value)}
+                rows={6}
+                placeholder="Paste what you made: your prompt, the AI’s output, your code…"
+                className="input mt-3 font-mono text-[13px]"
+              />
+              <div className="mt-3 flex items-center gap-3">
+                <button onClick={getFeedback} disabled={busy || attempt.trim().length < 20} className="btn-primary !py-2">
+                  {busy ? 'Reviewing…' : 'Review my work'}
+                </button>
+                <span className="text-xs text-ink-mute">Don’t paste confidential data.</span>
+              </div>
+              {err && <p className="mt-3 text-sm text-red-500">{err}</p>}
+              {feedback && <AiText text={feedback} className="mt-4 rounded-xl bg-canvas p-4" />}
+            </>
+          ) : (
+            <p className="mt-2 text-sm text-ink-soft">
+              <Link href={`/login?next=/learn/${course}/${lesson}`} className="font-semibold text-brand underline">Sign in free</Link> to get instant AI feedback on your work.
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

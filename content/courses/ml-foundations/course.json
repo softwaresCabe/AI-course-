@@ -1,0 +1,72 @@
+{
+  "slug": "ml-foundations",
+  "track": "builder",
+  "status": "soon",
+  "title": "ML Foundations for Software Engineers",
+  "subtitle": "The math and machine learning you actually need, with code instead of proofs.",
+  "level": "Beginner",
+  "outcomes": [
+    "Use vectors, matrices and gradients in code",
+    "Train a model with gradient descent",
+    "Evaluate models properly",
+    "Build a tiny neural net from scratch"
+  ],
+  "audience": [
+    "Software engineers",
+    "Data analysts",
+    "Career switchers"
+  ],
+  "tools": [
+    "Python",
+    "NumPy"
+  ],
+  "teacher": {
+    "name": "Euler",
+    "role": "Your ML foundations coach",
+    "style": "Intuition first, then code",
+    "voice": "warm",
+    "color": "#2563EB"
+  },
+  "seo": {
+    "title": "ML Foundations for Software Engineers (Coming Soon)",
+    "description": "The math and machine learning you actually need, with code instead of proofs. Join the waitlist for early access and a founding-member discount.",
+    "keywords": [
+      "machine learning for software engineers",
+      "ml basics",
+      "gradient descent tutorial",
+      "neural network from scratch"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "vectors-and-matrices-in-numpy",
+      "title": "Vectors and matrices in NumPy",
+      "minutes": 8,
+      "summary": "Vectors and matrices in NumPy."
+    },
+    {
+      "slug": "gradients-and-gradient-descent",
+      "title": "Gradients and gradient descent",
+      "minutes": 9,
+      "summary": "Gradients and gradient descent."
+    },
+    {
+      "slug": "your-first-trained-model",
+      "title": "Your first trained model",
+      "minutes": 10,
+      "summary": "Your first trained model."
+    },
+    {
+      "slug": "evaluation-without-fooling-yourself",
+      "title": "Evaluation without fooling yourself",
+      "minutes": 8,
+      "summary": "Evaluation without fooling yourself."
+    },
+    {
+      "slug": "a-neural-net-from-scratch",
+      "title": "A neural net from scratch",
+      "minutes": 9,
+      "summary": "A neural net from scratch."
+    }
+  ]
+}

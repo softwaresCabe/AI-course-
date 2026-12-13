@@ -1,8 +1,9 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // The Vite single-file build uses the root tsconfig.json; Next.js uses its own.
-  typescript: { tsconfigPath: 'tsconfig.next.json' },
+  // PGlite (embedded Postgres used when DATABASE_URL is unset) ships WASM; keep it out of the bundle.
+  serverExternalPackages: ['@electric-sql/pglite'],
+  poweredByHeader: false,
 };
 
 export default nextConfig;

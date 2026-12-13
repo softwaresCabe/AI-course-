@@ -1,0 +1,69 @@
+{
+  "slug": "ai-safe-at-work",
+  "track": "work",
+  "status": "soon",
+  "title": "Use AI Safely: Privacy, Policy & Risk at Work",
+  "subtitle": "The practical rules for using AI at work without leaking data, breaking policy or shipping errors.",
+  "level": "Beginner",
+  "outcomes": [
+    "Classify what data is safe to share",
+    "Spot hallucinations and bias",
+    "Write a one-page team AI policy",
+    "Set up review steps for AI output"
+  ],
+  "audience": [
+    "Every employee",
+    "Managers",
+    "HR & compliance",
+    "IT"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Claude",
+    "Copilot",
+    "Gemini"
+  ],
+  "teacher": {
+    "name": "Quinn",
+    "role": "Your AI safety coach",
+    "style": "Calm, clear, never preachy",
+    "voice": "calm",
+    "color": "#475569"
+  },
+  "seo": {
+    "title": "Use AI Safely: Privacy, Policy & Risk at Work (Coming Soon)",
+    "description": "The practical rules for using AI at work without leaking data, breaking policy or shipping errors. Join the waitlist for early access and a founding-member disc",
+    "keywords": [
+      "ai policy template",
+      "ai data privacy at work",
+      "safe use of chatgpt at work",
+      "ai acceptable use policy"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "what-happens-to-the-data-you-paste",
+      "title": "What happens to the data you paste",
+      "minutes": 8,
+      "summary": "What happens to the data you paste."
+    },
+    {
+      "slug": "hallucinations-bias-and-over-trust",
+      "title": "Hallucinations, bias and over-trust",
+      "minutes": 9,
+      "summary": "Hallucinations, bias and over-trust."
+    },
+    {
+      "slug": "copyright-disclosure-and-customers",
+      "title": "Copyright, disclosure and customers",
+      "minutes": 10,
+      "summary": "Copyright, disclosure and customers."
+    },
+    {
+      "slug": "write-your-team-s-one-page-ai-policy",
+      "title": "Write your team’s one-page AI policy",
+      "minutes": 8,
+      "summary": "Write your team’s one-page AI policy."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "inference-cost",
+  "track": "builder",
+  "status": "soon",
+  "title": "Fast & Cheap Inference: Serving, Caching, Routing",
+  "subtitle": "Cut LLM latency and cost with caching, batching, routing and smart serving.",
+  "level": "Advanced",
+  "outcomes": [
+    "Profile where latency and cost come from",
+    "Apply prompt caching",
+    "Route between models",
+    "Batch and stream efficiently"
+  ],
+  "audience": [
+    "Backend engineers",
+    "Platform engineers",
+    "AI engineers"
+  ],
+  "tools": [
+    "TypeScript",
+    "vLLM",
+    "Provider APIs"
+  ],
+  "teacher": {
+    "name": "Flux",
+    "role": "Your inference performance coach",
+    "style": "Benchmarks first, pragmatic",
+    "voice": "crisp",
+    "color": "#0F766E"
+  },
+  "seo": {
+    "title": "Fast & Cheap Inference: Serving, Caching, Routing (Coming So",
+    "description": "Cut LLM latency and cost with caching, batching, routing and smart serving. Join the waitlist for early access and a founding-member discount.",
+    "keywords": [
+      "llm inference optimization",
+      "reduce llm cost",
+      "prompt caching",
+      "vllm tutorial"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "where-the-time-and-money-go",
+      "title": "Where the time and money go",
+      "minutes": 8,
+      "summary": "Where the time and money go."
+    },
+    {
+      "slug": "prompt-caching-in-practice",
+      "title": "Prompt caching in practice",
+      "minutes": 9,
+      "summary": "Prompt caching in practice."
+    },
+    {
+      "slug": "model-routing-and-cascades",
+      "title": "Model routing and cascades",
+      "minutes": 10,
+      "summary": "Model routing and cascades."
+    },
+    {
+      "slug": "batching-streaming-and-queues",
+      "title": "Batching, streaming and queues",
+      "minutes": 8,
+      "summary": "Batching, streaming and queues."
+    },
+    {
+      "slug": "self-hosting-with-vllm",
+      "title": "Self-hosting with vLLM",
+      "minutes": 9,
+      "summary": "Self-hosting with vLLM."
+    }
+  ]
+}

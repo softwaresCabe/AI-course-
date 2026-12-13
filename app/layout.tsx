@@ -1,26 +1,38 @@
 import type { Metadata, Viewport } from 'next';
-import '../src/index.css';
+import { Inter, Bricolage_Grotesque, JetBrains_Mono } from 'next/font/google';
+import Script from 'next/script';
+import './globals.css';
+import { brand } from '@/lib/brand';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
+import RefCapture from '@/components/RefCapture';
+
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'AI Engineering — A 13-Week University-Level Course',
-  description: 'AIE 600: lectures, labs, graded quizzes and exams, checklists, spaced review and an AI TA.',
+  metadataBase: new URL(brand.url),
+  title: { default: `${brand.name} — AI skills in minutes, with a certificate`, template: `%s · ${brand.name}` },
+  description: brand.description,
+  openGraph: { siteName: brand.name, type: 'website' },
+  twitter: { card: 'summary_large_image' },
+  alternates: { canonical: '/' },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#5B4BF5' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const plausible = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>{children}</body>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+      <body className="flex min-h-screen flex-col font-sans">
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+        <RefCapture />
+        {plausible && <Script defer data-domain={plausible} src="https://plausible.io/js/script.tagged-events.js" strategy="afterInteractive" />}
+      </body>
     </html>
   );
 }

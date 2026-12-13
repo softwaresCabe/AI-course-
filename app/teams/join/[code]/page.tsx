@@ -1,0 +1,32 @@
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { getUser } from '@/lib/auth';
+import { q, q1, track } from '@/lib/db';
+
+export const metadata = { title: 'Join your team', robots: { index: false } };
+
+export default async function Join({ params }: { params: Promise<{ code: string }> }) {
+  const { code } = await params;
+  const user = await getUser();
+  if (!user) redirect(`/login?next=/teams/join/${code}`);
+  const team = await q1<{ id: string; name: string; seats: number; status: string }>('SELECT id, name, seats, status FROM teams WHERE invite_code = $1', [code]);
+  let message: string;
+  if (!team || !['active', 'trialing', 'past_due'].includes(team.status)) message = 'This invite link isn’t valid anymore. Ask your team admin for a new one.';
+  else if (user.team_id === team.id) message = `You’re already on ${team.name}.`;
+  else {
+    const used = await q1<{ n: number }>('SELECT count(*)::int AS n FROM users WHERE team_id = $1', [team.id]);
+    if ((used?.n ?? 0) >= team.seats) message = `${team.name} has used all ${team.seats} seats. Ask your admin to add a seat.`;
+    else {
+      await q('UPDATE users SET team_id = $2 WHERE id = $1', [user.id, team.id]);
+      await track('team_joined', { team: team.id }, user.id);
+      message = `Welcome to ${team.name}! You now have full Pro access.`;
+    }
+  }
+  return (
+    <div className="container-x max-w-lg py-20 text-center">
+      <h1 className="h-display text-3xl">Team invite</h1>
+      <p className="mt-4 text-ink-soft">{message}</p>
+      <Link href="/dashboard" className="btn-primary mt-8">Go to my learning</Link>
+    </div>
+  );
+}
