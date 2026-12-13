@@ -144,7 +144,7 @@ What's inside:
 
 **Free, forever:** the full AI Quickstart course, lesson 1 of every course, and all our guides.
 
-**Founding Member offer:** the first 1,000 annual members get their first year of Pro for $149 (instead of $199). That includes every course, the AI tutor, all certificates and new courses every month. It's backed by a 14-day money-back guarantee.
+**Founding Member offer:** your first year of Pro for $149 (instead of $199), for the first 1,000 annual members or until [CLOSE DATE = launch + 90 days], whichever comes first. That includes every course, the AI tutor, all certificates and new courses every month. It's backed by a 14-day money-back guarantee.
 
 One honest note: our teachers (Nova, Theo, Iris and the rest) are AI-generated personas with synthetic voices. We think that's a feature, because we can update a lesson in days when tools change. Our team writes and reviews the curriculum.
 
@@ -355,7 +355,7 @@ And some things they told us that we're fixing:
 - [REAL FIX 1, e.g. "Exercise instructions in lesson X were unclear, so we rewrote them."]
 - [REAL FIX 2]
 
-The Founding Member offer ($149 for your first year of Pro instead of $199, every course, every certificate, the AI tutor, new courses monthly) closes at 1,000 members. There are [REMAINING] spots left. That's a real number and we'll post when it's gone.
+The Founding Member offer ($149 for your first year of Pro instead of $199, every course, every certificate, the AI tutor, new courses monthly) closes at 1,000 members or on [CLOSE DATE], whichever comes first. There are [REMAINING] spots left. That's a real number and we'll post when it's gone.
 
 If you're not ready to pay, start free. The whole AI Quickstart course is free, plus lesson 1 of everything else.
 

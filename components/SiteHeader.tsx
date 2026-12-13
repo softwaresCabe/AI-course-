@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import { brand } from '@/lib/brand';
-import { getUser, hasPro } from '@/lib/auth';
 import Logo from './Logo';
+import HeaderAuth from './HeaderAuth';
 
-export default async function SiteHeader() {
-  const user = await getUser();
-  const pro = await hasPro(user);
+export default function SiteHeader() {
   return (
     <header className="no-print sticky top-0 z-40 border-b border-canvas-line/80 bg-canvas/85 backdrop-blur">
       <div className="container-x flex h-16 items-center gap-6">
@@ -20,27 +18,7 @@ export default async function SiteHeader() {
           <Link href="/pricing" className="hover:text-ink">Pricing</Link>
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          {user ? (
-            <>
-              {!pro && (
-                <Link href="/pricing" className="btn-primary hidden !py-2 sm:inline-flex">
-                  Go Pro
-                </Link>
-              )}
-              <Link href="/dashboard" className="btn-ghost !py-2">
-                My learning
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link href="/login" className="hidden text-sm font-semibold text-ink-soft hover:text-ink sm:block">
-                Sign in
-              </Link>
-              <Link href="/courses/ai-quickstart" className="btn-primary !py-2">
-                Start free
-              </Link>
-            </>
-          )}
+          <HeaderAuth />
         </div>
       </div>
     </header>

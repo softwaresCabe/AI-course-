@@ -10,6 +10,7 @@ export default function CertificateCard({
   certId,
   score,
   teacher,
+  sample = false,
 }: {
   name: string;
   courseTitle: string;
@@ -18,11 +19,13 @@ export default function CertificateCard({
   certId: string;
   score?: number;
   teacher: { name: string; color: string };
+  sample?: boolean;
 }) {
   return (
     <div className="relative overflow-hidden rounded-3xl border border-canvas-line bg-white p-8 shadow-card sm:p-12">
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-20 blur-2xl" style={{ background: teacher.color }} />
       <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-brand opacity-10 blur-2xl" />
+      {sample && <div className="absolute right-6 top-20 rotate-6 rounded-lg border-2 border-ink/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-ink/30">Sample</div>}
       <div className="relative flex items-center justify-between">
         <Logo />
         <span className="chip">{track}</span>

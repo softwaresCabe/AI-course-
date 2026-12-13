@@ -279,15 +279,15 @@
           "type": "multi",
           "prompt": "You want the AI to tag customer feedback as PRAISE, COMPLAINT or IDEA. Which steps improve consistency?",
           "options": [
+            "Including the customers' email addresses for context",
             "One labeled example per category",
             "A tricky example, such as a complaint phrased as a suggestion",
-            "Asking for exactly one label per item",
-            "Including the customers' email addresses for context"
+            "Asking for exactly one label per item"
           ],
           "answer": [
-            0,
             1,
-            2
+            2,
+            3
           ],
           "explanation": "Labeled examples, an edge case and a fixed output format all reduce inconsistency. Email addresses add privacy risk and don't help with labeling."
         },
@@ -424,14 +424,14 @@
           "type": "multi",
           "prompt": "Which of these follow-ups are well targeted?",
           "options": [
-            "'In the subject line, mention the March 1 deadline.'",
-            "'Give me 3 alternative opening sentences.'",
             "'Make it more good.'",
-            "'Shorten the third bullet to under 10 words; keep everything else.'"
+            "'Shorten the third bullet to under 10 words; keep everything else.'",
+            "'In the subject line, mention the March 1 deadline.'",
+            "'Give me 3 alternative opening sentences.'"
           ],
           "answer": [
-            0,
             1,
+            2,
             3
           ],
           "explanation": "Targeted follow-ups point at a specific part, say what to change, or ask for options. 'Make it more good' gives the AI nothing to work with."
@@ -554,14 +554,14 @@
           "type": "multi",
           "prompt": "For which tasks is the interview technique worth the extra step?",
           "options": [
+            "A one-line reply confirming a meeting time",
             "A job description for a role you've never hired for",
             "Fixing a typo in one sentence",
-            "A rollout plan for a new expense policy",
-            "A one-line reply confirming a meeting time"
+            "A rollout plan for a new expense policy"
           ],
           "answer": [
-            0,
-            2
+            1,
+            3
           ],
           "explanation": "Use the interview for complex or unfamiliar work. For tiny tasks, the questions take longer than the fix."
         }
@@ -684,14 +684,14 @@
           "type": "multi",
           "prompt": "Which habits keep a team prompt library useful?",
           "options": [
-            "Naming an owner",
             "Reviewing it monthly and retiring unused entries",
             "Adding every prompt anyone has ever written",
-            "Folding fixes from follow-ups back into the templates"
+            "Folding fixes from follow-ups back into the templates",
+            "Naming an owner"
           ],
           "answer": [
             0,
-            1,
+            2,
             3
           ],
           "explanation": "Ownership, pruning and continuous improvement keep it trustworthy. Dumping in every prompt turns it into a junk drawer."
@@ -811,16 +811,16 @@
         "type": "multi",
         "prompt": "Which of these belong in a good prompt library entry?",
         "options": [
-          "A name describing the job it does",
           "A 'use when' line",
           "Bracketed variables for details that change",
           "A client's real account details, so it's ready to go",
-          "A last-updated date"
+          "A last-updated date",
+          "A name describing the job it does"
         ],
         "answer": [
           0,
           1,
-          2,
+          3,
           4
         ],
         "explanation": "Name, use-when, variables and a date make entries findable and maintainable. Real client data does not belong in a shared template."

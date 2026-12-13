@@ -1,0 +1,938 @@
+{
+  "slug": "ai-marketing-content",
+  "track": "work",
+  "status": "live",
+  "title": "AI for Marketing: Content That Converts, 10x Faster",
+  "subtitle": "Research customers, plan a month of content, write testable copy and repurpose every piece, with brand guardrails that keep quality high.",
+  "level": "Beginner",
+  "outcomes": [
+    "Build evidence-based customer personas from real reviews, tickets and survey answers",
+    "Plan a month of varied social posts from one core idea",
+    "Write landing page and ad variants that test real hypotheses",
+    "Repurpose one long-form piece into ten channel-ready assets without introducing errors",
+    "Create SEO briefs and articles built on original input that don't read like AI",
+    "Set up a brand voice guide and a risk-based review workflow for AI content"
+  ],
+  "audience": [
+    "Marketers at small and mid-size companies",
+    "Founders doing their own marketing",
+    "Content and social media managers",
+    "Freelancers and agency teams"
+  ],
+  "tools": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Google Sheets or Excel"
+  ],
+  "prerequisites": "None. It helps to have some real customer feedback (reviews, tickets or survey answers) to work with.",
+  "teacher": {
+    "name": "Juno",
+    "role": "Your AI marketing coach",
+    "style": "Energetic, idea-rich, focused on results over volume",
+    "voice": "bright",
+    "color": "#F97316"
+  },
+  "seo": {
+    "title": "AI for Marketing Course: Social, Ads, SEO & Content",
+    "description": "Use AI for marketing that converts: personas from real customer data, social calendars, testable ad copy, repurposing, SEO articles and brand voice rules.",
+    "keywords": [
+      "ai for marketing",
+      "ai marketing course",
+      "chatgpt for social media posts",
+      "ai ad copy",
+      "ai content repurposing",
+      "ai seo content writing",
+      "brand voice ai",
+      "ai customer personas"
+    ]
+  },
+  "lessons": [
+    {
+      "slug": "customer-research-personas",
+      "title": "Build customer personas from real customer words",
+      "minutes": 10,
+      "summary": "You'll turn real reviews, tickets and survey answers into an evidence-backed persona and messaging in your customers' own words.",
+      "slides": [
+        {
+          "title": "Meet Hannah. She doesn't exist.",
+          "points": [
+            "Generic prompt, invented persona",
+            "Invented persona, generic marketing",
+            "Your real customers are already talking"
+          ],
+          "narration": "Ask an AI to create three customer personas and you'll meet someone like Health-Conscious Hannah, thirty-four, loves yoga. She sounds plausible, and she's completely made up. Build your messaging on her and it'll sound like everyone else's. Meanwhile, your actual customers are explaining exactly why they buy and why they leave, in reviews and support tickets nobody has time to read. That's where AI really shines."
+        },
+        {
+          "title": "Gather real voice-of-customer snippets",
+          "points": [
+            "Reviews: yours and competitors'",
+            "Support tickets and cancellation reasons",
+            "Survey answers and call notes",
+            "Strip names, emails and order numbers"
+          ],
+          "narration": "Start by collecting fifty to two hundred short snippets of real customer language. Your reviews and your competitors' reviews. Support tickets and cancellation reasons. Open-ended survey answers. Notes from sales or onboarding calls. Before any of it goes into an AI tool, remove names, emails, order numbers and anything else that identifies a person, and use a tool your company has approved for customer data."
+        },
+        {
+          "title": "Extract and tag before summarizing",
+          "code": "For EACH comment, fill a table:\nTrigger | Job | Pain | Desired outcome |\nObjection | Exact phrase worth reusing\nLeave a cell blank if the comment doesn't say.\nDon't infer demographics.\nThen list the top 10 pains and objections with counts.",
+          "narration": "Here's the key move: don't ask for personas yet. Ask the AI to tag every comment first. What triggered them to look for a solution? What job are they trying to get done? What's the pain, the objection, the phrase worth reusing? Two instructions keep it honest. Leave cells blank when the comment doesn't say, and don't infer demographics. That stops the AI from filling gaps with stereotypes."
+        },
+        {
+          "title": "Cluster by situation, not age",
+          "points": [
+            "Group by life situation and motivation",
+            "Count the comments behind each segment",
+            "Loud isn't the same as big"
+          ],
+          "narration": "Next, ask the AI to group the tagged comments into two to four segments by situation and motivation. What's happening in their life, and what are they trying to achieve? A twenty-nine-year-old and a fifty-two-year-old with the same six p.m. dinner panic belong together. Always ask for the number of comments behind each segment. It tells you which groups are big, and which are just loud."
+        },
+        {
+          "title": "Persona cards with receipts",
+          "points": [
+            "The 6 p.m. Scrambler: 41 of 120 comments",
+            "Pains: picky eaters, long prep, decision fatigue",
+            "Their words: 'dinners I don't have to think about'",
+            "Unsupported claims marked ASSUMPTION"
+          ],
+          "narration": "Now write the persona cards, with receipts. Every claim gets a count of supporting comments, and anything unsupported is marked as an assumption. Maya's biggest segment, the six p.m. Scrambler, came from forty-one of a hundred twenty comments. Their top pain wasn't health at all. It was picky kids and prep times that run long. That single insight changed Sprout and Spoon's whole message."
+        },
+        {
+          "title": "Your turn: one real persona",
+          "narration": "Your turn. Gather at least thirty real customer snippets, strip out anything identifying, and run the extract, cluster and persona steps. If you can't access customer data, use public reviews of a product you know well. You'll end up with one evidence-backed persona card, and five phrases in your customers' own words that you can use in your very next piece of copy."
+        }
+      ],
+      "exercise": {
+        "title": "Build one evidence-based persona",
+        "instructions": "1. Collect at least 30 real customer snippets: reviews, tickets, survey answers or call notes. No access? Use public reviews of your product or a competitor's.\n2. Remove names, emails, order numbers and other identifying details. Use an AI tool your company approves for this data.\n3. Paste the snippets with the template prompt. Check a few rows of the table against the original comments.\n4. Review the 2–4 segments and their counts.\n5. Ask for a persona card for the largest segment: situation, trigger, jobs, pains, objections, 5 verbatim phrases, with evidence counts and ASSUMPTION labels.\n6. Write one new message idea using your customers' own words.",
+        "template": "You're a customer researcher. Below are [NUMBER] anonymized customer comments about [PRODUCT], which [WHAT IT DOES] for [WHO].\n\nFor EACH comment, fill a table: # | Trigger | Job | Pain | Desired outcome | Objection or reason to leave | Exact phrase worth reusing.\nLeave a cell blank if the comment doesn't say. Don't infer demographics.\n\nThen list the top 10 pains and objections with counts, and group the comments into 2–4 segments by situation and motivation, with a count for each.\n\nCOMMENTS:\n[PASTE]",
+        "successCriteria": [
+          "The persona is built from at least 30 real snippets, with identifying details removed",
+          "Every claim on the card has an evidence count or is marked ASSUMPTION",
+          "Segments are defined by situation and motivation, not demographics",
+          "The card includes at least 5 verbatim customer phrases",
+          "You wrote one new message idea using those phrases"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "Which prompt will produce the most useful persona?",
+          "options": [
+            "Create 3 detailed personas for a meal kit company, with names, ages and hobbies.",
+            "Imagine you are our ideal customer and describe yourself.",
+            "Here are 150 anonymized customer reviews. Tag each by trigger, job, pain and objection, then group them by situation with counts.",
+            "List the typical demographics of people who buy meal kits."
+          ],
+          "answer": 2,
+          "explanation": "Real customer words, tagged and counted, produce evidence. The other prompts ask the AI to invent."
+        },
+        {
+          "id": "l1q2",
+          "type": "mcq",
+          "prompt": "Your extraction shows 6 angry comments about packaging and 41 about picky kids. A teammate wants to lead the next campaign with a packaging message. What does the data suggest?",
+          "options": [
+            "Lead with picky kids, because far more customers raise it",
+            "Lead with packaging, because angry customers are the most motivated",
+            "Neither; personas should be built on demographics",
+            "Split the budget evenly, since all feedback matters equally"
+          ],
+          "answer": 0,
+          "explanation": "Counts show size. Packaging is worth fixing, but the campaign message should speak to the much larger group."
+        },
+        {
+          "id": "l1q3",
+          "type": "multi",
+          "prompt": "Which instructions help keep AI persona work honest? (Select all that apply.)",
+          "options": [
+            "Fill any gaps with typical traits for this market",
+            "Give each persona a detailed backstory",
+            "Leave a cell blank if the comment doesn't say",
+            "Don't infer demographics",
+            "Count the comments behind each segment"
+          ],
+          "answer": [
+            2,
+            3,
+            4
+          ],
+          "explanation": "Blanks, no demographic guessing and counts tie every claim to evidence. Filling gaps and backstories invite invention and stereotypes."
+        },
+        {
+          "id": "l1q4",
+          "type": "mcq",
+          "prompt": "A colleague has an AI role-play your persona and answer survey questions as if it were a customer. How should you use the results?",
+          "options": [
+            "As research findings for the next campaign",
+            "Not at all; AI role-play is never useful",
+            "As a cheaper replacement for customer interviews",
+            "As hypotheses, or to sharpen questions for real customer interviews"
+          ],
+          "answer": 3,
+          "explanation": "Simulated answers can help you prepare, but they're the AI's guesses. Only real customers can confirm them."
+        }
+      ]
+    },
+    {
+      "slug": "a-month-of-social-posts-from-one-idea",
+      "title": "Plan a month of social posts from one idea",
+      "minutes": 9,
+      "summary": "You'll turn one core idea into a four-week social calendar of varied, specific posts that sound like your brand.",
+      "slides": [
+        {
+          "title": "Thirty posts that say nothing",
+          "code": "🌱✨ Busy weeknights? We've got you! Discover\ndelicious, nutritious plant-based meals the whole\nfamily will love. #HealthyEating #Yum",
+          "narration": "Here's what you get when you ask AI for thirty social posts about your product. Thirty versions of busy weeknights, we've got you, plus emoji and hashtags. Nothing's technically wrong, but it's interchangeable with every other brand in your category. The bottleneck in social media was never typing speed. It was having something specific to say. So let's start with the idea, not the posts."
+        },
+        {
+          "title": "One idea, many angles",
+          "points": [
+            "How-to, myth versus fact, story",
+            "Customer moment, behind the scenes, question",
+            "Each angle is a reason to stop scrolling"
+          ],
+          "narration": "Pick one core idea that matters to your persona. For Sprout and Spoon, it's this: a family dinner your kids will eat doesn't need forty-five minutes. Then look at it from different angles. A how-to teaches. Myth versus fact corrects a belief. A story shows real people. A customer moment adds proof. Behind the scenes builds trust. A question starts a conversation. One idea, six reasons to stop scrolling."
+        },
+        {
+          "title": "The brief holds your specifics",
+          "code": "CORE IDEA: A family dinner your kids will eat\n  doesn't need 45 minutes.\nAUDIENCE: \"6 p.m. Scrambler\" parents\nPROOF: every recipe stopwatch-tested by a parent;\n  4 of 12 recipe cards rewritten after testing\nVOICE: warm, practical, a little funny\nBANNED: \"nourish\", \"game-changer\", health claims\nCTA: try the first box",
+          "narration": "The brief is where your specifics live, so write it before you prompt. The core idea. The audience, with their exact words from your persona work. Proof you can actually back up, like the fact that every recipe is stopwatch-tested by a real parent. Voice. A banned list, including clichés and any health claims. And the call to action. Without a brief, the AI falls back on the average of the internet."
+        },
+        {
+          "title": "Angles first, then posts",
+          "points": [
+            "Ask for 10 angles with hooks; pick 4–6",
+            "Give platform-specific instructions per post",
+            "First line must work as a standalone hook",
+            "Use only proof from the brief"
+          ],
+          "narration": "Don't ask for posts straight away. Ask for ten angles, each with a one-line hook and a suggested platform, then choose the best four to six. Picking from angles is much faster than fixing thirty weak posts. Then generate each post with platform-specific instructions, like a LinkedIn story of about a hundred fifty words or a thirty-second video script. And insist the first line works on its own as a hook."
+        },
+        {
+          "title": "Calendar first, then the human pass",
+          "points": [
+            "12 strong posts over 4 weeks beats 30",
+            "Table: week, day, platform, angle, hook, asset",
+            "Add real photos, names and numbers",
+            "Delete any proof the AI invented"
+          ],
+          "narration": "Lay the posts out as a calendar: week, day, platform, angle, hook and the asset you'll need. Twelve good posts over a month beats thirty forgettable ones. Then do the human pass, which is where the magic happens. Add the details only you know: the real photo, the chef's name, the fact that testing rewrote four recipe cards last month. And delete any statistic or testimonial the AI invented."
+        },
+        {
+          "title": "Your turn: plan your month",
+          "narration": "Your turn. Choose one core idea for your audience, write the brief with real proof and a banned list, and get ten angles. Pick your favorites, generate twelve posts across your platforms, and lay them out as a four-week calendar. Then edit two of them properly, adding specifics only you know. You'll leave with a month of content, and a brief you can reuse for the next idea."
+        }
+      ],
+      "exercise": {
+        "title": "Plan a month from one idea",
+        "instructions": "1. Pick one core idea your audience cares about. Use your persona from lesson 1 if you have one.\n2. Fill in the brief part of the template: audience and their words, proof you can back up, voice, banned words, CTA and platforms.\n3. Ask for 10 angles with hooks and suggested platforms. Pick 4–6.\n4. Generate 12 posts across 4 weeks with platform-specific instructions, then get the calendar table.\n5. Edit at least two posts by hand: add a real detail, number or photo idea, and cut anything generic.\n6. Check every claim against your proof list and delete anything invented.",
+        "template": "CORE IDEA: [ONE SENTENCE]\nAUDIENCE: [PERSONA + THEIR EXACT PHRASES]\nPROOF WE CAN USE: [FACTS, NUMBERS, STORIES YOU CAN BACK UP]\nVOICE: [3 TRAITS]\nBANNED: [CLICHÉS, WORDS AND CLAIMS TO AVOID]\nCTA: [ACTION]\nPLATFORMS: [LIST]\n\nStep 1: Propose 10 distinct angles for this idea. For each, give a one-line hook and the best platform. Don't write posts yet.\nStep 2 (after I pick): Write each chosen angle for its platform. Rules: the first line works as a standalone hook; one idea per post; use only the proof above.\nStep 3: Lay out 12 posts over 4 weeks as a table: Week | Day | Platform | Angle | Hook | Asset needed.",
+        "successCriteria": [
+          "All posts come from one core idea, using at least 4 different angles",
+          "Every claim and number traces back to the proof in your brief",
+          "Each post's first line works as a standalone hook",
+          "You hand-edited at least two posts with details only you could add",
+          "The calendar lists the asset each post needs"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "Which brief line will most improve AI-generated social posts?",
+          "options": [
+            "Make them engaging and viral.",
+            "PROOF WE CAN USE: every recipe is stopwatch-tested by a parent; 4 of 12 recipe cards were rewritten after testing.",
+            "Use lots of emoji so they stand out.",
+            "Write 50 posts so we have options."
+          ],
+          "answer": 1,
+          "explanation": "Specific, true proof gives the AI something to say that competitors can't. Adjectives and volume don't."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "What's the best order of work for a month of posts?",
+          "options": [
+            "Generate 30 posts, then pick the best",
+            "Write the brief, get angles, pick the best, generate posts, lay out a calendar, then edit",
+            "Generate posts, then write a brief that matches them",
+            "Pick platforms, then ask for trending hashtags to write around"
+          ],
+          "answer": 1,
+          "explanation": "Choosing angles before writing saves time and produces more varied, purposeful posts."
+        },
+        {
+          "id": "l2q3",
+          "type": "mcq",
+          "prompt": "An AI draft includes 'Join 50,000 happy families!' Your brief didn't mention customer numbers. What should you do?",
+          "options": [
+            "Keep it; it sounds plausible",
+            "Ask the AI whether the number is accurate",
+            "Soften it to 'thousands of happy families'",
+            "Delete it, or replace it with a real number you can verify"
+          ],
+          "answer": 3,
+          "explanation": "The AI invented it. Softened invented claims are still invented, and the AI has no way to know your real numbers."
+        },
+        {
+          "id": "l2q4",
+          "type": "multi",
+          "prompt": "Which are signs your month of posts needs more variety? (Select all that apply.)",
+          "options": [
+            "Each post includes a specific detail",
+            "Every post opens with a question",
+            "All posts use the same angle",
+            "Every post ends with the same emoji string and hashtags",
+            "Posts use different formats for different platforms"
+          ],
+          "answer": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Repeated openings, angles and endings make a feed feel templated. Varied formats and specific details are what you want."
+        }
+      ]
+    },
+    {
+      "slug": "landing-page-and-ad-copy-you-can-test",
+      "title": "Write landing page and ad copy you can A/B test",
+      "minutes": 10,
+      "summary": "You'll write landing page and ad variants that each test a real hypothesis, using only proof you can back up.",
+      "slides": [
+        {
+          "title": "Fifty headlines, zero learning",
+          "points": [
+            "'Healthy' versus 'nutritious' teaches nothing",
+            "Synonym tests rarely move results",
+            "Test angles: hypotheses about customers"
+          ],
+          "narration": "AI can write fifty headlines in ten seconds, and that's the trap. Wholesome meals delivered, versus healthy meals delivered, versus nutritious dinners delivered. Even if one wins, what did you learn? Nothing you can use next time. The fix is to test angles instead of synonyms. An angle is a hypothesis about what your customer cares about most, so every result teaches you something."
+        },
+        {
+          "title": "Three hypotheses, three angles",
+          "points": [
+            "Time: Dinner done in 20 minutes",
+            "Kids: Plants your kids will eat",
+            "Cost: Family dinners from $5.50"
+          ],
+          "narration": "Maya pulled three hypotheses from her persona research. Maybe parents care most about time. Maybe they care most about kids actually eating. Or maybe it's cost compared with takeout. Each one becomes a variant. Whichever wins, she learns something that improves every channel, from ads to emails to the sales page. That's the difference between testing copy and testing ideas."
+        },
+        {
+          "title": "Give the AI approved proof only",
+          "code": "APPROVED PROOF (use only these):\n- Every recipe stopwatch-tested; most take 20 min\n- 4.7/5 average across 2,300 reviews\n- Plans start at $5.50 per serving\n- Skip or pause any week\nRules: no health claims, no superlatives,\nno new statistics or testimonials.",
+          "narration": "A landing page's first screen has four jobs: headline, subhead, proof and call to action. When you brief the AI, give it a list of approved proof, things you can actually back up, and tell it to use only those. Without that list, AI will happily invent loved by ten thousand families. Invented claims aren't just a style problem. They're a legal and trust problem."
+        },
+        {
+          "title": "Check limits and claims yourself",
+          "code": "A                            B\nDinner done in 20 minutes    =LEN(A2)  -> 25\nPlants your kids will eat    =LEN(A3)  -> 25\nFamily dinners from $5.50    =LEN(A4)  -> 25",
+          "narration": "Language models are surprisingly bad at counting characters, so don't trust their claims about length. Paste the headlines into a sheet and check with the LEN function. Then read every line against your rules. Is less than takeout a comparison you can prove? If not, cut it. And match each ad to its landing page. Someone who clicks an ad about kids should land on a page about kids."
+        },
+        {
+          "title": "Run a fair test",
+          "points": [
+            "Change one thing at a time",
+            "Choose the primary metric before launch",
+            "Wait for enough data; don't stop early",
+            "Record the learning for your next brief"
+          ],
+          "narration": "AI writes the variants, but the test still needs discipline. Change one thing at a time, so you know what made the difference. Pick your main metric before launch, such as trial signups per visitor, not clicks. Wait for enough data, using your testing tool's confidence reading, and don't stop early because one variant is ahead on day two. Then write down what you learned and feed it into your next brief."
+        },
+        {
+          "title": "Your turn: three testable variants",
+          "narration": "Your turn. Pick a page or ad you run today. Write three hypotheses about what your customers value, list the proof you can back up, and have AI write one variant per angle with hard limits. Check the lengths with LEN and the claims against your list. Then write a one-paragraph test plan. You'll have something ready to launch this week."
+        }
+      ],
+      "exercise": {
+        "title": "Build three testable variants",
+        "instructions": "1. Pick a landing page, signup page or ad you run, or plan to run.\n2. Write 3 hypotheses about what your customers value most, based on your research.\n3. List your approved proof: only facts, ratings and numbers you can back up.\n4. Run the template. Paste the headlines into a sheet and check lengths with =LEN().\n5. Label every claim as approved proof, needs proof, or cut.\n6. Write a short test plan: the one element you'll change, the primary metric, and the minimum sample or run time before you decide.",
+        "template": "You're a direct-response copywriter. Product: [PRODUCT], for [AUDIENCE].\n\nAPPROVED PROOF (use only these):\n- [PROOF 1]\n- [PROOF 2]\n- [PROOF 3]\n\nWrite 3 above-the-fold variants, one per angle: [ANGLE 1], [ANGLE 2], [ANGLE 3].\nFor each: headline (max [N] characters), subhead (max [N] characters), one proof line, CTA button text (max 3 words).\nRules: no [REGULATED CLAIM TYPES], no superlatives like \"best\", no new statistics or testimonials.\nOutput as a table.",
+        "successCriteria": [
+          "Each variant tests a different hypothesis, not a synonym",
+          "Every proof line comes from your approved list",
+          "Lengths were checked with LEN or a counter, not taken from the AI",
+          "Your test plan names one changed element, a primary metric and a stopping rule"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "Which set of headline variants will teach you the most from an A/B test?",
+          "options": [
+            "'Dinner done in 20 minutes' vs 'Plants your kids will eat' vs 'Family dinners from $5.50'",
+            "'Healthy meals delivered' vs 'Nutritious meals delivered' vs 'Wholesome meals delivered'",
+            "The same headline in three different fonts",
+            "The three headlines the AI rated most engaging"
+          ],
+          "answer": 0,
+          "explanation": "Each tests a different motivation (time, kids, cost), so the winner tells you what customers value."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "The AI writes the subhead 'Trusted by 10,000+ families.' That number isn't on your approved proof list. What do you do?",
+          "options": [
+            "Keep it if it sounds about right",
+            "Soften it to 'Trusted by thousands of families'",
+            "Remove it or replace it with approved proof",
+            "Ask the AI where it found the number"
+          ],
+          "answer": 2,
+          "explanation": "Unapproved claims are a legal and trust risk. Only proof you can back up goes on the page."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "The AI says all its headlines are under 30 characters. What's the best next step?",
+          "options": [
+            "Trust it; counting is easy for AI",
+            "Cut 5 characters from each to be safe",
+            "Ask the AI to double-check its count",
+            "Check each headline with =LEN() or a character counter"
+          ],
+          "answer": 3,
+          "explanation": "Language models often miscount characters. A formula gives you the real number in seconds."
+        },
+        {
+          "id": "l3q4",
+          "type": "multi",
+          "prompt": "Which practices make an A/B test result trustworthy? (Select all that apply.)",
+          "options": [
+            "Stop the test as soon as one variant takes the lead",
+            "Wait for enough data, using your tool's confidence reading",
+            "Change the headline and image together to save time",
+            "Change one element at a time",
+            "Choose the primary metric before launch"
+          ],
+          "answer": [
+            1,
+            3,
+            4
+          ],
+          "explanation": "Isolating one change, fixing the metric up front and waiting for enough data prevent false winners."
+        }
+      ]
+    },
+    {
+      "slug": "turn-one-blog-post-into-10-assets",
+      "title": "Turn one blog post into 10 assets",
+      "minutes": 9,
+      "summary": "You'll repurpose one long piece into ten channel-ready assets using an inventory-first process that keeps every fact accurate.",
+      "slides": [
+        {
+          "title": "Shorter copies aren't repurposing",
+          "points": [
+            "One format reaches one slice of your audience",
+            "The AI shortened instead of adapting",
+            "And it added a tip nobody wrote"
+          ],
+          "narration": "You spend a week on one great blog post, and it gets a few hundred views. The post isn't the problem. One format reaches one slice of your audience. When Maya asked AI to turn Rosa's article into social posts, she got ten slightly shorter copies of the intro, plus a tip that wasn't in the article at all. Two problems: shortening instead of adapting, and new facts nobody checked."
+        },
+        {
+          "title": "Stage one: build an inventory",
+          "code": "Extract an inventory, using only the article:\n1. Core message (one sentence)\n2. Key points (max 6)\n3. Quotable lines (exact)\n4. Numbers and facts, with source sentence\n5. Stories or examples\n6. Call to action\nDon't add anything that isn't in the text.",
+          "narration": "The fix is a two-stage process. Stage one: have the AI extract an inventory, using only what's in the article. The core message in one sentence. The key points. Exact quotable lines. Every number, with the sentence it came from. The stories. And the call to action. Then read the inventory once against the article. It takes two minutes, and everything you produce from here inherits its accuracy."
+        },
+        {
+          "title": "Keep labels and attribution",
+          "points": [
+            "'15 minutes saves 2 hours' is Rosa's estimate",
+            "Keep the label on every asset",
+            "Credit quotes to the person who said them"
+          ],
+          "narration": "Pay attention to how facts are labeled. Rosa wrote that fifteen minutes on Sunday saves her about two hours of weeknight dithering. That's her own estimate, for her own household. If the label falls off, it becomes a claim about every customer, which you can't back up. So keep labels and attribution intact. If Rosa said it, credit Rosa. If she estimated it, say so."
+        },
+        {
+          "title": "Stage two: assets from the inventory",
+          "code": "Using ONLY the inventory below, write [ASSET].\nAdapt it to how people use [CHANNEL];\ndon't just shorten the article.\nIf you need a fact that isn't in the inventory,\nwrite [NEEDS INPUT] instead.",
+          "narration": "Stage two: generate assets one or two at a time, from the inventory only. The prompt has two important rules. Adapt to how people use the channel, don't just shorten. And if a fact is missing, write needs input instead of inventing one. That bracket is your safety valve. It turns a would-be hallucination into a visible question you can answer in seconds."
+        },
+        {
+          "title": "Ten assets, ten different shapes",
+          "points": [
+            "LinkedIn story, carousel, video script, newsletter",
+            "Trial email, short posts, quote graphic",
+            "Pin description, FAQ entry, sales snippet",
+            "Spread them over two to four weeks"
+          ],
+          "narration": "Here's a ten-asset map for one article. A LinkedIn post in Rosa's voice, a seven-slide carousel, a thirty-second video script, a newsletter section, an email to trial customers, short text posts, a quote graphic, a pin description, a website FAQ entry, and a snippet for the sales or support team. Each has a different shape, not just a different length. Then spread them over a few weeks."
+        },
+        {
+          "title": "Your turn: repurpose your best piece",
+          "narration": "Your turn. Pick the best long piece your team has published: a blog post, a webinar transcript or a case study. Build the inventory and check it against the source. Then generate at least five assets for different channels, from the inventory only, and search each one for numbers and claims. You'll have weeks of content from work you've already done."
+        }
+      ],
+      "exercise": {
+        "title": "Repurpose one strong piece",
+        "instructions": "1. Choose one long piece you own: a blog post, webinar transcript, case study or report.\n2. Run part 1 of the template. Check the inventory against the source and fix anything wrong.\n3. Pick at least 5 assets from the ten-asset map that fit your channels.\n4. Generate each asset with part 2 of the template, including a format note for each channel.\n5. Search every asset for numbers, quotes and claims. Each must appear in the inventory, with its label or attribution.\n6. Put the assets on a 2–4 week schedule.",
+        "template": "PART 1\nRead the article below. Extract an inventory using only what's in the article:\n1. Core message (one sentence)\n2. Key points (max 6)\n3. Quotable lines (exact, max 5)\n4. Numbers and facts (exact, with the sentence they come from)\n5. Stories or examples\n6. Call to action\nDon't add anything that isn't in the text.\nARTICLE: [PASTE]\n\nPART 2\nUsing ONLY the inventory below, write [ASSET] for [CHANNEL]. Format: [FORMAT NOTE, E.G. 7 SLIDES, MAX 12 WORDS EACH]. Adapt it to how people use [CHANNEL]; don't just shorten the article. If you need a fact that isn't in the inventory, write [NEEDS INPUT].\nVoice: [VOICE]\nINVENTORY: [PASTE]",
+        "successCriteria": [
+          "The inventory was checked against the source before any assets were generated",
+          "You produced at least 5 assets, each shaped for its channel",
+          "Every number, quote and claim traces back to the inventory, with labels intact",
+          "Missing information appears as [NEEDS INPUT], not invented facts",
+          "The assets are scheduled over at least two weeks"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "Why build an inventory before generating repurposed assets?",
+          "options": [
+            "It makes the AI write faster",
+            "It's required for SEO",
+            "It gives every asset one checked source of facts, so errors don't multiply",
+            "It shortens the article automatically"
+          ],
+          "answer": 2,
+          "explanation": "Check the inventory once and every asset inherits its accuracy; skip it and small errors spread across ten pieces."
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "A carousel draft says 'Our customers save 2 hours a week.' The article says Rosa estimates 15 minutes of Sunday planning saves her about 2 hours. What's the right fix?",
+          "options": [
+            "Keep it; it's close enough",
+            "Attribute it: 'Our chef Rosa estimates Sunday planning saves her about 2 hours a week'",
+            "Make it '3 hours' to be more compelling",
+            "Delete the whole carousel"
+          ],
+          "answer": 1,
+          "explanation": "Rosa's personal estimate isn't a claim about all customers. Keeping the attribution keeps it true."
+        },
+        {
+          "id": "l4q3",
+          "type": "mcq",
+          "prompt": "Which instruction best prevents invented facts in repurposed assets?",
+          "options": [
+            "'If you need a fact that isn't in the inventory, write [NEEDS INPUT].'",
+            "'Be accurate.'",
+            "'Use a professional tone.'",
+            "'Keep it under 100 words.'"
+          ],
+          "answer": 0,
+          "explanation": "It gives the AI a visible alternative to inventing, so gaps show up as questions you can answer."
+        },
+        {
+          "id": "l4q4",
+          "type": "multi",
+          "prompt": "What does adapting (not just shortening) look like? (Select all that apply.)",
+          "options": [
+            "A video script written as spoken language with on-screen text",
+            "The same intro paragraph trimmed for every channel",
+            "An FAQ entry that answers one question searchers ask",
+            "Posting all ten assets on the same day",
+            "A carousel with one idea per slide in a few words"
+          ],
+          "answer": [
+            0,
+            2,
+            4
+          ],
+          "explanation": "Adapting changes the shape for each channel. Trimmed copies and one-day dumps waste the material."
+        }
+      ]
+    },
+    {
+      "slug": "seo-briefs-and-articles-that-dont-sound-like-ai",
+      "title": "Write SEO briefs and articles that don't sound like AI",
+      "minutes": 11,
+      "summary": "You'll build an SEO brief around search intent and your original material, then draft and edit a section that reads like a human expert wrote it.",
+      "slides": [
+        {
+          "title": "Fluent, empty and unlikely to rank",
+          "code": "In today's fast-paced world, getting kids to eat\nhealthy can feel like a challenge. Let's delve into\nsome game-changing tips that will unlock...",
+          "narration": "Here's the opening of a first AI draft for the query, quick vegan dinners for picky kids. In today's fast-paced world, let's delve into game-changing tips. It's fluent, and it says nothing. The rest repeated tips from every competing page. Search engines have said they care about helpfulness and originality, not whether AI was involved. An article that adds nothing new has no reason to rank."
+        },
+        {
+          "title": "Study intent and gaps yourself",
+          "points": [
+            "Search the query; read the top results",
+            "What does the searcher want, in what format?",
+            "What's missing? That's your opening",
+            "Get keyword volumes from real SEO tools"
+          ],
+          "narration": "Before you prompt anything, search the query and look at what ranks. What does the searcher actually want? A recipe, a plan, or tips for picky eaters? What format wins? And most important, what's missing? That gap is your opening. One warning: don't ask a chatbot for keyword volumes. It can't reliably know them, and it may make them up. Use an SEO tool or your search console data."
+        },
+        {
+          "title": "A brief built on original inputs",
+          "points": [
+            "Angle, H2 outline, FAQs, links, CTA",
+            "Original inputs: data, expertise, stories",
+            "Map where each input goes"
+          ],
+          "narration": "Now let AI structure the brief. Give it the query, the searcher, what competitors cover, what's missing, and your original inputs. For Sprout and Spoon, that's a test kitchen that ran fourteen recipes past twenty-two kids, plus chef Rosa's rule about surprises. Ask the brief to map where each input goes. Those inputs are the one thing no competitor has, and they're why your article deserves to rank."
+        },
+        {
+          "title": "Draft one section at a time",
+          "code": "Write the section \"What 22 kids taught us\nabout dinner\" (200-250 words).\nUse these test results: [PASTE].\nLead with the most surprising finding.\nPlain, warm language. No intro fluff.",
+          "narration": "Don't ask for fifteen hundred words in one go. Draft one section at a time, pasting the relevant original input each time. You get tighter writing, and you can steer as you go. Tell it to lead with the most surprising finding and skip the fluff. A long one-shot article tends to drift into generic filler halfway through. Section by section keeps every part grounded in something real."
+        },
+        {
+          "title": "Two edit passes: AI, then you",
+          "points": [
+            "AI editor: clichés, empty lines, same rhythm",
+            "You: read it aloud and cut",
+            "Fact-check every number",
+            "Real author, real expertise"
+          ],
+          "narration": "Then edit twice. First, ask the AI to act as a tough editor: flag clichés like delve and unlock, empty intros, sentences that say nothing, and paragraphs with identical rhythm. Second, read it aloud yourself and cut anything you wouldn't say to a friend. Then check every number against its source, and put a real author's name on it. Don't chase AI-detector scores. They're unreliable. Chase useful."
+        },
+        {
+          "title": "Your turn: a brief and one section",
+          "narration": "Your turn. Pick a query your customers search. Study the top results, write down what's missing, and list at least one original input only your team has. Then build the brief with AI, draft one section, and run both edit passes. You'll finish with a brief you can hand to any writer, and a section that sounds like your brand, not a machine."
+        }
+      ],
+      "exercise": {
+        "title": "Brief and draft one section",
+        "instructions": "1. Pick a search query your customers use. Search it and skim the top results.\n2. Note what searchers want, which format wins and what's missing.\n3. List at least one original input: your data, a test, an expert quote, a customer story or a strong opinion.\n4. Run the brief template, then draft ONE section using your original input.\n5. Ask the AI to act as a tough editor and show changes as before → after. Then read the section aloud and edit by hand.\n6. Fact-check every number and claim in the section.",
+        "template": "Create an SEO content brief.\nTarget query: [QUERY]\nSearcher: [WHO, DEVICE, WHAT THEY WANT]\nWhat top results cover: [NOTES]\nWhat's missing: [GAPS]\nOUR ORIGINAL INPUTS:\n- [DATA / TEST / EXPERT QUOTE / STORY]\n- [...]\nInclude: angle, H2 outline, where each original input goes, 3 FAQs searchers ask, internal links to suggest, CTA, word range.\n\nThen: Write the section \"[H2]\" ([WORD RANGE] words) using [INPUT]. Lead with the most surprising point. Plain, warm language. No intro fluff.",
+        "successCriteria": [
+          "Your notes on intent and gaps came from looking at real search results",
+          "The brief maps at least one original input to a specific section",
+          "The edited section contains no stock clichés or empty sentences",
+          "Every number and claim in the section was checked against a source"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "mcq",
+          "prompt": "You need monthly search volumes for three keywords. What is the best source?",
+          "options": [
+            "Ask a chatbot for the numbers",
+            "Count how many results appear for each query",
+            "An SEO tool or your search console data",
+            "Ask the AI to estimate from its training data"
+          ],
+          "answer": 2,
+          "explanation": "Chatbots can't reliably know current volumes and may invent them. Use tools built on real search data."
+        },
+        {
+          "id": "l5q2",
+          "type": "mcq",
+          "prompt": "Which brief element most helps an AI-assisted article stand out and deserve to rank?",
+          "options": [
+            "Original inputs only your team has, mapped to specific sections",
+            "A target length of 3,000 words",
+            "Repeating the keyword in every paragraph",
+            "Copying the top competitor's outline exactly"
+          ],
+          "answer": 0,
+          "explanation": "Original data, expertise and stories add something new. Length, keyword stuffing and copied outlines do not."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "Which is the stronger opening for 'quick vegan dinners for picky kids'?",
+          "options": [
+            "In today's fast-paced world, feeding picky kids can be a real challenge.",
+            "Vegan dinners are a great choice for families everywhere.",
+            "Let's delve into some game-changing tips for picky eaters.",
+            "Last spring we ran 14 recipes past 22 kids. The winners had one thing in common: predictability."
+          ],
+          "answer": 3,
+          "explanation": "It leads with an original test, a real number and a finding. The others are generic filler."
+        },
+        {
+          "id": "l5q4",
+          "type": "multi",
+          "prompt": "What belongs in your de-AI editing process? (Select all that apply.)",
+          "options": [
+            "An AI editor pass that flags clichés and empty sentences",
+            "Reading the draft aloud and cutting what you wouldn't say",
+            "Fact-checking every number",
+            "Rewriting until an AI detector scores it 0%",
+            "Adding the keyword to every paragraph"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Editing for clarity and checking facts improves the article. Detector scores are unreliable, and keyword stuffing hurts readability."
+        }
+      ]
+    },
+    {
+      "slug": "brand-voice-guardrails-and-review",
+      "title": "Set brand voice guardrails and a review workflow",
+      "minutes": 11,
+      "summary": "You'll write a voice guide AI can follow and set up a risk-based review workflow that keeps AI content on-brand and accurate.",
+      "slides": [
+        {
+          "title": "Drift, not disaster",
+          "points": [
+            "'Immune-boosting' slipped into an ad",
+            "A banned word appeared three times",
+            "A 20-minute recipe became '10 minutes'"
+          ],
+          "narration": "When a whole team uses AI every day, the risk isn't one terrible post. It's drift. At Sprout and Spoon, within a month, an ad called the meals immune-boosting, a newsletter used a banned word three times, and a post promised ten minutes for a twenty-minute recipe. Nobody did it on purpose. There just weren't written rules, or a checkpoint. Let's build both."
+        },
+        {
+          "title": "Voice traits as \"this, not that\"",
+          "code": "Warm, not gushy.\n  Yes: \"Tuesday just got easier.\"\n  No:  \"OMG you're going to LOVE this!!!\"\nPractical, not preachy.\n  Yes: \"20 minutes, one pan.\"\n  No:  \"Fuel your family's wellness journey.\"\nFunny, not snarky.\n  Yes: \"Picky eaters welcome. We've met yours.\"",
+          "narration": "Vague adjectives like friendly and professional don't help an AI or a new hire. Instead, write three voice traits as this, not that, each with an example. Warm, not gushy. Practical, not preachy. Funny, not snarky. Then add vocabulary to use and avoid, a few formatting rules, and two on-brand examples plus one off-brand example with the fix. Examples teach tone faster than any rule."
+        },
+        {
+          "title": "A claims policy protects the company",
+          "points": [
+            "Allowed with proof on file: times, ratings, prices",
+            "Never: health claims or invented testimonials",
+            "Never: unproven competitor comparisons"
+          ],
+          "narration": "The most important page of your guide is the claims policy. Some claims are allowed, but only with proof on file, like stopwatch-tested prep times, ratings from your review platform and current prices. Some are never allowed: health or medical claims, invented testimonials or statistics, and comparisons with competitors you can't prove. Load the guide into your AI tool as saved instructions, so nobody has to remember to paste it."
+        },
+        {
+          "title": "Match review effort to risk",
+          "points": [
+            "Low: social replies, posts without claims",
+            "Medium: blogs, newsletters, ads",
+            "High: health, pricing, comparisons, legal",
+            "High risk needs a named approver"
+          ],
+          "narration": "Not every piece needs the same scrutiny. Low-risk content, like social replies, gets an AI self-check and the author's own read. Medium-risk content, like blogs and ads, adds a second person. High-risk content, anything touching health, pricing terms, competitor comparisons or legal language, also needs a named approver. That way low-risk work flows fast, and the risky stuff never gets rushed."
+        },
+        {
+          "title": "AI self-check, human final say",
+          "code": "Review the draft against our voice guide.\nReturn: Issue | Quote | Rule broken | Fix\nLabel EVERY claim: APPROVED PROOF,\nNEEDS PROOF, or NOT ALLOWED.\nGive a risk tier with one sentence of reasoning.\nDon't rewrite the whole draft.",
+          "narration": "Here's the self-check prompt. The AI reviews the draft against your guide and returns a table of issues, with every claim labeled approved, needs proof, or not allowed, plus a risk tier. On the problem ad, it caught the health claim, the wrong prep time and the banned word. But remember, the check is a filter, not a final say. It can miss subtle claims. A human still owns the publish button."
+        },
+        {
+          "title": "Your turn: a guide and one review",
+          "narration": "Your turn. Draft a one-page voice guide for your brand: three traits as this, not that, vocabulary, formatting rules, a claims policy and examples. Then run the self-check prompt on a real piece of recent content and act on what it finds. Finish by deciding the risk tier and who would approve it. That's a workflow your whole team can start using tomorrow."
+        }
+      ],
+      "exercise": {
+        "title": "Write your guide and review one piece",
+        "instructions": "1. Draft a one-page voice guide: 3 traits as \"this, not that\" with examples, vocabulary to use and avoid, 3 formatting rules, a claims policy (allowed with proof / never allowed), and 2 on-brand examples plus 1 off-brand example with the fix.\n2. List your approved proof: the numbers, ratings and claims you can back up, and where the proof lives.\n3. Pick a real recent piece of content: an ad, email or post.\n4. Run the template with your guide, proof list and draft.\n5. Fix the issues you agree with, and note anything the AI missed or flagged wrongly.\n6. Assign a risk tier and name who would approve the piece.",
+        "template": "You're the brand editor for [BRAND]. Review the draft below against our voice guide.\n\nReturn a table: Issue | Quote from draft | Rule broken | Suggested fix.\nCheck: banned words, voice traits, formatting rules, and EVERY claim.\nFor each claim, label it APPROVED PROOF (from the list), NEEDS PROOF, or NOT ALLOWED.\nThen give a risk tier (low / medium / high) with one sentence of reasoning.\nDon't rewrite the whole draft.\n\nVOICE GUIDE: [PASTE]\nAPPROVED PROOF: [PASTE]\nDRAFT: [PASTE]",
+        "successCriteria": [
+          "Voice traits are written as 'this, not that', each with an example",
+          "The guide includes a claims policy listing allowed and never-allowed claims",
+          "Every claim in the reviewed draft is labeled and resolved",
+          "The piece has a risk tier, and a named approver if it is high risk",
+          "You read the AI review critically and noted anything it missed or got wrong"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l6q1",
+          "type": "mcq",
+          "prompt": "Which voice guide line will help an AI the most?",
+          "options": [
+            "Our voice is friendly and professional.",
+            "Practical, not preachy. Yes: '20 minutes, one pan.' No: 'Fuel your family's wellness journey.'",
+            "Write like a human.",
+            "Always be on-brand."
+          ],
+          "answer": 1,
+          "explanation": "A contrast plus examples shows the AI exactly what to do and avoid. Adjectives alone are open to interpretation."
+        },
+        {
+          "id": "l6q2",
+          "type": "mcq",
+          "prompt": "A draft ad says 'Our meals boost immunity.' Under the claims policy, what's the right path?",
+          "options": [
+            "Publish it; it's a common phrase",
+            "Remove the health claim and route the piece as high risk to a named approver",
+            "Ask the AI whether the claim is true",
+            "Soften it to 'may support immunity' and publish"
+          ],
+          "answer": 1,
+          "explanation": "Health claims are never allowed under the policy, and a softened health claim is still a health claim."
+        },
+        {
+          "id": "l6q3",
+          "type": "mcq",
+          "prompt": "Which piece most clearly needs a named approver?",
+          "options": [
+            "A reply thanking a customer for sharing a photo",
+            "A behind-the-scenes photo caption with no claims",
+            "An internal brainstorm of post ideas",
+            "A promo email: '30% off your first 3 boxes, ends Sunday'"
+          ],
+          "answer": 3,
+          "explanation": "Pricing and promotion terms are high risk: errors can create real obligations to customers."
+        },
+        {
+          "id": "l6q4",
+          "type": "mcq",
+          "prompt": "Your AI self-check returns 'No issues found' on a new ad. What should happen next?",
+          "options": [
+            "A human still reads it and checks the claims, with approval based on the risk tier",
+            "Publish immediately",
+            "Run the check five more times to be sure",
+            "Skip the check for future ads since this one passed"
+          ],
+          "answer": 0,
+          "explanation": "The AI check is a fast filter that can miss subtle problems. A person owns the final decision."
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "You have 200 anonymized support tickets and want personas. Which first step gives the most trustworthy result?",
+        "options": [
+          "Ask for 3 personas with names, ages and hobbies",
+          "Ask the AI which demographics usually buy your product",
+          "Tag each ticket by trigger, job, pain and objection, leaving blanks where a ticket doesn't say",
+          "Summarize all 200 tickets in one paragraph"
+        ],
+        "answer": 2,
+        "explanation": "Tagging every ticket ties later conclusions to evidence. The other options invite invention or lose detail."
+      },
+      {
+        "id": "a2",
+        "type": "multi",
+        "prompt": "Which are signs a persona is evidence-based? (Select all that apply.)",
+        "options": [
+          "It has a detailed invented backstory",
+          "It's defined mainly by age and income",
+          "Claims show how many comments support them",
+          "Unsupported claims are labeled ASSUMPTION",
+          "It includes verbatim customer phrases"
+        ],
+        "answer": [
+          2,
+          3,
+          4
+        ],
+        "explanation": "Counts, labeled assumptions and real phrases show the persona came from data, not imagination or stereotypes."
+      },
+      {
+        "id": "a3",
+        "type": "mcq",
+        "prompt": "You're planning a month of social posts around one core idea. Which workflow works best?",
+        "options": [
+          "Ask for 30 posts, then pick the best",
+          "Write one post and copy it to every platform",
+          "Ask for trending hashtags and write posts around them",
+          "Brief with real proof and banned words, then 10 angles, pick 4–6, write platform-specific posts, build a calendar, then edit by hand"
+        ],
+        "answer": 3,
+        "explanation": "A specific brief and chosen angles produce varied, credible posts; the human edit adds what AI cannot."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "Which A/B test will teach you the most?",
+        "options": [
+          "'Get started' vs 'Start now' on the button",
+          "A new headline, new image and new price all at once vs the old page",
+          "A time-saving headline vs a kid-approval headline, with everything else unchanged",
+          "The three headlines the AI rated as most persuasive"
+        ],
+        "answer": 2,
+        "explanation": "It isolates one variable and tests two different customer motivations, so the result is a usable insight."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "One day into a landing page test, with 31 visitors, your new headline leads by 40%. What should you do?",
+        "options": [
+          "Declare a winner and switch all traffic",
+          "Keep it running until it reaches the sample size or run time you set before launch",
+          "Stop and test something else",
+          "Ask the AI whether the result is significant"
+        ],
+        "answer": 1,
+        "explanation": "Tiny samples swing wildly. Stopping early because one variant leads is a classic way to pick a false winner."
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "Your ad says 'Plant-based dinners your kids will actually eat.' Which landing page headline gives the best message match?",
+        "options": [
+          "Plants your kids will eat",
+          "Wholesome meals, delivered",
+          "Family dinners from $5.50",
+          "The best meal kit in America"
+        ],
+        "answer": 0,
+        "explanation": "It continues the same promise the visitor clicked on. 'The best meal kit in America' is also an unprovable superlative."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "While repurposing a webinar into a newsletter, the AI needs a statistic the webinar didn't include. With a well-written prompt, what should appear in the draft?",
+        "options": [
+          "A plausible industry statistic",
+          "A rounded number from the AI's general knowledge",
+          "[NEEDS INPUT]",
+          "Nothing; the AI should drop the paragraph silently"
+        ],
+        "answer": 2,
+        "explanation": "A visible placeholder turns a potential hallucination into a question you can answer or cut."
+      },
+      {
+        "id": "a8",
+        "type": "mcq",
+        "prompt": "Which approach is most likely to produce an article that ranks and reads well?",
+        "options": [
+          "A brief based on real search results and original inputs, drafted section by section, edited by AI and then a human, and fact-checked",
+          "One prompt: 'Write a 2,000-word SEO article about [keyword]'",
+          "Publishing 50 short AI articles on related keywords",
+          "Rewording the top-ranking article"
+        ],
+        "answer": 0,
+        "explanation": "Original inputs and real editing make the article useful and distinct; the other approaches add nothing new."
+      },
+      {
+        "id": "a9",
+        "type": "multi",
+        "prompt": "Which belong in a claims policy for AI-assisted marketing? (Select all that apply.)",
+        "options": [
+          "A rule that AI checks replace human review",
+          "Claims allowed only with proof on file, such as prep times, ratings and prices",
+          "A ban on health or medical claims",
+          "A ban on invented testimonials and statistics",
+          "Permission for the AI to add competitor comparisons if they sound reasonable"
+        ],
+        "answer": [
+          1,
+          2,
+          3
+        ],
+        "explanation": "A claims policy limits what can be said to what can be proven. Unproven comparisons and AI-only review undo that."
+      },
+      {
+        "id": "a10",
+        "type": "mcq",
+        "prompt": "Which piece of content should get the lightest review?",
+        "options": [
+          "A pricing promo email",
+          "A blog post comparing your product with a named competitor",
+          "An ad mentioning nutrition benefits",
+          "A reply thanking a customer for sharing a photo"
+        ],
+        "answer": 3,
+        "explanation": "It makes no claims and carries little risk. Pricing, comparisons and nutrition statements are high risk."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "Scenario: You're the marketer for Brightside Bikes, a shop that sells e-bikes to commuters. Anonymized customer feedback: \"Parking downtown was costing me $14 a day.\" \"I get to work without being sweaty.\" \"I was worried the battery would die halfway home.\" \"Took 3 test rides before I believed it could handle the hill on 5th Street.\" Approved proof: 2-year battery warranty; free test rides; 4.8/5 average rating from 640 reviews; financing from $49/month.\n\nPaste: (1) a one-line core idea and the customer insight behind it, (2) three landing page headline variants (max 30 characters each), each testing a different hypothesis, with the hypothesis named, (3) one social post (under 120 words) that uses only the approved proof, and (4) the review steps you'd take before publishing, including the risk tier.",
+      "rubric": [
+        "The core idea and insight are grounded in the customer feedback provided, not invented",
+        "The three headlines test distinct hypotheses (e.g., cost, arriving fresh, hills or range), each within 30 characters",
+        "The social post uses only the approved proof and invents no numbers, testimonials or claims",
+        "The review steps include a check against voice and claims, a human edit, and a risk tier with a named approver where needed (e.g., financing terms)",
+        "The copy is specific and free of generic AI clichés"
+      ],
+      "modelAnswer": "(1) Core idea: An e-bike commute beats the parking bill and gets you to work fresh. Insight: the feedback shows two triggers (parking costs, arriving sweaty) and one big objection (range and hills: \"battery would die halfway home,\" \"handle the hill\").\n\n(2) Headline variants:\n- Hypothesis: cost matters most. \"Ride past the parking bill\" (26 characters)\n- Hypothesis: arriving fresh matters most. \"Arrive at work, not sweaty\" (26)\n- Hypothesis: reliability on hills is the blocker. \"Test-ride the hill for free\" (27)\nI checked each length with =LEN() in a sheet. I didn't use the customer's \"$14 a day\" because it's one person's cost, not approved proof.\n\n(3) Social post (58 words):\n\"Worried about the hill on 5th Street? Test it before you trust it. Test rides at Brightside are free, so bring your real commute route and your work bag and see how it feels. Every e-bike comes with a 2-year battery warranty, and riders rate us 4.8/5 across 640 reviews. Book a free test ride this week.\"\n\n(4) Review steps: run the brand self-check prompt with our voice guide and approved proof list, labeling every claim (free test rides, 2-year battery warranty, 4.8/5 from 640 reviews: all approved). Make sure nothing implies the warranty covers running out of charge. Read it aloud and cut anything generic. Risk tier: medium for the post and headlines (claims, all approved), so a second person reviews. Any version that mentions financing from $49/month is high risk and goes to a named approver (the owner or whoever signs off on finance terms). I won't quote individual customers without their permission.",
+      "explanation": "Strong AI marketing starts from real customer words, tests real hypotheses, uses only approved proof and routes claims through review."
+    }
+  }
+}

@@ -26,6 +26,7 @@
 | `{{checkout_url}}` | Resumes the saved checkout | `/pricing` |
 | `{{plan_name}}` / `{{plan_price}}` | The plan in the abandoned checkout | n/a |
 | `{{founding_spots_left}}` | Live count (only rendered when `{{founding_open}}` is true) | n/a |
+| `{{founding_close_date}}` | Launch day + 90 days, e.g. "March 14" (`{{founding_open}}` turns false at 1,000 members or on this date, whichever comes first) | n/a |
 | `{{company_name}}` / `{{seat_count}}` | Teams lead data | "your team" / n/a |
 | `{{founder_first_name}}` | Sender | n/a |
 
@@ -188,7 +189,7 @@ Pro includes:
 Pricing is simple: **$29/month, or $199/year** (about 43% less than monthly).
 
 [IF founding_open]
-**Founding Member offer:** the first 1,000 annual members pay **$149 for the first year**. {{founding_spots_left}} spots left (that's a live count).
+**Founding Member offer:** **$149 for the first year** of Pro annual, for the first 1,000 annual members or until {{founding_close_date}}, whichever comes first. {{founding_spots_left}} spots left (that's a live count).
 [END]
 
 Every plan has a **14-day money-back guarantee**. If it's not worth it, email us and we'll refund you in full.
@@ -260,7 +261,7 @@ This is my last email about Pro. After this you'll just get our weekly skills ne
 If you've been on the fence, here's the risk-free version: **join, use it for 14 days, and if it's not worth it, reply to any email and we'll refund you in full.** No questions, no forms.
 
 [IF founding_open]
-And if you go annual now, you lock in the **Founding Member price: $149 for your first year** (standard $199). {{founding_spots_left}} of 1,000 spots left.
+And if you go annual now, you lock in the **Founding Member price: $149 for your first year** (standard $199). It ends at 1,000 members or on {{founding_close_date}}, whichever comes first, and {{founding_spots_left}} of 1,000 spots are left.
 [ELSE]
 The annual plan is $199/year, about 43% less than paying monthly.
 [END]
@@ -315,7 +316,7 @@ In the meantime, here's what you'd unlock:
 - a verifiable certificate for every course you finish
 
 [IF founding_open]
-Your Founding Member price ($149 for the first year) is still available while spots last: {{founding_spots_left}} left.
+Your Founding Member price ($149 for the first year) is still available: {{founding_spots_left}} spots left, and the offer closes on {{founding_close_date}} at the latest.
 [END]
 
 **→ [Return to checkout]({{checkout_url}})**
@@ -360,7 +361,7 @@ Hi {{first_name}},
 Two things now that you've earned your **{{certificate_title}}** certificate.
 
 **1. Give a month, get a month.**
-Know someone who'd get value from this? Send them your link. When they join any paid plan, they get an extra month free, and once their payment clears the 14-day guarantee window, so do you.
+Know someone who'd get value from this? Send them your link. When they subscribe to any paid plan, **you both get a $29 account credit**, worth a month of Pro. Yours applies to your next payment, or to your first one if you're on the free plan.
 
 **→ Your link: {{referral_url}}**
 

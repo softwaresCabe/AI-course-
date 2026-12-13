@@ -1,17 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { courses, getCourse, liveCourses } from '@/lib/content';
+import { getCourse, liveCourses } from '@/lib/content';
 import { getUser, hasPro } from '@/lib/auth';
 import { q } from '@/lib/db';
 import { brand, pricing } from '@/lib/brand';
 import TeacherAvatar from '@/components/TeacherAvatar';
 import WaitlistForm from '@/components/WaitlistForm';
 import CourseCard from '@/components/CourseCard';
-
-export function generateStaticParams() {
-  return courses.map((c) => ({ slug: c.slug }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = getCourse((await params).slug);

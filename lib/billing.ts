@@ -125,6 +125,12 @@ async function rewardReferral(user: User) {
   if (already) return;
   const referrer = await q1<User>('SELECT * FROM users WHERE referral_code = $1 AND id <> $2', [String(user.referred_by), user.id]);
   if (!referrer) return;
+  // Cap: 12 referral credits per referrer per rolling year (see marketing/launch-plan.md).
+  const given = await q1<{ n: number }>(
+    "SELECT count(*)::int AS n FROM events WHERE name = 'referral_rewarded' AND props->>'referrer' = $1 AND created_at > now() - interval '365 days'",
+    [referrer.id],
+  );
+  if ((given?.n ?? 0) >= 12) return;
   const credit = { amount: -29_00, currency: 'usd', description: 'Referral reward: one free month' };
   await stripe().customers.createBalanceTransaction(await ensureCustomer(user), credit);
   await stripe().customers.createBalanceTransaction(await ensureCustomer(referrer), credit);

@@ -127,7 +127,7 @@ We follow `content/CONTENT_GUIDE.md`: friendly, direct, a little energetic, neve
 | Disclose that the teachers are AI, every time it's relevant. | Let anyone think a narrator is a real person. |
 | Use plain English; define jargon the first time ("RAG, which means letting AI look things up in your documents"). | Use "revolutionary", "game-changing", "unlock", "supercharge", "in today's fast-paced world". |
 | Be confident and calm. | Use fear ("AI will take your job unless…") or fake urgency. |
-| Use real scarcity only: the Founding Member offer really is capped at 1,000. | Use fake countdown timers or "only 3 seats left!" when it isn't true. |
+| Use real scarcity only: the Founding Member offer really does end at 1,000 members or 90 days after launch, whichever comes first. | Use fake countdown timers or "only 3 seats left!" when it isn't true. |
 
 **Words we own:** sprint, skill, prove, verify, today, minutes, real work.
 **Words we avoid:** hack, secret, guru, master (as in "master AI in a day"), cheat code, 10x (except in the existing `ai-marketing-content` course title).
@@ -165,7 +165,8 @@ These are characterizations of each competitor's general model as we understand 
 - **Pro:** $29/month, or **$199/year** (save about 43%; promote annual by default). Includes every course, the AI tutor, all certificates, and new courses monthly.
 - **Teams:** $25 per seat per month, billed annually, minimum 3 seats. Includes an admin progress dashboard.
 - **Guarantee:** a 14-day money-back guarantee, no questions asked. We say "guarantee," never "free trial." There is no trial.
-- **Founding Member (launch):** **$149 for your first year** of Pro annual, for the first 1,000 annual members. It renews at the standard annual price unless the CEO decides otherwise. Always state the renewal terms next to the offer.
+- **Founding Member (launch):** **$149 for your first year** of Pro annual. Available to the first 1,000 annual members **or for 90 days after launch, whichever comes first**. It renews at the standard annual price unless the CEO decides otherwise. Always state the renewal terms and both limits (spots left and the close date) next to the offer.
+- **Referral, "give a month, get a month":** when a friend subscribes through your link, **you both get a $29 account credit** (one month of Pro monthly). Details are in `launch-plan.md` §7.
 
 Math check for copy: $29 × 12 = $348. $199 is about 43% less. The $149 Founding price is about 57% less than paying monthly and $50 less than standard annual.
 

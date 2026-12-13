@@ -119,12 +119,12 @@
           "type": "mcq",
           "prompt": "Your October SUMIFS misses orders dated 10/31/2026 that include a time (e.g., 4:15 PM). Which pair of date criteria fixes it?",
           "options": [
-            "\">=\"&DATE(2026,10,1) and \"<\"&DATE(2026,11,1)",
-            "\">=\"&DATE(2026,10,1) and \"<=\"&DATE(2026,10,31)",
             "\">\"&DATE(2026,9,30) and \"<\"&DATE(2026,10,31)",
+            "\">=\"&DATE(2026,10,1) and \"<=\"&DATE(2026,10,31)",
+            "\">=\"&DATE(2026,10,1) and \"<\"&DATE(2026,11,1)",
             "\"=October\""
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "\"Before November 1\" includes every moment of October 31. DATE(2026,10,31) means midnight at the start of October 31, so \"<=\" that date drops anything later in the day."
         },
         {
@@ -132,12 +132,12 @@
           "type": "mcq",
           "prompt": "Which request is most likely to return a working lookup formula on the first try?",
           "options": [
-            "Write a lookup formula for my sales sheet.",
             "Excel 365. Orders tab: D = Rep. Reps tab: A = Rep, B = Team. In Orders!G2, return the rep's team, or 'Not found' if the rep is missing. Explain each part.",
+            "Write a lookup formula for my sales sheet.",
             "You are the world's best Excel expert. Write a perfect lookup formula.",
             "Quick lookup formula for the team column please."
           ],
-          "answer": 1,
+          "answer": 0,
           "explanation": "It gives the app and version, both layouts, the target cell and the edge case. Flattery and urgency add nothing the AI can use."
         },
         {
@@ -145,16 +145,16 @@
           "type": "multi",
           "prompt": "A formula you pasted from AI errors immediately or returns 0. Which are likely causes worth checking? (Select all that apply.)",
           "options": [
+            "The column headers are formatted in bold",
+            "The sheet has more than 1,000 rows",
             "Your Excel version doesn't include the function (e.g., XLOOKUP)",
             "Your regional settings use semicolons instead of commas between arguments",
-            "The numbers or dates in your data are stored as text",
-            "The column headers are formatted in bold",
-            "The sheet has more than 1,000 rows"
+            "The numbers or dates in your data are stored as text"
           ],
           "answer": [
-            0,
-            1,
-            2
+            2,
+            3,
+            4
           ],
           "explanation": "Version gaps, separator differences and text-formatted numbers are the classic causes. Bold headers and ordinary sheet sizes don't break formulas."
         },
@@ -163,13 +163,13 @@
           "type": "mcq",
           "prompt": "Commission is 5% under $5,000, 8% from $5,000, and 10% from $10,000, applied to the whole amount. Which formula is correct for a total in B5?",
           "options": [
-            "=IFS(B5>=10000, B5*0.10, B5>=5000, B5*0.08, TRUE, B5*0.05)",
+            "=B5*0.10",
             "=IFS(B5>=5000, B5*0.08, B5>=10000, B5*0.10, TRUE, B5*0.05)",
             "=IFS(B5<5000, B5*0.05, B5>5000, B5*0.08, B5>10000, B5*0.10)",
-            "=B5*0.10"
+            "=IFS(B5>=10000, B5*0.10, B5>=5000, B5*0.08, TRUE, B5*0.05)"
           ],
-          "answer": 0,
-          "explanation": "IFS returns the first true condition, so the highest threshold must come first. Option B pays 8% on $12,000; option C also pays 8% on $12,000 and errors at exactly $5,000."
+          "answer": 3,
+          "explanation": "IFS returns the first true condition, so the highest threshold must come first. Testing the $5,000 tier first pays 8% on $12,000, and the version using < and > also errors at exactly $5,000."
         }
       ]
     },
@@ -267,29 +267,29 @@
           "type": "mcq",
           "prompt": "Cleaned emails are in column G from row 2. Which formula marks only the second and later appearances of each email?",
           "options": [
-            "=IF(COUNTIF($G$2:G2, G2)>1, \"Duplicate\", \"\")",
+            "=UNIQUE(G2)",
             "=IF(COUNTIF(G:G, G2)>1, \"Duplicate\", \"\")",
             "=IF(G2=G3, \"Duplicate\", \"\")",
-            "=UNIQUE(G2)"
+            "=IF(COUNTIF($G$2:G2, G2)>1, \"Duplicate\", \"\")"
           ],
-          "answer": 0,
-          "explanation": "The growing range counts only rows up to the current one, so the first copy stays unmarked. Option B marks every copy, including the first; option C only catches neighbors."
+          "answer": 3,
+          "explanation": "The growing range counts only rows up to the current one, so the first copy stays unmarked. Counting the whole column marks every copy, including the first; comparing G2 with G3 only catches neighbors."
         },
         {
           "id": "l2q4",
           "type": "multi",
           "prompt": "Which checks belong in your clean-up verification? (Select all that apply.)",
           "options": [
+            "Sort the raw data so duplicates sit together and delete them by eye",
             "Compare row counts before and after",
             "Count how many values were flagged CHECK",
             "Spot-check a few rows against the original, including odd ones",
-            "Ask the AI 'Is this clean now?' and accept its answer",
-            "Sort the raw data so duplicates sit together and delete them by eye"
+            "Ask the AI 'Is this clean now?' and accept its answer"
           ],
           "answer": [
-            0,
             1,
-            2
+            2,
+            3
           ],
           "explanation": "Counts, flags and spot-checks are independent evidence. The AI's own opinion isn't a check, and editing raw data by eye destroys your audit trail."
         }
@@ -365,12 +365,12 @@
           "type": "mcq",
           "prompt": "You upload a 12,000-row file. In the describe step, the AI says it loaded 9,850 rows. What's the best next step?",
           "options": [
-            "Carry on; 9,850 rows is a big enough sample",
             "Stop and find out why rows are missing (parsing errors, blank lines, size limits) before analyzing",
+            "Carry on; 9,850 rows is a big enough sample",
             "Ask the AI to estimate what the missing rows would say",
             "Re-ask your analysis question until the numbers look right"
           ],
-          "answer": 1,
+          "answer": 0,
           "explanation": "Every answer built on a partial file is quietly wrong. Resolve the gap first; it is often a parsing issue you can fix."
         },
         {
@@ -392,11 +392,11 @@
           "prompt": "The AI says: 'Bedding grew 28% because customers are preparing for colder weather.' How should you treat this?",
           "options": [
             "As a finding: put it in the report",
-            "As a hypothesis to test against other evidence, such as promotions, pricing or stock levels",
+            "As an error: the AI should never comment on causes",
             "As proof the AI understood the data",
-            "As an error: the AI should never comment on causes"
+            "As a hypothesis to test against other evidence, such as promotions, pricing or stock levels"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "The file shows what changed, not why. A plausible cause is a starting point for checking, not a conclusion."
         },
         {
@@ -404,16 +404,16 @@
           "type": "multi",
           "prompt": "Before uploading a customer orders file to ask 'which category grew fastest?', what should you do? (Select all that apply.)",
           "options": [
-            "Remove customer names and emails",
-            "Check your company's policy on which AI tools may see this data",
             "Add a short data dictionary",
             "Include your login details so the AI can refresh the data later",
-            "Rename every column to a single letter"
+            "Rename every column to a single letter",
+            "Remove customer names and emails",
+            "Check your company's policy on which AI tools may see this data"
           ],
           "answer": [
             0,
-            1,
-            2
+            3,
+            4
           ],
           "explanation": "Strip what the question doesn't need, follow policy, and explain the columns. Never share credentials, and meaningful column names help the AI."
         }
@@ -490,11 +490,11 @@
           "prompt": "Your VP asks, 'Which of our 8 products sold the most last quarter?' Which chart works best?",
           "options": [
             "A pie chart with 8 slices",
-            "A bar chart sorted from largest to smallest",
             "A line chart with one line per product",
+            "A bar chart sorted from largest to smallest",
             "A 3D column chart in alphabetical order"
           ],
-          "answer": 1,
+          "answer": 2,
           "explanation": "Ranking questions need easy comparison. Sorted bars make the order obvious; eight pie slices are hard to compare."
         },
         {
@@ -503,11 +503,11 @@
           "prompt": "Which is the strongest chart title for a VP?",
           "options": [
             "Q3 Regional Revenue",
-            "Revenue by Region, Q2 vs Q3",
             "Q3 revenue grew 1.4%, held back by a 12% drop in West",
+            "Revenue by Region, Q2 vs Q3",
             "Interesting trends in our regional data"
           ],
-          "answer": 2,
+          "answer": 1,
           "explanation": "It states the takeaway with specific numbers, so the reader gets the story even if they read nothing else."
         },
         {
@@ -524,12 +524,12 @@
           "type": "mcq",
           "prompt": "The AI drafts: 'Now what: West fell because of weaker demand, so cut West's ad budget.' Nobody has investigated the drop yet. What's the best edit?",
           "options": [
-            "Keep it; the AI analyzed the data",
             "Replace it with a next step: 'Check whether the drop is concentrated in a few accounts or spread across all before deciding.'",
+            "Keep it; the AI analyzed the data",
             "Delete the Now what bullet entirely",
             "Make it punchier: 'West is failing.'"
           ],
-          "answer": 1,
+          "answer": 0,
           "explanation": "An unproven cause in a slide gets repeated as fact. A concrete next check keeps the slide honest and still useful."
         }
       ]
@@ -615,11 +615,11 @@
           "prompt": "Your email click rate went from 2% to 3%. Which statement is correct?",
           "options": [
             "It rose 1%",
-            "It rose 1 percentage point, a 50% increase",
             "It rose 3%",
+            "It rose 1 percentage point, a 50% increase",
             "It rose 150%"
           ],
-          "answer": 1,
+          "answer": 2,
           "explanation": "The rate moved by 1 percentage point. Relative to the starting 2%, that is a 50% increase."
         },
         {
@@ -627,12 +627,12 @@
           "type": "mcq",
           "prompt": "You doubt one number in an AI analysis. What is the most reliable check?",
           "options": [
-            "Ask the AI, 'Are you sure?'",
-            "Ask a different AI tool the same question and compare",
             "Recompute it from the original data with a pivot table or SUMIFS",
+            "Ask a different AI tool the same question and compare",
+            "Ask the AI, 'Are you sure?'",
             "Check that the table is formatted consistently"
           ],
-          "answer": 2,
+          "answer": 0,
           "explanation": "An independent method on the original data is real evidence. Another AI can make the same misread, and \"are you sure?\" invites agreement."
         },
         {
@@ -641,11 +641,11 @@
           "prompt": "After combining an orders file with a line-items file, the AI reports revenue 2.6× higher than last quarter. Nothing else changed. Which usual suspect is most likely?",
           "options": [
             "Averaging averages",
-            "Double counting: order totals repeated on every line item",
+            "A date format misread",
             "Percent versus percentage points",
-            "A date format misread"
+            "Double counting: order totals repeated on every line item"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "Merging one-per-order data with many-per-order data repeats order totals. Check totals before and after any merge."
         }
       ]
@@ -735,7 +735,7 @@
             "\"=\"&$B$1-7"
           ],
           "answer": 1,
-          "explanation": "Last week runs from Monday, September 7 (B1−7) up to, but not including, September 14. Option C skips September 7 and wrongly includes September 14."
+          "explanation": "Last week runs from Monday, September 7 (B1−7) up to, but not including, September 14. The \">\" and \"<=\" version skips September 7 and wrongly includes September 14."
         },
         {
           "id": "l6q3",
@@ -743,11 +743,11 @@
           "prompt": "Lakeside revenue fell 26% and the Notes tab says nothing about Lakeside. What should a well-written saved prompt make the AI do?",
           "options": [
             "Suggest the most likely cause, such as the weather",
-            "Flag it and write 'Cause unknown, Marcus to check'",
+            "Recalculate the number to double-check it",
             "Leave it out, since there's no explanation",
-            "Recalculate the number to double-check it"
+            "Flag it and write 'Cause unknown, Marcus to check'"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "The prompt allows context only from Notes. Flagging an unknown cause keeps the report honest and assigns the follow-up."
         },
         {
@@ -770,12 +770,12 @@
         "type": "mcq",
         "prompt": "A colleague asked AI, 'Give me a VLOOKUP for my sheet,' and the formula returns #N/A on every row. What's the most effective next prompt?",
         "options": [
-          "'That didn't work. Try again.'",
           "One that names the app and version, both tabs' columns, sample rows from each, the target cell, and what to show when there is no match",
+          "'That didn't work. Try again.'",
           "'Use XLOOKUP instead.'",
           "'You are an expert. Be more careful this time.'"
         ],
-        "answer": 1,
+        "answer": 0,
         "explanation": "The AI failed because it guessed the layout. Describing the sheets, samples and edge case removes the guessing."
       },
       {
@@ -783,13 +783,13 @@
         "type": "mcq",
         "prompt": "You need total Revenue (column E) for Region 'East' (column C) in Q1 2026. Column B holds real dates. Which formula is correct?",
         "options": [
-          "=SUMIFS(E:E, C:C, \"East\", B:B, \">=\"&DATE(2026,1,1), B:B, \"<\"&DATE(2026,4,1))",
-          "=SUMIFS(C:C, E:E, \"East\", B:B, \">=\"&DATE(2026,1,1), B:B, \"<\"&DATE(2026,4,1))",
           "=SUMIF(C:C, \"East\", E:E)",
+          "=SUMIFS(C:C, E:E, \"East\", B:B, \">=\"&DATE(2026,1,1), B:B, \"<\"&DATE(2026,4,1))",
+          "=SUMIFS(E:E, C:C, \"East\", B:B, \">=\"&DATE(2026,1,1), B:B, \"<\"&DATE(2026,4,1))",
           "=SUMIFS(E:E, C:C, \"East\", B:B, \">=\"&DATE(2026,1,1), B:B, \"<=\"&DATE(2026,3,1))"
         ],
-        "answer": 0,
-        "explanation": "SUMIFS takes the sum range first, then criteria pairs. Q1 is on or after January 1 and before April 1. Option C ignores dates; option D stops at March 1."
+        "answer": 2,
+        "explanation": "SUMIFS takes the sum range first, then criteria pairs. Q1 is on or after January 1 and before April 1. SUMIF ignores the dates entirely, and \"<=\"&DATE(2026,3,1) stops at March 1."
       },
       {
         "id": "a3",
@@ -797,11 +797,11 @@
         "prompt": "You need to clean 2,000 customer records with names, emails and phone numbers. Your company hasn't approved any AI tool for customer data. What's the best approach?",
         "options": [
           "Paste the records anyway; it's only 2,000 rows",
-          "Write a few fake rows that copy the messy formats, get cleaning formulas from AI, and apply them in your sheet",
+          "Ask the AI to promise not to store the data",
           "Upload the file after deleting the header row",
-          "Ask the AI to promise not to store the data"
+          "Write a few fake rows that copy the messy formats, get cleaning formulas from AI, and apply them in your sheet"
         ],
-        "answer": 1,
+        "answer": 3,
         "explanation": "Formulas only need the pattern, not the people. Fake samples keep real customer data out of unapproved tools."
       },
       {
@@ -809,16 +809,16 @@
         "type": "multi",
         "prompt": "Which are signs of a trustworthy AI-assisted clean-up? (Select all that apply.)",
         "options": [
-          "Raw data is untouched and changes live in helper columns",
           "Values that couldn't be cleaned are flagged (e.g., 'CHECK') rather than guessed",
           "The row count only changes when duplicates are deliberately removed",
           "The AI confirmed the data is now clean",
-          "All dates were converted to text for consistency"
+          "All dates were converted to text for consistency",
+          "Raw data is untouched and changes live in helper columns"
         ],
         "answer": [
           0,
           1,
-          2
+          4
         ],
         "explanation": "Visible changes, flagged failures and stable counts are checkable. The AI's say-so isn't evidence, and text dates break date math."
       },
@@ -828,11 +828,11 @@
         "prompt": "You upload a CSV of 2025 support tickets. In the describe step, the AI reports dates from January 1 to June 30, 2025, but your export covered the whole year. What do you do?",
         "options": [
           "Analyze the first half and double the results",
-          "Stop and resolve why half the year is missing before any analysis",
           "Ask the AI to fill in the missing months",
+          "Stop and resolve why half the year is missing before any analysis",
           "Carry on; date ranges are often reported wrong"
         ],
-        "answer": 1,
+        "answer": 2,
         "explanation": "A wrong date range means a truncated or misread file. Every answer after this point would be built on half the data."
       },
       {
@@ -841,11 +841,11 @@
         "prompt": "Which question about an uploaded orders file will give the most reliable answer?",
         "options": [
           "What's interesting in this data?",
-          "Which channel is best?",
           "Define AOV as net revenue (gross minus discount) divided by number of orders, excluding returned orders. Show AOV by channel for each month as a table and state your filters.",
+          "Which channel is best?",
           "Tell me everything you can about AOV."
         ],
-        "answer": 2,
+        "answer": 1,
         "explanation": "A defined metric, grouping, period, output format and stated filters make the answer precise and checkable."
       },
       {
@@ -853,13 +853,13 @@
         "type": "mcq",
         "prompt": "Your manager wants to see how weekly signups changed over the last six months. Signups doubled, but nobody has analyzed why yet. Which chart and title are best?",
         "options": [
-          "A pie chart titled 'Signups'",
-          "A line chart titled 'Weekly signups doubled since June, driven by the referral launch'",
           "A line chart titled 'Weekly signups doubled since June'",
+          "A line chart titled 'Weekly signups doubled since June, driven by the referral launch'",
+          "A pie chart titled 'Signups'",
           "A 3D bar chart titled 'H1 signup data'"
         ],
-        "answer": 2,
-        "explanation": "A line chart shows change over time, and the title states the takeaway. Option B claims a cause nobody has checked."
+        "answer": 0,
+        "explanation": "A line chart shows change over time, and the title states the takeaway. The 'driven by the referral launch' title claims a cause nobody has checked."
       },
       {
         "id": "a8",
@@ -876,11 +876,11 @@
         "prompt": "Trial-to-paid conversion went from 10% to 12%. Which sentence belongs in your report?",
         "options": [
           "Conversion rose 2%.",
-          "Conversion rose 2 percentage points (from 10% to 12%), a 20% relative increase.",
           "Conversion rose 12%.",
+          "Conversion rose 2 percentage points (from 10% to 12%), a 20% relative increase.",
           "Conversion rose 120%."
         ],
-        "answer": 1,
+        "answer": 2,
         "explanation": "The rate moved 2 percentage points; relative to 10%, that is a 20% increase. Stating both avoids confusion."
       },
       {

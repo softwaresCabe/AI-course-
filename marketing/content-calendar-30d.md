@@ -45,7 +45,7 @@
 | 11 | Fri | Prompting depth | S02 (make AI interview you) | S22 (tests as judge) | BIP: "2 weeks of free tier: what people actually finish" (real numbers) | L17 carousel (10 daily habits) | n/a | **Weekly review**; finalize PH gallery + maker comment | n/a |
 | 12 | Sat | n/a | S11 (clean names) on TikTok only | 1 post | n/a | n/a | n/a | n/a | n/a |
 | 13 | Sun | **Waitlist early access opens (48h)** | No posts | n/a | n/a | n/a | **Waitlist: "Your Founding Member early access is open"** (9am ET) | Founder available in the community for questions | n/a |
-| 14 | Mon | Pre-launch eve | S09 (cut 40%) | S23 (review AI PRs) | Custom: "Tomorrow we launch. Why we capped Founding at 1,000" | n/a | **Waitlist reminder: "Early access ends tomorrow at 9am ET"** (non-purchasers only) | Brief launch-day helpers (ask for *feedback*, never upvotes) | Publish **G12** |
+| 14 | Mon | Pre-launch eve | S09 (cut 40%) | S23 (review AI PRs) | Custom: "Tomorrow we launch. Why Founding ends at 1,000 members or 90 days" | n/a | **Waitlist reminder: "Early access ends tomorrow at 9am ET"** (non-purchasers only) | Brief launch-day helpers (ask for *feedback*, never upvotes) | Publish **G12** |
 
 ## Week 3 (Days 15–21): Launch week
 
@@ -63,7 +63,7 @@
 
 | Day | Day of week | Milestone / theme | Short-form | X | LinkedIn founder | LinkedIn company | Email broadcast | Community · partners · PR | SEO |
 |---|---|---|---|---|---|---|---|---|---|
-| 22 | Tue | **Referral program spotlight** | S15 (A/B-testable headlines) | S29 (hybrid search) | L18 (Founding update; real numbers only) | L19 (Teams rollout plan) | **Newsletter #2**: 3 skills + "Give a month, get a month" | Show HN for a free open-source artifact (e.g. "a 40-line agent loop, explained"), only if it's ready and free with no signup wall | n/a |
+| 22 | Tue | **Referral program spotlight** | S15 (A/B-testable headlines) | S29 (hybrid search) | L18 (Founding update; real numbers only) | L19 (Teams rollout plan) | **Newsletter #2**: 3 skills + "Give a month, get a month" ($29 credit for you and a friend) | Show HN for a free open-source artifact (e.g. "a 40-line agent loop, explained"), only if it's ready and free with no signup wall | n/a |
 | 23 | Wed | Custom assistants | S20 (instructions that hold up) | Replies + 1 post | NV-S18 (decision memos) | NV-S20 | n/a | Partner webinar #1 (professional association): "AI at Work in 45 minutes" | n/a |
 | 24 | Thu | Builder quality | **Remix #1**: the top Work video from Days 1–14 with the winning hook | S30 (first eval set) | BIP: "What 30 days of daily AI videos taught us" (hook data, real) | Certificate spotlight: 3 learners who shared certificates (with written permission) | n/a | **Sprint Hour #4**: "Build a custom assistant live" | Publish **G15** |
 | 25 | Fri | Prompting with examples | S03 (examples beat adjectives) | Builder poll-free post: "What we'd teach next in AI Builder" (a real question; results posted) | NV-S12 (check AI math) | NV-S30 | n/a | **Weekly review** + **4-week recalibration** of targets (`launch-plan.md` §9) | n/a |

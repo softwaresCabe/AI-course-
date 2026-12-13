@@ -44,7 +44,7 @@ export default function Home() {
           </div>
 
           {/* Player mock */}
-          <div className="relative">
+          <div className="relative sm:pb-14">
             <div className="rounded-3xl bg-ink p-6 text-white shadow-pop">
               <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/50">Lesson 1 · 8 min</div>
               <div className="mt-3 font-display text-2xl font-extrabold leading-tight">Write prompts that work the first time</div>
@@ -61,7 +61,7 @@ export default function Home() {
                 <p className="text-sm text-white/75">“When AI gives you something bland, it’s usually guessing. Let’s remove the guessing.”</p>
               </div>
             </div>
-            <div className="card absolute -bottom-6 -left-4 hidden w-60 p-4 sm:block">
+            <div className="card absolute -bottom-2 -left-4 hidden w-64 p-4 sm:block">
               <div className="text-xs font-semibold text-mint">✓ AI coach feedback</div>
               <p className="mt-1 text-xs leading-relaxed text-ink-soft">Your prompt has role, task and format. Add 2 facts about your audience and it’s ready to use.</p>
             </div>
@@ -168,6 +168,7 @@ export default function Home() {
           track="AI at Work"
           issued="Dec 2026"
           certId="SS-DEMO-0001"
+          sample
           score={92}
           teacher={{ name: quick?.teacher.name ?? 'Nova', color: quick?.teacher.color ?? '#6D5EF5' }}
         />

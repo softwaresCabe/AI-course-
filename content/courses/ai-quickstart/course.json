@@ -131,16 +131,16 @@
           "type": "multi",
           "prompt": "Which of these tasks are a great fit for an AI assistant, with a light review from you?",
           "options": [
+            "Stating your company's exact refund total from last year without being given any data",
             "Drafting a friendly reminder email about a team lunch",
             "Deciding whether to let go of an underperforming employee",
             "Summarizing a long email thread you paste in",
-            "Brainstorming 20 names for an internal newsletter",
-            "Stating your company's exact refund total from last year without being given any data"
+            "Brainstorming 20 names for an internal newsletter"
           ],
           "answer": [
-            0,
-            2,
-            3
+            1,
+            3,
+            4
           ],
           "explanation": "Drafting, summarizing and brainstorming are language tasks AI handles well. People decisions need human judgment, and it can't know internal numbers you haven't given it."
         },
@@ -289,14 +289,14 @@
           "type": "multi",
           "prompt": "Before sending an AI-drafted email, what should you check?",
           "options": [
-            "Every fact, date and number is correct",
             "It contains no phrases you'd never actually say",
             "It's longer than what you would have written",
-            "The next step or ask is clear"
+            "The next step or ask is clear",
+            "Every fact, date and number is correct"
           ],
           "answer": [
             0,
-            1,
+            2,
             3
           ],
           "explanation": "Your name is on it: check the facts, your voice and the call to action. Longer is not better."
@@ -407,15 +407,15 @@
           "type": "multi",
           "prompt": "Which situations call for extra caution when asking questions of a file?",
           "options": [
-            "The file is a scanned photo of a printed page",
             "The document is several hundred pages long",
             "The file contains confidential client data",
-            "The file is a short, clean Word document you wrote yourself"
+            "The file is a short, clean Word document you wrote yourself",
+            "The file is a scanned photo of a printed page"
           ],
           "answer": [
             0,
             1,
-            2
+            3
           ],
           "explanation": "Scans may be read poorly, very long files may not be read in full, and confidential data may not be allowed in that tool at all."
         },
@@ -514,15 +514,15 @@
           "type": "multi",
           "prompt": "An AI draft for a client report says: 'Remote workers drink 23% more coffee (Stanford, 2021). Fernway's cold brew is especially popular with hybrid teams. Consider a subscription offer.' Which parts should you verify before using it?",
           "options": [
+            "The claim that Fernway's cold brew is popular with hybrid teams",
             "The 23% figure",
             "The Stanford 2021 attribution",
-            "The suggestion to consider a subscription offer",
-            "The claim that Fernway's cold brew is popular with hybrid teams"
+            "The suggestion to consider a subscription offer"
           ],
           "answer": [
             0,
             1,
-            3
+            2
           ],
           "explanation": "Numbers, sources and factual claims about the business need checking. The subscription suggestion is an idea for you to judge, not a fact."
         },
@@ -645,15 +645,15 @@
           "type": "multi",
           "prompt": "Which of these should never go into an AI tool that your company hasn't approved for that kind of data?",
           "options": [
-            "A customer list with names and phone numbers",
             "The login password for your team's analytics dashboard",
             "A public blog post you wrote and want to shorten",
             "An employee's medical leave details",
-            "Draft terms of an acquisition that hasn't been announced"
+            "Draft terms of an acquisition that hasn't been announced",
+            "A customer list with names and phone numbers"
           ],
           "answer": [
             0,
-            1,
+            2,
             3,
             4
           ],
@@ -812,14 +812,14 @@
           "type": "multi",
           "prompt": "What belongs in an entry in your personal prompt file?",
           "options": [
-            "A name that says what job the prompt does",
-            "The prompt, with [BRACKETS] for the parts that change",
             "Passwords for the AI tools you use",
-            "A note on what you tweaked when it worked better"
+            "A note on what you tweaked when it worked better",
+            "A name that says what job the prompt does",
+            "The prompt, with [BRACKETS] for the parts that change"
           ],
           "answer": [
-            0,
             1,
+            2,
             3
           ],
           "explanation": "A name, a reusable prompt and notes make it fast to use and easy to improve. Never store credentials in a prompt file."
@@ -887,16 +887,16 @@
         "type": "multi",
         "prompt": "You upload a 60-page expense policy and ask about travel reimbursement limits. Which steps make the answer trustworthy?",
         "options": [
-          "Tell it to answer only from the document",
           "Ask for the exact quote and its section",
           "Allow 'Not in document' as an answer",
           "Tell it to fill gaps from typical companies' policies",
-          "Find the quote in the original before acting on it"
+          "Find the quote in the original before acting on it",
+          "Tell it to answer only from the document"
         ],
         "answer": [
           0,
           1,
-          2,
+          3,
           4
         ],
         "explanation": "Grounding, quotes, permission to say \"not there\" and checking the source make it reliable. Filling gaps from typical policies invites wrong answers."
@@ -945,14 +945,14 @@
         "type": "multi",
         "prompt": "You want AI help preparing for a difficult performance conversation. Which details should you remove or replace before pasting into a general AI tool?",
         "options": [
-          "The employee's name",
           "Details of their medical condition",
           "The general pattern of missed deadlines, described without names",
-          "Their home address from HR records"
+          "Their home address from HR records",
+          "The employee's name"
         ],
         "answer": [
           0,
-          1,
+          2,
           3
         ],
         "explanation": "Names, health details and personal records identify a real person. A described pattern without identifiers is what the AI needs to help."

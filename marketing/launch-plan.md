@@ -23,7 +23,7 @@
 
 **Waitlist page (`/founding`), live by Day 3**
 - Headline: "Practical AI skills in 10-minute lessons. Join the Founding 1,000."
-- Sub: "Founding Members get their first year of Pro for $149 (standard: $199/year). Waitlist members get 48-hour early access. Free tier opens soon."
+- Sub: "Founding Members get their first year of Pro for $149 (standard: $199/year). Open to the first 1,000 annual members or for 90 days after launch, whichever comes first. Waitlist members get 48-hour early access. Free tier opens soon."
 - Form: email (required), first name, track interest (Work / Builder / Both), role (dropdown). Nothing else.
 - After signup: a thank-you page with a **waitlist referral link** ("Move up: each friend who joins gets you early access to the AI tutor beta"). Keep this reward non-monetary and honest.
 - Waitlist email: a confirmation plus a "what to expect" email (reuse W1 copy, adapted).
@@ -74,9 +74,9 @@
 - All day: the founder and team reply to every comment within 30 minutes
 
 ### Founding Member offer
-- **Offer:** $149 for the first year of Pro annual (standard $199). The first 1,000 annual members. Renewal terms stated clearly at checkout and in the receipt.
-- **Scarcity is real:** show a live counter of spots remaining on `/founding` (a real database count). Post milestones (250 / 500 / 750 / 900) only when they're true.
-- **No deadline unless the CEO sets one.** If we want a date as well, announce it on Day 29 and never extend it.
+- **Offer:** $149 for the first year of Pro annual (standard $199). Available to **the first 1,000 annual members or for 90 days after launch, whichever comes first.** Renewal terms stated clearly at checkout and in the receipt.
+- **Close date:** Launch Day (GTM Day 29) + 90 days = **GTM Day 119**, which is after this 90-day plan ends, so the offer stays open all plan long unless the 1,000 cap is hit first. Announce the exact close date on Launch Day and **never extend it or reopen it.** (Waitlist early access on Days 27–28 doesn't start the clock.)
+- **Scarcity is real:** show a live counter of spots remaining *and* the close date on `/founding` (a real database count). Post milestones (250 / 500 / 750 / 900) only when they're true. Final reminders go out 7 days and 1 day before the close date, or at 900 members.
 - Includes everything in Pro, plus a "Founding Member" badge on the verify page and an invite to a monthly founder Q&A.
 - The 14-day money-back guarantee applies.
 
@@ -158,9 +158,10 @@
 
 **Mechanics (live on Day 29):**
 - Every member, free or paid, has a referral link at `/refer`.
-- **Friend gets:** one extra month of Pro added to their first paid plan (monthly: the second month is free; annual: 13 months for the price of 12; Founding: 13 months for $149). It's a bonus on a paid plan, not a free trial, so it's consistent with our no-trial policy.
-- **Referrer gets:** one free month of Pro once the friend's payment clears the 14-day refund window. If the referrer is on a free plan, they get one month of Pro access; if they're on annual, the month is added to their term.
-- **Cap:** 12 earned months per referrer per year (prevents abuse); no self-referral; one reward per new paying customer.
+- **Reward:** when the friend subscribes to any paid plan (Pro monthly, Pro annual, Founding Member or Teams), **both people get a $29 account credit**, worth one month of Pro monthly.
+- **Friend's credit:** applied to their next charge (monthly: their second month is free; annual or Founding: it comes off their first renewal). It's a credit on a paid plan, not a free trial, so it's consistent with our no-trial policy.
+- **Referrer's credit:** applied to their next payment. If they're on the free plan, it sits in their account and applies to their first paid plan.
+- **Abuse rules:** both credits are reversed if the friend is refunded under the 14-day guarantee; no self-referrals; one reward per new paying customer; a cap of 12 credits ($348) per referrer per year; credits have no cash value.
 - **Where it shows up:** post-certificate screen ("Share your certificate + give a friend a month"), the dashboard, email CE1/CE2, the monthly newsletter footer.
 - **Metric:** referral share rate, referral conversion rate, and the % of new paid members from referrals (target 10% by Day 90).
 
@@ -249,7 +250,7 @@ Affiliates and partners may not run paid ads using SkillSprint's name or tradema
 | Short-form reach stalls | Hook A/B on every video; double down on topics with > 2× median signups; LinkedIn and SEO are the backstop channels |
 | "AI-generated teacher" backlash | Lead with disclosure; human-written curriculum; respond calmly; L13 explains the why |
 | Platform policy change (AI labels, link reach) | Quarterly policy review; email list ownership is the hedge, so push every channel toward email signup |
-| Founding offer undersells | Keep the offer count-based; don't invent a deadline mid-stream. Add value instead (founder Q&A, early access to new courses) |
+| Founding offer undersells | Keep the published limits (1,000 members or 90 days after launch); never extend the date or invent new urgency. Add value instead (founder Q&A, early access to new courses) and push the 7-day and 1-day close reminders |
 | High refund rate | Check the onboarding emails and lesson 2 experience; interview 10 refunders |
 | Brand name not cleared | Keep the name off irreversible assets until cleared (`brand.md`) |
 | Affiliate abuse | Net-45 payouts, the traffic rules, manual review of the top 10 affiliates monthly |
