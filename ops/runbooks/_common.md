@@ -1,0 +1,14 @@
+# Steps every scheduled run follows
+
+1. **Load memory.** Read, in order: `CLAUDE.md`, `ops/README.md`, `ops/state.md`, `ops/decisions.md`, `ops/owner-inbox.md`, the newest file in `ops/checkins/`, and the last 10 entries of `ops/log.md`.
+2. **Respect decisions.** `ops/decisions.md` wins over any other doc. If two docs disagree and no decision settles it, pick the safer option and raise it in the next check-in.
+3. **Stay in your lane.** Use the lanes in `ops/README.md` §4. Never post, email customers, spend, change prices or legal text unless the exact item is approved in `ops/decisions.md` or a check-in file.
+4. **Check before committing.** For any change to code or content: `node scripts/build-content.mjs` (0 errors), `npm run typecheck`, `npm run build`.
+5. **Write memory back.**
+   - Update `ops/state.md`: the backlog, metrics snapshot and open decisions.
+   - Add one entry at the top of `ops/log.md`: date, run name, what was done, what's next, anything blocked.
+   - Move handled items in `ops/owner-inbox.md` to its "Done" section, with a note.
+6. **Commit and push** on the run's branch, and open or update a pull request to `main` titled `[ops] <run> <date>`.
+7. **Finish with a short summary.** First line: whether the owner needs to do anything. If nothing, say so plainly.
+
+If a needed connector or key is missing, do the rest of the work, record the blocker in `ops/state.md` under "Blocked", and include it in the next check-in. Never stand in for missing data with made-up numbers.

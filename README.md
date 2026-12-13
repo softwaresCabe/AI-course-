@@ -17,6 +17,7 @@
 | `content/CONTENT_GUIDE.md`, `content/CATALOG.md` | The content quality bar, schema, and launch catalog |
 | `company/` | Business plan, pricing, unit economics and financial model, KPIs, operations, B2B playbook, founder checklist, and legal drafts (`company/legal/` is rendered at `/legal/*`) |
 | `marketing/` | Brand, social playbook, 60-second video scripts, LinkedIn posts, 30-day calendar, email sequences, SEO plan, and launch plan |
+| `ops/` | How the company runs day to day: weekly owner check-in, scheduled runs and their runbooks, decision log, backlog, and the access setup steps (`ops/access-setup.md`) |
 | `legacy/` | The previous 13-week AIE 600 course, kept as source material for the Builder track |
 
 ## The product

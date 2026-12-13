@@ -1,0 +1,12 @@
+# Owner decisions
+
+Newest first. Every run must follow these. Only the owner adds or changes a decision (Claude records it when the owner answers).
+
+| Date | Decision | Owner's words / notes |
+|---|---|---|
+| 2026-12-13 | Set up a day-to-day operating flow with owner check-ins before doing hosting. Hosting is the last step. | "As for hosting lets leave that for last. I want to first make sure we have a flow for you to run the company on that day to day." |
+| 2026-12-12 | No paid ads unless there is strong conviction they will be profitable. | Gate in `company/unit-economics.md` §6; owner approves any test. |
+| 2026-12-12 | Pricing: Claude's call, optimized for profit. Pro $29/month or $199/year, Founding $149/year, Teams $25/seat/month annual (min 3), 14-day guarantee. | Prices live in `lib/brand.ts`. Publishing prices still needs owner approval at launch. |
+| 2026-12-12 | AI teacher format: AI voice + animated slides, disclosed as AI. | No third-party videos. |
+| 2026-12-12 | Payment processor: Stripe. | |
+| 2026-12-12 | Audience at launch: individuals and teams equally. | |

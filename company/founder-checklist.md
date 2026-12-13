@@ -176,7 +176,7 @@ The engineering agent configures these. **You create the accounts, hold the owne
 ## Phase 8: Ongoing (every week, ~20 h/week)
 
 - [ ] Monday weekly review, 45 min (`kpis.md` §6).
-- [ ] Two daily approval windows (~09:30 and ~16:30), ~30 min each.
+- [ ] No daily approval windows: approvals are batched into the Monday check-in (`ops/README.md`). Urgent items only in between.
 - [ ] B2B calls and pilots (from month 4), ~4 h/week.
 - [ ] Monthly: approve affiliate payouts and vendor bills, review the model re-forecast, approve the new course release.
 - [ ] Quarterly: legal and policy review, agent permission review, pricing review.

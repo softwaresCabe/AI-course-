@@ -1,6 +1,6 @@
 # SkillSprint operations: the AI-native operating model
 
-*How a solo founder plus five AI agent roles run the company each week. **Agents do the work, and the founder approves anything outward-facing.** Costs marked **(verify)** are list-price estimates to confirm when creating accounts.*
+*How a solo founder plus five AI agent roles run the company each week. **The cadence in use is `ops/README.md`** (one weekly owner check-in, no daily approval windows); where they differ, `ops/README.md` wins. **Agents do the work, and the founder approves anything outward-facing.** Costs marked **(verify)** are list-price estimates to confirm when creating accounts.*
 
 ---
 
@@ -8,7 +8,7 @@
 
 1. **Human approval at the boundary.** Anything a customer, prospect, partner, the public or a regulator will see, and anything that moves money, needs founder approval. The exception is a category that has explicitly earned autonomy (§4).
 2. **Write it down.** Agents work from versioned docs in this repo: `content/CONTENT_GUIDE.md`, `company/*.md`, runbooks and macros. A process that isn't written down doesn't exist.
-3. **Batch the founder's attention.** Approvals arrive in two daily windows (≈ 09:30 and 16:30), pre-summarized, with a recommended action and a one-click approve/edit/reject.
+3. **Batch the founder's attention.** Approvals arrive once a week in the Monday check-in (`ops/README.md`), pre-summarized, with a recommended action. Only the urgent items in `ops/README.md` §5 interrupt the founder in between.
 4. **Measure everything** against `kpis.md`. Every agent's weekly output includes its own metrics.
 5. **Safe by default.**
    - Agents don't hold production write credentials beyond their role.
