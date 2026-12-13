@@ -23,7 +23,6 @@ Updated by every run. Last update: 2026-12-13 (setup session).
 2. Founding Member offer limit: 1,000 members or 90 days, whichever comes first, with a live "spots left" page. Recommendation: yes.
 3. Affiliate terms (30% recurring for up to 12 months) and referral credit ($29 each, max 12 a year). Recommendation: approve both.
 4. MCP course teaches MCP SDK v2 (current stable) with a v1 note. Recommendation: keep.
-5. Owner time zone and preferred check-in time.
 
 ## Backlog (top = next)
 
@@ -38,5 +37,6 @@ Updated by every run. Last update: 2026-12-13 (setup session).
 
 ## Blocked
 
+- Setup pull request softwaresCabe/AI-course-#1 waiting for the owner to merge (runs fall back to the branch until then).
 - Gmail, scheduler and Stripe access: waiting on the owner (`ops/access-setup.md`).
 - Hosting: owner decided this is last.

@@ -4,6 +4,7 @@ Newest first. Every run must follow these. Only the owner adds or changes a deci
 
 | Date | Decision | Owner's words / notes |
 |---|---|---|
+| 2026-12-13 | Start the weekly flow. Owner time zone: Pacific. Scheduled runs: Monday 9:41 am check-in, Wednesday 1:17 pm build, Friday 11:23 am growth (all PT), in the "AI-course-" environment, push notifications on, no connectors attached. | "Yes, open the PR and create the scheduled runs. I am in PST zone" |
 | 2026-12-13 | Set up a day-to-day operating flow with owner check-ins before doing hosting. Hosting is the last step. | "As for hosting lets leave that for last. I want to first make sure we have a flow for you to run the company on that day to day." |
 | 2026-12-12 | No paid ads unless there is strong conviction they will be profitable. | Gate in `company/unit-economics.md` §6; owner approves any test. |
 | 2026-12-12 | Pricing: Claude's call, optimized for profit. Pro $29/month or $199/year, Founding $149/year, Teams $25/seat/month annual (min 3), 14-day guarantee. | Prices live in `lib/brand.ts`. Publishing prices still needs owner approval at launch. |

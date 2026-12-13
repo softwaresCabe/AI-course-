@@ -21,7 +21,7 @@ These are enough for the pre-launch schedule (Monday check-in, Wednesday build, 
    - **Gmail**: support inbox triage and drafts, and owner check-ins by email if you prefer.
    - **Google Calendar** (optional): booking B2B calls.
    - **Google Drive** (optional): if you'd rather read reports there than in GitHub.
-   - Connectors are read when a session starts, so Claude creates or updates the scheduled runs after this step.
+   - Then add the connector to each scheduled run that needs it on the run's page at claude.ai/code/routines (the scheduled runs currently have no connectors attached).
    - Don't add personal accounts here for company use. Your brokerage and market-data connectors will not be attached to company runs.
 8. **Social accounts.** Create the handles in `marketing/social-playbook.md` (start with TikTok, Instagram, YouTube Shorts, LinkedIn page, X). Turn on two-factor sign-in. You keep the passwords.
 9. **A scheduling tool** (for example Buffer) connected to those accounts. You approve the weekly batch on Monday and it posts daily. How Claude fills the queue:
