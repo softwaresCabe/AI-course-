@@ -2,7 +2,7 @@ A modern LLM is mostly one block of code repeated dozens of times. Write that bl
 
 ## The problem
 
-A model card says: *"d_model 4096, 32 layers, 32 heads, 8 KV heads, vocab 128k."* Is that big? What do those numbers do? Why do two models with similar sizes behave differently on long prompts? Without a picture of the architecture, these are just numbers. With one, you can estimate memory, cost and parameter count on a napkin.
+A model card says: *"d_model 4096, 32 layers, 32 heads, 8 KV heads, vocab 128k."* Is that big? What do those numbers do? Without a picture of the architecture, these are just numbers. With one, you can estimate memory, cost and parameter count on a napkin.
 
 ## The technique: the decoder-only transformer
 
@@ -26,7 +26,7 @@ x = x + Attention(Norm(x))    # tokens exchange information
 x = x + FFN(Norm(x))          # each token transformed independently
 ```
 
-Think of `x` as the **residual stream**: a running working memory for each token. Each sublayer reads a normalized copy and *adds* its result back. Attention is the only place information moves *between* positions. The feed-forward network (FFN), a two-layer MLP applied to each position separately, transforms information *within* a position; research suggests FFN layers store much of a model's factual knowledge. Normalizing each sublayer's input (**pre-norm**) trains more stably in deep stacks than the original paper's post-norm layout.
+`x` is the **residual stream**, a running working memory per token; each sublayer reads a normalized copy and *adds* its result back. Attention is the only place information moves *between* positions. The feed-forward network (FFN), a two-layer MLP applied to each position separately, transforms information *within* a position; research suggests FFN layers store much of a model's factual knowledge. Normalizing each sublayer's input (**pre-norm**) trains more stably in deep stacks than the original paper's post-norm layout.
 
 ### Multi-head attention and positions
 
@@ -90,8 +90,7 @@ Modern models adjust the formula: GQA makes `W_K` and `W_V` smaller, gated FFNs 
 ## Pitfalls
 
 - **Assuming 12d² for every model.** Check for GQA, gated FFNs and MoE before estimating.
-- **Confusing total and active parameters.** For MoE models, compute per token follows active parameters; memory follows total.
-- **Forgetting embeddings.** In small models with large vocabularies, embeddings can be a big share of the total.
+- **Confusing total and active parameters.** For MoE, compute follows active parameters; memory follows total.
 
 ## Recap
 
