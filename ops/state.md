@@ -14,7 +14,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 | Coming-soon courses (waitlist) | 2 |
 | SEO guides | 8 |
 | Content bank (approved social posts) | 0 approved; 34 video scripts, 20 LinkedIn posts and the email sequences tracked as drafts in `marketing/content-bank.md` |
-| Teacher voice audio | Not generated (browser voice fallback) |
+| Teacher voice audio | AI Quickstart: generated with ElevenLabs (35 slides, 6 lessons, 2026-12-14). Other courses: browser voice fallback |
 | Domain | wrenstep.com (Squarespace Domains, registered 2026-12-14; turn on auto-renew) |
 | Hosting, Stripe live, email sending | Not set up (owner decided: last) |
 | CI (GitHub Actions) | Content check, typecheck, lint, build and the end-to-end learner journey (`npm run test:e2e`) on every pull request and on `main` |
@@ -27,7 +27,26 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 ## Backlog (top = next)
 
 0. After launch: every Wednesday build starts with learner feedback (open problem reports, weakest lessons), per `ops/runbooks/weekly-build.md`. Shipped 2026-12-14.
-1. Generate teacher voice audio (needs an ElevenLabs key; see `ops/access-setup.md`).
+1. **Teacher voice audio, remaining 18 live courses (owner runs, on their Mac).** For each, run `node scripts/gen-voice.mjs --only <slug>` (check ElevenLabs credit first; each course uses about what AI Quickstart did), then tell Claude which ones ran so it can check playback and commit `public/audio`, `content/audio-manifest.json` and `content/audio-hashes.json`. Tick each one off here.
+    - [x] ai-quickstart (2026-12-14)
+    - [ ] prompting-that-works
+    - [ ] ai-writing-email
+    - [ ] ai-safe-at-work
+    - [ ] ai-meetings-research
+    - [ ] ai-spreadsheets-data
+    - [ ] ai-presentations-visuals
+    - [ ] ai-marketing-content
+    - [ ] ai-sales-success
+    - [ ] ai-for-leaders
+    - [ ] no-code-ai-automation
+    - [ ] custom-ai-assistants
+    - [ ] ai-coding-assistants
+    - [ ] how-llms-work
+    - [ ] llm-apis-101
+    - [ ] rag-pgvector
+    - [ ] ai-agents-mcp
+    - [ ] evals-guardrails
+    - [ ] inference-cost
 2. Next courses from the coming-soon list, in this order until waitlist data exists: Fine-tuning with LoRA, ML Foundations.
 3. Content bank: owner reviews Batch 1 in `marketing/content-bank.md` (drafts are checked and ready).
 4. Live-check code samples that call real APIs (Builder courses) once a test key is available.
