@@ -5,7 +5,8 @@ Newest first. One short entry per run.
 ## 2026-12-14: build work (interactive session)
 - Added the end-to-end learner journey test (`npm run test:e2e`), now in CI.
 - Wrote the AI Safe at Work course (4 lessons, quizzes, certificate exam). Validated; site not hosted, so nothing is public yet.
-- Next: AI for Leaders course.
+- Wrote the AI for Leaders course (5 lessons, quizzes, certificate exam).
+- Next: AI for Sales course, or the owner's open decisions.
 
 ## 2026-12-14: name chosen (interactive session)
 - "SkillSprint" conflicts with a live US mark; owner chose **Wrenstep** after two shortlist rounds (`company/name-check.md`).
