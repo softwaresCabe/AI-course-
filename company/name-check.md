@@ -47,3 +47,17 @@ Owner approved the lookup. "Registered" means someone holds it (it may be parked
 | nimbleward.com, skillfernery.com, skillthicket.com | Available (weaker names) |
 
 Next: owner picks; then a USPTO search on the pick before buying.
+
+## Second batch (2026-12-14)
+
+The owner passed on Briskwright, Skillfathom and Skillwright and asked for more. About 180 names checked at the .com registry; the ones with a free exact .com were then web-searched.
+
+| Name | .com | What turned up | Risk |
+|---|---|---|---|
+| **Wrenstep** | Available | Nothing under this name. | Low |
+| **Birchlearn** | Available | Nothing under this name. | Low |
+| **Larklearn** | Available | Nothing under this name, but "Lark" is a ByteDance work suite and a health app. | Low to medium |
+| **Kiteskill** | Available | Nothing in our field; "kite skills" is kitesurfing lingo, which muddies search. | Low to medium |
+| Bramblelearn, Learnkeel, Learncairn, Skillbrisk, Aptspur | Available | Nothing found; weaker as brands. | Low |
+
+Rejected: the "Knack" family (brightknack, knackfield, etc.): Knack Technologies and the Knack skills-learning app hold KNACK marks. Flintlearn: Flint is a funded AI-learning company.
