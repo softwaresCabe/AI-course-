@@ -1,25 +1,28 @@
 {
   "slug": "ai-sales-success",
   "track": "work",
-  "status": "soon",
-  "title": "AI for Sales & Customer Success",
-  "subtitle": "Research accounts, personalize outreach and handle tickets faster, without sounding like a robot.",
+  "status": "live",
+  "title": "AI for Sales & Customer Success: Research to CRM",
+  "subtitle": "Research accounts in minutes, write outreach people answer, prep for tough calls, reply to customers faster and turn calls into clean CRM notes.",
   "level": "Beginner",
   "outcomes": [
-    "Research an account in 10 minutes",
-    "Write personalized outreach at scale",
-    "Draft support replies with the right tone",
-    "Summarize calls into CRM-ready notes"
+    "Research a target account in about 10 minutes and verify what matters",
+    "Write personalized outreach grounded in real, checked details",
+    "Prepare for sales calls with likely objections and honest responses",
+    "Draft accurate, on-brand support replies from your own knowledge base",
+    "Turn call notes into structured CRM updates and follow-up emails"
   ],
   "audience": [
-    "Account executives",
-    "SDRs",
-    "Customer success managers",
+    "Account executives and SDRs",
+    "Customer success and account managers",
+    "Support team leads",
     "Founders who sell"
   ],
   "tools": [
     "ChatGPT",
     "Claude",
+    "Gemini",
+    "Microsoft Copilot",
     "Your CRM"
   ],
   "teacher": {
@@ -30,45 +33,781 @@
     "color": "#0891B2"
   },
   "seo": {
-    "title": "AI for Sales & Customer Success (Coming Soon)",
-    "description": "Research accounts, personalize outreach and handle tickets faster, without sounding like a robot. Join the waitlist for early access and a founding-member disco",
+    "title": "AI for Sales & Customer Success: Practical Course",
+    "description": "Use AI to research accounts, personalize outreach, prep for calls, draft support replies and update your CRM, with verification and privacy built in.",
     "keywords": [
       "ai for sales",
-      "chatgpt for sales",
-      "ai sales prospecting",
-      "ai customer success"
+      "chatgpt for sales prospecting",
+      "ai sales outreach",
+      "ai for customer success",
+      "ai call notes to crm",
+      "ai support replies"
     ]
   },
   "lessons": [
     {
       "slug": "account-research-in-10-minutes",
-      "title": "Account research in 10 minutes",
+      "title": "Research a target account in 10 minutes",
       "minutes": 8,
-      "summary": "Account research in 10 minutes."
+      "summary": "You'll build a one-page account brief from public sources in about ten minutes, and verify the facts that matter.",
+      "slides": [
+        {
+          "title": "Forty minutes on one account",
+          "points": [
+            "Research eats selling time",
+            "Most of it is reading and sorting"
+          ],
+          "narration": "I'm Milo, your AI sales coach, and I'm AI-generated. Let's start with a number most reps recognize: thirty to forty minutes researching one account before a first call. Most of that time is reading and sorting, which is exactly what AI is good at. In this lesson you'll build a one-page account brief in about ten minutes, and you'll learn which facts to double-check before they end up in an email."
+        },
+        {
+          "title": "Feed it real sources",
+          "points": [
+            "Company site, news, filings, job posts",
+            "Paste or attach the text",
+            "Or use a tool with web search, then check"
+          ],
+          "narration": "The quality of the brief depends on what you feed it. The best inputs are public sources. The company's About and product pages, recent press releases, job postings, and annual reports if they're public. Paste the text or attach the pages. Some AI tools can search the web themselves, which is faster, but then you must check the sources it used, because it can mix up companies or invent details."
+        },
+        {
+          "title": "The account brief prompt",
+          "points": [
+            "Ask for a fixed structure",
+            "Require a source for every fact",
+            "Flag what's missing"
+          ],
+          "code": "Using ONLY the sources below, write a one-page brief:\n1. What they sell and to whom\n2. Recent changes (launches, hires, funding, news)\n3. Likely priorities for [ROLE] this year\n4. Two hypotheses for how [OUR PRODUCT] could help\n5. Questions to ask on a first call\nCite the source for every fact. Mark gaps as [UNKNOWN].\n\n[PASTE SOURCES]",
+          "narration": "Here's the prompt. Ask for a fixed structure so every brief looks the same. What they sell and to whom, recent changes, likely priorities for the person you're meeting, two hypotheses for how you could help, and questions to ask. The most important line is cite the source for every fact. It forces the AI to stay grounded, and it gives you a quick way to verify."
+        },
+        {
+          "title": "Hypotheses, not conclusions",
+          "points": [
+            "AI guesses at priorities",
+            "You confirm them on the call",
+            "Questions beat assumptions"
+          ],
+          "narration": "Notice the brief gives you hypotheses, not conclusions. The AI can guess that a company hiring ten support agents might be struggling with ticket volume. That's a good guess, not a fact. Treat it as something to ask about on the call. Reps who open with a confident wrong assumption lose credibility fast. Reps who open with a smart question earn it."
+        },
+        {
+          "title": "Verify what you'll say out loud",
+          "points": [
+            "Names, titles and numbers",
+            "Anything you'll quote back to them",
+            "Skip private or personal details"
+          ],
+          "narration": "Before you use the brief, verify anything you'll say out loud or put in writing. Names, job titles, figures, and anything you'll quote back to the prospect. Getting their own company wrong in the first sentence is the fastest way to lose a deal. And stick to business information. Digging into someone's personal life isn't research, it's creepy, and it may break privacy rules too."
+        },
+        {
+          "title": "Your turn: brief a real account",
+          "points": [
+            "Pick one target account",
+            "Gather three or more public sources",
+            "Build and verify the brief"
+          ],
+          "narration": "Your turn. Pick one real account you're working this month. Gather at least three public sources, run the brief prompt, and time yourself. Then verify every fact you'd use in an email or on a call, and fix or delete what doesn't check out. Keep the brief. You'll use it to write outreach in the next lesson."
+        }
+      ],
+      "exercise": {
+        "title": "Build a verified one-page account brief",
+        "instructions": "1. Pick one real target account.\n2. Gather at least three public sources: their website, a recent press release or news story, a job posting, a public report.\n3. Run the brief prompt with your sources (or a web-search tool, noting the sources it used).\n4. Verify every name, title and number you'd use. Fix or delete anything that doesn't check out.\n5. Note how long it took, start to finish.",
+        "template": "Using ONLY the sources below, write a one-page account brief for [COMPANY]:\n1. What they sell and to whom\n2. Recent changes (launches, hires, funding, news)\n3. Likely priorities for a [ROLE] this year\n4. Two hypotheses for how [OUR PRODUCT] could help\n5. Five questions to ask on a first call\nCite the source for every fact. Mark gaps as [UNKNOWN]. Don't include personal information about individuals.\n\n[PASTE SOURCES]",
+        "successCriteria": [
+          "The brief uses at least three public sources",
+          "Every fact has a source, and facts you'll use were verified",
+          "Priorities are framed as hypotheses to confirm",
+          "No personal, non-business information is included",
+          "It took about 15 minutes or less"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "Your AI brief says the prospect 'recently raised a Series B.' You didn't provide any source saying so. What's the right move?",
+          "options": [
+            "Open your email by congratulating them on the Series B",
+            "Ask the AI to double-check itself",
+            "Find a source confirming it before using it; if you can't, leave it out",
+            "Mention it vaguely, as 'recent growth'"
+          ],
+          "answer": 2,
+          "explanation": "Unsourced specifics are unverified. Getting a prospect's own news wrong costs credibility."
+        },
+        {
+          "id": "l1q2",
+          "type": "multi",
+          "prompt": "Which are good inputs for an account brief?",
+          "options": [
+            "The company's product pages",
+            "Recent press releases",
+            "Job postings",
+            "The contact's personal social media about their family",
+            "A public annual report"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Stick to business sources. Personal details aren't research and can feel invasive."
+        },
+        {
+          "id": "l1q3",
+          "type": "mcq",
+          "prompt": "The brief suggests the prospect's priority is 'cutting support costs.' How should you use that?",
+          "options": [
+            "Turn it into a question to confirm on the call",
+            "State it as fact in your first sentence",
+            "Ignore it",
+            "Put it in the CRM as a confirmed pain point"
+          ],
+          "answer": 0,
+          "explanation": "AI-inferred priorities are hypotheses. Confirm them by asking."
+        }
+      ]
     },
     {
       "slug": "personalized-outreach-that-gets-replies",
-      "title": "Personalized outreach that gets replies",
+      "title": "Write personalized outreach that gets replies",
       "minutes": 9,
-      "summary": "Personalized outreach that gets replies."
+      "summary": "You'll write short, genuinely personalized outreach from your account brief, and avoid the fake personalization buyers ignore.",
+      "slides": [
+        {
+          "title": "'I noticed you're a leader in…'",
+          "points": [
+            "Fake personalization is obvious",
+            "Buyers delete it in seconds"
+          ],
+          "narration": "Every buyer has seen it. I noticed you're a leader in the industry and wanted to reach out. It's personalization in name only, and it gets deleted in seconds. AI makes it easy to send a thousand of these, which is exactly the problem. In this lesson you'll use AI to write fewer, better emails, grounded in something real about the account and relevant to their likely problem."
+        },
+        {
+          "title": "The relevance formula",
+          "points": [
+            "A real trigger",
+            "A likely problem",
+            "A specific, small ask"
+          ],
+          "narration": "Good outreach has three parts. A real trigger, something specific and true about them, like a new product launch or a hiring push. A likely problem that trigger creates, framed as a question. And a small, specific ask, like a fifteen-minute call next week, rather than can we hop on a call sometime. The trigger is where your brief from lesson one pays off."
+        },
+        {
+          "title": "The outreach prompt",
+          "points": [
+            "Give it your brief and your value",
+            "Set a word limit",
+            "Ban clichés explicitly"
+          ],
+          "code": "Write a cold email to [ROLE] at [COMPANY].\nTrigger (verified): [FACT + SOURCE]\nLikely problem: [HYPOTHESIS]\nHow we help: [ONE SENTENCE, ONE PROOF POINT]\nAsk: 15-min call next week\nRules: under 90 words, plain language, no flattery,\nno 'I hope this finds you well', no fake familiarity.\nGive me 3 versions with different opening lines.",
+          "narration": "Here's the prompt. Give it the verified trigger, your hypothesis about the problem, one sentence on how you help with a real proof point, and the ask. Then set rules. Under ninety words. No flattery. Ban the clichés you hate by name. Ask for three versions with different openings, then pick the best and edit it so it sounds like you."
+        },
+        {
+          "title": "Scale without spamming",
+          "points": [
+            "Personalize the first line per account",
+            "Reuse a tested middle and ask",
+            "Respect opt-outs and local rules"
+          ],
+          "narration": "Can you scale this? Yes, carefully. Keep a tested middle and ask, and personalize the first line and the problem for each account from a quick brief. Twenty genuinely relevant emails usually beat two hundred generic ones. And follow the rules. Honor opt-outs, include what your local email laws require, and never invent a connection, like mentioning a mutual contact who doesn't exist."
+        },
+        {
+          "title": "Read it as the buyer",
+          "points": [
+            "Would you reply?",
+            "Is every fact true?",
+            "Does it sound like a person?"
+          ],
+          "narration": "Before sending, read it as the buyer. Would you reply? Is every fact true, and could you point to the source? Does it sound like a person wrote it, or like a template? If anything feels off, fix it. A good test is to read it out loud. If you wouldn't say it that way on a call, rewrite it."
+        },
+        {
+          "title": "Your turn: three emails, one account",
+          "points": [
+            "Use your brief from lesson one",
+            "Generate three versions",
+            "Edit one and send it, or save it"
+          ],
+          "narration": "Your turn. Using the account brief you built in lesson one, run the outreach prompt and get three versions. Pick the strongest, edit it until it sounds like you, and check every fact. Then send it if it's a real prospect, or save it if you're practicing. Note which opening line you chose and why."
+        }
+      ],
+      "exercise": {
+        "title": "Write one genuinely personalized cold email",
+        "instructions": "1. Use your account brief from Lesson 1.\n2. Pick one **verified** trigger and form a hypothesis about the problem it creates.\n3. Run the outreach prompt and get three versions.\n4. Choose one and edit it: under 90 words, your voice, every fact true.\n5. Read it aloud as the buyer. Would you reply? Fix anything that sounds generic.\n6. Send it (if real) or save it, and note why you chose that opening.",
+        "template": "Write a cold email to a [ROLE] at [COMPANY].\nTrigger (verified): [FACT] (source: [SOURCE])\nLikely problem: [HYPOTHESIS, AS A QUESTION]\nHow we help: [ONE SENTENCE] Proof: [REAL CUSTOMER RESULT OR FACT]\nAsk: a 15-minute call next [DAY]\nRules: under 90 words, plain language, no flattery, no 'hope this finds you well', no invented connections. Give 3 versions with different first lines.",
+        "successCriteria": [
+          "The trigger is specific, true and sourced",
+          "The problem is framed as a question or hypothesis",
+          "The ask is small and specific",
+          "The email is under 90 words with no clichés or flattery",
+          "Every claim, including the proof point, is real"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "Which opening line is strongest?",
+          "options": [
+            "'I hope this finds you well.'",
+            "'I noticed you're a leader in logistics.'",
+            "'Quick question!'",
+            "'Saw you're hiring 12 warehouse supervisors across three new sites. How are you planning to onboard them?'"
+          ],
+          "answer": 3,
+          "explanation": "A specific, verified trigger plus a relevant question shows real research."
+        },
+        {
+          "id": "l2q2",
+          "type": "multi",
+          "prompt": "Which practices keep AI-assisted outreach effective and honest?",
+          "options": [
+            "Verifying every fact before sending",
+            "Inventing a mutual connection to build rapport",
+            "Honoring opt-outs",
+            "Setting a word limit",
+            "Sending the same unedited AI draft to 1,000 contacts"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Accuracy, respect for opt-outs and brevity work. Fake connections and mass generic sends erode trust."
+        },
+        {
+          "id": "l2q3",
+          "type": "mcq",
+          "prompt": "Your AI draft includes the proof point 'customers see 3x pipeline growth.' You don't have data for that. What do you do?",
+          "options": [
+            "Keep it; it's typical marketing",
+            "Replace it with a real result you can back up, or remove it",
+            "Change it to '2x' to be safe",
+            "Add 'up to' in front of it"
+          ],
+          "answer": 1,
+          "explanation": "Proof points must be real. Invented numbers are both misleading and risky."
+        }
+      ]
     },
     {
       "slug": "call-prep-and-objection-handling",
-      "title": "Call prep and objection handling",
+      "title": "Prep for calls and handle objections honestly",
       "minutes": 10,
-      "summary": "Call prep and objection handling."
+      "summary": "You'll prepare for a sales call with an agenda, discovery questions and honest answers to the objections you're most likely to hear.",
+      "slides": [
+        {
+          "title": "The objection you didn't see coming",
+          "points": [
+            "Most objections are predictable",
+            "Prep beats improvisation"
+          ],
+          "narration": "You're twenty minutes into a great call, and the buyer says we already tried something like this and it didn't work. You hadn't prepared for it, and the call stalls. The truth is, most objections are predictable. In this lesson you'll use AI to prepare for a call in about fifteen minutes: an agenda, sharp discovery questions, and honest responses to the objections you're most likely to hear."
+        },
+        {
+          "title": "A 15-minute prep routine",
+          "points": [
+            "Goal for the call",
+            "Agenda you'll propose",
+            "Five discovery questions",
+            "Top objections and responses"
+          ],
+          "narration": "Here's the routine. Write down the one goal for this call, like agreeing on a technical demo. Draft a short agenda you'll propose at the start. Prepare five discovery questions that test your hypotheses from the account brief. And list the top objections with responses. AI can draft all of it from your brief and your notes. Your job is to make it sharp and true."
+        },
+        {
+          "title": "Role-play the buyer",
+          "points": [
+            "Ask the AI to play a skeptical buyer",
+            "Practice your answers out loud",
+            "Ask for feedback on clarity"
+          ],
+          "code": "Play the [ROLE] at [COMPANY] on a first sales call.\nYou're busy and skeptical. Context: [BRIEF].\nRaise realistic objections one at a time and\nwait for my reply. After 5 exchanges, give me\nfeedback: where I was vague, defensive or unclear.",
+          "narration": "One of the most useful things AI can do here is play the buyer. Give it the context and ask it to be busy and skeptical, raising objections one at a time. Answer out loud or by typing. After a few rounds, ask for feedback on where you were vague or defensive. It's a low-stakes way to rehearse, and it's surprisingly good at finding your weak spots."
+        },
+        {
+          "title": "Honest responses beat clever ones",
+          "points": [
+            "Acknowledge the concern",
+            "Ask what's behind it",
+            "Answer with facts you can back up"
+          ],
+          "narration": "A word on objection handling. AI tends to produce clever-sounding rebuttals. Skip those. The best responses follow a simple pattern. Acknowledge the concern, ask what's behind it, then answer with facts you can actually back up. If your product genuinely isn't a fit, say so. Buyers remember the rep who was honest, and they come back when the fit is right."
+        },
+        {
+          "title": "Don't promise what you can't deliver",
+          "points": [
+            "Check claims about features and timelines",
+            "No made-up pricing or discounts",
+            "When unsure, say you'll confirm"
+          ],
+          "narration": "Watch for one trap. AI drafts can promise things your product doesn't do, or quote timelines and discounts you haven't approved. Check every claim about features, integrations, pricing and timelines against what's true today. When you're not sure, the right answer on a call is let me confirm that and get back to you today. It's honest, and it gives you a reason to follow up."
+        },
+        {
+          "title": "Your turn: prep and rehearse",
+          "points": [
+            "Build your one-page call prep",
+            "Role-play five rounds",
+            "Rewrite your weakest answer"
+          ],
+          "narration": "Your turn. For a real upcoming call, build a one-page prep sheet with the goal, agenda, discovery questions and objections. Then run five rounds of role-play with the AI as a skeptical buyer. Ask for feedback, and rewrite your weakest answer. Walk into the call with that sheet open."
+        }
+      ],
+      "exercise": {
+        "title": "Build a call prep sheet and rehearse",
+        "instructions": "1. Pick a real upcoming call (or a realistic practice scenario).\n2. Use AI to draft a one-page prep sheet: goal, proposed agenda, five discovery questions, top four objections with responses.\n3. Check every claim about your product, pricing and timelines. Remove anything not true today.\n4. Run five rounds of role-play with the AI as a skeptical buyer, then ask for feedback.\n5. Rewrite your weakest answer using acknowledge, ask, answer.",
+        "template": "Using the account brief and notes below, draft a one-page call prep sheet for a first call with a [ROLE] at [COMPANY]:\n- One goal for the call\n- A 3-point agenda I can propose at the start\n- 5 discovery questions that test these hypotheses: [HYPOTHESES]\n- The 4 most likely objections, each with a response that acknowledges the concern, asks what's behind it, and answers with facts from my notes only\nDon't invent product features, prices or timelines.\n\n[BRIEF + PRODUCT NOTES]",
+        "successCriteria": [
+          "The prep sheet has a goal, agenda, five questions and four objections",
+          "Every product claim is true today",
+          "At least five role-play rounds were completed with feedback",
+          "The weakest answer was rewritten using acknowledge, ask, answer"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "A buyer says, 'We tried a tool like yours last year and nobody used it.' What's the best response pattern?",
+          "options": [
+            "Acknowledge it, ask what got in the way, then explain how your onboarding addresses that, with facts",
+            "'Our tool is completely different, trust me.'",
+            "Offer an immediate discount",
+            "Change the subject to features"
+          ],
+          "answer": 0,
+          "explanation": "Acknowledge, ask, answer. Understanding the real cause lets you respond honestly."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "Your AI-drafted prep sheet says your product 'integrates with every major CRM.' It integrates with two. What should you do?",
+          "options": [
+            "Keep it; it's roughly true",
+            "Say 'most major CRMs'",
+            "Correct it to the two real integrations",
+            "Leave it and hope it doesn't come up"
+          ],
+          "answer": 2,
+          "explanation": "Every product claim must be true today. Overpromising creates churn and distrust."
+        },
+        {
+          "id": "l3q3",
+          "type": "multi",
+          "prompt": "Which make AI role-play practice most useful?",
+          "options": [
+            "Giving it the account context",
+            "Asking it to be skeptical and raise objections one at a time",
+            "Asking for feedback on where you were vague",
+            "Asking it to agree with everything you say",
+            "Answering out loud as you would on a call"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Context, realistic pushback, feedback and real practice. An agreeable buyer teaches nothing."
+        }
+      ]
     },
     {
       "slug": "support-replies-fast-accurate-on-brand",
-      "title": "Support replies: fast, accurate, on-brand",
+      "title": "Draft accurate, on-brand support replies fast",
       "minutes": 8,
-      "summary": "Support replies: fast, accurate, on-brand."
+      "summary": "You'll draft support replies grounded in your own help docs and policies, in your brand's voice, with a quick accuracy check before sending.",
+      "slides": [
+        {
+          "title": "Fast, friendly and wrong",
+          "points": [
+            "AI replies can invent policies",
+            "One wrong answer becomes a precedent"
+          ],
+          "narration": "A support agent asks AI to reply to a customer about a late order. The reply is warm, well written, and promises a full refund plus free shipping on the next order. The only problem is that it isn't your policy. Now the customer has it in writing. In this lesson you'll draft replies that are fast and friendly and, most importantly, accurate, because they're grounded in your own help docs and policies."
+        },
+        {
+          "title": "Ground it in your knowledge",
+          "points": [
+            "Paste the relevant help article or policy",
+            "Tell it to use only that",
+            "Say what to do when it's not covered"
+          ],
+          "narration": "The fix is grounding. Paste the relevant help article or policy into the prompt, or use an approved tool that's connected to your knowledge base. Tell it to answer using only that source. And tell it what to do when the source doesn't cover the question: say so, and suggest escalating. That one instruction prevents most invented policies."
+        },
+        {
+          "title": "The support reply prompt",
+          "points": [
+            "Customer message, with identifiers removed",
+            "Your source material",
+            "Tone and length rules"
+          ],
+          "code": "Draft a reply to this customer message using ONLY\nthe policy below. If the policy doesn't cover it,\nsay 'NEEDS ESCALATION' and why.\nTone: warm, direct, no jargon. Under 120 words.\nAcknowledge the issue in the first sentence.\nNever promise refunds, credits or dates not in the policy.\n\nCUSTOMER: [MESSAGE, IDENTIFIERS REMOVED]\nPOLICY: [PASTE]",
+          "narration": "Here's the prompt. The customer message goes in with names, emails and order numbers removed, unless you're using a tool approved for customer data. Then the policy. Then the rules. Warm and direct, under a hundred and twenty words, acknowledge the issue first, and never promise refunds, credits or dates that aren't in the policy. If it's not covered, flag it for escalation."
+        },
+        {
+          "title": "Your brand voice, written down",
+          "points": [
+            "Three to five voice rules",
+            "Words you use and avoid",
+            "One example reply you love"
+          ],
+          "narration": "To keep replies on-brand, write down your support voice. Three to five rules, like plain words, one apology maximum, and always offer a next step. A short list of words you use and words you avoid. And one example reply your team loves. Paste that above the prompt. Your replies will sound consistent, no matter who's on shift."
+        },
+        {
+          "title": "Check before you send",
+          "points": [
+            "Policy matches the source",
+            "Facts match the customer's case",
+            "Tone fits their mood"
+          ],
+          "narration": "Before you send, take thirty seconds. Does every policy statement match the source? Do the details match this customer's actual situation, like the right product and the right dates? And does the tone fit their mood? An upset customer needs acknowledgement before information. AI gets you a strong draft. You make sure it's right for this person."
+        },
+        {
+          "title": "Your turn: five real tickets",
+          "points": [
+            "Write your voice rules",
+            "Draft replies to five tickets",
+            "Log any policy gaps"
+          ],
+          "narration": "Your turn. Write your team's voice rules. Then take five real tickets, remove identifiers, and draft replies with the prompt and the relevant policy. Check each one before sending. Keep a list of every NEEDS ESCALATION flag. Those are gaps in your help docs, and fixing them makes the next thousand replies better."
+        }
+      ],
+      "exercise": {
+        "title": "Draft five grounded support replies",
+        "instructions": "1. Write 3–5 **voice rules** for your support team, plus one example reply you like.\n2. Pick five real tickets. Remove names, emails, order numbers and other identifiers (unless you're using a tool approved for customer data).\n3. For each, paste the relevant help article or policy and run the reply prompt.\n4. Check each draft: policy matches source, details match the case, tone fits.\n5. List every NEEDS ESCALATION flag as a gap to fix in your help docs.",
+        "template": "VOICE RULES: [RULE 1] / [RULE 2] / [RULE 3]\nEXAMPLE REPLY WE LIKE: [PASTE]\n\nDraft a reply to the customer using ONLY the policy below. If it isn't covered, write NEEDS ESCALATION and why. Follow the voice rules. Under 120 words. Acknowledge the issue first. Never promise refunds, credits or dates not in the policy.\nCUSTOMER: [MESSAGE, IDENTIFIERS REMOVED]\nPOLICY: [PASTE]",
+        "successCriteria": [
+          "Voice rules and an example reply are written down",
+          "Five replies were drafted from real policy text",
+          "No reply promises anything outside the policy",
+          "Identifiers were removed or an approved tool was used",
+          "Escalation flags are listed as doc gaps"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "Which instruction most reduces invented policies in AI support replies?",
+          "options": [
+            "'Be helpful and generous.'",
+            "'Sound empathetic.'",
+            "'Keep it short.'",
+            "'Use only the policy below; if it's not covered, say NEEDS ESCALATION.'"
+          ],
+          "answer": 3,
+          "explanation": "Grounding plus an explicit escalation path keeps replies within policy."
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "A customer is furious about a third failed delivery. The AI draft opens with the shipping policy. What should you change?",
+          "options": [
+            "Nothing; policy first is efficient",
+            "Open by acknowledging their frustration and the repeated failures, then give the next step",
+            "Add more policy detail",
+            "Offer a refund not in the policy to calm them down"
+          ],
+          "answer": 1,
+          "explanation": "Upset customers need acknowledgement before information, within policy."
+        },
+        {
+          "id": "l4q3",
+          "type": "multi",
+          "prompt": "What belongs in a support team's written voice guide?",
+          "options": [
+            "Three to five voice rules",
+            "Words to use and avoid",
+            "An example reply the team likes",
+            "Every customer's personal details",
+            "A list of refunds agents may invent"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Rules, vocabulary and an example keep replies consistent."
+        }
+      ]
     },
     {
       "slug": "call-notes-crm-in-one-step",
-      "title": "Call notes → CRM in one step",
+      "title": "Turn call notes into CRM updates and follow-ups",
       "minutes": 9,
-      "summary": "Call notes → CRM in one step."
+      "summary": "You'll turn rough call notes or a transcript into structured CRM fields and a follow-up email in one step, then check them in a minute.",
+      "slides": [
+        {
+          "title": "The CRM nobody updates",
+          "points": [
+            "Notes stay in notebooks",
+            "Pipeline reviews run on memory"
+          ],
+          "narration": "Ask any sales manager about CRM hygiene and watch them sigh. Reps have great calls, then the notes stay in a notebook or a messy doc, and the pipeline review runs on memory. Updating the CRM feels like admin, so it slips. In this final lesson you'll turn rough notes or a transcript into clean CRM fields and a follow-up email in one step, in about two minutes."
+        },
+        {
+          "title": "Consent and the transcript",
+          "points": [
+            "Follow recording consent rules",
+            "Use approved note-taker tools",
+            "Rough typed notes work too"
+          ],
+          "narration": "First, the input. If you record calls or use an AI note-taker, follow the consent rules where you and the buyer are, and use tools your company has approved. Many places require telling people a call is recorded, and some require their agreement. If you don't record, rough typed notes work fine. Jot down what they said about needs, timing, budget and next steps, in whatever messy form."
+        },
+        {
+          "title": "The notes-to-CRM prompt",
+          "points": [
+            "Map to your actual CRM fields",
+            "Quote the buyer where it matters",
+            "Mark anything not discussed"
+          ],
+          "code": "From the call notes below, fill these CRM fields:\nStage | Pain points (quote buyer) | Decision makers |\nTimeline | Budget signal | Competitors mentioned |\nRisks | Next step + date\nUse only what's in the notes. Write NOT DISCUSSED\nif a field wasn't covered. Then draft a follow-up\nemail under 120 words confirming next steps.\n\n[NOTES OR TRANSCRIPT]",
+          "narration": "Here's the prompt. List your CRM's actual fields so the output pastes straight in. Ask it to quote the buyer for pain points, because their words beat your summary. Tell it to write not discussed when a field wasn't covered. That's important, because otherwise AI fills gaps with plausible guesses, and a made-up budget in your CRM is worse than an empty field."
+        },
+        {
+          "title": "The follow-up email",
+          "points": [
+            "Recap in their words",
+            "Confirm the next step and date",
+            "Send it the same day"
+          ],
+          "narration": "The same prompt drafts the follow-up email. A short recap of what you heard, ideally in their words, the agreed next step with a date, and anything you promised to send. Send it the same day. Buyers notice when a rep's follow-up accurately reflects the conversation. It shows you listened, and it gives them something easy to forward internally."
+        },
+        {
+          "title": "The one-minute check",
+          "points": [
+            "Did they actually say that?",
+            "Is anything over-promised?",
+            "Are the next steps right?"
+          ],
+          "narration": "Before anything goes into the CRM or out to the buyer, spend one minute checking. Did they actually say that, or did the AI smooth it into something more positive? Pipelines full of optimistic summaries lead to bad forecasts. Is anything over-promised in the email? And are the next steps and dates correct? Then paste and send."
+        },
+        {
+          "title": "Your turn: one call, done in two minutes",
+          "points": [
+            "Take notes from a real call",
+            "Run the prompt",
+            "Check, update the CRM and send"
+          ],
+          "narration": "Your turn. Take your notes or transcript from a recent call. Run the prompt with your real CRM fields. Check every field and the email in one minute. Then update the CRM and send the follow-up. Time the whole thing. If it took under five minutes, you've just made CRM hygiene something you'll actually keep doing."
+        }
+      ],
+      "exercise": {
+        "title": "Turn one real call into CRM fields and a follow-up",
+        "instructions": "1. Take notes or a transcript from a recent call (recorded only with proper consent, in an approved tool).\n2. List your CRM's actual fields.\n3. Run the notes-to-CRM prompt.\n4. Check: every field reflects what was actually said; NOT DISCUSSED where it wasn't; nothing over-promised in the email; dates correct.\n5. Update the CRM, send the follow-up, and note how long it took.",
+        "template": "From the call notes below, fill these CRM fields:\n[FIELD 1] | [FIELD 2] | ... | Next step + date\nQuote the buyer for pain points. Use only what's in the notes; write NOT DISCUSSED if a field wasn't covered. Don't make the deal sound more positive than the notes do.\nThen draft a follow-up email under 120 words: recap in their words, next step with date, anything I promised to send.\n\n[NOTES OR TRANSCRIPT]",
+        "successCriteria": [
+          "CRM fields match your real CRM",
+          "Every field is supported by the notes, or marked NOT DISCUSSED",
+          "Pain points use the buyer's words",
+          "The follow-up confirms a next step with a date and over-promises nothing",
+          "The whole process took under five minutes"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "mcq",
+          "prompt": "Budget wasn't discussed on the call, but the AI filled in '$50–75K, approved.' What should happen?",
+          "options": [
+            "Keep it; it's a reasonable estimate",
+            "Round it to $60K",
+            "Delete the whole CRM entry",
+            "Change it to NOT DISCUSSED and ask about budget next time"
+          ],
+          "answer": 3,
+          "explanation": "Guessed fields corrupt the pipeline. Mark gaps and fill them by asking."
+        },
+        {
+          "id": "l5q2",
+          "type": "mcq",
+          "prompt": "You want to record calls and use an AI note-taker. What's the first thing to check?",
+          "options": [
+            "Recording consent rules where you and the buyer are, and whether the tool is company-approved",
+            "Which tool has the nicest summaries",
+            "Whether the buyer uses the same tool",
+            "Nothing; recording is always fine"
+          ],
+          "answer": 0,
+          "explanation": "Consent rules vary by location, and customer conversations belong in approved tools."
+        },
+        {
+          "id": "l5q3",
+          "type": "multi",
+          "prompt": "What makes a strong follow-up email after a call?",
+          "options": [
+            "A recap using the buyer's own words",
+            "The agreed next step with a date",
+            "Sending it the same day",
+            "New promises you didn't make on the call",
+            "A long product overview"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "explanation": "Accurate, specific and prompt. New promises and long pitches work against you."
+        }
+      ]
     }
-  ]
+  ],
+  "prerequisites": "Basic use of an AI chat. Prompting That Works helps but isn't required.",
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "You have 15 minutes before a first call with a regional logistics company. Which approach gives the most reliable brief?",
+        "options": [
+          "Ask the AI 'Tell me about this company' with no sources",
+          "Rely on your memory of a similar company",
+          "Paste their website, a recent press release and a job post, and ask for a structured brief citing sources",
+          "Skip research and improvise"
+        ],
+        "answer": 2,
+        "explanation": "Real sources plus citations produce a brief you can verify quickly."
+      },
+      {
+        "id": "a2",
+        "type": "multi",
+        "prompt": "Before using facts from an AI account brief in an email, which should you verify?",
+        "options": [
+          "Names and job titles",
+          "Figures like funding or headcount",
+          "Anything you'll quote back to the prospect",
+          "The AI's writing style",
+          "Facts you won't use"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Verify what you'll say or write. Errors about a prospect's own company are costly."
+      },
+      {
+        "id": "a3",
+        "type": "mcq",
+        "prompt": "Which cold email opening is most likely to get a reply?",
+        "options": [
+          "'I hope you're having a great week!'",
+          "'Saw your team launched self-serve onboarding last month. Are support tickets from new users climbing?'",
+          "'Your company is clearly a leader in the space.'",
+          "'I'd love 30 minutes to show you our platform.'"
+        ],
+        "answer": 1,
+        "explanation": "A verified trigger and a relevant question show genuine research."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "A teammate wants AI to send 2,000 identical cold emails with a merge field for first names. What's your advice?",
+        "options": [
+          "Send fewer, genuinely relevant emails from quick account briefs, and honor opt-outs and email rules",
+          "Great idea; volume wins",
+          "Add more merge fields to look personal",
+          "Invent a mutual connection in each email"
+        ],
+        "answer": 0,
+        "explanation": "Relevance beats volume, and fake personalization damages your domain and brand."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "A buyer says, 'Your price is higher than the alternative we're looking at.' Which response follows the honest pattern?",
+        "options": [
+          "'You get what you pay for.'",
+          "'I can give you 40% off today.' (not approved)",
+          "Ignore it and continue the demo",
+          "'That's fair to raise. What are you comparing on? Here's what's included and what customers like you typically see, with numbers I can back up.'"
+        ],
+        "answer": 3,
+        "explanation": "Acknowledge, ask, answer with facts. Never offer unapproved discounts."
+      },
+      {
+        "id": "a6",
+        "type": "multi",
+        "prompt": "Which make AI role-play call practice useful?",
+        "options": [
+          "Account context in the prompt",
+          "A skeptical buyer raising one objection at a time",
+          "Feedback on vague or defensive answers",
+          "A buyer who agrees with everything",
+          "Practicing out loud"
+        ],
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "explanation": "Realistic pushback and feedback build skill; an agreeable buyer doesn't."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "A support reply drafted by AI promises 'a full refund and a free month.' Your policy offers a refund only within 30 days, and this purchase was 45 days ago. What's the right action?",
+        "options": [
+          "Send it; the customer will be happy",
+          "Remove the refund but keep the free month",
+          "Rewrite it to match the policy and escalate if an exception seems warranted",
+          "Ask the AI to be more generous"
+        ],
+        "answer": 2,
+        "explanation": "Replies must match policy. Exceptions are a human decision."
+      },
+      {
+        "id": "a8",
+        "type": "mcq",
+        "prompt": "What's the most effective way to keep AI support replies consistently on-brand?",
+        "options": [
+          "Ask for 'our brand voice'",
+          "Paste written voice rules, words to use and avoid, and an example reply above the prompt",
+          "Let each agent prompt differently",
+          "Use the longest model available"
+        ],
+        "answer": 1,
+        "explanation": "Explicit rules and an example give consistent results."
+      },
+      {
+        "id": "a9",
+        "type": "mcq",
+        "prompt": "Your AI note summary says the buyer is 'very excited and ready to move forward.' Your notes say they were 'interested but need to check with finance.' What do you put in the CRM?",
+        "options": [
+          "The AI's version; it's motivating",
+          "Leave the stage blank",
+          "What the notes support: interested, finance approval needed, next step to confirm budget",
+          "Mark the deal closed-won"
+        ],
+        "answer": 2,
+        "explanation": "CRM fields must reflect what was said. Optimistic summaries ruin forecasts."
+      },
+      {
+        "id": "a10",
+        "type": "mcq",
+        "prompt": "Which CRM prompt instruction best prevents invented data?",
+        "options": [
+          "'Write NOT DISCUSSED if a field wasn't covered; use only what's in the notes.'",
+          "'Be thorough.'",
+          "'Fill every field.'",
+          "'Make reasonable assumptions.'"
+        ],
+        "answer": 0,
+        "explanation": "Explicitly allowing gaps stops the AI from filling them with guesses."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "You sell scheduling software to multi-location physiotherapy clinics. Your target is Coastline Physio, which (according to its website and a recent press release) just opened four new clinics and is hiring a 'Head of Patient Operations.' Using AI, (1) write a short account brief with at least three facts, each labeled with its source type and marked as verified or to-verify; (2) write a cold email under 90 words to the Head of Operations; (3) list the two objections you most expect with honest responses; and (4) list the CRM fields you'd fill after a first call, showing which you'd mark NOT DISCUSSED if budget never came up. Paste your work and the key prompt you used.",
+      "rubric": [
+        "The brief uses sourced business facts, marks verification status, and frames priorities as hypotheses",
+        "The email uses a specific verified trigger, a relevant question, a small specific ask, and is under 90 words with no flattery or invented claims",
+        "Objection responses follow acknowledge, ask, answer and make no unapproved promises",
+        "CRM fields are concrete and budget is marked NOT DISCUSSED rather than guessed",
+        "The prompt shown grounds the AI in sources or notes and limits invention"
+      ],
+      "modelAnswer": "1) BRIEF: Coastline Physio, physiotherapy clinics. Opened 4 new clinics (press release, verified). Hiring Head of Patient Operations (careers page, verified). Offers online booking via a basic web form (website, verified). Hypotheses: scheduling across sites is getting complex; new ops leader will want consistent processes. To verify: number of total clinics, current scheduling tool.\n2) EMAIL (78 words): Subject: Scheduling across 4 new clinics\nHi Sam, congrats on opening four new clinics. With a new Head of Patient Operations on the way, are you standardizing how bookings and therapist schedules work across sites? We help multi-location clinics run one schedule with online booking and fewer no-shows; Harbor Physio cut no-shows 18% in six months. Worth a 15-minute call Tuesday or Wednesday to compare notes? Alex\n3) OBJECTIONS: 'We're mid-hire, not the right time.' -> That makes sense. What would the new leader need in their first 90 days? We can share a short evaluation checklist now and talk when they start. 'Switching is painful.' -> Fair. What worries you most, data or staff training? Here's our migration process and typical timeline, which I'll confirm for your setup.\n4) CRM: Stage: Discovery | Pain (quote): 'every clinic books differently' | Decision makers: COO, new Head of Ops | Timeline: after hire, ~Q2 | Budget: NOT DISCUSSED | Competitors: NOT DISCUSSED | Next step: demo with COO, date.\nPROMPT: 'Using ONLY the sources below, write a one-page brief... cite the source for every fact, mark gaps as [UNKNOWN]...'",
+      "explanation": "Strong work is grounded, specific, honest and leaves gaps as gaps."
+    }
+  }
 }

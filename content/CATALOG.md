@@ -124,6 +124,19 @@ Lesson outlines are a starting point. Authors may refine titles and order but sh
 
 ---
 
+### ai-sales-success
+- **Title:** AI for Sales & Customer Success: Research to CRM
+- **Level:** Beginner
+- **Teacher:** `{"name":"Milo","role":"Your AI sales coach","style":"Upbeat, customer-obsessed, practical","voice":"bright","color":"#0891B2"}`
+- **Outline:**
+  1. Research a target account in 10 minutes
+  2. Write personalized outreach that gets replies
+  3. Prep for calls and handle objections honestly
+  4. Draft accurate, on-brand support replies fast
+  5. Turn call notes into CRM updates and follow-ups
+
+---
+
 ## Track: AI Builder (developers)
 
 The source material for this track is the old AIE 600 course in `legacy/aie600-src/content/weeks/wNN.md` and `wNN.ts`. Reuse its technical substance, but restructure it into short, hands-on lessons.
@@ -207,7 +220,6 @@ The source material for this track is the old AIE 600 course in `legacy/aie600-s
 
 | slug | title | track |
 |---|---|---|
-| ai-sales-success | AI for Sales & Customer Success | work |
 | ai-presentations-visuals | AI for Slides, Images & Video | work |
 | fine-tuning-lora | Fine-Tune Open Models with LoRA & DPO | builder |
 | inference-cost | Fast & Cheap Inference: Serving, Caching, Routing | builder |
