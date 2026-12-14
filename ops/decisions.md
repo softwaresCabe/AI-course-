@@ -4,6 +4,7 @@ Newest first. Every run must follow these. Only the owner adds or changes a deci
 
 | Date | Decision | Owner's words / notes |
 |---|---|---|
+| 2026-12-14 | Legal drafts: swap the name SkillSprint for Wrenstep only; no other legal text changes. | Chose "Yes, name swap only" on the decision card. |
 | 2026-12-14 | Company name: **Wrenstep** (wrenstep.com). Replaces "SkillSprint" in the app, docs and marketing. Legal pages are renamed only with separate approval. | "lets fo Wrenstep" |
 | 2026-12-14 | Rename the company before buying a domain, mailbox or handles. "Wrenstep" stays the working name in the app until a new name is picked and cleared. | Chose "Rename (I shortlist options)" on the decision card. See `company/name-check.md`. |
 | 2026-12-14 | Continue setup as Claude recommends. Until the move to production, Claude has full permission for code and repo changes, including adding `.claude/settings.json` allow rules and merging its own pull requests once CI passes. Still never spends money, posts publicly, emails customers, or changes prices or legal text without asking first. Hosting stays last. | "Lets continue with set up as you reccomend. you have full permissions to do what is needed in this company until we move to prod." |
