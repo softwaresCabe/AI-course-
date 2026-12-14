@@ -167,7 +167,7 @@ export default function Home() {
           courseTitle={quick?.title ?? 'AI Quickstart'}
           track="AI at Work"
           issued="Dec 2026"
-          certId="SS-DEMO-0001"
+          certId="WS-DEMO-0001"
           sample
           score={92}
           teacher={{ name: quick?.teacher.name ?? 'Nova', color: quick?.teacher.color ?? '#6D5EF5' }}

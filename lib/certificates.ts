@@ -20,7 +20,7 @@ export async function issueCertificate(userId: string, courseSlug: string, name:
     // Keep the original issue date; record the best score.
     return (await q1<Certificate>('UPDATE certificates SET score = GREATEST(score, $2), revoked_at = NULL WHERE id = $1 RETURNING *', [existing.id, score]))!;
   }
-  const id = `SS-${randomCode(4)}-${randomCode(4)}`;
+  const id = `WS-${randomCode(4)}-${randomCode(4)}`;
   return (await q1<Certificate>(
     'INSERT INTO certificates (id, user_id, course_slug, name_on_cert, score) VALUES ($1,$2,$3,$4,$5) RETURNING *',
     [id, userId, courseSlug, name.trim().slice(0, 80), score],
@@ -28,7 +28,7 @@ export async function issueCertificate(userId: string, courseSlug: string, name:
 }
 
 export async function getCertificate(id: string) {
-  if (!/^SS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)) return undefined;
+  if (!/^(WS|SS)-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)) return undefined;
   return q1<Certificate>('SELECT * FROM certificates WHERE id = $1', [id]);
 }
 
