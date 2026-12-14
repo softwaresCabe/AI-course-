@@ -122,10 +122,10 @@
           "type": "mcq",
           "prompt": "Your bill doubled. What's the best first step?",
           "options": [
-            "Switch every route to the cheapest model",
-            "Turn on caching everywhere",
-            "Log usage and cost per route to find what's driving spend",
-            "Shorten every prompt by half"
+            "Switch every route to the cheapest model and watch quality",
+            "Turn on prompt caching everywhere, then check the bill",
+            "Log usage and cost per route to find what drives spend",
+            "Shorten every system prompt by half across all routes"
           ],
           "answer": 2,
           "explanation": "Measure first. Most of the bill usually comes from a few routes."
@@ -136,9 +136,9 @@
           "prompt": "A route has tokens per request of 2,000 at p50 and 60,000 at p95. What's the most likely cause to check?",
           "options": [
             "Some requests carry a growing history or a huge retrieved context",
-            "The model is broken",
-            "Output pricing changed",
-            "Network latency"
+            "The model is looping internally on a few of the larger requests",
+            "Output pricing changed partway through the logging period",
+            "Network retries are resending some requests several times"
           ],
           "answer": 0,
           "explanation": "A fat tail usually means some inputs grow unchecked."
@@ -243,10 +243,10 @@
           "type": "mcq",
           "prompt": "Your system prompt starts with 'Current time: {now}'. Cache reads are always zero. Why?",
           "options": [
-            "Caching needs a paid plan",
-            "The model doesn't support caching",
-            "The prompt is too long",
-            "The timestamp changes the prefix on every request, so nothing after it can match"
+            "Prompt caching needs a paid plan or a separate opt-in to work",
+            "The model in use doesn't support prompt caching at all",
+            "The system prompt is too long for the cache to store it",
+            "The timestamp changes the prefix on every request, so nothing matches"
           ],
           "answer": 3,
           "explanation": "Caching is a prefix match. Move the timestamp after the breakpoint."
@@ -362,10 +362,10 @@
           "type": "mcq",
           "prompt": "Before building a model router, what should you try first?",
           "options": [
-            "The same strong model at lower effort or shorter output, measured on an eval",
-            "Switch everything to the smallest model",
-            "Self-host an open model",
-            "Add more retries"
+            "The same strong model at lower effort or shorter output, on an eval",
+            "Switching every request to the smallest model and watching complaints",
+            "Self-hosting an open model, so you control both cost and routing",
+            "Adding retries on failures, so a cheaper model can try more than once"
           ],
           "answer": 0,
           "explanation": "One model is simpler and keeps one cache. Measure it before adding routing complexity."
@@ -375,10 +375,10 @@
           "type": "mcq",
           "prompt": "Your cascade's small model costs a tenth of the large one, but 70% of requests escalate. What's likely true?",
           "options": [
-            "You're saving about 90%",
-            "Escalation doesn't affect cost",
-            "You may be paying more than before, since most requests pay for both models",
-            "The large model is broken"
+            "You're saving about 90%, since the small model costs a tenth",
+            "Escalations barely affect cost, since only 30% stop at the small model",
+            "You may pay more than before, since most requests pay for both models",
+            "The large model must be broken, since it gets most of the traffic"
           ],
           "answer": 2,
           "explanation": "High escalation means most requests pay twice. Track cost per task, not per call."
@@ -483,9 +483,9 @@
           "type": "mcq",
           "prompt": "Which job is the best fit for a batch API?",
           "options": [
-            "A chat reply to a customer",
-            "Autocomplete in an editor",
-            "A live voice assistant",
+            "A chat reply to a customer on the help page",
+            "Autocomplete suggestions in a code editor",
+            "A live voice assistant answering questions",
             "Re-tagging 200,000 old support tickets"
           ],
           "answer": 3,
@@ -509,10 +509,10 @@
           "type": "mcq",
           "prompt": "What does streaming improve?",
           "options": [
-            "The total generation time",
-            "The price per token",
-            "Model accuracy",
-            "Perceived speed, because the first words appear sooner"
+            "The total generation time for long answers",
+            "The price per output token on most APIs",
+            "Answer accuracy, since tokens are checked as they go",
+            "Perceived speed, since the first words appear sooner"
           ],
           "answer": 3,
           "explanation": "Streaming improves time to first visible output, not total time or price."
@@ -599,9 +599,9 @@
           "prompt": "What's the main source of vLLM's throughput advantage over naive serving?",
           "options": [
             "Continuous batching and efficient attention-cache memory management",
-            "It uses smaller models automatically",
-            "It skips tokenization",
-            "It caches every answer forever"
+            "Automatic quantization of every model to 4-bit weights at load time",
+            "Skipping tokenization by passing raw text straight to the GPU kernels",
+            "Caching every complete answer, so repeat questions skip generation"
           ],
           "answer": 0,
           "explanation": "Continuous batching keeps the GPU busy across many concurrent requests."
@@ -611,10 +611,10 @@
           "type": "mcq",
           "prompt": "Your traffic is spiky: busy two hours a day, near zero otherwise. What does that suggest?",
           "options": [
-            "Self-hosting is almost certainly cheaper",
-            "Traffic shape doesn't matter",
+            "Self-hosting is almost certainly cheaper at this volume",
+            "Traffic shape doesn't matter; only total tokens per day do",
             "Idle GPU hours may make self-hosting cost more than the API",
-            "Use the largest GPU available"
+            "Use the largest GPU available, so the two busy hours are fast"
           ],
           "answer": 2,
           "explanation": "You pay for GPUs whether or not they're busy."

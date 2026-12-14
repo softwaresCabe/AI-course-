@@ -132,10 +132,10 @@
           "type": "mcq",
           "prompt": "Which request is most likely to return a working lookup formula on the first try?",
           "options": [
-            "Excel 365. Orders tab: D = Rep. Reps tab: A = Rep, B = Team. In Orders!G2, return the rep's team, or 'Not found' if the rep is missing. Explain each part.",
-            "Write a lookup formula for my sales sheet.",
-            "You are the world's best Excel expert. Write a perfect lookup formula.",
-            "Quick lookup formula for the team column please."
+            "Excel 365. Orders tab: D = Rep. Reps tab: A = Rep, B = Team. In Orders!G2, return the rep's team, or 'Not found'. Explain each part.",
+            "Write a lookup formula for my sales sheet that pulls each rep's team from the other tab. Make it robust and explain how it works.",
+            "You are the world's best Excel expert. Write a perfect, error-proof lookup formula for the team column in my sales tracker.",
+            "Give me an XLOOKUP that adds the team for each sales rep in my orders sheet, and wrap it in IFERROR so nothing breaks."
           ],
           "answer": 0,
           "explanation": "It gives the app and version, both layouts, the target cell and the edge case. Flattery and urgency add nothing the AI can use."
@@ -241,10 +241,10 @@
           "type": "mcq",
           "prompt": "You get a 30,000-row CRM export every month and it's always messy in the same ways. What's the best way to clean it with AI?",
           "options": [
-            "Paste all 30,000 rows into a chat and ask for a clean table",
+            "Paste all 30,000 rows into a chat each month and ask for a clean table back",
             "Ask the AI for cleaning rules and helper-column formulas, then apply them in the sheet",
-            "Ask the AI to delete any rows that look wrong",
-            "Clean it by hand; AI can't help with large files"
+            "Ask the AI to review the file and delete any rows that look wrong or incomplete",
+            "Upload the export each month and ask the AI to fix the formats and remove duplicates"
           ],
           "answer": 1,
           "explanation": "Formulas scale to any size, keep every change visible, and work again next month. Pasting huge, sensitive tables is slow, risky and hard to audit."
@@ -254,10 +254,10 @@
           "type": "mcq",
           "prompt": "Your signup dates include values like 04/05/2026 from several sources. What should you do before asking for a date-cleaning formula?",
           "options": [
-            "Let the AI decide which format is most common",
-            "Tell the AI the source format (e.g., US month/day) and ask it to flag anything it can't convert",
-            "Delete every ambiguous date",
-            "Convert all dates to text so they can't break"
+            "Let the AI work out which format is most common and convert everything to that",
+            "Tell the AI the source format (e.g., US month/day) and ask it to flag failures",
+            "Delete every ambiguous date before cleaning, since they can't be trusted anyway",
+            "Convert all the dates to text first, so the formula can't misread any of them"
           ],
           "answer": 1,
           "explanation": "04/05 is April 5 in the US and May 4 in much of the world. Only you know the source; flagging failures keeps errors visible."
@@ -365,10 +365,10 @@
           "type": "mcq",
           "prompt": "You upload a 12,000-row file. In the describe step, the AI says it loaded 9,850 rows. What's the best next step?",
           "options": [
-            "Stop and find out why rows are missing (parsing errors, blank lines, size limits) before analyzing",
-            "Carry on; 9,850 rows is a big enough sample",
-            "Ask the AI to estimate what the missing rows would say",
-            "Re-ask your analysis question until the numbers look right"
+            "Stop and find out why rows are missing (parsing, blank lines, limits) before analyzing",
+            "Carry on with the analysis, since 9,850 rows is a large enough sample to be reliable",
+            "Ask the AI to estimate the missing rows from the patterns in the ones it did load",
+            "Note the missing rows as a caveat in the report, then run the analysis as planned"
           ],
           "answer": 0,
           "explanation": "Every answer built on a partial file is quietly wrong. Resolve the gap first; it is often a parsing issue you can fix."
@@ -378,10 +378,10 @@
           "type": "mcq",
           "prompt": "Which question about an orders file will give the most reliable answer?",
           "options": [
-            "How are sales going?",
-            "What's our revenue by region?",
-            "Define net revenue as gross_revenue minus discount, excluding returned = Y. Show net revenue by region for each month in Q3 as a table, and state your filters.",
-            "Analyze this data and tell me the key insights."
+            "How are sales going this quarter? Give me the main trends by region and month, and anything that looks unusual.",
+            "What's our revenue by region? Break it down by month for Q3 and show the change from Q2 as a percentage.",
+            "Net revenue = gross_revenue − discount, excluding returned = Y. Show it by region for each Q3 month, and state filters.",
+            "Analyze this data like a senior analyst and tell me the five key insights I should share with leadership this week."
           ],
           "answer": 2,
           "explanation": "It defines the metric, the grouping, the period and the output, and asks for filters so you can check the work."
@@ -391,10 +391,10 @@
           "type": "mcq",
           "prompt": "The AI says: 'Bedding grew 28% because customers are preparing for colder weather.' How should you treat this?",
           "options": [
-            "As a finding: put it in the report",
-            "As an error: the AI should never comment on causes",
-            "As proof the AI understood the data",
-            "As a hypothesis to test against other evidence, such as promotions, pricing or stock levels"
+            "As a finding to include in the report, since it fits the seasonal pattern",
+            "As an error, since the AI should never comment on the causes of a change",
+            "As a sign that the AI fully understood the data and the business context",
+            "As a hypothesis to test against promotions, pricing or stock levels"
           ],
           "answer": 3,
           "explanation": "The file shows what changed, not why. A plausible cause is a starting point for checking, not a conclusion."
@@ -502,10 +502,10 @@
           "type": "mcq",
           "prompt": "Which is the strongest chart title for a VP?",
           "options": [
-            "Q3 Regional Revenue",
+            "Q3 Regional Revenue: North, South, East and West",
             "Q3 revenue grew 1.4%, held back by a 12% drop in West",
-            "Revenue by Region, Q2 vs Q3",
-            "Interesting trends in our regional data"
+            "Revenue by Region, Q2 vs Q3, with percentage change",
+            "Interesting trends in our regional revenue this quarter"
           ],
           "answer": 1,
           "explanation": "It states the takeaway with specific numbers, so the reader gets the story even if they read nothing else."
@@ -524,10 +524,10 @@
           "type": "mcq",
           "prompt": "The AI drafts: 'Now what: West fell because of weaker demand, so cut West's ad budget.' Nobody has investigated the drop yet. What's the best edit?",
           "options": [
-            "Replace it with a next step: 'Check whether the drop is concentrated in a few accounts or spread across all before deciding.'",
-            "Keep it; the AI analyzed the data",
-            "Delete the Now what bullet entirely",
-            "Make it punchier: 'West is failing.'"
+            "Replace it with a next step: 'Check whether the drop is concentrated in a few accounts.'",
+            "Keep it, since the AI analyzed the numbers and weaker demand is the likeliest cause",
+            "Delete the Now what bullet, so the slide shows only the numbers and no next step",
+            "Soften it to 'West may be weakening, so consider trimming West's ad budget.'"
           ],
           "answer": 0,
           "explanation": "An unproven cause in a slide gets repeated as fact. A concrete next check keeps the slide honest and still useful."
@@ -614,10 +614,10 @@
           "type": "mcq",
           "prompt": "Your email click rate went from 2% to 3%. Which statement is correct?",
           "options": [
-            "It rose 1%",
-            "It rose 3%",
+            "It rose 1%, from 2% of recipients to 3%",
+            "It rose 3%, a 1 percentage point gain",
             "It rose 1 percentage point, a 50% increase",
-            "It rose 150%"
+            "It rose 1 percentage point, a 150% increase"
           ],
           "answer": 2,
           "explanation": "The rate moved by 1 percentage point. Relative to the starting 2%, that is a 50% increase."
@@ -640,10 +640,10 @@
           "type": "mcq",
           "prompt": "After combining an orders file with a line-items file, the AI reports revenue 2.6× higher than last quarter. Nothing else changed. Which usual suspect is most likely?",
           "options": [
-            "Averaging averages",
-            "A date format misread",
-            "Percent versus percentage points",
-            "Double counting: order totals repeated on every line item"
+            "Averaging averages across the two files",
+            "A date format misread after the merge",
+            "Percent confused with percentage points",
+            "Double counting: order totals repeated per line"
           ],
           "answer": 3,
           "explanation": "Merging one-per-order data with many-per-order data repeats order totals. Check totals before and after any merge."
@@ -716,10 +716,10 @@
           "type": "mcq",
           "prompt": "In the weekly report system, what should do the calculations?",
           "options": [
-            "The AI, working from the raw export each week",
+            "The AI, working from the raw export each week and showing its working",
             "Spreadsheet formulas in the Calc tab; the AI only writes the summary",
-            "You, by hand, for accuracy",
-            "Whichever is faster that week"
+            "You, by hand each week, so every number is checked before it's sent",
+            "The AI for most numbers, with a spreadsheet check on the headline one"
           ],
           "answer": 1,
           "explanation": "Formulas are deterministic and auditable. Keeping the AI to writing makes the output consistent and easy to verify."

@@ -139,9 +139,9 @@
           "prompt": "When should you open an AI slide generator?",
           "options": [
             "After your outline and action titles are approved",
-            "First, so you can see options",
-            "Never; they're not useful",
-            "Only for the title slide"
+            "First, so you can see layout options before you write",
+            "Once you've chosen the images for every slide",
+            "Only for the title slide, then build the rest by hand"
           ],
           "answer": 0,
           "explanation": "Fix the story first. A generator makes an unclear outline look polished, not clearer."
@@ -248,10 +248,10 @@
           "type": "mcq",
           "prompt": "Which prompt is most likely to give a usable slide image?",
           "options": [
-            "'Teamwork'",
-            "'A beautiful, amazing, high-quality image of success'",
-            "'Make it like a famous stock photo'",
-            "'Two colleagues reviewing a chart at a standing desk, medium shot, subjects on the left, empty space right, soft window light, no text'"
+            "'Teamwork and success in a modern office, high quality, professional, inspiring, 4K'",
+            "'A beautiful, amazing, high-quality image of a team succeeding together at work'",
+            "'Like a classic stock photo of a business team, but more authentic and diverse'",
+            "'Two colleagues reviewing a chart at a standing desk, subjects left, empty space right, no text'"
           ],
           "answer": 3,
           "explanation": "Specific subject, composition, style and constraints beat vague adjectives."
@@ -261,10 +261,10 @@
           "type": "mcq",
           "prompt": "Your image is close, but the lighting is too cold. What's the best next prompt?",
           "options": [
-            "Start over with a new prompt",
+            "Start over with a new prompt that describes warm lighting from the beginning",
             "'Keep the composition and subjects; make the lighting warm late-afternoon sun'",
-            "'Better'",
-            "Change the subject, setting and style at once"
+            "'Make it better and warmer, with a more professional, polished look overall'",
+            "Change the subject, setting and lighting at once, to explore new directions"
           ],
           "answer": 1,
           "explanation": "Change one thing at a time and say what to keep."
@@ -371,9 +371,9 @@
           "prompt": "What's the most reliable way to keep a set of AI images consistent?",
           "options": [
             "Paste the same written style block into every prompt",
-            "Use a different tool for each image",
-            "Ask for 'consistent style' each time",
-            "Generate everything in one prompt"
+            "Use the same tool and model for every image in the set",
+            "Add 'in a consistent style' to each prompt you write",
+            "Generate all the images in a single combined prompt"
           ],
           "answer": 0,
           "explanation": "A reusable style block keeps medium, palette and composition the same while the subject changes."
@@ -383,10 +383,10 @@
           "type": "mcq",
           "prompt": "You need a bar chart of last quarter's revenue by region. What should you do?",
           "options": [
-            "Generate it with an image model",
-            "Ask an image model for a 'realistic chart'",
+            "Generate it with an image model, then check the bars by eye",
+            "Ask an image model for a 'realistic chart' with your numbers",
             "Build it in a spreadsheet or chart tool from the real data",
-            "Skip the chart"
+            "Ask a chat assistant to draw the chart as an image file"
           ],
           "answer": 2,
           "explanation": "Image models aren't reliable with exact numbers. Charts come from data."
@@ -396,9 +396,9 @@
           "type": "mcq",
           "prompt": "Which is the most appropriate reference image to upload for style matching?",
           "options": [
-            "A competitor's latest ad",
-            "A well-known artist's painting",
-            "A random image from a search engine",
+            "A competitor's latest ad, so your images match the category",
+            "A well-known artist's painting whose style you admire",
+            "A strong image from a search engine with the right mood",
             "An image from your own approved brand campaign"
           ],
           "answer": 3,
@@ -499,10 +499,10 @@
           "type": "mcq",
           "prompt": "A colleague suggests cloning your CEO's voice with AI for a product video, without asking them. What's the right call?",
           "options": [
-            "Go ahead; it's internal",
-            "Use a famous actor's voice instead",
-            "Clone it but lower the quality",
-            "Only clone a voice with the person's explicit permission, follow company policy, and disclose it"
+            "Go ahead, since the video is internal and the CEO is the company's spokesperson anyway",
+            "Use a famous actor's voice instead, since a well-known voice will get more attention",
+            "Clone it at lower quality, so it's clearly a stand-in and nobody is misled by it",
+            "Only clone a voice with the person's explicit permission, follow policy, and disclose it"
           ],
           "answer": 3,
           "explanation": "Voice cloning needs consent, policy approval and disclosure."
@@ -607,9 +607,9 @@
           "prompt": "Your AI-generated product shot accidentally includes a well-known sportswear logo on a shoe. What should you do?",
           "options": [
             "Regenerate or edit the image to remove the logo before using it",
-            "Publish it; it's AI-generated so it's fine",
-            "Blur it slightly",
-            "Credit the brand in small print"
+            "Publish it, since AI-generated images can't infringe trademarks",
+            "Blur the logo slightly, so it's no longer clearly recognizable",
+            "Credit the sportswear brand in small print under the image"
           ],
           "answer": 0,
           "explanation": "Third-party trademarks don't belong in your visuals. Remove them."
@@ -619,9 +619,9 @@
           "type": "mcq",
           "prompt": "Which content most clearly needs an AI disclosure label?",
           "options": [
-            "A flat illustrated icon of a lightbulb",
-            "A bar chart made in a spreadsheet",
-            "A realistic video of a person speaking that was generated by AI",
+            "A flat illustrated icon of a lightbulb for a slide",
+            "A bar chart made in a spreadsheet from real data",
+            "A realistic AI-generated video of a person speaking",
             "A slide title suggested by a chat assistant"
           ],
           "answer": 2,

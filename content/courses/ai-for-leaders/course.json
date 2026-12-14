@@ -119,10 +119,10 @@
           "type": "mcq",
           "prompt": "Which task is the best first AI opportunity for a customer-support team?",
           "options": [
-            "Deciding which enterprise customers get contract discounts",
-            "Fully automating refund approvals with no review",
-            "Drafting first replies to common how-to tickets, reviewed by an agent before sending",
-            "Rewriting the company's terms of service"
+            "Deciding which enterprise customers get contract discounts at renewal time",
+            "Fully automating refund approvals, since refund tickets are high volume",
+            "Drafting first replies to common how-to tickets, reviewed before sending",
+            "Rewriting the company's terms of service in plainer, friendlier language"
           ],
           "answer": 2,
           "explanation": "High volume, good fit and low risk with review. The others are high-risk judgment calls."
@@ -151,9 +151,9 @@
           "prompt": "A director wants the first AI project to be the company's most complex, most visible process. What's the main risk?",
           "options": [
             "If it struggles, the organization may decide AI doesn't work here",
-            "It will be too cheap",
-            "Nobody will notice the results",
-            "It will finish too quickly"
+            "It will cost too little to show leadership a meaningful return",
+            "Results in a complex process are hard for anyone to notice",
+            "It will finish before the team has had time to learn the tool"
           ],
           "answer": 0,
           "explanation": "Early visible failures kill momentum. Start with quick wins people feel, then take on bigger bets."
@@ -249,9 +249,9 @@
           "type": "mcq",
           "prompt": "Where should the 'percent faster' number in your estimate come from?",
           "options": [
-            "The vendor's marketing materials",
-            "A general industry average",
-            "Asking the AI how much faster it is",
+            "The vendor's case studies for teams of a similar size and industry",
+            "A published industry average for AI time savings on that kind of task",
+            "Asking an AI assistant to estimate how much faster it would make the task",
             "Timing a handful of real tasks with and without AI, including review"
           ],
           "answer": 3,
@@ -357,10 +357,10 @@
           "type": "mcq",
           "prompt": "Why set the pilot's success threshold before it starts?",
           "options": [
-            "It makes the pilot shorter",
+            "It keeps the pilot short, since everyone knows when to stop",
             "It prevents moving the bar to match whatever happened",
-            "Vendors require it",
-            "It guarantees success"
+            "It's what tool vendors require before offering a discount",
+            "It motivates the group, which makes success more likely"
           ],
           "answer": 1,
           "explanation": "A threshold set in advance keeps the decision honest."
@@ -389,9 +389,9 @@
           "prompt": "At day 30, time per task fell 30% (target 25%), but the error rate doubled. What's the best decision?",
           "options": [
             "Fix the review step and rerun a short pilot before scaling",
-            "Scale immediately; the time target was met",
-            "Stop; AI doesn't work for this",
-            "Extend the pilot indefinitely"
+            "Scale now, since the time target was clearly beaten",
+            "Stop, since doubling errors shows AI doesn't fit this task",
+            "Extend the pilot by 90 days to collect more error data"
           ],
           "answer": 0,
           "explanation": "Quality was part of the threshold. Fixing and rerunning gives a clear answer without scaling a quality problem."
@@ -467,10 +467,10 @@
           "type": "mcq",
           "prompt": "Team members seem anxious about a new AI tool but haven't said anything. What's the best first step?",
           "options": [
-            "Wait until someone raises it",
-            "Make usage mandatory to speed up adoption",
-            "Address it directly: explain the goal, what it means for roles and what you don't know yet",
-            "Only invite enthusiastic people to use it"
+            "Wait until someone raises it, so you don't put ideas in people's heads",
+            "Make usage mandatory for a month, so people get past the anxiety by using it",
+            "Address it directly: explain the goal, what it means for roles, and what you don't know",
+            "Invite only the enthusiastic people to use it for now, and add others once it's proven"
           ],
           "answer": 2,
           "explanation": "Silence reads as threat. Naming the concern and being honest builds trust."
@@ -480,10 +480,10 @@
           "type": "mcq",
           "prompt": "Which training approach is most likely to drive adoption?",
           "options": [
-            "A 90-minute tour of every feature",
-            "Emailing a link to the vendor's help center",
-            "Letting people figure it out on their own",
-            "A short session where everyone completes a real task, followed by a shared prompt library"
+            "A 90-minute live tour of every feature, recorded so people can rewatch it",
+            "Emailing a link to the vendor's help center and a short getting-started video",
+            "Giving people a month to explore on their own, then surveying what they learned",
+            "A short session where everyone completes a real task, then a shared prompt library"
           ],
           "answer": 3,
           "explanation": "Real tasks create real wins, and shared prompts lower the barrier for hesitant people."
@@ -587,10 +587,10 @@
           "type": "mcq",
           "prompt": "Time per task improved a lot, but only 20% of eligible tasks used the tool. What's most likely needed?",
           "options": [
-            "Better prompts",
+            "Better prompts, so the tool saves even more time for those who use it",
             "Training and lower friction to raise adoption",
-            "Stopping the pilot",
-            "More expensive licenses"
+            "Stopping the pilot, since most people chose not to use the tool",
+            "More expensive licenses with extra features to attract more users"
           ],
           "answer": 1,
           "explanation": "The gains are there for those who use it; adoption is the bottleneck."
@@ -609,9 +609,9 @@
           "type": "mcq",
           "prompt": "A pilot shows no realistic path to its threshold. What's the best framing of stopping it?",
           "options": [
-            "A failure to hide from leadership",
-            "A reason to never try AI again",
-            "A sign the threshold should have been lower",
+            "A failure to keep quiet, so leadership doesn't lose faith in AI",
+            "A reason to avoid AI projects in this area for the next few years",
+            "A sign the threshold was set too high and should be lowered next time",
             "A success: it gave a clear answer cheaply, with lessons written down"
           ],
           "answer": 3,

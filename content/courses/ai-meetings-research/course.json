@@ -121,10 +121,10 @@
           "type": "mcq",
           "prompt": "In a transcript, Raj says, 'We should maybe look at moving their slot earlier.' Nobody responds. Where does it belong in the notes?",
           "options": [
-            "Decisions",
-            "Action items, owned by Raj",
+            "Decisions, since it's a reasonable proposal nobody objected to",
+            "Action items, owned by Raj, since he raised the suggestion",
             "Open questions or ideas raised, not a decision",
-            "Leave it out entirely"
+            "Leave it out, since nobody responded to the suggestion"
           ],
           "answer": 2,
           "explanation": "A tentative suggestion with no agreement is not a decision or an assigned task. Record it as raised, so it isn't lost."
@@ -147,9 +147,9 @@
           "type": "mcq",
           "prompt": "Two attendees give different numbers for the same metric. With good rules, what should the notes show?",
           "options": [
-            "The average of the two",
-            "The number from the more senior person",
-            "Whichever number was said last",
+            "The average of the two numbers, noted as approximate",
+            "The number from the more senior person in the meeting",
+            "Whichever number was said last, as the corrected figure",
             "Both numbers, listed as an open question to confirm"
           ],
           "answer": 3,
@@ -245,10 +245,10 @@
           "type": "mcq",
           "prompt": "Which prompt will best serve a CFO deciding whether to renew a vendor contract?",
           "options": [
-            "Summarize this contract.",
-            "For renewal terms, price changes, termination rights and liability, give plain-English terms, section numbers and short quotes; write NOT FOUND if a topic is absent.",
-            "Give me the key points.",
-            "Explain this contract like I'm five."
+            "Summarize this contract in one page for our CFO, focusing on what matters most for the renewal decision.",
+            "For renewal terms, price changes, termination and liability, give plain English, section numbers, quotes and NOT FOUND.",
+            "Give me the key points of this contract as bullets, and flag anything that looks risky or unusual for a renewal.",
+            "Explain this contract simply, then tell me whether we should renew it and what we should try to negotiate."
           ],
           "answer": 1,
           "explanation": "It targets the reader's decision, demands checkable references and exposes gaps."
@@ -258,10 +258,10 @@
           "type": "mcq",
           "prompt": "The extraction says 'Data deletion after termination: NOT FOUND.' What's the best next step?",
           "options": [
-            "Assume the standard approach applies",
-            "Search the document for related terms, then raise it as a negotiation point if it's truly missing",
-            "Ask the AI what contracts usually say and add that to the brief",
-            "Ignore it; missing items don't matter"
+            "Assume the standard industry approach to data deletion applies",
+            "Search the document for related terms, then raise it if it's truly missing",
+            "Ask the AI what contracts usually say about deletion and add that",
+            "Ignore it, since a missing clause means the default law applies"
           ],
           "answer": 1,
           "explanation": "Confirm the gap with a quick search (\"delete\", \"return\", \"destroy\"), then treat it as something to negotiate."
@@ -271,9 +271,9 @@
           "type": "mcq",
           "prompt": "You need a brief on a 300-page report. Which approach misses the least?",
           "options": [
-            "Paste it all and ask for a one-page summary",
-            "Ask for the 10 most important sentences",
-            "Read only the executive summary",
+            "Paste it all into one chat and ask for a one-page summary of the key points",
+            "Ask for the 10 most important sentences in the report, with page numbers",
+            "Read the executive summary and conclusion, and ask the AI about the rest",
             "Summarize section by section against your questions, then combine the notes"
           ],
           "answer": 3,
@@ -371,10 +371,10 @@
           "type": "mcq",
           "prompt": "A report says 'Fleets cut energy costs by 60%,' citing a charger company's blog. The blog says 'up to 60% in one pilot.' What should you do?",
           "options": [
-            "Downgrade it, label it as a vendor pilot, and look for the original data or independent sources",
-            "Use the 60% figure; it has a citation",
-            "Round it down to 50% to be safe",
-            "Throw out the whole report"
+            "Downgrade it, label it a vendor pilot, and look for original or independent data",
+            "Use the 60% figure, since it has a citation and the blog does mention 60%",
+            "Round it down to 50% to be safe, and keep the citation to the charger blog",
+            "Throw out the whole report, since one bad citation means none can be trusted"
           ],
           "answer": 0,
           "explanation": "The qualifier and the vendor source both matter. Keep the claim only at the strength the evidence supports."
@@ -397,10 +397,10 @@
           "type": "mcq",
           "prompt": "Which research prompt will give the most decision-ready report?",
           "options": [
-            "Tell me about electric vans.",
-            "Are electric vans worth it?",
-            "Write a persuasive report on why we should switch to electric vans.",
-            "For a 60-van urban delivery fleet, compare 5-year total cost of electric vs diesel vans using sources from the last 3 years; label vendor content and flag weak evidence."
+            "Tell me everything about electric delivery vans: costs, range, charging, incentives and the best models on the market.",
+            "Are electric vans worth it for a delivery business like ours? Give me a clear yes or no and your three main reasons.",
+            "Write a persuasive report on why our fleet should switch to electric vans, with as many statistics as you can find.",
+            "For a 60-van urban fleet, compare 5-year cost of electric vs diesel using recent sources; label vendor content."
           ],
           "answer": 3,
           "explanation": "It sets the situation, scope, timeframe and source rules, and asks for honesty about weak evidence. A persuasive brief invites one-sided sourcing."
@@ -492,10 +492,10 @@
           "type": "mcq",
           "prompt": "Which prompt is most likely to produce an honest comparison?",
           "options": [
-            "Isn't Option A clearly the best choice for us?",
-            "Tell me why Option A is great.",
-            "Here are our criteria, weights and notes on Options A, B and staying as-is. Draft scores with a reason and source for each.",
-            "Which option would you pick?"
+            "Isn't Option A clearly the best choice for us, given our budget, systems and timeline?",
+            "Tell me why Option A is great for a team like ours, and what risks we should watch for.",
+            "Here are our criteria, weights and notes on A, B and staying as-is. Score each with reasons.",
+            "Which option would you pick if you were in our position, and how confident are you?"
           ],
           "answer": 2,
           "explanation": "Neutral framing, stated criteria and evidence-backed scores reduce the pull toward agreeing with you."
@@ -513,10 +513,10 @@
           "type": "mcq",
           "prompt": "When you raise the weight on cost, the winner changes from RouteRight to Spreadsheets. What should the memo do?",
           "options": [
-            "Hide the sensitivity result to avoid confusion",
-            "Say the recommendation depends on how much integration matters, and ask the decider to weigh it",
-            "Pick the option with the highest average across both weightings",
-            "Rescore until RouteRight wins under both weightings"
+            "Leave the sensitivity result out, so the recommendation stays clear for the COO",
+            "Say the recommendation depends on how much integration matters, and ask the decider",
+            "Recommend the option with the highest average score across both weightings",
+            "Adjust the scores until one option wins under both weightings, then recommend it"
           ],
           "answer": 1,
           "explanation": "Sensitivity results reveal the real trade-off. Making it explicit lets the decider make the call with open eyes."
@@ -626,10 +626,10 @@
           "type": "mcq",
           "prompt": "Your brief says Jordan 'previously led logistics at a national grocery chain.' Nothing in your context says that. What should you do?",
           "options": [
-            "Mention it early to build rapport",
-            "Keep it in the brief but don't mention it",
+            "Mention it early in the call to build rapport and show you've done your homework",
+            "Keep it in the brief as background, but don't mention it during the call",
             "Verify it on the company site or a professional profile, or delete it",
-            "Ask the AI if it's sure"
+            "Ask the AI whether it's sure, and keep the detail if it confirms it"
           ],
           "answer": 2,
           "explanation": "AI can invent or mix up details about people. Unverified personal details can embarrass you, so verify or cut."
@@ -639,10 +639,10 @@
           "type": "mcq",
           "prompt": "A customer will likely ask for a refund you aren't authorized to approve. What should your brief include?",
           "options": [
-            "Under 'What not to promise': the refund, plus an honest line on who decides and when you'll follow up",
-            "A promise to refund, to keep the relationship smooth",
-            "Nothing; avoid the topic entirely",
-            "A script for changing the subject"
+            "Under 'What not to promise': the refund, plus an honest line on who decides and when",
+            "A promise to process the refund, to keep the relationship smooth during the call",
+            "Nothing about refunds, so the topic doesn't come up and you can avoid it entirely",
+            "A short script for moving the conversation on if the customer asks for a refund"
           ],
           "answer": 0,
           "explanation": "Naming what you can't promise, with an honest path to an answer, protects you and keeps trust."

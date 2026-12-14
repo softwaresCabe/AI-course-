@@ -154,10 +154,10 @@
           "type": "mcq",
           "prompt": "A colleague says, 'It's fine, the AI company promised not to train on our data.' What's the most accurate response?",
           "options": [
-            "Right, so anything can be pasted",
-            "That's never true for any provider",
-            "Training doesn't matter; only storage does",
-            "It depends on the specific tool, plan and settings, so check the approved list and settings"
+            "Right, so anything except passwords can be pasted into that tool",
+            "That promise is never true for any provider, so don't believe it",
+            "Training doesn't matter, only how long the data is stored does",
+            "It depends on the tool, plan and settings, so check the approved list"
           ],
           "answer": 3,
           "explanation": "Data handling differs by provider, plan and settings, and it changes over time. Check rather than assume."
@@ -273,10 +273,10 @@
           "type": "mcq",
           "prompt": "Your recruiter wants AI to rank 40 applicants and automatically reject the bottom half. What's the safest approach?",
           "options": [
-            "Fine, if the prompt says 'be fair'",
-            "Use AI to summarize applications against agreed criteria, and have people make every decision",
-            "Let AI decide but spot-check five rejections",
-            "Only use AI for rejections, never for offers"
+            "Fine, as long as the prompt tells the AI to be fair and ignore age and gender",
+            "Use AI to summarize applications against agreed criteria; people make every decision",
+            "Let the AI decide, but have someone spot-check five of the rejections each round",
+            "Use AI only to reject clearly unqualified applicants, and have people choose the rest"
           ],
           "answer": 1,
           "explanation": "Decisions about people stay with people. AI can help organize information against clear criteria."
@@ -405,10 +405,10 @@
           "type": "mcq",
           "prompt": "You need AI to summarize 200 support tickets to find common issues. What's the right amount of customer data to include?",
           "options": [
-            "Everything, so the summary is complete",
-            "Names and emails only",
+            "Everything, including names and account details, so the summary is complete",
+            "The issue descriptions plus customer names and emails, for follow-up later",
             "Only the issue descriptions, with identifiers removed, in an approved tool",
-            "None; summarize them by hand"
+            "None at all; summarize all 200 tickets by hand to avoid any data risk"
           ],
           "answer": 2,
           "explanation": "Use the minimum data needed. Finding common issues doesn't require knowing who raised them."
@@ -493,10 +493,10 @@
           "type": "mcq",
           "prompt": "Which policy rule is most likely to be followed consistently?",
           "options": [
-            "'Use AI responsibly.'",
-            "'Anonymized ticket text in our approved assistant: yes. A customer's full account record: no.'",
-            "'Be careful with sensitive data.'",
-            "'Consult the 20-page data governance framework before each use.'"
+            "'Use AI responsibly and ethically, in line with our values and our customers' trust.'",
+            "'Anonymized ticket text in our approved assistant: yes. A full account record: no.'",
+            "'Be careful with sensitive data, and think twice before pasting anything into AI tools.'",
+            "'Consult the 20-page data governance framework before each use of an AI tool.'"
           ],
           "answer": 1,
           "explanation": "Concrete yes and no examples remove interpretation. Principles alone get applied inconsistently."
@@ -525,10 +525,10 @@
           "type": "mcq",
           "prompt": "You used AI to draft your policy. What's the most important step before sharing it?",
           "options": [
-            "Check that every rule is one you actually decided, and have a legal, security or IT contact review it if you have one",
-            "Make it longer so it looks thorough",
-            "Add the AI's disclaimer at the top",
-            "Send it immediately; the AI knows policy best"
+            "Check every rule is one you actually decided, and have legal, security or IT review it",
+            "Make it longer and more detailed, so it looks thorough enough for leadership to approve",
+            "Add a disclaimer at the top saying it was drafted by AI, so readers know to be careful",
+            "Ask the AI to review its own draft for gaps, then share it with the team the same day"
           ],
           "answer": 0,
           "explanation": "The policy has to reflect your decisions. AI drafting is fine; AI deciding isn't."

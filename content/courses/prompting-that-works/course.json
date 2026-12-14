@@ -120,10 +120,10 @@
           "type": "mcq",
           "prompt": "Which addition most improves this prompt: 'Write a product update for our customers'?",
           "options": [
-            "'Make it amazing and engaging.'",
-            "Who the customers are, what changed and why it matters to them, plus a length and format",
-            "'You are the world's best copywriter.'",
-            "Writing the prompt in all caps so it's taken seriously"
+            "'Make it amazing, engaging and on-brand, and keep the customer excited about the product.'",
+            "Who the customers are, what changed and why it matters, plus a length and format",
+            "'You are the world's best copywriter, with 20 years of experience in product launches.'",
+            "Writing the prompt in all caps and adding 'this is very important' so it's taken seriously"
           ],
           "answer": 1,
           "explanation": "Context (audience, facts, why it matters) plus a format removes the guessing. Adjectives and grand roles don't give the AI any information."
@@ -150,9 +150,9 @@
           "type": "mcq",
           "prompt": "You need a quick synonym for 'streamline.' How much of the formula should you use?",
           "options": [
-            "All five parts, every time",
-            "Role and constraints only",
-            "A full page of context",
+            "All five parts, every time, so the habit sticks",
+            "Role and constraints only, to set the right register",
+            "A paragraph of context about the document it's for",
             "Just the task: it's quick and low stakes"
           ],
           "answer": 3,
@@ -164,9 +164,9 @@
           "prompt": "Your prompt opens with a detailed role ('You are a senior B2B copywriter with 20 years' experience'), but the output is still generic. What's the most likely fix?",
           "options": [
             "Add context: the audience, the goal and the specific facts",
-            "Make the role even more impressive",
-            "Send the exact same prompt again",
-            "Switch to a different AI tool"
+            "Make the role more specific, like naming a famous copywriter",
+            "Send the same prompt again, since outputs vary between runs",
+            "Add 'be specific and avoid generic phrases' to the end"
           ],
           "answer": 0,
           "explanation": "A role without context is just a costume. Specifics about audience, goal and facts are what make the output fit your situation."
@@ -253,10 +253,10 @@
           "type": "mcq",
           "prompt": "Your team's newsletter intros keep coming out stiff, even though your prompt says 'casual and punchy.' What's the best fix?",
           "options": [
-            "Add more adjectives, like 'super casual, fun and breezy'",
-            "Paste 2–3 past intros you liked as labeled examples and ask it to match their tone and length",
-            "Write 'CASUAL' in all caps",
-            "Ask it to pretend to be a stand-up comedian"
+            "Add more precise adjectives, like 'super casual, breezy, never corporate, a bit cheeky'",
+            "Paste 2–3 past intros you liked as labeled examples and ask it to match tone and length",
+            "Describe the tone in a full paragraph, including words to avoid and how readers should feel",
+            "Ask it to write like a well-known newsletter writer whose casual style your team admires"
           ],
           "answer": 1,
           "explanation": "Examples show the exact tone and length you mean. More adjectives are still open to interpretation."
@@ -266,10 +266,10 @@
           "type": "mcq",
           "prompt": "You gave one example product description, and the AI's new descriptions reuse half its sentences. What should you change?",
           "options": [
-            "Remove the example and go back to adjectives",
-            "Make the single example longer",
-            "Add 1–2 more examples on different products and say to copy the style, not the wording",
-            "Ask it to 'be more original'"
+            "Remove the example and describe the style you want with a few adjectives instead",
+            "Make the single example longer, so there's more variety in it for the AI to draw on",
+            "Add 1–2 more examples on different products and say to copy style, not wording",
+            "Keep the one example and add 'be original and don't repeat any of its sentences'"
           ],
           "answer": 2,
           "explanation": "A single example gets cloned. Varied examples plus an instruction about what to copy teach the pattern instead of the words."
@@ -385,10 +385,10 @@
           "type": "mcq",
           "prompt": "The draft has the right facts and structure but reads like an ad. Which follow-up is best?",
           "options": [
-            "'Make it better.'",
-            "'Rewrite this.'",
-            "'Keep the structure and facts. Change the tone to plainer and less salesy, because our readers are skeptical finance managers.'",
-            "'Try again, but good this time.'"
+            "'This reads too much like an ad. Please make it better and more natural for our readers.'",
+            "'Rewrite this from scratch in a plainer style, keeping the same length and the same headline.'",
+            "'Keep the structure and facts. Change the tone to plainer and less salesy, for skeptical readers.'",
+            "'Try again, but sound more like a human and less like marketing, with fewer exclamation marks.'"
           ],
           "answer": 2,
           "explanation": "It protects what works, names the exact change and gives a reason the AI can apply elsewhere."
@@ -398,9 +398,9 @@
           "type": "mcq",
           "prompt": "A job post draft reads well, but it's missing the pay range and start date. What type of problem is this, and what's the fix?",
           "options": [
-            "Voice: ask for a friendlier tone",
-            "Shape: ask for bullet points",
-            "Fit: change the target audience",
+            "Voice: ask for a friendlier tone so candidates feel welcome",
+            "Shape: ask for bullet points so key details are easier to find",
+            "Fit: restate the target audience so the post covers what they need",
             "Content: supply the missing facts with an ADD instruction"
           ],
           "answer": 3,
@@ -412,9 +412,9 @@
           "prompt": "You're five follow-ups in, and every fix breaks something else. What's the best move?",
           "options": [
             "Fold what you learned into an improved original prompt and run it in a new chat",
-            "Keep sending follow-ups until it works",
-            "Accept the current version as it is",
-            "Type 'start over' in the same chat"
+            "Keep sending smaller, more specific follow-ups until each problem is fixed",
+            "Accept the current version as it is, since more rounds rarely help much",
+            "Type 'start over' in the same chat and paste your original prompt again"
           ],
           "answer": 0,
           "explanation": "Long, contradictory chats drift. A clean v2 prompt in a fresh chat usually lands faster and is reusable next time."
@@ -515,10 +515,10 @@
           "type": "mcq",
           "prompt": "You need a two-page proposal for a corporate catering client, and you're not sure which details matter. What's the best first prompt?",
           "options": [
-            "Ask for the proposal immediately and fix it later",
-            "Ask for the longest proposal possible so nothing is missed",
-            "Ask it to work out the client's needs on its own",
-            "Describe the request briefly and ask the AI to ask you up to 5 questions before writing"
+            "Ask for the full proposal right away, then fix whatever is missing in follow-ups",
+            "Ask for the longest, most detailed proposal possible so nothing important is missed",
+            "Ask it to research what corporate catering clients usually need and write from that",
+            "Describe the request briefly and ask it to ask you up to 5 questions before writing"
           ],
           "answer": 3,
           "explanation": "When you don't know what you don't know, let the AI surface the missing details before it drafts."
@@ -528,10 +528,10 @@
           "type": "mcq",
           "prompt": "You added 'ask me questions first,' and the AI asked 14 questions and then wrote a draft anyway. What should you change?",
           "options": [
-            "Cap the questions (e.g. 'up to 5') and tell it to wait for your answers before writing",
-            "Remove the request for questions entirely",
-            "Answer all 14 questions in full detail",
-            "Switch to a different AI tool"
+            "Cap the questions (e.g. 'up to 5') and tell it to wait for your answers first",
+            "Remove the request for questions and give it a longer prompt up front instead",
+            "Answer all 14 questions in full detail, then ask it to rewrite the draft",
+            "Ask it to answer its own questions with sensible defaults, then redraft"
           ],
           "answer": 0,
           "explanation": "A cap keeps the questions to the ones that matter, and an explicit wait instruction stops it from drafting on guesses."
@@ -541,10 +541,10 @@
           "type": "mcq",
           "prompt": "You're short on time but still want to avoid hidden guesses in a project plan. Which approach fits best?",
           "options": [
-            "Ask for the final version and skip any checking",
-            "Ask it to list its key assumptions, write the draft, then correct any wrong assumptions",
-            "Ask for 10 questions and answer them tomorrow",
-            "Tell it 'don't make any assumptions'"
+            "Ask for the final version straight away and skip any checking to save time",
+            "Ask it to list its key assumptions, write the draft, then correct wrong ones",
+            "Ask for 10 clarifying questions now and answer them tomorrow when you're free",
+            "Tell it 'don't make any assumptions' and give it a short description of the plan"
           ],
           "answer": 1,
           "explanation": "The assumptions list gives you output immediately while exposing the guesses, so one follow-up fixes them. 'Don't assume' is impossible to obey."
@@ -646,9 +646,9 @@
           "prompt": "Which is the best name for a library entry?",
           "options": [
             "'Weekly client status update (agency accounts)'",
-            "'Prompt 7'",
-            "'Good email prompt'",
-            "'The one from March'"
+            "'Prompt 7: the good one for client emails'",
+            "'Email prompt that works really well'",
+            "'The one from March (use this, not v1)'"
           ],
           "answer": 0,
           "explanation": "Name entries by the job they do, so anyone can find the right one at a glance."
@@ -658,10 +658,10 @@
           "type": "mcq",
           "prompt": "You're turning this into a template: 'Write a reminder to Bramble & Co that invoice #4471 for $2,300 is 15 days overdue.' What should become variables?",
           "options": [
-            "Only the client name",
+            "Only the client name, since the rest of the message is the same for every client",
             "The client name, invoice number, amount and days overdue",
-            "Nothing; a template should be an exact copy",
-            "The entire sentence, as one variable"
+            "Nothing, because a template should be an exact copy of a prompt that worked",
+            "The client name and amount, but not the invoice number or days overdue"
           ],
           "answer": 1,
           "explanation": "Bracket everything that changes next time and keep the stable instructions, so the template is reusable but still specific."
@@ -671,10 +671,10 @@
           "type": "mcq",
           "prompt": "Your 'meeting recap' template always needs the same follow-up: 'put the action items in a table.' What should you do?",
           "options": [
-            "Keep sending the follow-up each time",
-            "Delete the template and start over",
+            "Keep sending the follow-up each time, since it only takes a few seconds",
+            "Delete the template and write a new one from scratch with the table built in",
             "Update the template's format section to ask for the table, and note the change",
-            "Create a second, almost identical template"
+            "Create a second, almost identical template that asks for the table instead"
           ],
           "answer": 2,
           "explanation": "Fold recurring fixes back into the template. That is how a library improves instead of accumulating near-duplicates."
@@ -720,8 +720,8 @@
         "type": "mcq",
         "prompt": "You need to announce a new returns process to 40 store managers at Bramble & Co. Which prompt will produce the most usable first draft?",
         "options": [
-          "'You're Bramble & Co's operations manager. Write an announcement to store managers about the new returns process. Context: starts May 1; receipts now required for all refunds; managers have asked for fewer policy changes, so explain why this one matters. Format: subject line, 3 short paragraphs, then a 3-step checklist. Under 200 words, no corporate jargon.'",
-          "'Write an announcement to our 40 store managers about the new returns process. Make it clear, friendly and professional, keep it short, and make sure they understand why it matters and what they need to do differently from now on.'",
+          "'You're Bramble & Co's ops manager. Announce the new returns process to store managers. Context: starts May 1; receipts now required for refunds; managers want fewer policy changes, so explain why this one matters. Format: subject line, 3 short paragraphs, 3-step checklist. Under 200 words, no jargon.'",
+          "'Write an announcement to our 40 store managers about the new returns process. Make it clear, friendly and professional, keep it short, and make sure they understand why it matters and exactly what they need to do differently from now on, starting next month.'",
           "'You are the best internal communicator in the world, with decades of retail experience. Write a compelling, engaging, persuasive announcement about our returns change that store managers will love and actually read to the end.'",
           "'Write three different versions of an announcement about the new returns process for store managers: one formal, one casual and one in between. Use bullet points where helpful, and pick the version you think is best.'"
         ],

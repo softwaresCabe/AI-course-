@@ -148,10 +148,10 @@
           "type": "mcq",
           "prompt": "Two tickets, 'I want my money back' and 'Please refund my order', share almost no words. Why can embedding search still match them?",
           "options": [
-            "Search engines ignore the words and match on sentence length",
-            "Embeddings measure how many characters the two texts share",
+            "The search engine ignores the words and matches on sentence length and structure",
+            "Embeddings measure how many characters the two texts share, ignoring word order",
             "Their embeddings point in similar directions because they mean similar things",
-            "The tokenizer maps both sentences to the same token IDs"
+            "The tokenizer maps both sentences to the same token IDs because they are short"
           ],
           "answer": 2,
           "explanation": "Embedding models are trained so that similar meanings get nearby vectors, measured with cosine similarity."
@@ -224,10 +224,10 @@
           "type": "mcq",
           "prompt": "Why are attention scores divided by √d_k before the softmax?",
           "options": [
-            "To make each row of attention weights sum to exactly 1",
-            "To reduce the memory used by the KV cache during inference",
+            "To make each row of attention weights sum to exactly 1 after the softmax",
+            "To reduce the memory used by the KV cache during inference on long inputs",
             "To keep dot products from growing with dimension and saturating the softmax",
-            "To prevent tokens from attending to future positions"
+            "To stop tokens from attending to future positions during next-token training"
           ],
           "answer": 2,
           "explanation": "Large scores push softmax toward one-hot outputs with tiny gradients; scaling keeps them in a healthy range."
@@ -348,10 +348,10 @@
           "type": "mcq",
           "prompt": "What is the main division of labor between the attention and feed-forward sublayers?",
           "options": [
-            "Attention stores facts; the FFN decides the order of tokens",
-            "Both do the same thing at different scales of the model",
-            "Attention moves information between positions; the FFN transforms each position on its own",
-            "Attention normalizes activations; the FFN predicts the next token"
+            "Attention stores facts about the world; the FFN decides the order in which tokens appear",
+            "Both mix information across positions, but attention works locally and the FFN globally",
+            "Attention moves information between positions; the FFN transforms each position alone",
+            "Attention normalizes the activations; the FFN predicts the next token from the stream"
           ],
           "answer": 2,
           "explanation": "Attention is the only place tokens exchange information. The FFN is applied per position."
@@ -374,10 +374,10 @@
           "type": "mcq",
           "prompt": "Why do residual connections (x = x + sublayer(x)) matter in a deep stack of blocks?",
           "options": [
-            "They enforce the causal mask between positions",
+            "They enforce the causal mask between positions inside each block",
             "They give information and gradients a direct path through dozens of layers",
-            "They cut the parameter count of each block roughly in half",
-            "They make attention cost linear in sequence length"
+            "They cut the parameter count of each block roughly in half in deep stacks",
+            "They make attention cost linear in sequence length instead of quadratic"
           ],
           "answer": 1,
           "explanation": "Each block adds to the residual stream instead of replacing it, which keeps deep networks trainable."
@@ -466,10 +466,10 @@
           "type": "mcq",
           "prompt": "You prompt a base, pretrained-only model with 'What is the capital of France?' and it replies with three more quiz questions. Why?",
           "options": [
-            "It's a document completer, and a list of quiz questions is a likely continuation",
-            "Its temperature is set too high to produce an answer",
-            "Its training data ends before the question could be answered",
-            "Base models cannot store factual knowledge at all"
+            "It's a document completer, and more quiz questions are a likely continuation",
+            "Its sampling temperature is set too high for it to settle on a single answer",
+            "Its training data ends before the question could be answered with confidence",
+            "Base models can't store factual knowledge until supervised fine-tuning adds it"
           ],
           "answer": 0,
           "explanation": "Pretraining teaches continuation. Following instructions and answering comes from post-training."
@@ -488,10 +488,10 @@
           "type": "mcq",
           "prompt": "Your assistant agrees with a customer's incorrect claim about your refund window. What's the likely training cause and a practical fix?",
           "options": [
-            "Too little pretraining data; raise the temperature for more variety",
-            "Tokenization errors; switch the model to a different tokenizer",
-            "A full KV cache; shorten the conversation history",
-            "Sycophancy from preference tuning; put the policy in context and tell it to check claims against it"
+            "Too little pretraining data; raise the temperature so it considers other answers",
+            "Tokenization of the dates; switch to a model family with a different tokenizer",
+            "A full KV cache that drops the policy; shorten the conversation history each turn",
+            "Sycophancy from preference tuning; put the policy in context and have it check claims"
           ],
           "answer": 3,
           "explanation": "Agreeable answers tend to win human comparisons. Grounding in the real policy gives the model something to check against."
@@ -591,10 +591,10 @@
           "type": "mcq",
           "prompt": "You need the same classification for the same input as consistently as possible. Best approach?",
           "options": [
-            "Add 'please be deterministic' to the system prompt",
-            "Raise top_p to 1.0 so every token is considered",
-            "Use temperature 1.5 and take the majority answer of three samples",
-            "Constrain output to an enum and use greedy or low-temperature decoding if the API allows it"
+            "Add 'always answer deterministically' to the system prompt and keep the defaults",
+            "Raise top_p to 1.0, so the full distribution is used on every single call",
+            "Use temperature 1.5 and take the majority answer of three independent samples",
+            "Constrain output to an enum, and use greedy or low-temperature decoding if allowed"
           ],
           "answer": 3,
           "explanation": "Low temperature concentrates probability on the top token and an enum limits the output space. Expect rare variation anyway, since batching and floating-point effects can introduce nondeterminism."
@@ -613,10 +613,10 @@
           "type": "mcq",
           "prompt": "Why does the first token often arrive quickly while a long answer still takes many seconds?",
           "options": [
-            "Providers throttle every response after the first token is sent",
-            "The KV cache is rebuilt from scratch for every new token",
-            "Streaming adds a fixed network delay to each later token",
-            "Prefill handles the prompt in parallel, but decode generates output one token at a time"
+            "Providers throttle every response after the first token to share GPU capacity fairly",
+            "The KV cache is rebuilt from scratch for every new token, which slows each step",
+            "Streaming adds a fixed network round trip before each later token can be sent",
+            "Prefill handles the prompt in parallel, but decode makes output one token at a time"
           ],
           "answer": 3,
           "explanation": "Decode is sequential and memory-bandwidth-bound, so total time scales with output length."
