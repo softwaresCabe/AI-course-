@@ -51,6 +51,7 @@ Content commands:
 ```bash
 npm run content          # validate + compile content (fails on any error)
 npm run content:check    # validate only
+npm run test:e2e         # end-to-end learner journey (starts its own dev server on :3100)
 node scripts/build-content.mjs --only <course-slug>
 ```
 

@@ -1,0 +1,182 @@
+#!/usr/bin/env node
+// End-to-end smoke test of the learner journey, run against a real Next.js dev server:
+//   sign-up (magic link) → free lesson quiz → paywall → upgrade (DEV_FAKE_BILLING) →
+//   paid lesson quiz → certificate exam + project → public certificate page.
+//
+// Usage: npm run test:e2e            (starts its own server on E2E_PORT, default 3100)
+//        E2E_BASE_URL=http://localhost:3000 npm run test:e2e   (use a server you already started
+//                                    with DEV_FAKE_BILLING=1 and no RESEND/ANTHROPIC keys)
+//
+// Needs no external services: embedded Postgres, no email provider (the login link comes back
+// in the API response in development), no Anthropic key (project grading auto-accepts in dev).
+
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PORT = Number(process.env.E2E_PORT || 3100);
+const BASE = (process.env.E2E_BASE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
+const FREE_COURSE = 'ai-quickstart';
+const PAID_COURSE = 'prompting-that-works';
+
+let server;
+let failures = 0;
+const log = (...a) => console.log(...a);
+
+function check(cond, msg) {
+  if (cond) log(`  ✓ ${msg}`);
+  else {
+    failures++;
+    log(`  ✗ ${msg}`);
+  }
+  return cond;
+}
+
+function loadCourse(slug) {
+  return JSON.parse(fs.readFileSync(path.join(root, 'content/courses', slug, 'course.json'), 'utf8'));
+}
+
+/** Correct answers for objective questions (short-answer questions are left blank). */
+function answerKey(questions) {
+  const out = {};
+  for (const q of questions) if (q.type !== 'short') out[q.id] = q.answer;
+  return out;
+}
+
+// Minimal cookie jar: keeps the latest value of every cookie the server sets.
+const jar = new Map();
+function storeCookies(res) {
+  for (const c of res.headers.getSetCookie?.() ?? []) {
+    const [pair] = c.split(';');
+    const i = pair.indexOf('=');
+    jar.set(pair.slice(0, i).trim(), pair.slice(i + 1));
+  }
+}
+const cookieHeader = () => [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
+
+async function http(method, url, body) {
+  const res = await fetch(url.startsWith('http') ? url : BASE + url, {
+    method,
+    redirect: 'manual',
+    headers: { cookie: cookieHeader(), ...(body ? { 'content-type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(120_000),
+  });
+  storeCookies(res);
+  return res;
+}
+const json = async (res) => res.json().catch(() => ({}));
+
+async function waitForServer() {
+  const deadline = Date.now() + 180_000;
+  while (Date.now() < deadline) {
+    try {
+      const r = await fetch(BASE + '/api/me', { signal: AbortSignal.timeout(60_000) });
+      if (r.ok) return;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  throw new Error(`Server at ${BASE} did not come up within 3 minutes`);
+}
+
+async function startServer() {
+  if (process.env.E2E_BASE_URL) return;
+  const env = { ...process.env, DEV_FAKE_BILLING: '1', NEXT_TELEMETRY_DISABLED: '1' };
+  for (const k of ['RESEND_API_KEY', 'ANTHROPIC_API_KEY', 'STRIPE_SECRET_KEY', 'DATABASE_URL']) delete env[k];
+  server = spawn(path.join(root, 'node_modules/.bin/next'), ['dev', '-p', String(PORT)], { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'] });
+  const out = [];
+  server.stdout.on('data', (d) => out.push(d));
+  server.stderr.on('data', (d) => out.push(d));
+  server.on('exit', (code) => {
+    if (code && !stopping) {
+      console.error(Buffer.concat(out).toString().slice(-4000));
+      console.error(`next dev exited with code ${code}`);
+      process.exit(1);
+    }
+  });
+}
+let stopping = false;
+function stopServer() {
+  stopping = true;
+  server?.kill('SIGTERM');
+}
+
+async function main() {
+  const free = loadCourse(FREE_COURSE);
+  const paid = loadCourse(PAID_COURSE);
+  const email = `e2e+${Date.now()}@example.com`;
+
+  await startServer();
+  log(`Waiting for ${BASE} …`);
+  await waitForServer();
+
+  log('\nPublic pages');
+  for (const p of ['/', '/pricing', '/courses', `/courses/${PAID_COURSE}`]) {
+    const r = await http('GET', p);
+    check(r.status === 200, `GET ${p} → ${r.status}`);
+  }
+
+  log('\nSign-up with a magic link');
+  const login = await http('POST', '/api/auth/login', { email });
+  const loginBody = await json(login);
+  if (!check(login.status === 200 && loginBody.devLink, 'login link issued')) throw new Error('cannot continue without a login link');
+  // The link is built from NEXT_PUBLIC_SITE_URL; follow its path on the server under test.
+  const link = new URL(loginBody.devLink);
+  const verify = await http('GET', link.pathname + link.search);
+  check(verify.status >= 300 && verify.status < 400, `verify link redirects (${verify.status})`);
+  check((verify.headers.get('location') || '').includes('welcome=1'), 'new account lands on the welcome dashboard');
+  let me = await json(await http('GET', '/api/me'));
+  check(me.signedIn === true && me.pro === false, 'signed in on the free plan');
+
+  log('\nFree lesson quiz');
+  const freeLesson = free.lessons[0];
+  const fq = await http('POST', '/api/quiz', { course: FREE_COURSE, lesson: freeLesson.slug, answers: answerKey(freeLesson.quiz) });
+  const fqBody = await json(fq);
+  check(fq.status === 200 && fqBody.saved === true, 'quiz graded and progress saved');
+  check(fqBody.results?.every((r) => r.correct || freeLesson.quiz.find((q) => q.id === r.id)?.type === 'short'), 'all objective answers marked correct');
+
+  log('\nPaywall');
+  const paidLesson = paid.lessons[1];
+  const blocked = await http('POST', '/api/quiz', { course: PAID_COURSE, lesson: paidLesson.slug, answers: {} });
+  check(blocked.status === 402, `paid lesson blocked before upgrade (${blocked.status})`);
+  const lessonPage = await (await http('GET', `/learn/${PAID_COURSE}/${paidLesson.slug}`)).text();
+  const leaked = paidLesson.quiz.some((q) => q.explanation && lessonPage.includes(q.explanation));
+  check(!leaked, 'quiz explanations are not sent to the browser');
+
+  log('\nUpgrade (fake billing)');
+  const co = await http('GET', '/checkout?plan=pro_annual');
+  check((co.headers.get('location') || '').includes('welcome=pro'), 'checkout grants Pro');
+  me = await json(await http('GET', '/api/me'));
+  check(me.pro === true, 'account is now Pro');
+  const pq = await http('POST', '/api/quiz', { course: PAID_COURSE, lesson: paidLesson.slug, answers: answerKey(paidLesson.quiz) });
+  check(pq.status === 200, `paid lesson quiz unlocked (${pq.status})`);
+
+  log('\nCertificate');
+  const name = 'Ada E2E Tester';
+  const exam = await http('POST', '/api/assessment', {
+    course: PAID_COURSE,
+    name,
+    answers: answerKey(paid.assessment.questions),
+    project: 'End-to-end test submission. '.repeat(5),
+  });
+  const examBody = await json(exam);
+  check(exam.status === 200 && examBody.passed === true, `exam passed (${examBody.percent ?? exam.status}%)`);
+  if (check(/^SS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(examBody.certificateId || ''), `certificate issued (${examBody.certificateId})`)) {
+    const cert = await http('GET', `/certificates/${examBody.certificateId}`);
+    const html = await cert.text();
+    check(cert.status === 200 && html.includes(name), 'public verification page shows the learner');
+  }
+}
+
+main()
+  .catch((e) => {
+    failures++;
+    console.error('\n' + (e?.stack || e));
+  })
+  .finally(() => {
+    stopServer();
+    log(failures ? `\n${failures} check(s) failed` : '\nAll end-to-end checks passed');
+    process.exit(failures ? 1 : 0);
+  });
