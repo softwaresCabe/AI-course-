@@ -168,7 +168,7 @@ async function main() {
   });
   const examBody = await json(exam);
   check(exam.status === 200 && examBody.passed === true, `exam passed (${examBody.percent ?? exam.status}%)`);
-  if (check(/^SS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(examBody.certificateId || ''), `certificate issued (${examBody.certificateId})`)) {
+  if (check(/^WS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(examBody.certificateId || ''), `certificate issued (${examBody.certificateId})`)) {
     const cert = await http('GET', `/certificates/${examBody.certificateId}`);
     const html = await cert.text();
     check(cert.status === 200 && html.includes(name), 'public verification page shows the learner');
