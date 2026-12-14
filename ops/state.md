@@ -13,7 +13,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 | Live courses | 18 (95 lessons) |
 | Coming-soon courses (waitlist) | 3 |
 | SEO guides | 8 |
-| Content bank (approved social posts) | 0 approved; drafts in `marketing/` |
+| Content bank (approved social posts) | 0 approved; 34 video scripts, 20 LinkedIn posts and the email sequences tracked as drafts in `marketing/content-bank.md` |
 | Teacher voice audio | Not generated (browser voice fallback) |
 | Domain | wrenstep.com (Squarespace Domains, registered 2026-12-14; turn on auto-renew) |
 | Hosting, Stripe live, email sending | Not set up (owner decided: last) |
@@ -28,7 +28,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 1. Generate teacher voice audio (needs an ElevenLabs key; see `ops/access-setup.md`).
 2. Next courses from the coming-soon list, in this order until waitlist data exists: Inference Cost, Fine-tuning with LoRA, ML Foundations.
-3. Content bank: 30 days of approved posts and video scripts ready for launch.
+3. Content bank: owner reviews Batch 1 in `marketing/content-bank.md` (drafts are checked and ready).
 4. Live-check code samples that call real APIs (Builder courses) once a test key is available.
 5. Launch prep from `marketing/launch-plan.md`.
 

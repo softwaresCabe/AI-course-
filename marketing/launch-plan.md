@@ -115,7 +115,7 @@
 
 **Weekly community quota (from Day 15):** 15 helpful answers, at most 2 self-mentions (where allowed), and 1 piece of feedback logged per community.
 
-**Our own community** (Discord or Circle) opens on Day 15: `#start-here`, `#wins`, `#certificates`, `#prompt-library`, `#ask-ai-at-work`, `#ask-builders`, `#pro-office-hours`. A human team member hosts a weekly 30-minute live "Sprint Hour" (screen-share a skill, answer questions).
+**Our own community** (Discord or Circle) opens on Day 15: `#start-here`, `#wins`, `#certificates`, `#prompt-library`, `#ask-ai-at-work`, `#ask-builders`, `#pro-office-hours`. A human team member hosts a weekly 30-minute live "Wrenstep Office Hour" (screen-share a skill, answer questions).
 
 ---
 

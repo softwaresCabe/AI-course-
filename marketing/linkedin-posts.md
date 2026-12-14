@@ -305,10 +305,10 @@ Full write-up with runnable TypeScript: [link to /guides/llm-structured-output-j
 
 ---
 
-### L16 · C · Company · "AI replaces junior roles" vs. what we see
+### L16 · C · Company · "AI replaces junior roles" vs. what we think
 There's a popular take that AI means companies won't need junior people.
 
-What we see from learners is different: **the junior people who learn to brief, check and edit AI output are becoming more valuable**, not less, because those are exactly the skills their managers are short on time for.
+We think it's the other way round: **the junior people who learn to brief, check and edit AI output become more valuable**, not less, because those are exactly the skills their managers are short on time for.
 
 The gap isn't "can you use ChatGPT?" Everyone can type into a box. The gap is:
 - Can you give it enough context to get a usable first draft?
