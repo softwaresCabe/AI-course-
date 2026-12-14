@@ -3,6 +3,7 @@ import { getUser } from '@/lib/auth';
 import { billingConfigured, createCheckout } from '@/lib/billing';
 import { q } from '@/lib/db';
 import type { PlanKey } from '@/lib/brand';
+import { foundingStatus } from '@/lib/founding';
 
 const PLANS: PlanKey[] = ['pro_monthly', 'pro_annual', 'teams_annual'];
 
@@ -14,16 +15,20 @@ export async function GET(req: NextRequest) {
   const user = await getUser();
   if (!user) return NextResponse.redirect(new URL(`/login?next=${encodeURIComponent(req.nextUrl.pathname + req.nextUrl.search)}`, req.url));
 
+  // The Founding price only applies to Pro Annual while the offer is open (limit and end date enforced here).
+  const founding = sp.get('founding') === '1' && plan === 'pro_annual' && (await foundingStatus()).active;
+
   if (!billingConfigured()) {
     // Local testing without Stripe: DEV_FAKE_BILLING=1 grants the plan instantly (never in production).
     if (process.env.DEV_FAKE_BILLING === '1' && process.env.NODE_ENV !== 'production') {
       await q("UPDATE users SET plan = $2, plan_status = 'active', plan_interval = $3 WHERE id = $1", [user.id, plan.startsWith('teams') ? 'teams' : 'pro', plan.endsWith('monthly') ? 'month' : 'year']);
+      if (founding) await q('UPDATE users SET founding_at = now() WHERE id = $1 AND founding_at IS NULL', [user.id]);
       return NextResponse.redirect(new URL('/dashboard?welcome=pro', req.url));
     }
     return NextResponse.redirect(new URL('/pricing?unavailable=1', req.url));
   }
   try {
-    const url = await createCheckout(user, plan, { founding: sp.get('founding') === '1', seats: Number(sp.get('seats') || 3), teamName: sp.get('team') || undefined });
+    const url = await createCheckout(user, plan, { founding, seats: Number(sp.get('seats') || 3), teamName: sp.get('team') || undefined });
     return NextResponse.redirect(url, 303);
   } catch (e) {
     console.error('[checkout]', e);

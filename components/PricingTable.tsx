@@ -7,6 +7,7 @@ export default function PricingTable({
   annual,
   founding,
   showFounding,
+  foundingSpotsLeft,
   guaranteeDays,
   courses,
   isPro,
@@ -15,6 +16,7 @@ export default function PricingTable({
   annual: number;
   founding: number;
   showFounding: boolean;
+  foundingSpotsLeft?: number;
   guaranteeDays: number;
   courses: number;
   isPro: boolean;
@@ -69,7 +71,7 @@ export default function PricingTable({
               </a>
               {showFounding && yearly && (
                 <a href="/checkout?plan=pro_annual&founding=1" className="mt-3 rounded-xl bg-spark-soft p-3 text-center text-xs font-semibold text-ink ring-1 ring-spark/40 hover:ring-spark">
-                  ⚡ Founding Member: ${founding} for your first year (limited)
+                  ⚡ Founding Member: ${founding} for your first year{typeof foundingSpotsLeft === 'number' ? ` · ${foundingSpotsLeft.toLocaleString('en-US')} spots left` : ' (limited)'}
                 </a>
               )}
             </>

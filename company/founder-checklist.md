@@ -15,7 +15,7 @@
   - `operations.md` approval matrix (§4)
 
   Mark changes inline. *45 min*
-- [ ] **0.2 Decide the Founding Member deadline:** "first 1,000 **or** 90 days after launch" (recommended, about +$30k over 24 months in the base case) vs. "first 1,000 only" (as originally set). *5 min*
+- [x] **0.2 Decide the Founding Member deadline (decided 2026-12-14: 1,000 or 90 days):** "first 1,000 **or** 90 days after launch" (recommended, about +$30k over 24 months in the base case) vs. "first 1,000 only" (as originally set). *5 min*
 - [ ] **0.3 Confirm the no-paid-ads policy and the paid-ads gate** (`unit-economics.md` §6). *5 min*
 - [ ] **0.4 Approve affiliate terms:** 30% recurring on collected revenue; recommended 24-month cap per referred customer; payouts monthly after the 14-day refund window plus 30 days. *10 min*
 - [ ] **0.5 Set the launch month and the cash reserve.** We recommend a **$25k reserve** to cover the conservative-case low point. *15 min*
@@ -104,7 +104,7 @@ The engineering agent configures these. **You create the accounts, hold the owne
 
   | Coupon name | Type | Value | Duration | Applies to | Limits | ID |
   |---|---|---|---|---|---|---|
-  | **Founding Member** | Amount off | **$50.00 USD** | **Once** (first year only; renews at $199) | Wrenstep Pro. The app applies it **only** to `pro_annual_usd` checkouts. | **Max redemptions: 1,000**. Redeem-by: **launch + 90 days**, if 0.2 is approved. | `founding_member` |
+  | **Founding Member** | Amount off | **$50.00 USD** | **Once** (first year only; renews at $199) | Wrenstep Pro. The app applies it **only** to `pro_annual_usd` checkouts. | **Max redemptions: 1,000**. Redeem-by: **launch + 90 days** (0.2 approved). Set `FOUNDING_START` to the launch date. | `founding_member` |
 
   Create **later** (after approval), not now:
   - **Student & Educator:** 40% off, once, annual only.

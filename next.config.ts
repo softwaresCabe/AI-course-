@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/start', destination: '/courses/ai-quickstart', permanent: false },
-      { source: '/founding', destination: '/pricing', permanent: false },
       { source: '/refer', destination: '/dashboard', permanent: false },
       { source: '/verify/:id', destination: '/certificates/:id', permanent: true },
       { source: '/s/:id', destination: '/certificates/:id', permanent: true },

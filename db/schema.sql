@@ -108,3 +108,6 @@ CREATE TABLE IF NOT EXISTS events (
 );
 CREATE INDEX IF NOT EXISTS events_name_time ON events (name, created_at);
 CREATE INDEX IF NOT EXISTS progress_course ON lesson_progress (course_slug, completed_at);
+
+-- Founding Member offer (owner decision 2026-12-14): first 1,000 members or 90 days.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS founding_at timestamptz;

@@ -7,7 +7,8 @@ Newest first. One short entry per run.
 - Wrote the AI Safe at Work course (4 lessons, quizzes, certificate exam). Validated; site not hosted, so nothing is public yet.
 - Wrote the AI for Leaders course (5 lessons, quizzes, certificate exam).
 - Wrote the AI for Sales & Customer Success course. Owner decided Founding limit, affiliate/referral terms and MCP version.
-- Next: Founding Member page, brand assets, more courses.
+- Built the Founding Member page (/founding) with a real spots counter, enforced limit and end date; covered by the e2e test.
+- Next: brand assets, more courses.
 
 ## 2026-12-14: name chosen (interactive session)
 - "SkillSprint" conflicts with a live US mark; owner chose **Wrenstep** after two shortlist rounds (`company/name-check.md`).
