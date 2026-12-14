@@ -61,3 +61,7 @@ The owner passed on Briskwright, Skillfathom and Skillwright and asked for more.
 | Bramblelearn, Learnkeel, Learncairn, Skillbrisk, Aptspur | Available | Nothing found; weaker as brands. | Low |
 
 Rejected: the "Knack" family (brightknack, knackfield, etc.): Knack Technologies and the Knack skills-learning app hold KNACK marks. Flintlearn: Flint is a funded AI-learning company.
+
+## Owner idea: SkillUp / SkillUpAI (2026-12-14)
+
+Not recommended. Simplilearn sells an AI skills library called "SkillUp" and holds SIMPLILEARN SKILLUP (US 99774047). Several other SKILLUP marks are on file (e.g. US 90380831, 98333478), and SkillUp Ed Tech (Coursera partner) and SkillUp Online sell courses. skillup.com, skillupai.com and most variants are registered; only tryskillup.com, skillupdaily.com and skillupai-academy.com were free.
