@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { brand } from '@/lib/brand';
 import Logo from './Logo';
-import HeaderAuth from './HeaderAuth';
+import SiteNav from './SiteNav';
 
 export default function SiteHeader() {
   return (
@@ -10,16 +10,7 @@ export default function SiteHeader() {
         <Link href="/" className="flex items-center gap-2" aria-label={`${brand.name} home`}>
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-5 text-sm font-medium text-ink-soft md:flex">
-          <Link href="/courses?track=work" className="hover:text-ink">AI at Work</Link>
-          <Link href="/courses?track=builder" className="hover:text-ink">AI Builder</Link>
-          <Link href="/guides" className="hover:text-ink">Free guides</Link>
-          <Link href="/teams" className="hover:text-ink">For teams</Link>
-          <Link href="/pricing" className="hover:text-ink">Pricing</Link>
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <HeaderAuth />
-        </div>
+        <SiteNav />
       </div>
     </header>
   );
