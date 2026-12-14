@@ -1,6 +1,6 @@
 # Company state
 
-Updated by every run. Last update: 2026-12-13 (setup session).
+Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 ## Phase
 
@@ -16,6 +16,8 @@ Updated by every run. Last update: 2026-12-13 (setup session).
 | Content bank (approved social posts) | 0 approved; drafts in `marketing/` |
 | Teacher voice audio | Not generated (browser voice fallback) |
 | Hosting, Stripe live, email sending | Not set up (owner decided: last) |
+| CI (GitHub Actions) | Content check, typecheck, lint, build on every pull request and on `main` |
+| Unattended-run permissions | Allow rules in `.claude/settings.json` (2026-12-14) |
 
 ## Open decisions for the owner
 
@@ -26,17 +28,16 @@ Updated by every run. Last update: 2026-12-13 (setup session).
 
 ## Backlog (top = next)
 
-1. Add CI (GitHub Actions: content check, typecheck, build) so runs and pull requests are checked automatically.
-2. Founding Member page with a live spots counter (needs decision 2).
-3. Generate teacher voice audio (needs an ElevenLabs key; see `ops/access-setup.md`).
-4. Next courses from the coming-soon list, in this order until waitlist data exists: AI Safe at Work, AI for Leaders (both help B2B), AI for Sales, AI Presentations & Visuals, Inference Cost, Fine-tuning with LoRA, ML Foundations.
-5. Content bank: 30 days of approved posts and video scripts ready for launch.
-6. Live-check code samples that call real APIs (Builder courses) once a test key is available.
-7. Automated end-to-end test in the repo (sign-up, lesson, quiz, upgrade, certificate).
-8. Launch prep from `marketing/launch-plan.md`.
+1. Founding Member page with a live spots counter (needs decision 2).
+2. Generate teacher voice audio (needs an ElevenLabs key; see `ops/access-setup.md`).
+3. Next courses from the coming-soon list, in this order until waitlist data exists: AI Safe at Work, AI for Leaders (both help B2B), AI for Sales, AI Presentations & Visuals, Inference Cost, Fine-tuning with LoRA, ML Foundations.
+4. Content bank: 30 days of approved posts and video scripts ready for launch.
+5. Live-check code samples that call real APIs (Builder courses) once a test key is available.
+6. Automated end-to-end test in the repo (sign-up, lesson, quiz, upgrade, certificate).
+7. Launch prep from `marketing/launch-plan.md`.
 
 ## Blocked
 
-- Setup pull request softwaresCabe/AI-course-#1 waiting for the owner to merge (runs fall back to the branch until then).
-- Gmail, scheduler and Stripe access: waiting on the owner (`ops/access-setup.md`).
+- Phone notifications for the Claude app: owner to turn on (`ops/access-setup.md` step 3).
+- Domain, company mailbox, Gmail connector, social accounts, scheduler, ElevenLabs and Stripe: waiting on the owner (`ops/access-setup.md` Stage B/C). Domain needs the trademark and name check first.
 - Hosting: owner decided this is last.

@@ -2,6 +2,13 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-14: setup continued (interactive session)
+- Owner approved continuing setup with full repo permission until production (`ops/decisions.md`).
+- Added `.claude/settings.json` allow rules so scheduled runs don't stall on permission prompts.
+- Added CI (`.github/workflows/ci.yml`): content check, typecheck, lint, build.
+- Fixed `ops/state.md`: setup PR #1 was merged on 2026-12-13.
+- Next: owner turns on phone notifications; Stage B starts with the name/trademark check before buying a domain.
+
 ## 2026-12-13: scheduled runs created
 - Opened setup pull request softwaresCabe/AI-course-#1.
 - Created the Monday check-in, Wednesday build and Friday growth runs (Pacific time, push notifications, no connectors).
