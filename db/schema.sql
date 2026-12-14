@@ -111,3 +111,5 @@ CREATE INDEX IF NOT EXISTS progress_course ON lesson_progress (course_slug, comp
 
 -- Founding Member offer (owner decision 2026-12-14): first 1,000 members or 90 days.
 ALTER TABLE users ADD COLUMN IF NOT EXISTS founding_at timestamptz;
+ALTER TABLE ai_usage ADD COLUMN IF NOT EXISTS cache_read_tokens bigint NOT NULL DEFAULT 0;
+ALTER TABLE ai_usage ADD COLUMN IF NOT EXISTS cache_write_tokens bigint NOT NULL DEFAULT 0;

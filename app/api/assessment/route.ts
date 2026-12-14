@@ -28,9 +28,17 @@ export async function POST(req: Request) {
   const objective = gradeAll(a.questions, body.answers || {});
   const projectMax = a.project.points ?? 10;
   let grade: { criteria: { criterion: string; score: number; comment: string }[]; overall_feedback: string; fraction: number };
-  if (aiConfigured()) {
+  // If the quiz score is too low to pass even with full project marks, skip the (paid) AI grading.
+  const bestPossible = ((objective.earned + projectMax) / (objective.max + projectMax)) * 100;
+  if (bestPossible < a.passPercent) {
+    grade = {
+      criteria: a.project.rubric.map((r) => ({ criterion: r, score: 0, comment: 'Not graded this attempt.' })),
+      overall_feedback: `Your multiple-choice score was too low to reach ${a.passPercent}% this time, so we didn't grade your project. Review the lessons for the questions you missed, then try again; your project will be graded on your next attempt.`,
+      fraction: 0,
+    };
+  } else if (aiConfigured()) {
     try {
-      grade = await gradeProject(course, a.project, submission);
+      grade = await gradeProject(course, a.project, submission, user.id);
     } catch (e) {
       console.error('[assessment] grading failed', e);
       return NextResponse.json({ error: 'Our grader is busy. Your attempt wasn’t counted; please try again in a minute.' }, { status: 503 });

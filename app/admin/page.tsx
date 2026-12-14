@@ -7,11 +7,12 @@ import { TUTOR_MODEL } from '@/lib/ai';
 
 export const metadata: Metadata = { title: 'Company dashboard', robots: { index: false } };
 
-// $/MTok (input, output) for cost estimates; override with AI_PRICE_IN / AI_PRICE_OUT.
-const PRICES: Record<string, [number, number]> = {
-  'claude-opus-5-5': [4, 20],
-  'claude-sonnet-5-5': [2, 10],
-  'claude-haiku-5-5': [0.1, 0.5],
+// $/MTok (input, output, cache read) for cost estimates; override with AI_PRICE_IN / AI_PRICE_OUT / AI_PRICE_CACHE_READ.
+// Cache writes (5-minute) are billed at 1.25x input. Check current prices on the Anthropic pricing page.
+const PRICES: Record<string, [number, number, number]> = {
+  'claude-opus-5-5': [4, 20, 0.2],
+  'claude-sonnet-5-5': [2, 10, 0.1],
+  'claude-haiku-5-5': [0.1, 0.5, 0.01],
 };
 
 const n = (x: unknown) => Number(x ?? 0);
@@ -31,7 +32,7 @@ export default async function Admin() {
         FROM subscriptions WHERE status IN ('active','trialing','past_due')`),
     q1('SELECT count(*)::int AS v FROM certificates WHERE revoked_at IS NULL'),
     q1("SELECT count(*)::int AS v FROM certificates WHERE issued_at > now() - interval '30 days'"),
-    q1<{ i: string; o: string; m: string }>("SELECT coalesce(sum(input_tokens),0) AS i, coalesce(sum(output_tokens),0) AS o, coalesce(sum(messages),0) AS m FROM ai_usage WHERE day > CURRENT_DATE - 30"),
+    q1<{ i: string; o: string; cr: string; cw: string; m: string }>("SELECT coalesce(sum(input_tokens),0) AS i, coalesce(sum(output_tokens),0) AS o, coalesce(sum(cache_read_tokens),0) AS cr, coalesce(sum(cache_write_tokens),0) AS cw, coalesce(sum(messages),0) AS m FROM ai_usage WHERE day > CURRENT_DATE - 30"),
   ]);
   const funnel = await q<{ name: string; users: number }>(
     `SELECT name, count(DISTINCT coalesce(user_id::text, anon_id))::int AS users FROM events
@@ -47,7 +48,9 @@ export default async function Admin() {
     "SELECT coalesce(utm->>'utm_source', CASE WHEN referred_by IS NOT NULL THEN 'referral' ELSE 'direct/organic' END) AS src, count(*)::int AS n FROM users WHERE created_at > now() - interval '30 days' GROUP BY 1 ORDER BY n DESC",
   );
   const [pin, pout] = [Number(process.env.AI_PRICE_IN) || PRICES[TUTOR_MODEL]?.[0] || 4, Number(process.env.AI_PRICE_OUT) || PRICES[TUTOR_MODEL]?.[1] || 20];
-  const aiCost = (n(ai30?.i) * pin + n(ai30?.o) * pout) / 1e6;
+  const pcr = Number(process.env.AI_PRICE_CACHE_READ) || PRICES[TUTOR_MODEL]?.[2] || pin * 0.1;
+  const aiCost = (n(ai30?.i) * pin + n(ai30?.o) * pout + n(ai30?.cr) * pcr + n(ai30?.cw) * pin * 1.25) / 1e6;
+  const cacheHit = n(ai30?.cr) / Math.max(1, n(ai30?.i) + n(ai30?.cr) + n(ai30?.cw));
   const mrrCents = n(mrr?.v);
 
   const tiles: [string, string, string?][] = [
@@ -56,7 +59,7 @@ export default async function Admin() {
     ['Learners', String(n(users?.v)), `+${n(signups7?.v)} this week · +${n(signups30?.v)} in 30d`],
     ['Weekly active learners', String(n(active7?.v)), 'completed ≥1 lesson in 7d'],
     ['Certificates', String(n(certs?.v)), `+${n(certs30?.v)} in 30d`],
-    ['AI cost (30d)', `$${aiCost.toFixed(2)}`, `${n(ai30?.m)} messages · ${TUTOR_MODEL}`],
+    ['AI cost (30d)', `$${aiCost.toFixed(2)}`, `${n(ai30?.m)} messages · ${TUTOR_MODEL} · ${Math.round(cacheHit * 100)}% of input from cache`],
   ];
   const steps: [string, string][] = [
     ['signup', 'Signed up'],
