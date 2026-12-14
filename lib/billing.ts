@@ -55,8 +55,8 @@ export async function createCheckout(user: User, plan: PlanKey, opts: { seats?: 
     ...(coupon ? { discounts: [{ coupon }] } : { allow_promotion_codes: true }),
     automatic_tax: process.env.STRIPE_AUTOMATIC_TAX === '1' ? { enabled: true } : undefined,
     customer_update: process.env.STRIPE_AUTOMATIC_TAX === '1' ? { address: 'auto' } : undefined,
-    subscription_data: { metadata: { user_id: user.id, plan, team_name: opts.teamName?.slice(0, 80) || '' } },
-    metadata: { user_id: user.id, plan },
+    subscription_data: { metadata: { user_id: user.id, plan, team_name: opts.teamName?.slice(0, 80) || '', founding: coupon ? '1' : '' } },
+    metadata: { user_id: user.id, plan, founding: coupon ? '1' : '' },
     success_url: `${brand.url}/dashboard?welcome=${plan.startsWith('teams') ? 'teams' : 'pro'}`,
     cancel_url: `${brand.url}/pricing?canceled=1`,
   });
@@ -100,6 +100,9 @@ export async function syncSubscription(sub: Stripe.Subscription) {
     mapped.interval,
     periodEndIso,
   ]);
+  if (sub.metadata?.founding === '1' && ['active', 'trialing'].includes(sub.status)) {
+    await q('UPDATE users SET founding_at = now() WHERE id = $1 AND founding_at IS NULL', [user.id]);
+  }
   if (mapped.plan === 'teams') {
     const team = await q1<{ id: string }>('SELECT id FROM teams WHERE stripe_subscription_id = $1', [sub.id]);
     if (team) await q('UPDATE teams SET seats = $2, status = $3 WHERE id = $1', [team.id, seats, sub.status]);

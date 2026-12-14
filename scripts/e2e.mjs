@@ -83,7 +83,7 @@ async function waitForServer() {
 
 async function startServer() {
   if (process.env.E2E_BASE_URL) return;
-  const env = { ...process.env, DEV_FAKE_BILLING: '1', NEXT_TELEMETRY_DISABLED: '1' };
+  const env = { ...process.env, DEV_FAKE_BILLING: '1', NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_FOUNDING_OFFER: '1', FOUNDING_START: new Date(Date.now() - 86_400_000).toISOString() };
   for (const k of ['RESEND_API_KEY', 'ANTHROPIC_API_KEY', 'STRIPE_SECRET_KEY', 'DATABASE_URL']) delete env[k];
   server = spawn(path.join(root, 'node_modules/.bin/next'), ['dev', '-p', String(PORT)], { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'] });
   const out = [];
@@ -145,9 +145,14 @@ async function main() {
   const leaked = paidLesson.quiz.some((q) => q.explanation && lessonPage.includes(q.explanation));
   check(!leaked, 'quiz explanations are not sent to the browser');
 
-  log('\nUpgrade (fake billing)');
-  const co = await http('GET', '/checkout?plan=pro_annual');
+  log('\nUpgrade as a Founding Member (fake billing)');
+  const spots = async () => Number(((await (await http('GET', '/founding')).text()).match(/data-testid="spots-left"[^>]*>([\d,]+)</) || [])[1]?.replace(/,/g, ''));
+  const before = await spots();
+  check(Number.isFinite(before), `founding page shows a live counter (${before} spots left)`);
+  const co = await http('GET', '/checkout?plan=pro_annual&founding=1');
   check((co.headers.get('location') || '').includes('welcome=pro'), 'checkout grants Pro');
+  const after = await spots();
+  check(after === before - 1, `founding counter went down by one (${after})`);
   me = await json(await http('GET', '/api/me'));
   check(me.pro === true, 'account is now Pro');
   const pq = await http('POST', '/api/quiz', { course: PAID_COURSE, lesson: paidLesson.slug, answers: answerKey(paidLesson.quiz) });

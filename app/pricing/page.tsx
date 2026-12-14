@@ -3,6 +3,7 @@ import { pricing } from '@/lib/brand';
 import { getUser, hasPro } from '@/lib/auth';
 import { liveCourses } from '@/lib/content';
 import PricingTable from '@/components/PricingTable';
+import { foundingStatus } from '@/lib/founding';
 
 export const metadata: Metadata = {
   title: 'Pricing',
@@ -14,6 +15,7 @@ export default async function Pricing({ searchParams }: { searchParams: Promise<
   const sp = await searchParams;
   const user = await getUser();
   const pro = await hasPro(user);
+  const founding = await foundingStatus();
   return (
     <div className="container-x py-16">
       <div className="mx-auto max-w-2xl text-center">
@@ -28,7 +30,8 @@ export default async function Pricing({ searchParams }: { searchParams: Promise<
           monthly={pricing.pro.monthly}
           annual={pricing.pro.annual}
           founding={pricing.pro.founding}
-          showFounding={process.env.NEXT_PUBLIC_FOUNDING_OFFER === '1'}
+          showFounding={founding.active}
+          foundingSpotsLeft={founding.spotsLeft}
           guaranteeDays={pricing.guaranteeDays}
           courses={liveCourses().length}
           isPro={pro}
