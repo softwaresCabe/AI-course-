@@ -8,7 +8,7 @@ Goal: one page the owner can read and answer in 30 minutes, on a phone.
 
 1. **Gather.**
    - Pre-launch: last week's `ops/log.md` entries, the backlog in `ops/state.md`, items pending approval.
-   - Live: also the KPI scoreboard from `company/kpis.md` (from `/admin`, Stripe, analytics; mark any number you couldn't get as "n/a" with the reason).
+   - Live: also the KPI scoreboard from `company/kpis.md`. Get the numbers yourself: `npm run kpis -- --json` (needs `KPI_DATABASE_URL`), new or rising issues in Sentry project `cabesoftwares/wrenstep` through the Sentry connector, then Stripe. Mark any number you couldn't get as "n/a" with the reason.
 2. **Write `ops/checkins/YYYY-MM-DD.md`** using the template below.
 3. **Monthly add-on.** If this is the first Monday of the month, add the "Monthly review" section.
 4. Commit, push, and finish with the check-in summary. **The owner answers in this same session.**
