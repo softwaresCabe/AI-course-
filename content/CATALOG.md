@@ -101,6 +101,16 @@ Lesson outlines are a starting point. Authors may refine titles and order but sh
   4. Test your assistant like a product
   5. Share it with your team safely
 
+### ai-safe-at-work
+- **Title:** Use AI Safely at Work: Privacy, Accuracy & Policy
+- **Level:** Beginner
+- **Teacher:** `{"name":"Quinn","role":"Your AI safety coach","style":"Calm, clear, never preachy","voice":"calm","color":"#475569"}`
+- **Outline:**
+  1. Decide what's safe to paste into AI
+  2. Catch hallucinations and bias before they ship
+  3. Handle copyright, disclosure and customer trust
+  4. Write your team's one-page AI policy
+
 ---
 
 ## Track: AI Builder (developers)
@@ -188,7 +198,6 @@ The source material for this track is the old AIE 600 course in `legacy/aie600-s
 |---|---|---|
 | ai-sales-success | AI for Sales & Customer Success | work |
 | ai-presentations-visuals | AI for Slides, Images & Video | work |
-| ai-safe-at-work | Use AI Safely: Privacy, Policy & Risk at Work | work |
 | ai-for-leaders | AI Strategy for Managers: ROI, Rollout & Teams | work |
 | fine-tuning-lora | Fine-Tune Open Models with LoRA & DPO | builder |
 | inference-cost | Fast & Cheap Inference: Serving, Caching, Routing | builder |

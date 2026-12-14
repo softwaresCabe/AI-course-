@@ -1,27 +1,28 @@
 {
   "slug": "ai-safe-at-work",
   "track": "work",
-  "status": "soon",
-  "title": "Use AI Safely: Privacy, Policy & Risk at Work",
-  "subtitle": "The practical rules for using AI at work without leaking data, breaking policy or shipping errors.",
+  "status": "live",
+  "title": "Use AI Safely at Work: Privacy, Accuracy & Policy",
+  "subtitle": "The practical rules for using AI at work without leaking data, shipping errors or breaking trust, plus a one-page policy your team will actually follow.",
   "level": "Beginner",
   "outcomes": [
-    "Classify what data is safe to share",
-    "Spot hallucinations and bias",
-    "Write a one-page team AI policy",
-    "Set up review steps for AI output"
+    "Classify information as green, yellow or red before you paste it into an AI tool",
+    "Check AI output for hallucinations, bias and over-confident claims with a short review routine",
+    "Decide when to disclose AI use to customers and colleagues",
+    "Handle copyright and third-party content in AI work sensibly",
+    "Write a one-page team AI policy with clear examples and an owner"
   ],
   "audience": [
-    "Every employee",
-    "Managers",
-    "HR & compliance",
-    "IT"
+    "Every employee who uses AI tools",
+    "Managers responsible for a team's AI use",
+    "HR, compliance and operations leads",
+    "Small-business owners without a legal or IT department"
   ],
   "tools": [
     "ChatGPT",
     "Claude",
-    "Copilot",
-    "Gemini"
+    "Gemini",
+    "Microsoft Copilot"
   ],
   "teacher": {
     "name": "Quinn",
@@ -31,39 +32,668 @@
     "color": "#475569"
   },
   "seo": {
-    "title": "Use AI Safely: Privacy, Policy & Risk at Work (Coming Soon)",
-    "description": "The practical rules for using AI at work without leaking data, breaking policy or shipping errors. Join the waitlist for early access and a founding-member disc",
+    "title": "Use AI Safely at Work: Privacy, Accuracy & AI Policy",
+    "description": "Learn what's safe to paste into ChatGPT, Claude or Copilot, how to catch hallucinations and bias, and write a one-page AI policy for your team.",
     "keywords": [
       "ai policy template",
       "ai data privacy at work",
       "safe use of chatgpt at work",
-      "ai acceptable use policy"
+      "ai acceptable use policy",
+      "ai hallucination checking",
+      "generative ai risks for employees"
     ]
   },
   "lessons": [
     {
       "slug": "what-happens-to-the-data-you-paste",
-      "title": "What happens to the data you paste",
+      "title": "Decide what's safe to paste into AI",
       "minutes": 8,
-      "summary": "What happens to the data you paste."
+      "summary": "You'll sort the information you work with into green, yellow and red so you know what can go into which AI tool.",
+      "slides": [
+        {
+          "title": "The paste you can't take back",
+          "points": [
+            "Pasting is sharing",
+            "Most leaks are accidental, not malicious"
+          ],
+          "narration": "I'm Quinn, your AI safety coach, and I'm AI-generated myself. Here's a scene that happens every day. Someone in finance pastes a spreadsheet of salaries into a free chatbot to ask for a quick summary. Nothing bad was intended, and the summary was great. But that data just left the company. In this lesson you'll learn a simple way to decide, in about five seconds, what's safe to paste and where."
+        },
+        {
+          "title": "Where your words actually go",
+          "points": [
+            "Sent to the provider's servers",
+            "May be stored for a period",
+            "Some plans may use it to improve models",
+            "Settings and plans differ"
+          ],
+          "narration": "When you paste something into an AI tool, it's sent to the provider's servers to generate an answer. Depending on the tool, your plan and your settings, it might be stored for a while, reviewed for abuse, or used to improve future models. Business and enterprise plans often promise not to train on your data, while some free consumer tools may. The details change, so don't memorize them. Check your tool's data settings and your company's approved list."
+        },
+        {
+          "title": "Green, yellow, red",
+          "points": [
+            "Green: public or harmless",
+            "Yellow: internal, only in approved tools",
+            "Red: never, unless explicitly cleared"
+          ],
+          "narration": "Here's the five-second test. Green is anything you'd be fine seeing on your public website, like published product pages or a generic question. Use any tool. Yellow is internal but not sensitive, like meeting notes or a draft plan. Use only the tools your company has approved for work. Red is personal data, customer records, passwords, health or financial details, and confidential deals. Keep red out of AI tools unless a specific tool has been explicitly cleared for it."
+        },
+        {
+          "title": "Redact, then paste",
+          "points": [
+            "Replace names with roles",
+            "Round or remove numbers",
+            "Strip IDs, emails and account numbers"
+          ],
+          "narration": "Often you can turn red into yellow in thirty seconds. Replace names with roles, like Customer A or the regional manager. Round numbers or remove them if the question doesn't need them. Strip out email addresses, account numbers and anything that identifies a person. The AI usually gives the same quality of help, because it needed the structure of the problem, not the identities in it."
+        },
+        {
+          "title": "Approved tools beat clever workarounds",
+          "points": [
+            "Know your company's approved list",
+            "Personal accounts aren't for work data",
+            "When unsure, ask before pasting"
+          ],
+          "narration": "One more habit. Use the AI tools your company has approved, signed in with your work account, not a personal one. Approved tools usually come with contracts about how data is handled. A personal account, however convenient, doesn't. And if you're unsure whether something is yellow or red, treat it as red and ask. A two-minute question beats a data incident."
+        },
+        {
+          "title": "Your turn: sort your own week",
+          "points": [
+            "List ten things you might paste",
+            "Label each green, yellow or red",
+            "Redact one red item"
+          ],
+          "narration": "Your turn. Write down ten real things you might paste into an AI tool this week. Emails, reports, spreadsheets, customer notes. Label each one green, yellow or red. Then pick one red item and redact it until it's yellow, and check that the AI can still help with the redacted version. Keep the list. You'll use it again when you write your team's policy in lesson four."
+        }
+      ],
+      "exercise": {
+        "title": "Sort ten real items into green, yellow and red",
+        "instructions": "1. List ten things you might realistically paste into an AI tool this week (describe them; don't paste the real content here).\n2. Label each **green** (public or harmless), **yellow** (internal, approved tools only) or **red** (personal, customer, financial, health, credentials or confidential).\n3. Pick one red item and rewrite it with names replaced by roles, numbers rounded or removed, and identifiers stripped.\n4. In an approved tool, ask your real question using the redacted version and check whether the answer is still useful.\n5. Note one thing you'd now ask your manager or IT about.",
+        "template": "ITEM | WHAT IT CONTAINS | LABEL (green/yellow/red) | WHY\n1. [ITEM] | [CONTENTS] | [LABEL] | [REASON]\n...\n\nREDACTED VERSION OF ONE RED ITEM:\n[REWRITE WITH ROLES INSTEAD OF NAMES, NO IDS, ROUNDED NUMBERS]",
+        "successCriteria": [
+          "Ten realistic items are listed and labeled",
+          "Every item containing personal or customer data is labeled red",
+          "The redacted version contains no names, contact details or account numbers",
+          "The AI's answer to the redacted version is still usable",
+          "At least one open question for your manager or IT is written down"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "You want help rewriting a customer complaint reply. The complaint includes the customer's full name, order number and home address. What's the best move?",
+          "options": [
+            "Replace the identifying details with placeholders, then use an approved tool",
+            "Paste it into any AI tool, since you're only asking about tone",
+            "Paste it into a personal account so it isn't linked to work",
+            "Don't use AI for anything customer-related, ever"
+          ],
+          "answer": 0,
+          "explanation": "Redacting turns red data into yellow. The AI needs the situation and tone, not the customer's identity."
+        },
+        {
+          "id": "l1q2",
+          "type": "multi",
+          "prompt": "Which of these are red by default?",
+          "options": [
+            "A published press release",
+            "Employee salary data",
+            "A customer's medical details",
+            "Your team's login password",
+            "Notes from an internal brainstorm"
+          ],
+          "answer": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Salaries, health information and credentials are sensitive. A press release is green; internal brainstorm notes are usually yellow."
+        },
+        {
+          "id": "l1q3",
+          "type": "mcq",
+          "prompt": "A colleague says, 'It's fine, the AI company promised not to train on our data.' What's the most accurate response?",
+          "options": [
+            "Right, so anything can be pasted",
+            "That's never true for any provider",
+            "Training doesn't matter; only storage does",
+            "It depends on the specific tool, plan and settings, so check the approved list and settings"
+          ],
+          "answer": 3,
+          "explanation": "Data handling differs by provider, plan and settings, and it changes over time. Check rather than assume."
+        }
+      ]
     },
     {
       "slug": "hallucinations-bias-and-over-trust",
-      "title": "Hallucinations, bias and over-trust",
+      "title": "Catch hallucinations and bias before they ship",
       "minutes": 9,
-      "summary": "Hallucinations, bias and over-trust."
+      "summary": "You'll run a short review routine that catches invented facts, skewed output and over-confident claims before AI work reaches anyone else.",
+      "slides": [
+        {
+          "title": "Confident, fluent and wrong",
+          "points": [
+            "AI predicts plausible text",
+            "Plausible isn't the same as true"
+          ],
+          "narration": "A sales manager asked an AI assistant for statistics to support a proposal. It gave three crisp numbers with sources. The proposal went out. A week later the client asked for the source of one figure, and it turned out the study didn't exist. AI tools generate plausible text, and plausible isn't the same as true. In this lesson you'll build a review routine that catches this before your name is on it."
+        },
+        {
+          "title": "Where hallucinations hide",
+          "points": [
+            "Numbers, dates and quotes",
+            "Citations and links",
+            "Names, titles and product details",
+            "Anything very specific you didn't provide"
+          ],
+          "narration": "Hallucinations cluster in predictable places. Specific numbers, dates and quotes. Citations, links and study names. People's names, job titles and product details. A good rule is this. If the output contains a specific fact you didn't give it, treat that fact as unverified until you've checked it against a source you trust. General explanations are usually safer than precise details."
+        },
+        {
+          "title": "The three-check routine",
+          "points": [
+            "Facts: verify every specific claim",
+            "Fit: does it answer what you asked?",
+            "Fairness: who could this treat unfairly?"
+          ],
+          "narration": "Here's a routine that takes a few minutes. First, facts. Highlight every specific claim and verify it, or remove it. Second, fit. Does the output actually answer your question, for your audience, or did it drift? Third, fairness. Ask who this could treat unfairly. That's where bias shows up, and it's easy to miss when the text sounds polished."
+        },
+        {
+          "title": "Spotting bias in everyday work",
+          "points": [
+            "Job ads and candidate summaries",
+            "Customer segments and personas",
+            "Who's assumed to be the default"
+          ],
+          "narration": "Bias isn't only a big-picture issue. It shows up in ordinary tasks. A job ad full of coded language that puts certain applicants off. A candidate summary that rates similar experience differently. Personas that assume every customer looks the same. Ask the AI to review its own draft for biased language, then read it yourself with a specific group in mind. And never let AI make the final call on decisions about people."
+        },
+        {
+          "title": "Make the AI show its work",
+          "points": [
+            "Ask it to flag uncertain claims",
+            "Give it your sources to work from",
+            "Prefer 'I don't know' to a guess"
+          ],
+          "narration": "You can reduce hallucinations up front. Give the AI your own source material and tell it to use only that. Ask it to mark any claim it's unsure about, and to say I don't know rather than guess. This doesn't make the output trustworthy on its own. You still check. But it moves the risky parts into the open, where you can see them."
+        },
+        {
+          "title": "Your turn: review a real draft",
+          "points": [
+            "Take one AI draft from this week",
+            "Run facts, fit and fairness",
+            "Log what you changed"
+          ],
+          "narration": "Your turn. Take one piece of AI-assisted work from this week, or generate a short one now on a topic you know well. Run the three checks. Highlight every specific fact and verify it. Check that it answers the real question. Then read it for fairness. Write down every change you made. Most people are surprised by how many there are."
+        }
+      ],
+      "exercise": {
+        "title": "Run the three-check review on one AI draft",
+        "instructions": "1. Take an AI-assisted draft from this week, or ask an AI tool for a one-page summary of a topic you know well.\n2. **Facts:** highlight every specific number, date, name, quote and citation. Verify each against a source you trust, or remove it.\n3. **Fit:** check that it answers the actual question for the actual reader.\n4. **Fairness:** ask the AI to flag biased or exclusionary language using the prompt below, then read it yourself with one specific group in mind.\n5. Write a short change log: what you fixed, removed or kept.",
+        "template": "Review the draft below for biased, exclusionary or stereotyping language and assumptions about who the reader or subject is. For each issue, quote the phrase, explain the problem in one sentence and suggest a neutral alternative. If you find nothing, say so; don't invent issues.\n\n[PASTE DRAFT]",
+        "successCriteria": [
+          "Every specific factual claim is either verified with a named source or removed",
+          "The draft answers the original question for the intended reader",
+          "At least one fairness check was done by a person, not only by the AI",
+          "A change log lists each edit and the reason for it"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "An AI-written market summary cites 'a 2024 industry survey of 3,200 retailers.' You didn't provide this. What should you do?",
+          "options": [
+            "Keep it; the detail makes it credible",
+            "Ask the AI whether the survey is real and trust its answer",
+            "Find the survey yourself; if you can't, remove the claim",
+            "Round it to 'about 3,000' to be safe"
+          ],
+          "answer": 2,
+          "explanation": "Specific claims you didn't supply are unverified until you check them. Asking the AI again isn't verification."
+        },
+        {
+          "id": "l2q2",
+          "type": "multi",
+          "prompt": "Which steps reduce the risk of hallucinated facts?",
+          "options": [
+            "Giving the AI your own source material and telling it to use only that",
+            "Asking it to flag claims it is unsure about",
+            "Asking it to sound more confident",
+            "Verifying every specific number before sharing",
+            "Using a longer prompt with more adjectives"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Grounding, flagging uncertainty and checking reduce risk. Confidence and adjectives don't."
+        },
+        {
+          "id": "l2q3",
+          "type": "mcq",
+          "prompt": "Your recruiter wants AI to rank 40 applicants and automatically reject the bottom half. What's the safest approach?",
+          "options": [
+            "Fine, if the prompt says 'be fair'",
+            "Use AI to summarize applications against agreed criteria, and have people make every decision",
+            "Let AI decide but spot-check five rejections",
+            "Only use AI for rejections, never for offers"
+          ],
+          "answer": 1,
+          "explanation": "Decisions about people stay with people. AI can help organize information against clear criteria."
+        },
+        {
+          "id": "l2q4",
+          "type": "mcq",
+          "prompt": "Which of the three checks is most likely to catch an output that's accurate but answers a different question than you asked?",
+          "options": [
+            "Facts",
+            "Fairness",
+            "None; only the AI can catch that",
+            "Fit"
+          ],
+          "answer": 3,
+          "explanation": "Fit asks whether the output answers your real question for your real audience."
+        }
+      ]
     },
     {
       "slug": "copyright-disclosure-and-customers",
-      "title": "Copyright, disclosure and customers",
+      "title": "Handle copyright, disclosure and customer trust",
       "minutes": 10,
-      "summary": "Copyright, disclosure and customers."
+      "summary": "You'll decide when to tell people AI was involved, how to treat other people's content, and how to use AI with customers without eroding trust.",
+      "slides": [
+        {
+          "title": "The awkward question from a client",
+          "points": [
+            "'Did a person write this?'",
+            "Trust is the real asset"
+          ],
+          "narration": "Imagine a client asking, half-joking, did a person actually write this report? If your honest answer makes you uncomfortable, that's a signal. In this lesson you'll set simple rules for three things. When to disclose that AI was involved. How to handle other people's content. And how to use AI with customers in a way that builds trust instead of quietly spending it. One note: I'm not a lawyer, and this isn't legal advice."
+        },
+        {
+          "title": "When to disclose",
+          "points": [
+            "The reader would reasonably expect to know",
+            "AI is talking directly to customers",
+            "The work is presented as personal expertise",
+            "Your contract or policy requires it"
+          ],
+          "narration": "You don't need to label every email you polished with AI. But disclose when the reader would reasonably expect to know. For example, when an AI is talking directly to customers in chat, when work is sold as your personal expertise, or when a contract or company policy requires it. A simple test is to ask whether the person would feel misled if they found out later. If yes, tell them up front."
+        },
+        {
+          "title": "Other people's content",
+          "points": [
+            "Don't paste content you lack rights to share",
+            "Don't ask AI to copy a specific creator",
+            "Check AI images and text for close copies"
+          ],
+          "narration": "Copyright rules around AI are still evolving and vary by country, so keep to habits that hold up everywhere. Don't paste in content you don't have the right to share, like a paid report or a competitor's materials. Don't ask AI to imitate a specific living writer or artist. And check outputs, especially images and longer text, for anything that looks like a close copy of existing work. When something matters, ask your legal contact."
+        },
+        {
+          "title": "Customer data needs consent and care",
+          "points": [
+            "Use only approved tools for customer data",
+            "Use the minimum data needed",
+            "Follow your privacy notice"
+          ],
+          "narration": "Customer data deserves extra care. Use it only in tools your company has approved for that purpose. Use the minimum needed for the task, so if a summary only needs the issue, leave out the name and account details. And stay within what your privacy notice tells customers. If you'd be uncomfortable explaining to a customer exactly what you did with their information, don't do it."
+        },
+        {
+          "title": "Human in the loop for customer-facing work",
+          "points": [
+            "A person reviews before it's sent",
+            "Escalation path to a human",
+            "Clear owner for mistakes"
+          ],
+          "narration": "For anything customer-facing, keep a person in the loop. Someone reviews AI drafts before they're sent. Customers who talk to an AI assistant have an easy way to reach a human. And there's a named owner when something goes wrong. These three habits prevent most of the incidents that make the news, and they cost very little."
+        },
+        {
+          "title": "Your turn: three rules for your team",
+          "points": [
+            "Write one disclosure rule",
+            "Write one content rule",
+            "Write one customer rule"
+          ],
+          "narration": "Your turn. Think about how your team uses AI today. Write three short rules. One about when you disclose AI use. One about other people's content. And one about customer data or customer-facing output. Make each rule specific enough that a new hire could follow it without asking. These go straight into the policy you'll write in the next lesson."
+        }
+      ],
+      "exercise": {
+        "title": "Draft three rules for your team",
+        "instructions": "1. List the ways your team uses AI today, especially anything a customer or client sees.\n2. Write **one disclosure rule**: when do you tell people AI was involved, and how?\n3. Write **one content rule**: what may and may not be pasted in or imitated?\n4. Write **one customer rule**: which tools, what minimum data, and who reviews before sending?\n5. Test each rule against a real example from last month. Would it have been clear what to do?",
+        "template": "DISCLOSURE: We tell [AUDIENCE] that AI was involved when [SITUATION], by [HOW].\nCONTENT: We don't [PASTE / IMITATE WHAT]. Before publishing, we check [WHAT].\nCUSTOMERS: Customer data goes only into [APPROVED TOOL]. We include only [MINIMUM DATA]. [ROLE] reviews before anything is sent.",
+        "successCriteria": [
+          "Each rule names a specific situation and a specific action",
+          "The disclosure rule covers customer-facing AI",
+          "The customer rule names an approved tool or says how to find one",
+          "Each rule was tested against a real recent example"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "Your support team launches an AI chat assistant on the website. Which approach is best?",
+          "options": [
+            "Clearly label it as an AI assistant and offer an easy way to reach a person",
+            "Give it a human name and photo so customers feel comfortable",
+            "Don't mention it; customers only care about fast answers",
+            "Only disclose if a customer asks directly"
+          ],
+          "answer": 0,
+          "explanation": "When AI talks directly to customers, disclose it, and give them a route to a human."
+        },
+        {
+          "id": "l3q2",
+          "type": "multi",
+          "prompt": "Which habits hold up regardless of how copyright law evolves?",
+          "options": [
+            "Not pasting paid reports you don't have rights to share",
+            "Asking AI to write 'in the exact style of' a named living author for a client campaign",
+            "Checking AI images for close copies of existing work",
+            "Asking your legal contact when a use matters",
+            "Assuming anything AI produces is free of others' rights"
+          ],
+          "answer": [
+            0,
+            2,
+            3
+          ],
+          "explanation": "Respect rights in what you put in, check what comes out, and ask when it matters."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "You need AI to summarize 200 support tickets to find common issues. What's the right amount of customer data to include?",
+          "options": [
+            "Everything, so the summary is complete",
+            "Names and emails only",
+            "Only the issue descriptions, with identifiers removed, in an approved tool",
+            "None; summarize them by hand"
+          ],
+          "answer": 2,
+          "explanation": "Use the minimum data needed. Finding common issues doesn't require knowing who raised them."
+        }
+      ]
     },
     {
       "slug": "write-your-team-s-one-page-ai-policy",
-      "title": "Write your team’s one-page AI policy",
+      "title": "Write your team's one-page AI policy",
       "minutes": 8,
-      "summary": "Write your team’s one-page AI policy."
+      "summary": "You'll turn everything from this course into a one-page AI policy with clear examples, an owner and a review date.",
+      "slides": [
+        {
+          "title": "Nobody reads a 20-page policy",
+          "points": [
+            "Long policies get ignored",
+            "One page gets used"
+          ],
+          "narration": "Many companies handle AI risk with a long policy document that nobody reads. People either ignore it or stop using AI entirely, and both are costly. In this final lesson you'll write a one-page policy your team will actually follow. It turns the habits from this course into a few clear rules, with examples, an owner and a date to revisit it."
+        },
+        {
+          "title": "The six sections",
+          "points": [
+            "Why we use AI, and approved tools",
+            "Data rules: green, yellow, red",
+            "Review, disclosure and customers",
+            "Owner and review date"
+          ],
+          "narration": "A one-page policy needs six short sections. Why we use AI, in a sentence or two, so it reads as encouragement, not just restriction. Which tools are approved. The green, yellow and red data rules. How output is reviewed before it's shared. When you disclose and how you treat customers. And finally, who owns the policy and when it'll be reviewed. AI tools change fast, so a review date matters."
+        },
+        {
+          "title": "Examples beat principles",
+          "points": [
+            "Pair each rule with a real example",
+            "Show a yes and a no",
+            "Use your team's actual tasks"
+          ],
+          "narration": "The secret to a policy people follow is examples. Responsible use of data is a principle, and people interpret it differently. Pasting anonymized ticket text into our approved assistant is fine, but pasting a customer's full record isn't. That's a rule anyone can follow. For each section, add one yes example and one no example drawn from your team's actual work."
+        },
+        {
+          "title": "Let AI draft, you decide",
+          "points": [
+            "Give it your rules and examples",
+            "Ask for one page, plain language",
+            "Check it with your legal or IT contact"
+          ],
+          "narration": "You can use AI to draft the policy, which is a nice way to practice everything in this course. Give it your rules and examples, using only green information, and ask for one page in plain language. Then edit it. Make sure every rule is something you actually decided, not something the AI invented. If your company has a legal, security or IT contact, have them review it before you roll it out."
+        },
+        {
+          "title": "Rolling it out",
+          "points": [
+            "Walk the team through it in 15 minutes",
+            "Make it easy to ask questions",
+            "Collect examples for the next version"
+          ],
+          "narration": "Rolling it out is simple. Walk your team through it in a fifteen-minute meeting, using the examples, not by reading it aloud. Name the person to ask when something's unclear. And keep a running list of tricky cases people bring up, because those become the examples in the next version. A policy that improves every quarter beats a perfect one that never changes."
+        },
+        {
+          "title": "Your turn: write the page",
+          "points": [
+            "Use the six-section template",
+            "One yes and one no per section",
+            "Add an owner and review date"
+          ],
+          "narration": "Your turn. Using the template, write your team's one-page AI policy. Reuse the data list from lesson one, the review routine from lesson two, and the three rules from lesson three. Add a yes and a no example for each section. Put a name and a review date at the bottom. When you're done, you'll have something you can share with your team this week."
+        }
+      ],
+      "exercise": {
+        "title": "Write and pressure-test your one-page policy",
+        "instructions": "1. Fill in the six-section template below for your team. Keep it to one page.\n2. Add one **yes** and one **no** example for each section, from your team's real work.\n3. Optionally, paste your notes (green information only) into an approved AI tool and ask for a plain-language one-page draft, then edit it so every rule is one you decided.\n4. Pressure-test it: write three tricky situations and check the policy gives a clear answer for each.\n5. Add an owner, a contact for questions and a review date.",
+        "template": "[TEAM NAME] AI POLICY (one page)\n1. WHY WE USE AI: [1-2 SENTENCES]\n2. APPROVED TOOLS: [TOOLS + ACCOUNT TYPE]\n3. DATA: Green = [..] Yellow = [..] Red = [..]. Yes: [EXAMPLE]. No: [EXAMPLE].\n4. REVIEW: Before sharing AI output we check facts, fit and fairness. [WHO REVIEWS WHAT]\n5. DISCLOSURE & CUSTOMERS: [RULES]. Yes: [EXAMPLE]. No: [EXAMPLE].\n6. OWNER: [NAME]. Questions: [CONTACT]. Next review: [DATE].",
+        "successCriteria": [
+          "All six sections are present and fit on one page",
+          "Each section has at least one yes and one no example from real work",
+          "Three tricky situations each get a clear answer from the policy",
+          "An owner, a contact and a review date are named"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "Which policy rule is most likely to be followed consistently?",
+          "options": [
+            "'Use AI responsibly.'",
+            "'Anonymized ticket text in our approved assistant: yes. A customer's full account record: no.'",
+            "'Be careful with sensitive data.'",
+            "'Consult the 20-page data governance framework before each use.'"
+          ],
+          "answer": 1,
+          "explanation": "Concrete yes and no examples remove interpretation. Principles alone get applied inconsistently."
+        },
+        {
+          "id": "l4q2",
+          "type": "multi",
+          "prompt": "Which belong in a one-page team AI policy?",
+          "options": [
+            "A list of approved tools",
+            "An owner and a review date",
+            "Every AI provider's full terms of service",
+            "Data rules with examples",
+            "Rules for reviewing output before sharing"
+          ],
+          "answer": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "explanation": "Keep it to decisions your team needs. Link to longer documents rather than pasting them in."
+        },
+        {
+          "id": "l4q3",
+          "type": "mcq",
+          "prompt": "You used AI to draft your policy. What's the most important step before sharing it?",
+          "options": [
+            "Check that every rule is one you actually decided, and have a legal, security or IT contact review it if you have one",
+            "Make it longer so it looks thorough",
+            "Add the AI's disclaimer at the top",
+            "Send it immediately; the AI knows policy best"
+          ],
+          "answer": 0,
+          "explanation": "The policy has to reflect your decisions. AI drafting is fine; AI deciding isn't."
+        }
+      ]
     }
-  ]
+  ],
+  "prerequisites": "None. If you've used an AI chat a few times, you're ready.",
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "A teammate wants to paste a spreadsheet of customer names, emails and purchase history into a free personal AI account to find buying patterns. What do you recommend?",
+        "options": [
+          "Fine, as long as they delete the chat afterward",
+          "Use it, but only for the first 100 rows",
+          "Remove names and emails, keep only purchase data, and use the company's approved tool",
+          "Ask the AI whether it's safe to paste"
+        ],
+        "answer": 2,
+        "explanation": "Strip identifiers and use an approved tool. Finding patterns doesn't need to know who bought what."
+      },
+      {
+        "id": "a2",
+        "type": "multi",
+        "prompt": "Which items are yellow (internal, approved tools only) rather than green or red?",
+        "options": [
+          "Notes from an internal planning meeting",
+          "A product page already on your website",
+          "A draft project timeline",
+          "A colleague's medical leave details",
+          "Your team's shared login password"
+        ],
+        "answer": [
+          0,
+          2
+        ],
+        "explanation": "Internal but non-sensitive work is yellow. Public pages are green; health details and credentials are red."
+      },
+      {
+        "id": "a3",
+        "type": "mcq",
+        "prompt": "AI produces a polished board summary including the line 'Competitor revenue grew 38% last year.' You didn't supply this number. What's the right next step?",
+        "options": [
+          "Keep it; the AI likely found it in training data",
+          "Change it to 'about 40%' to be safe",
+          "Add 'according to AI' after it",
+          "Find a source you trust for the figure; if you can't, remove it"
+        ],
+        "answer": 3,
+        "explanation": "Specific facts you didn't provide are unverified until checked against a trusted source."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "Which instruction most reduces the risk of invented facts in an AI summary of a report?",
+        "options": [
+          "'Be accurate.'",
+          "'Use only the attached report. If something isn't in it, say so, and flag any claim you're unsure about.'",
+          "'Write in a confident, authoritative tone.'",
+          "'Include as many statistics as possible.'"
+        ],
+        "answer": 1,
+        "explanation": "Grounding in your source and inviting 'I don't know' moves uncertainty into the open."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "Your AI-drafted job ad describes the ideal candidate as 'a digital native who'll fit our young, energetic team.' What's the issue?",
+        "options": [
+          "It's too short",
+          "Job ads shouldn't mention the team",
+          "It uses language that may discourage older applicants",
+          "Nothing; it's friendly"
+        ],
+        "answer": 2,
+        "explanation": "That's a fairness problem: age-coded language can exclude qualified applicants. The fairness check catches it."
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "A consultant delivers a strategy report mostly drafted by AI, billed as their personal expert analysis. The client would clearly care. What should they do?",
+        "options": [
+          "Disclose how AI was used and what they personally verified and decided",
+          "Nothing; tools are the consultant's business",
+          "Rewrite a few sentences so it's not technically AI",
+          "Only disclose if the client asks"
+        ],
+        "answer": 0,
+        "explanation": "Disclose when the reader would reasonably expect to know, especially when work is sold as personal expertise."
+      },
+      {
+        "id": "a7",
+        "type": "multi",
+        "prompt": "Which practices make AI customer-support chat safer?",
+        "options": [
+          "Labeling the assistant clearly as AI",
+          "An easy way to reach a human",
+          "A named owner when things go wrong",
+          "Giving it a realistic human name and headshot",
+          "Letting it promise refunds without review"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Disclosure, a human escalation path and ownership. A human persona misleads, and unchecked promises create risk."
+      },
+      {
+        "id": "a8",
+        "type": "mcq",
+        "prompt": "Marketing wants an AI image 'in the exact style of' a well-known living illustrator for an ad. What's the best response?",
+        "options": [
+          "Go ahead; styles can't be owned",
+          "Use the illustrator's name but change the colors",
+          "Only do it for social posts, not paid ads",
+          "Describe the visual qualities you want without naming the artist, check the result for close copies, and ask legal if unsure"
+        ],
+        "answer": 3,
+        "explanation": "Avoid imitating a specific creator, check outputs for close copies, and escalate when it matters."
+      },
+      {
+        "id": "a9",
+        "type": "mcq",
+        "prompt": "Which policy section is most often missing, causing policies to go stale as tools change?",
+        "options": [
+          "A list of AI vendors",
+          "A named owner and a review date",
+          "A history of AI",
+          "A glossary of model names"
+        ],
+        "answer": 1,
+        "explanation": "AI tools change fast. Without an owner and review date, the policy quietly goes out of date."
+      },
+      {
+        "id": "a10",
+        "type": "mcq",
+        "prompt": "Your team's policy says 'Be careful with sensitive data.' People keep asking what that means. What's the best fix?",
+        "options": [
+          "Add green, yellow and red definitions with a yes and a no example from your team's real work",
+          "Make the sentence bold",
+          "Ban AI tools until people understand",
+          "Add a longer paragraph on data ethics"
+        ],
+        "answer": 0,
+        "explanation": "Concrete categories with real examples remove ambiguity."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "You lead a 12-person customer-success team at Harbor Analytics, a B2B software company. People use AI chat tools daily for drafting emails, summarizing calls and analyzing support tickets; some use personal accounts. The company has approved one enterprise AI assistant. Last month, someone pasted a customer's full account export into a personal chatbot. Write the team's one-page AI policy. Include the six sections (why, approved tools, data rules, review, disclosure and customers, owner and review date) with at least one yes and one no example in the data and customer sections. Paste your policy.",
+      "rubric": [
+        "Covers all six sections in a policy that would fit on one page",
+        "Data rules define green, yellow and red categories with concrete yes and no examples relevant to customer success (e.g. ticket text vs. full account exports)",
+        "Requires the approved enterprise tool and work accounts for work data, addressing the personal-account incident",
+        "Includes a review step for AI output (facts, fit, fairness or equivalent) and a person reviewing customer-facing messages",
+        "Addresses disclosure for customer-facing AI and names an owner, a contact and a review date"
+      ],
+      "modelAnswer": "HARBOR ANALYTICS: CUSTOMER SUCCESS AI POLICY\n1. Why: AI helps us answer customers faster and spot trends in tickets. Use it; follow these rules.\n2. Approved tools: our company's enterprise AI assistant, signed in with your work account. Personal accounts and other tools are not for work data.\n3. Data: Green = public docs, generic questions (any tool). Yellow = internal notes, call summaries with names removed, ticket text without identifiers (approved assistant only). Red = full account exports, contact details, contract pricing, credentials (never, unless IT approves a specific use). Yes: paste anonymized ticket text to find common issues. No: paste a customer's account export into any chatbot.\n4. Review: before sharing AI output we check facts (verify every number and name), fit (answers the question) and fairness. A person reviews every customer-facing message before it's sent.\n5. Disclosure & customers: if we deploy AI that talks to customers, it's labeled as AI with a one-click route to a person. We use the minimum customer data needed. Yes: summarize a call using roles instead of names. No: let AI promise credits or deadlines without review.\n6. Owner: Team lead (Priya Shah). Questions: #cs-ai channel. Next review: end of next quarter.",
+      "explanation": "A strong policy is short, concrete, example-driven and owned."
+    }
+  }
 }
