@@ -39,6 +39,5 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 ## Blocked
 
-- Phone notifications for the Claude app: owner to turn on (`ops/access-setup.md` step 3).
 - Domain, company mailbox, Gmail connector, social accounts, scheduler, ElevenLabs and Stripe: waiting on the owner (`ops/access-setup.md` Stage B/C). Domain waits on decision 5 (name).
 - Hosting: owner decided this is last.
