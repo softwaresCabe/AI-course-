@@ -15,6 +15,7 @@ export default async function Assessment({ params }: { params: Promise<{ slug: s
   const { user, allowed } = await assessmentAccess(course);
   if (!user) redirect(`/login?next=/learn/${course.slug}/assessment`);
   const cert = (await q<{ id: string }>('SELECT id FROM certificates WHERE user_id = $1 AND course_slug = $2 AND revoked_at IS NULL', [user.id, course.slug]))[0];
+  const rated = (await q('SELECT 1 FROM course_ratings WHERE user_id = $1 AND course_slug = $2', [user.id, course.slug])).length > 0;
   const a = course.assessment;
   return (
     <div className="container-x max-w-3xl py-12">
@@ -32,6 +33,8 @@ export default async function Assessment({ params }: { params: Promise<{ slug: s
         {allowed ? (
           <AssessmentRunner
             course={course.slug}
+            courseTitle={course.title}
+            rated={rated}
             questions={a.questions.map(publicQuestion) as PQ[]}
             project={{ prompt: a.project.prompt, rubric: a.project.rubric }}
             defaultName={user.name || ''}
