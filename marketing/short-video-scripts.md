@@ -1,6 +1,6 @@
-# 60-Second Skill scripts (S01–S30)
+# 60-Second Skill scripts (S01–S34)
 
-30 ready-to-record scripts: 20 AI at Work (S01–S20) and 10 AI Builder (S21–S30). Format, production workflow and rules are in `social-playbook.md`.
+34 ready-to-record scripts: 24 AI at Work (S01–S20, S31–S34) and 10 AI Builder (S21–S30). Format, production workflow and rules are in `social-playbook.md`.
 
 **How to use each script**
 - **Voiceover** is 110–150 words, about 45–60 seconds in the teacher's synthetic voice. Read it in the persona's style (see `content/CATALOG.md`).
@@ -873,3 +873,109 @@
 | S30 | Builder | evals-guardrails | 2 | |
 
 **Before recording:** confirm lesson numbers against the final `course.json` files (authors may reorder lessons) and update the "Lesson N" references here.
+
+---
+
+## AI at Work: new courses (S31–S34, added 2026-12-14)
+
+### S31 · The 5-second paste test
+- **Course:** `ai-safe-at-work`, Lesson 1 (free) · **Teacher:** Quinn · **Hook formula:** [1] mistake
+- **Hook (0–2s):** On screen: *"Before you hit paste…"* VO: "Before you paste that into an AI chat, ask one question."
+
+**On-screen beats**
+1. A cursor hovering over "paste" with a customer email in the clipboard
+2. "Would I post this on the office noticeboard?"
+3. Three columns: **Fine** (public info, your own drafts) · **Redact first** (names, account numbers) · **Never** (passwords, health data, secret plans)
+4. Screen recording: names and an account number replaced with [CUSTOMER] and [ACCOUNT] before pasting
+5. "Check which AI tools your company approves"
+6. End card: "Lesson 1 free · #31 · link in bio"
+
+**Voiceover**
+> Before you paste that into an AI chat, ask one question. Would I pin this on the office noticeboard? If yes, like public info or your own rough draft, go ahead. If it has names, account numbers or customer details, redact first. Swap them for placeholders like customer and account. The AI still does the job, because it needs the shape of the problem, not the personal details. And some things never go in: passwords, health information, unannounced plans. One more check. Use the AI tools your company has approved, because their settings for storing and training on your data can differ from a personal account. Five seconds before you paste saves a very awkward conversation later. Lesson one is free, number thirty-one at the link in bio.
+
+**CTA:** "Lesson 1 free, #31, link in bio" → `/s/s31` → `/courses/ai-safe-at-work`
+
+**Caption:** The 5-second test before you paste anything into ChatGPT, Claude or Gemini: would you pin it on the office noticeboard? Redact names and numbers first. 🤖 Narrated by Quinn, Wrenstep's AI teacher.
+#aiatwork #datasafety #chatgpttips #privacy
+
+---
+
+### S32 · Ask AI for the case against your plan
+- **Course:** `ai-for-leaders`, Lesson 1 (free) · **Teacher:** Sage · **Hook formula:** [2] specific outcome
+- **Hook (0–2s):** On screen: *"Your plan has a weak spot. Find it first."* VO: "Before you present a plan, let AI argue against it."
+
+**On-screen beats**
+1. "Most leaders ask AI to polish a plan. Ask it to attack the plan."
+2. The prompt, on screen for 4+ seconds:
+   ```text
+   Here's my plan: [PLAN]. You're a skeptical CFO.
+   Give the 5 strongest objections, ranked by how likely
+   they are to kill it, and what evidence would answer each.
+   ```
+3. Screen recording: real output with ranked objections (Northwind Outfitters demo plan)
+4. "Answer the top 2 before the meeting"
+5. End card: "Lesson 1 free · #32 · link in bio"
+
+**Voiceover**
+> Before you present a plan, let AI argue against it. Most leaders use AI to polish their slides. The better move is to ask it to attack the plan. Paste the plan and say: you're a skeptical CFO. Give me the five strongest objections, ranked by how likely they are to kill this, and what evidence would answer each one. Here's a real run on a demo plan to open a second warehouse. Objection one: [READ THE TOP OBJECTION FROM THE REAL OUTPUT]. That's exactly what finance would have asked. Now you can answer the top two before the meeting instead of during it. The AI doesn't decide. You do. It just makes sure you've heard the hard questions first. Lesson one is free, number thirty-two at the link in bio.
+
+**CTA:** "Lesson 1 free, #32, link in bio" → `/s/s32` → `/courses/ai-for-leaders`
+
+**Caption:** Use AI as your toughest critic, not your copy editor. The skeptical-CFO prompt is on screen. 🤖 Narrated by Sage, Wrenstep's AI teacher.
+#leadership #aiforleaders #decisionmaking #chatgpt
+
+---
+
+### S33 · The account brief in 10 minutes
+- **Course:** `ai-sales-success`, Lesson 1 (free) · **Teacher:** Milo · **Hook formula:** [5] time box
+- **Hook (0–2s):** On screen: *"40 minutes of research → 10"* VO: "Forty minutes researching one account? Try ten."
+
+**On-screen beats**
+1. "Feed it real sources: site, press release, job post"
+2. The prompt, on screen for 4+ seconds:
+   ```text
+   Using ONLY the sources below, write a one-page brief:
+   what they sell, recent changes, likely priorities,
+   2 ways we could help, 5 questions to ask.
+   Cite the source for every fact. Mark gaps as [UNKNOWN].
+   ```
+3. Screen recording: a real brief for a demo account (Northwind Outfitters), with sources cited
+4. "Priorities = hypotheses. Ask, don't assume."
+5. "Verify names, titles, numbers before you use them"
+6. End card: "Lesson 1 free · #33 · link in bio"
+
+**Voiceover**
+> Forty minutes researching one account? Try ten. Don't ask AI to tell you about a company from memory. Feed it real sources: their website, a recent press release, a job posting. Then ask for a one-page brief. What they sell, what's changed recently, likely priorities, two ways you could help, and five questions for the call. The key line: cite the source for every fact and mark gaps as unknown. That keeps it honest and makes checking fast. Treat the priorities as hypotheses. Turn them into questions on the call, not claims in your email. And verify names, titles and numbers before you repeat them, because getting a prospect's own company wrong is the fastest way to lose them. Lesson one is free, number thirty-three at the link in bio.
+
+**CTA:** "Lesson 1 free, #33, link in bio" → `/s/s33` → `/courses/ai-sales-success`
+
+**Caption:** A 10-minute account brief with ChatGPT, Claude or Gemini, grounded in real sources with every fact cited. Prompt on screen. 🤖 Narrated by Milo, Wrenstep's AI teacher.
+#sales #salestips #aiforsales #prospecting
+
+---
+
+### S34 · Read only the titles
+- **Course:** `ai-presentations-visuals`, Lesson 1 (free) · **Teacher:** Zara · **Hook formula:** [1] mistake
+- **Hook (0–2s):** On screen: *"Your deck isn't ugly. It's unclear."* VO: "Your deck doesn't need a better template. It needs better titles."
+
+**On-screen beats**
+1. A slide titled "Q3 results" → rewritten as "Q3 orders grew 12%, led by repeat customers"
+2. "One message per slide. The title says it."
+3. "The test: read only the titles"
+4. The prompt, on screen for 4+ seconds:
+   ```text
+   Audience: [WHO]. Goal: [DECISION]. Time: [MIN].
+   Turn my notes into an outline with action titles
+   (full-sentence takeaways). Use only facts in my notes.
+   Mark gaps as [NEED DATA].
+   ```
+5. "Then open the slide tool"
+6. End card: "Lesson 1 free · #34 · link in bio"
+
+**Voiceover**
+> Your deck doesn't need a better template. It needs better titles. Most bad decks aren't ugly, they're unclear. So give every slide one message, and make the title say it as a full sentence. Not "Q3 results," but "Q3 orders grew twelve percent, led by repeat customers." Then try this test: read only the titles, top to bottom. If they tell the whole story, the deck works. To get there fast, give AI your audience, the decision you need, your time slot and your messy notes, and ask for an outline with action titles. Tell it to use only facts in your notes and to mark gaps, so no invented numbers sneak in. Only then open the slide tool. Lesson one is free, number thirty-four at the link in bio.
+
+**CTA:** "Lesson 1 free, #34, link in bio" → `/s/s34` → `/courses/ai-presentations-visuals`
+
+**Caption:** The titles-only test for any deck, plus the AI prompt that turns messy notes into an outline. 🤖 Narrated by Zara, Wrenstep's AI teacher.
+#presentations #powerpoint #aitools #worksmarter
