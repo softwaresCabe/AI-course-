@@ -6,6 +6,7 @@
 // else the local embedded database in ./.data/pglite. Every query runs in a read-only session.
 import fs from 'node:fs';
 import path from 'node:path';
+import { courseQuality } from '../lib/quality.mjs';
 
 const url = process.env.KPI_DATABASE_URL || process.env.DATABASE_URL;
 let query, close;
@@ -14,7 +15,7 @@ if (url) {
   const client = new pg.Client({ connectionString: url, ssl: /sslmode=require|neon\.tech|supabase/.test(url) ? { rejectUnauthorized: false } : undefined });
   await client.connect();
   await client.query('SET default_transaction_read_only = on');
-  query = (sql) => client.query(sql).then((r) => r.rows);
+  query = (sql, params) => client.query(sql, params).then((r) => r.rows);
   close = () => client.end();
 } else {
   const dir = path.join(process.cwd(), '.data/pglite');
@@ -24,7 +25,7 @@ if (url) {
   }
   const { PGlite } = await import('@electric-sql/pglite');
   const db = new PGlite(dir);
-  query = (sql) => db.query(sql).then((r) => r.rows);
+  query = (sql, params) => db.query(sql, params).then((r) => r.rows);
   close = () => db.close();
 }
 
@@ -54,10 +55,34 @@ const k = {
                   FROM users WHERE created_at > now() - interval '30 days' GROUP BY 1 ORDER BY n DESC`)).map((r) => [r.src, r.n]),
   ),
 };
+
+// Course quality: completion, drop-off, quiz scores, most-missed questions, exam pass rate,
+// ratings, new private comments and open problem reports (lib/quality.mjs).
+const coursesDir = path.join(process.cwd(), 'content/courses');
+const liveCourses = fs
+  .readdirSync(coursesDir)
+  .filter((d) => fs.existsSync(path.join(coursesDir, d, 'course.json')))
+  .map((d) => JSON.parse(fs.readFileSync(path.join(coursesDir, d, 'course.json'), 'utf8')))
+  .filter((c) => c.status === 'live');
+k.quality = await courseQuality(query, liveCourses);
 await close();
 
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(k, null, 2));
 } else {
-  for (const [key, v] of Object.entries(k)) console.log(`${key.padEnd(24)} ${typeof v === 'object' ? JSON.stringify(v) : v}`);
+  const { quality, ...rest } = k;
+  for (const [key, v] of Object.entries(rest)) console.log(`${key.padEnd(24)} ${typeof v === 'object' ? JSON.stringify(v) : v}`);
+  const pct = (x) => (x == null ? '-' : `${Math.round(x * 100)}%`);
+  console.log('\nCourse quality (learners · finished all · exam pass rate · rating · open reports)');
+  for (const c of quality.courses) {
+    if (!c.learners && !c.exam && !c.rating) continue;
+    console.log(`  ${c.title}: ${c.learners} · ${c.finishedAllLessons} · ${c.exam ? `${pct(c.exam.passRate)} of ${c.exam.attempts}` : '-'} · ${c.rating ? `${c.rating.avg}★ (${c.rating.count}), ${pct(c.rating.recommendRate)} recommend` : '-'} · ${c.openReports}`);
+    for (const m of c.mostMissed) console.log(`    most missed: ${pct(m.missRate)} of ${m.attempts} · ${m.prompt.slice(0, 90)}`);
+  }
+  console.log('\nWeakest lessons');
+  for (const w of quality.weakestLessons) console.log(`  ${w.courseTitle} › ${w.lessonTitle}: ${w.flags.join('; ')}`);
+  if (!quality.weakestLessons.length) console.log('  none flagged yet');
+  console.log(`\nNew comments (7d): ${quality.newComments.length} · open problem reports: ${quality.openReports.length}`);
+  for (const m of quality.newComments) console.log(`  [${m.kind}] ${m.course}${m.lesson ? '/' + m.lesson : ''} (${m.detail}): ${m.comment.replace(/\s+/g, ' ').slice(0, 200)}`);
+  for (const r of quality.openReports) console.log(`  [report #${r.id}] ${r.course}/${r.lesson ?? 'exam'} ${r.target} ${r.ref} · ${r.category}${r.comment ? ': ' + r.comment.replace(/\s+/g, ' ').slice(0, 200) : ''}`);
 }

@@ -2,6 +2,13 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-14: course feedback and quality tracking (interactive session)
+- Learners can now tap "Was this lesson useful?" (with an optional private comment), rate a course 1–5 stars after the certificate exam (would-recommend + one open question), and report a problem on any slide, quiz question or exam question.
+- Quiz and exam answers are now recorded per question, so we can see the most-missed questions.
+- New Course quality section in `/admin` and in `npm run kpis`: completion and drop-off by lesson, average quiz score, most-missed questions, exam pass rate, ratings, new comments, open reports, and flagged weakest lessons (`lib/quality.mjs`).
+- All three weekly runbooks now use the feedback: Monday reports it, Wednesday fixes reports and the weakest lessons first, Friday turns confusions into content (never into public claims).
+- Next: nothing needed until launch; the report fills in once learners arrive.
+
 ## 2026-12-14: build work (interactive session)
 - Added the end-to-end learner journey test (`npm run test:e2e`), now in CI.
 - Wrote the AI Safe at Work course (4 lessons, quizzes, certificate exam). Validated; site not hosted, so nothing is public yet.

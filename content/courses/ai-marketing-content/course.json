@@ -120,10 +120,10 @@
           "type": "mcq",
           "prompt": "Which prompt will produce the most useful persona?",
           "options": [
-            "Create 3 detailed personas for a meal kit company, with names, ages and hobbies.",
-            "Imagine you are our ideal customer and describe yourself.",
-            "Here are 150 anonymized customer reviews. Tag each by trigger, job, pain and objection, then group them by situation with counts.",
-            "List the typical demographics of people who buy meal kits."
+            "Create 3 detailed personas for a family meal kit company, with names, ages, jobs, hobbies and a typical weeknight.",
+            "Imagine you are our ideal customer. Describe your week, your frustrations with dinner and why you'd buy a meal kit.",
+            "Here are 150 anonymized reviews. Tag each by trigger, job, pain and objection, then group by situation with counts.",
+            "List the typical demographics and values of people who buy meal kits, then turn the top three into persona cards."
           ],
           "answer": 2,
           "explanation": "Real customer words, tagged and counted, produce evidence. The other prompts ask the AI to invent."
@@ -164,10 +164,10 @@
           "type": "mcq",
           "prompt": "A colleague has an AI role-play your persona and answer survey questions as if it were a customer. How should you use the results?",
           "options": [
-            "As research findings for the next campaign",
-            "Not at all; AI role-play is never useful",
-            "As a cheaper replacement for customer interviews",
-            "As hypotheses, or to sharpen questions for real customer interviews"
+            "As research findings for the next campaign, since the persona is built on real data",
+            "Not at all, because AI role-play can't tell you anything useful about customers",
+            "As a cheaper replacement for customer interviews, as long as the persona is detailed",
+            "As hypotheses, or to sharpen the questions you'll ask in real customer interviews"
           ],
           "answer": 3,
           "explanation": "Simulated answers can help you prepare, but they're the AI's guesses. Only real customers can confirm them."
@@ -242,10 +242,10 @@
           "type": "mcq",
           "prompt": "Which brief line will most improve AI-generated social posts?",
           "options": [
-            "Make them engaging and viral.",
-            "PROOF WE CAN USE: every recipe is stopwatch-tested by a parent; 4 of 12 recipe cards were rewritten after testing.",
-            "Use lots of emoji so they stand out.",
-            "Write 50 posts so we have options."
+            "VOICE: warm, witty and confident, like a friend who loves cooking and never lectures.",
+            "PROOF WE CAN USE: every recipe is stopwatch-tested by a parent; 4 of 12 cards were rewritten.",
+            "GOAL: make every post engaging and shareable, with a hook strong enough to go viral.",
+            "VOLUME: write 50 posts across platforms so we have plenty of options to choose from."
           ],
           "answer": 1,
           "explanation": "Specific, true proof gives the AI something to say that competitors can't. Adjectives and volume don't."
@@ -255,10 +255,10 @@
           "type": "mcq",
           "prompt": "What's the best order of work for a month of posts?",
           "options": [
-            "Generate 30 posts, then pick the best",
+            "Generate 30 posts from your product info, pick the best 12, then schedule and edit them",
             "Write the brief, get angles, pick the best, generate posts, lay out a calendar, then edit",
-            "Generate posts, then write a brief that matches them",
-            "Pick platforms, then ask for trending hashtags to write around"
+            "Generate a batch of posts first, then write a brief that describes the ones you liked",
+            "Pick your platforms, then ask for this month's trending hashtags and write posts around them"
           ],
           "answer": 1,
           "explanation": "Choosing angles before writing saves time and produces more varied, purposeful posts."
@@ -268,9 +268,9 @@
           "type": "mcq",
           "prompt": "An AI draft includes 'Join 50,000 happy families!' Your brief didn't mention customer numbers. What should you do?",
           "options": [
-            "Keep it; it sounds plausible",
-            "Ask the AI whether the number is accurate",
-            "Soften it to 'thousands of happy families'",
+            "Keep it, since the figure sounds plausible for a growing brand",
+            "Ask the AI whether the number is accurate before you publish",
+            "Soften it to 'thousands of happy families' so it's less specific",
             "Delete it, or replace it with a real number you can verify"
           ],
           "answer": 3,
@@ -388,9 +388,9 @@
           "type": "mcq",
           "prompt": "The AI says all its headlines are under 30 characters. What's the best next step?",
           "options": [
-            "Trust it; counting is easy for AI",
-            "Cut 5 characters from each to be safe",
-            "Ask the AI to double-check its count",
+            "Trust it, since counting characters is simple for an AI",
+            "Cut 5 characters from each headline to leave a safety margin",
+            "Ask the AI to recount each headline and confirm the lengths",
             "Check each headline with =LEN() or a character counter"
           ],
           "answer": 3,
@@ -483,10 +483,10 @@
           "type": "mcq",
           "prompt": "Why build an inventory before generating repurposed assets?",
           "options": [
-            "It makes the AI write faster",
-            "It's required for SEO",
+            "It makes the AI write the assets faster, since it reads a shorter input each time",
+            "It's what search engines look for, so repurposed assets rank better in results",
             "It gives every asset one checked source of facts, so errors don't multiply",
-            "It shortens the article automatically"
+            "It shortens the article automatically, so each asset starts from a tighter draft"
           ],
           "answer": 2,
           "explanation": "Check the inventory once and every asset inherits its accuracy; skip it and small errors spread across ten pieces."
@@ -496,10 +496,10 @@
           "type": "mcq",
           "prompt": "A carousel draft says 'Our customers save 2 hours a week.' The article says Rosa estimates 15 minutes of Sunday planning saves her about 2 hours. What's the right fix?",
           "options": [
-            "Keep it; it's close enough",
+            "Keep it, since Rosa's estimate is close enough to apply to customers in general",
             "Attribute it: 'Our chef Rosa estimates Sunday planning saves her about 2 hours a week'",
-            "Make it '3 hours' to be more compelling",
-            "Delete the whole carousel"
+            "Change it to 'Customers save up to 2 hours a week' so it's clearly a maximum",
+            "Delete the claim and replace it with 'Save time every week with Sunday planning'"
           ],
           "answer": 1,
           "explanation": "Rosa's personal estimate isn't a claim about all customers. Keeping the attribution keeps it true."
@@ -510,9 +510,9 @@
           "prompt": "Which instruction best prevents invented facts in repurposed assets?",
           "options": [
             "'If you need a fact that isn't in the inventory, write [NEEDS INPUT].'",
-            "'Be accurate.'",
-            "'Use a professional tone.'",
-            "'Keep it under 100 words.'"
+            "'Be accurate, and double-check every fact before you include it.'",
+            "'Use a professional tone and only include facts you're confident about.'",
+            "'Keep each asset under 100 words, so there's less room for invented facts.'"
           ],
           "answer": 0,
           "explanation": "It gives the AI a visible alternative to inventing, so gaps show up as questions you can answer."
@@ -618,9 +618,9 @@
           "prompt": "Which brief element most helps an AI-assisted article stand out and deserve to rank?",
           "options": [
             "Original inputs only your team has, mapped to specific sections",
-            "A target length of 3,000 words",
-            "Repeating the keyword in every paragraph",
-            "Copying the top competitor's outline exactly"
+            "A target length of 3,000 words, so it covers more than competitors",
+            "The main keyword and its variations placed in every section heading",
+            "The top competitor's outline, improved with a few extra sections"
           ],
           "answer": 0,
           "explanation": "Original data, expertise and stories add something new. Length, keyword stuffing and copied outlines do not."
@@ -630,9 +630,9 @@
           "type": "mcq",
           "prompt": "Which is the stronger opening for 'quick vegan dinners for picky kids'?",
           "options": [
-            "In today's fast-paced world, feeding picky kids can be a real challenge.",
-            "Vegan dinners are a great choice for families everywhere.",
-            "Let's delve into some game-changing tips for picky eaters.",
+            "In today's fast-paced world, feeding picky kids a healthy dinner can be a real challenge for parents.",
+            "Vegan dinners are a great choice for families everywhere, and they can be quick, easy and fun to make.",
+            "Let's delve into some game-changing tips that will unlock stress-free vegan dinners for picky eaters.",
             "Last spring we ran 14 recipes past 22 kids. The winners had one thing in common: predictability."
           ],
           "answer": 3,
@@ -725,10 +725,10 @@
           "type": "mcq",
           "prompt": "Which voice guide line will help an AI the most?",
           "options": [
-            "Our voice is friendly and professional.",
+            "Our voice is friendly, professional and approachable, and we always sound like real people.",
             "Practical, not preachy. Yes: '20 minutes, one pan.' No: 'Fuel your family's wellness journey.'",
-            "Write like a human.",
-            "Always be on-brand."
+            "Write like a human, not a brand: warm, natural and conversational, with no jargon at all.",
+            "Always be on-brand. Every post should feel like it came from Sprout and Spoon and nobody else."
           ],
           "answer": 1,
           "explanation": "A contrast plus examples shows the AI exactly what to do and avoid. Adjectives alone are open to interpretation."
@@ -738,10 +738,10 @@
           "type": "mcq",
           "prompt": "A draft ad says 'Our meals boost immunity.' Under the claims policy, what's the right path?",
           "options": [
-            "Publish it; it's a common phrase",
+            "Publish it, since 'boosts immunity' is a common phrase in food marketing",
             "Remove the health claim and route the piece as high risk to a named approver",
-            "Ask the AI whether the claim is true",
-            "Soften it to 'may support immunity' and publish"
+            "Ask the AI whether the immunity claim is scientifically supported, then decide",
+            "Soften it to 'may support immunity' and publish it as a medium-risk ad"
           ],
           "answer": 1,
           "explanation": "Health claims are never allowed under the policy, and a softened health claim is still a health claim."
@@ -765,9 +765,9 @@
           "prompt": "Your AI self-check returns 'No issues found' on a new ad. What should happen next?",
           "options": [
             "A human still reads it and checks the claims, with approval based on the risk tier",
-            "Publish immediately",
-            "Run the check five more times to be sure",
-            "Skip the check for future ads since this one passed"
+            "Publish it right away, since the self-check is designed to catch claims problems",
+            "Run the self-check five more times, and publish if every run comes back clean",
+            "Publish it, and skip the self-check for similar ads, since this format passed"
           ],
           "answer": 0,
           "explanation": "The AI check is a fast filter that can miss subtle problems. A person owns the final decision."
@@ -783,10 +783,10 @@
         "type": "mcq",
         "prompt": "You have 200 anonymized support tickets and want personas. Which first step gives the most trustworthy result?",
         "options": [
-          "Ask for 3 personas with names, ages and hobbies",
-          "Ask the AI which demographics usually buy your product",
-          "Tag each ticket by trigger, job, pain and objection, leaving blanks where a ticket doesn't say",
-          "Summarize all 200 tickets in one paragraph"
+          "Ask for 3 personas with names, ages, jobs and hobbies, based on the tickets",
+          "Ask the AI which demographics usually buy products like yours, then match tickets to them",
+          "Tag each ticket by trigger, job, pain and objection, leaving blanks where it doesn't say",
+          "Ask for a one-paragraph summary of all 200 tickets, then build personas from the summary"
         ],
         "answer": 2,
         "explanation": "Tagging every ticket ties later conclusions to evidence. The other options invite invention or lose detail."
@@ -814,10 +814,10 @@
         "type": "mcq",
         "prompt": "You're planning a month of social posts around one core idea. Which workflow works best?",
         "options": [
-          "Ask for 30 posts, then pick the best",
-          "Write one post and copy it to every platform",
-          "Ask for trending hashtags and write posts around them",
-          "Brief with real proof and banned words, then 10 angles, pick 4–6, write platform-specific posts, build a calendar, then edit by hand"
+          "Ask for 30 posts in one go with your product details and hashtags, then pick the best dozen and schedule them",
+          "Write one strong post yourself, then ask the AI to adapt it slightly for every platform and post it daily",
+          "Ask the AI for this month's trending hashtags and topics, then write one post around each of them",
+          "Brief with real proof and banned words, get 10 angles, pick 4–6, write per platform, schedule, then hand-edit"
         ],
         "answer": 3,
         "explanation": "A specific brief and chosen angles produce varied, credible posts; the human edit adds what AI cannot."
@@ -827,10 +827,10 @@
         "type": "mcq",
         "prompt": "Which A/B test will teach you the most?",
         "options": [
-          "'Get started' vs 'Start now' on the button",
-          "A new headline, new image and new price all at once vs the old page",
+          "'Get started' vs 'Start now' on the signup button, with the rest of the page unchanged",
+          "A new headline, new hero image and new price all at once, against the current page",
           "A time-saving headline vs a kid-approval headline, with everything else unchanged",
-          "The three headlines the AI rated as most persuasive"
+          "The three headlines the AI rated as most persuasive, run against each other at once"
         ],
         "answer": 2,
         "explanation": "It isolates one variable and tests two different customer motivations, so the result is a usable insight."
@@ -840,10 +840,10 @@
         "type": "mcq",
         "prompt": "One day into a landing page test, with 31 visitors, your new headline leads by 40%. What should you do?",
         "options": [
-          "Declare a winner and switch all traffic",
+          "Declare the new headline the winner and switch all traffic to it, since a 40% lead is large",
           "Keep it running until it reaches the sample size or run time you set before launch",
-          "Stop and test something else",
-          "Ask the AI whether the result is significant"
+          "Stop this test now and start a new one on the next element, since the trend is clear",
+          "Paste the numbers into an AI chat and ask whether the result is statistically significant"
         ],
         "answer": 1,
         "explanation": "Tiny samples swing wildly. Stopping early because one variant leads is a classic way to pick a false winner."
@@ -879,10 +879,10 @@
         "type": "mcq",
         "prompt": "Which approach is most likely to produce an article that ranks and reads well?",
         "options": [
-          "A brief based on real search results and original inputs, drafted section by section, edited by AI and then a human, and fact-checked",
-          "One prompt: 'Write a 2,000-word SEO article about [keyword]'",
-          "Publishing 50 short AI articles on related keywords",
-          "Rewording the top-ranking article"
+          "A brief based on real search results and original inputs, drafted section by section, then edited and fact-checked",
+          "One detailed prompt asking for a 2,000-word SEO article on the keyword, with headings, FAQs and a meta description",
+          "Publishing 50 short AI articles that each target a related keyword, so the site covers the whole topic quickly",
+          "Taking the top-ranking article for the keyword and asking the AI to reword and expand it into a longer version"
         ],
         "answer": 0,
         "explanation": "Original inputs and real editing make the article useful and distinct; the other approaches add nothing new."

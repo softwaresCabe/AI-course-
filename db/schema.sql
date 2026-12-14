@@ -113,3 +113,53 @@ CREATE INDEX IF NOT EXISTS progress_course ON lesson_progress (course_slug, comp
 ALTER TABLE users ADD COLUMN IF NOT EXISTS founding_at timestamptz;
 ALTER TABLE ai_usage ADD COLUMN IF NOT EXISTS cache_read_tokens bigint NOT NULL DEFAULT 0;
 ALTER TABLE ai_usage ADD COLUMN IF NOT EXISTS cache_write_tokens bigint NOT NULL DEFAULT 0;
+
+-- Course feedback and quality (owner decision 2026-12-14). Comments are private: shown only in /admin and the KPI report.
+CREATE TABLE IF NOT EXISTS lesson_feedback (
+  user_id      uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  course_slug  text NOT NULL,
+  lesson_slug  text NOT NULL,
+  useful       boolean NOT NULL,
+  comment      text,
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  updated_at   timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, course_slug, lesson_slug)
+);
+
+CREATE TABLE IF NOT EXISTS course_ratings (
+  user_id          uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  course_slug      text NOT NULL,
+  stars            int NOT NULL CHECK (stars BETWEEN 1 AND 5),
+  would_recommend  boolean,
+  comment          text,
+  created_at       timestamptz NOT NULL DEFAULT now(),
+  updated_at       timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, course_slug)
+);
+
+CREATE TABLE IF NOT EXISTS problem_reports (
+  id           bigserial PRIMARY KEY,
+  user_id      uuid REFERENCES users(id) ON DELETE CASCADE,
+  course_slug  text NOT NULL,
+  lesson_slug  text,                 -- null for certificate exam questions
+  target       text NOT NULL,        -- slide | question | exam_question
+  target_ref   text NOT NULL,        -- slide number, or question id
+  category     text NOT NULL,        -- wrong | confusing | typo | broken | other
+  comment      text,
+  status       text NOT NULL DEFAULT 'open',   -- open | fixed | dismissed
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  resolved_at  timestamptz
+);
+CREATE INDEX IF NOT EXISTS problem_reports_status ON problem_reports (status, created_at);
+
+-- One row per answered objective question, from lesson quizzes and certificate exams (lesson_slug null), for "most-missed questions".
+CREATE TABLE IF NOT EXISTS question_results (
+  id           bigserial PRIMARY KEY,
+  user_id      uuid REFERENCES users(id) ON DELETE CASCADE,
+  course_slug  text NOT NULL,
+  lesson_slug  text,
+  question_id  text NOT NULL,
+  correct      boolean NOT NULL,
+  created_at   timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS question_results_q ON question_results (course_slug, question_id);

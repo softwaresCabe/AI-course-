@@ -124,10 +124,10 @@
           "type": "mcq",
           "prompt": "Your AI brief says the prospect 'recently raised a Series B.' You didn't provide any source saying so. What's the right move?",
           "options": [
-            "Open your email by congratulating them on the Series B",
-            "Ask the AI to double-check itself",
+            "Open your email by congratulating them on the Series B, since it's a great hook",
+            "Ask the AI to double-check the claim, and use it if the AI stands by it",
             "Find a source confirming it before using it; if you can't, leave it out",
-            "Mention it vaguely, as 'recent growth'"
+            "Mention it vaguely as 'your recent growth', so it's safe even if it's wrong"
           ],
           "answer": 2,
           "explanation": "Unsourced specifics are unverified. Getting a prospect's own news wrong costs credibility."
@@ -245,10 +245,10 @@
           "type": "mcq",
           "prompt": "Which opening line is strongest?",
           "options": [
-            "'I hope this finds you well.'",
-            "'I noticed you're a leader in logistics.'",
-            "'Quick question!'",
-            "'Saw you're hiring 12 warehouse supervisors across three new sites. How are you planning to onboard them?'"
+            "'I hope this finds you well. I work with logistics teams and wanted to introduce myself.'",
+            "'I noticed you're a leader in logistics, and I'd love to learn about your plans this year.'",
+            "'Quick question! Who's the best person to talk to about warehouse operations at your company?'",
+            "'Saw you're hiring 12 warehouse supervisors across three new sites. How will you onboard them?'"
           ],
           "answer": 3,
           "explanation": "A specific, verified trigger plus a relevant question shows real research."
@@ -276,10 +276,10 @@
           "type": "mcq",
           "prompt": "Your AI draft includes the proof point 'customers see 3x pipeline growth.' You don't have data for that. What do you do?",
           "options": [
-            "Keep it; it's typical marketing",
+            "Keep it, since a claim like that is typical in sales emails",
             "Replace it with a real result you can back up, or remove it",
-            "Change it to '2x' to be safe",
-            "Add 'up to' in front of it"
+            "Lower it to '2x pipeline growth' so it's more conservative",
+            "Add 'up to' in front of it, so it's technically a maximum"
           ],
           "answer": 1,
           "explanation": "Proof points must be real. Invented numbers are both misleading and risky."
@@ -365,10 +365,10 @@
           "type": "mcq",
           "prompt": "A buyer says, 'We tried a tool like yours last year and nobody used it.' What's the best response pattern?",
           "options": [
-            "Acknowledge it, ask what got in the way, then explain how your onboarding addresses that, with facts",
-            "'Our tool is completely different, trust me.'",
-            "Offer an immediate discount",
-            "Change the subject to features"
+            "Acknowledge it, ask what got in the way, then explain how onboarding addresses that",
+            "Reassure them that your tool is completely different and much easier to adopt",
+            "Offer a discount on the first year to lower the risk of trying a tool again",
+            "Move on to a demo of the features that make your tool easier to use day to day"
           ],
           "answer": 0,
           "explanation": "Acknowledge, ask, answer. Understanding the real cause lets you respond honestly."
@@ -486,9 +486,9 @@
           "type": "mcq",
           "prompt": "Which instruction most reduces invented policies in AI support replies?",
           "options": [
-            "'Be helpful and generous.'",
-            "'Sound empathetic.'",
-            "'Keep it short.'",
+            "'Be helpful and generous, and always look for a way to resolve the issue in one reply.'",
+            "'Sound empathetic and warm, and make the customer feel heard before explaining policy.'",
+            "'Keep it short and clear, and only mention the parts of the policy that apply.'",
             "'Use only the policy below; if it's not covered, say NEEDS ESCALATION.'"
           ],
           "answer": 3,
@@ -499,10 +499,10 @@
           "type": "mcq",
           "prompt": "A customer is furious about a third failed delivery. The AI draft opens with the shipping policy. What should you change?",
           "options": [
-            "Nothing; policy first is efficient",
-            "Open by acknowledging their frustration and the repeated failures, then give the next step",
-            "Add more policy detail",
-            "Offer a refund not in the policy to calm them down"
+            "Nothing, since leading with policy sets clear expectations and saves time",
+            "Open by acknowledging their frustration and the repeated failures, then the next step",
+            "Add more detail from the shipping policy, so the customer understands what happened",
+            "Offer a refund outside the policy in the first line, to calm them down quickly"
           ],
           "answer": 1,
           "explanation": "Upset customers need acknowledgement before information, within policy."
@@ -606,9 +606,9 @@
           "type": "mcq",
           "prompt": "Budget wasn't discussed on the call, but the AI filled in '$50–75K, approved.' What should happen?",
           "options": [
-            "Keep it; it's a reasonable estimate",
-            "Round it to $60K",
-            "Delete the whole CRM entry",
+            "Keep it, since it's a reasonable estimate for a deal of this size",
+            "Round it to $60K and mark it as an estimate in the notes field",
+            "Delete the whole CRM entry and re-enter it after the next call",
             "Change it to NOT DISCUSSED and ask about budget next time"
           ],
           "answer": 3,
@@ -619,10 +619,10 @@
           "type": "mcq",
           "prompt": "You want to record calls and use an AI note-taker. What's the first thing to check?",
           "options": [
-            "Recording consent rules where you and the buyer are, and whether the tool is company-approved",
-            "Which tool has the nicest summaries",
-            "Whether the buyer uses the same tool",
-            "Nothing; recording is always fine"
+            "Recording consent rules where you and the buyer are, and that the tool is approved",
+            "Which note-taker writes the most accurate and useful summaries of sales calls",
+            "Whether the buyer's company uses the same note-taker, so the notes are shared",
+            "Whether the tool can sync its summaries into your CRM fields automatically"
           ],
           "answer": 0,
           "explanation": "Consent rules vary by location, and customer conversations belong in approved tools."
@@ -657,10 +657,10 @@
         "type": "mcq",
         "prompt": "You have 15 minutes before a first call with a regional logistics company. Which approach gives the most reliable brief?",
         "options": [
-          "Ask the AI 'Tell me about this company' with no sources",
-          "Rely on your memory of a similar company",
-          "Paste their website, a recent press release and a job post, and ask for a structured brief citing sources",
-          "Skip research and improvise"
+          "Ask an AI tool 'Tell me everything about this company' with no sources, and use its answer as the brief",
+          "Reuse the brief from a similar logistics company you met last month, updating the company name",
+          "Paste their website, a recent press release and a job post, and ask for a structured brief with sources",
+          "Skip the research and spend the time on your pitch, since the first call is for them to talk anyway"
         ],
         "answer": 2,
         "explanation": "Real sources plus citations produce a brief you can verify quickly."
@@ -688,10 +688,10 @@
         "type": "mcq",
         "prompt": "Which cold email opening is most likely to get a reply?",
         "options": [
-          "'I hope you're having a great week!'",
-          "'Saw your team launched self-serve onboarding last month. Are support tickets from new users climbing?'",
-          "'Your company is clearly a leader in the space.'",
-          "'I'd love 30 minutes to show you our platform.'"
+          "'Hope you're having a great week! I'd love to share how we help teams like yours grow.'",
+          "'Saw your team launched self-serve onboarding last month. Are new-user tickets climbing?'",
+          "'Your company is clearly a leader in logistics, and I'd love to learn more about your goals.'",
+          "'I'd love 30 minutes next week to walk you through our platform and its latest features.'"
         ],
         "answer": 1,
         "explanation": "A verified trigger and a relevant question show genuine research."
@@ -702,9 +702,9 @@
         "prompt": "A teammate wants AI to send 2,000 identical cold emails with a merge field for first names. What's your advice?",
         "options": [
           "Send fewer, genuinely relevant emails from quick account briefs, and honor opt-outs and email rules",
-          "Great idea; volume wins",
-          "Add more merge fields to look personal",
-          "Invent a mutual connection in each email"
+          "Go ahead, since volume wins in outbound; just A/B test two subject lines across the 2,000 emails",
+          "Add more merge fields, like company name, city and job title, so each email looks more personal",
+          "Mention a mutual connection or a recent event in each email, even if it's a guess, to boost replies"
         ],
         "answer": 0,
         "explanation": "Relevance beats volume, and fake personalization damages your domain and brand."
@@ -714,10 +714,10 @@
         "type": "mcq",
         "prompt": "A buyer says, 'Your price is higher than the alternative we're looking at.' Which response follows the honest pattern?",
         "options": [
-          "'You get what you pay for.'",
-          "'I can give you 40% off today.' (not approved)",
-          "Ignore it and continue the demo",
-          "'That's fair to raise. What are you comparing on? Here's what's included and what customers like you typically see, with numbers I can back up.'"
+          "'That's fair, and honestly, you get what you pay for. Our customers find the price pays for itself quickly.'",
+          "'I hear you. If you sign this week, I can give you 40% off today to match them.' (discount not approved)",
+          "'Good point. Let me show you the rest of the demo first, and I think the value will speak for itself.'",
+          "'That's fair to raise. What are you comparing on? Here's what's included, with numbers I can back up.'"
         ],
         "answer": 3,
         "explanation": "Acknowledge, ask, answer with facts. Never offer unapproved discounts."
@@ -746,10 +746,10 @@
         "type": "mcq",
         "prompt": "A support reply drafted by AI promises 'a full refund and a free month.' Your policy offers a refund only within 30 days, and this purchase was 45 days ago. What's the right action?",
         "options": [
-          "Send it; the customer will be happy",
-          "Remove the refund but keep the free month",
-          "Rewrite it to match the policy and escalate if an exception seems warranted",
-          "Ask the AI to be more generous"
+          "Send it as is, since a happy customer is worth more than a strict reading of the policy",
+          "Remove the refund but keep the free month, so the customer still gets something extra",
+          "Rewrite it to match the policy, and escalate if an exception seems genuinely warranted",
+          "Ask the AI to soften the wording so the refund sounds like a one-time goodwill gesture"
         ],
         "answer": 2,
         "explanation": "Replies must match policy. Exceptions are a human decision."
@@ -759,10 +759,10 @@
         "type": "mcq",
         "prompt": "What's the most effective way to keep AI support replies consistently on-brand?",
         "options": [
-          "Ask for 'our brand voice'",
+          "Add 'Write in our brand voice: friendly, professional and helpful' at the end of each prompt",
           "Paste written voice rules, words to use and avoid, and an example reply above the prompt",
-          "Let each agent prompt differently",
-          "Use the longest model available"
+          "Let each agent write their own prompt, so replies match each agent's personal style",
+          "Switch to the largest available model, since bigger models follow brand tone better"
         ],
         "answer": 1,
         "explanation": "Explicit rules and an example give consistent results."
@@ -772,10 +772,10 @@
         "type": "mcq",
         "prompt": "Your AI note summary says the buyer is 'very excited and ready to move forward.' Your notes say they were 'interested but need to check with finance.' What do you put in the CRM?",
         "options": [
-          "The AI's version; it's motivating",
-          "Leave the stage blank",
+          "The AI's version, since a positive summary keeps the team motivated and the buyer was engaged",
+          "Leave the stage and next-step fields blank until the buyer confirms the budget in writing",
           "What the notes support: interested, finance approval needed, next step to confirm budget",
-          "Mark the deal closed-won"
+          "Move the deal to the commit stage so it appears in this quarter's forecast, then adjust later"
         ],
         "answer": 2,
         "explanation": "CRM fields must reflect what was said. Optimistic summaries ruin forecasts."
@@ -786,9 +786,9 @@
         "prompt": "Which CRM prompt instruction best prevents invented data?",
         "options": [
           "'Write NOT DISCUSSED if a field wasn't covered; use only what's in the notes.'",
-          "'Be thorough.'",
-          "'Fill every field.'",
-          "'Make reasonable assumptions.'"
+          "'Be thorough and complete every CRM field as accurately as you possibly can.'",
+          "'Fill every field, using typical values for companies of this size and type.'",
+          "'Make reasonable assumptions where the notes are unclear, and keep it brief.'"
         ],
         "answer": 0,
         "explanation": "Explicitly allowing gaps stops the AI from filling them with guesses."

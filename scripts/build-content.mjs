@@ -34,6 +34,12 @@ function checkQuestion(where, q, ids, { allowShort }) {
     case 'mcq':
       if (!Array.isArray(q.options) || q.options.length < 3) err(w, 'mcq needs ≥ 3 options');
       else if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) err(w, 'mcq answer index out of range');
+      else {
+        // A correct option much longer than every distractor gives the answer away.
+        const others = q.options.filter((_, i) => i !== q.answer).map((o) => String(o).length);
+        if (String(q.options[q.answer]).length > 1.25 * Math.max(...others))
+          warn(w, 'correct option is much longer than every distractor (balance the option lengths)');
+      }
       break;
     case 'multi':
       if (!Array.isArray(q.options) || q.options.length < 3) err(w, 'multi needs ≥ 3 options');

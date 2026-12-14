@@ -26,6 +26,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 ## Backlog (top = next)
 
+0. After launch: every Wednesday build starts with learner feedback (open problem reports, weakest lessons), per `ops/runbooks/weekly-build.md`. Shipped 2026-12-14.
 1. **Teacher voice audio, remaining 18 live courses (owner runs, on their Mac).** For each, run `node scripts/gen-voice.mjs --only <slug>` (check ElevenLabs credit first; each course uses about what AI Quickstart did), then tell Claude which ones ran so it can check playback and commit `public/audio`, `content/audio-manifest.json` and `content/audio-hashes.json`. Tick each one off here.
     - [x] ai-quickstart (2026-12-14)
     - [ ] prompting-that-works

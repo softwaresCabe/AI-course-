@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import TeacherAvatar from './TeacherAvatar';
+import ReportProblem from './ReportProblem';
 import type { Slide, Teacher } from '@/lib/content/types';
 
 // Narrated slide player for the AI teacher.
@@ -30,6 +31,7 @@ export default function TeacherPlayer({
   teacher,
   slides,
   hasAudio,
+  signedIn = false,
   onFinished,
 }: {
   courseSlug: string;
@@ -37,6 +39,7 @@ export default function TeacherPlayer({
   teacher: Teacher;
   slides: Slide[];
   hasAudio: boolean;
+  signedIn?: boolean;
   onFinished?: () => void;
 }) {
   const [i, setI] = useState(0);
@@ -189,9 +192,12 @@ export default function TeacherPlayer({
           CC
         </button>
       </div>
-      <div className="flex items-center gap-2 bg-black/30 px-5 py-2 text-[11px] text-white/45 sm:px-8">
+      <div className="flex flex-wrap items-center gap-2 bg-black/30 px-5 py-2 text-[11px] text-white/45 sm:px-8">
         <span className="font-semibold text-white/70">{teacher.name}</span> is an AI teacher · voice is synthetic ·{' '}
         <a className="underline hover:text-white/80" href="/legal/ai-disclosure">how this works</a>
+        <span className="ml-auto">
+          <ReportProblem key={i} course={courseSlug} lesson={lessonSlug} target="slide" refId={String(i + 1)} signedIn={signedIn} dark label={`Report a problem with slide ${i + 1}`} />
+        </span>
       </div>
     </section>
   );
