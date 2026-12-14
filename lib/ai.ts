@@ -39,13 +39,40 @@ export async function reserveTutorMessage(userId: string, pro: boolean): Promise
   return row ? limit - row.messages : -1;
 }
 
-export async function recordUsage(userId: string, usage: { input_tokens?: number | null; output_tokens?: number | null } | undefined) {
+export type Usage = {
+  input_tokens?: number | null;
+  output_tokens?: number | null;
+  cache_read_input_tokens?: number | null;
+  cache_creation_input_tokens?: number | null;
+};
+
+/** Add one call's tokens to today's row. Cache reads and writes are billed differently, so they're kept apart. */
+export async function recordUsage(userId: string, usage: Usage | undefined) {
   if (!usage) return;
-  await q('UPDATE ai_usage SET input_tokens = input_tokens + $2, output_tokens = output_tokens + $3 WHERE user_id = $1 AND day = CURRENT_DATE', [
-    userId,
-    usage.input_tokens ?? 0,
-    usage.output_tokens ?? 0,
-  ]).catch(() => {});
+  await q(
+    `INSERT INTO ai_usage (user_id, day, messages, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens)
+     VALUES ($1, CURRENT_DATE, 0, $2, $3, $4, $5)
+     ON CONFLICT (user_id, day) DO UPDATE SET
+       input_tokens = ai_usage.input_tokens + $2,
+       output_tokens = ai_usage.output_tokens + $3,
+       cache_read_tokens = ai_usage.cache_read_tokens + $4,
+       cache_write_tokens = ai_usage.cache_write_tokens + $5`,
+    [userId, usage.input_tokens ?? 0, usage.output_tokens ?? 0, usage.cache_read_input_tokens ?? 0, usage.cache_creation_input_tokens ?? 0],
+  ).catch(() => {});
+}
+
+/**
+ * Trim chat history for the tutor without breaking the prompt cache.
+ * A window that slides by one turn changes the prefix on every request, so nothing after the
+ * system prompt is ever reused. Instead keep everything up to 24 messages, then drop old turns
+ * in blocks of 8: the start of the window stays put for 8 messages at a time, and the cached
+ * history keeps hitting. Expects alternating turns that start and end with the user.
+ */
+export function chatWindow<T>(messages: T[]): T[] {
+  const len = messages.length;
+  if (len <= 24) return messages;
+  const keep = 16 + ((len - 24) % 8);
+  return messages.slice(len - keep);
 }
 
 function lessonContext(course: Course, lesson: Lesson) {
@@ -89,6 +116,9 @@ export function tutorStream(course: Course, lesson: Lesson, messages: ChatMsg[],
     model,
     max_tokens: 4000,
     output_config: { effort: 'low' },
+    // The system prompt (lesson + rules) carries its own breakpoint; this automatic one caches
+    // the conversation so far, so each new turn pays full price only for the new message.
+    cache_control: { type: 'ephemeral' },
     system: tutorSystem(course, lesson),
     messages: messages.map((m) => ({ role: m.role, content: m.content })),
   });
@@ -125,7 +155,7 @@ const GradeSchema = z.object({
 export type ProjectGrade = z.infer<typeof GradeSchema> & { fraction: number };
 
 /** Grade a certificate project against its rubric. */
-export async function gradeProject(course: Course, project: ShortAnswer, submission: string): Promise<ProjectGrade> {
+export async function gradeProject(course: Course, project: ShortAnswer, submission: string, userId?: string): Promise<ProjectGrade> {
   const res = await anthropic().messages.parse({
     model: GRADER_MODEL,
     max_tokens: 6000,
@@ -146,6 +176,7 @@ Return one entry in "criteria" per rubric item, in order.`,
       },
     ],
   });
+  if (userId) await recordUsage(userId, res.usage);
   const parsed = res.parsed_output;
   if (!parsed || parsed.criteria.length === 0) throw new Error('grader returned no result');
   const scores = project.rubric.map((_, i) => Math.max(0, Math.min(1, parsed.criteria[i]?.score ?? 0)));

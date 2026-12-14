@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getLesson } from '@/lib/content';
 import { lessonAccess, textStreamResponse } from '@/lib/access';
-import { aiConfigured, recordUsage, reserveTutorMessage, tutorModelFor, tutorStream, type ChatMsg } from '@/lib/ai';
+import { aiConfigured, chatWindow, recordUsage, reserveTutorMessage, tutorModelFor, tutorStream, type ChatMsg } from '@/lib/ai';
 import { pricing } from '@/lib/brand';
 import { track } from '@/lib/db';
 
@@ -13,10 +13,11 @@ export async function POST(req: Request) {
   if (!user) return NextResponse.json({ error: 'Sign in to chat with your AI teacher.' }, { status: 401 });
   if (!allowed) return NextResponse.json({ error: 'Upgrade to Pro to unlock this lesson.' }, { status: 402 });
   if (!aiConfigured()) return NextResponse.json({ error: 'The AI tutor isn’t configured on this server yet.' }, { status: 501 });
-  const clean = (Array.isArray(messages) ? messages : [])
-    .filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
-    .slice(-16)
-    .map((m) => ({ role: m.role, content: m.content.slice(0, 8000) }));
+  const clean = chatWindow(
+    (Array.isArray(messages) ? messages : [])
+      .filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+      .map((m) => ({ role: m.role, content: m.content.slice(0, 8000) })),
+  );
   if (!clean.length || clean[0].role !== 'user' || clean[clean.length - 1].role !== 'user') return NextResponse.json({ error: 'bad request' }, { status: 400 });
   const left = await reserveTutorMessage(user.id, pro);
   if (left < 0)
