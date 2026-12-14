@@ -32,3 +32,18 @@ Kevin chose to rename before buying anything. First-pass shortlist (web search o
 Rejected: Learnlift (an existing learning app), Skillbloom (existing site), Minutecraft (too close to Minecraft).
 
 Next: check .com availability for the owner's pick, then a USPTO search (Classes 41, 9, 42) before buying the domain.
+
+## .com availability (2026-12-14, Verisign RDAP registry lookup)
+
+Owner approved the lookup. "Registered" means someone holds it (it may be parked or for sale at a premium); "available" means unregistered at lookup time.
+
+| Domain | Status |
+|---|---|
+| skillwright.com, tinkerlane.com, quillstep.com, nimbleskill.com, mindstride.com | Registered |
+| skillwrightai.com, tinkerlaneai.com, quillstepai.com, nimbleskillai.com | Available |
+| **briskwright.com** | Available. Web search: no business by this name; Brisk Teaching (edtech) uses "Brisk", so some nearby risk. |
+| **skillfathom.com** | Available. Web search: no business by this name; "Fathom" is an AI notetaker brand in a different field. |
+| skillwrights.com, tinkerlanes.com, quillsteps.com | Available (plural forms of shortlist names) |
+| nimbleward.com, skillfernery.com, skillthicket.com | Available (weaker names) |
+
+Next: owner picks; then a USPTO search on the pick before buying.

@@ -8,7 +8,7 @@ These are enough for the pre-launch schedule (Monday check-in, Wednesday build, 
 
 1. **Done (2026-12-13).** ~~Merge the work into `main`.~~ Scheduled runs start from the default branch, so they only see this work once it is merged. Claude can open the pull request; the owner merges it on GitHub.
 2. **Pick the check-in time.** Tell Claude your time zone and when you want the Monday check-in (for example, Monday 8:00 am).
-3. **Turn on notifications** for the Claude app on your phone. Each run finishes with a push notification, and the check-in arrives that way. You answer in that run's conversation.
+3. **Done (2026-12-14).** **Turn on notifications** for the Claude app on your phone. Each run finishes with a push notification, and the check-in arrives that way. You answer in that run's conversation.
 4. **Use the "AI-course-" cloud environment for company work.** It already has this repository. Claude creates the scheduled runs there. When you start a company session yourself, pick that environment from the environment menu in the session's title bar.
 5. **Permission prompts.** An unattended run can stall if it stops to ask permission. Two options, your choice:
    - Choose **Auto** in the mode dropdown next to the prompt box, where your organization offers it.
