@@ -5,7 +5,8 @@ Newest first. One short entry per run.
 ## 2026-12-14: name chosen (interactive session)
 - "SkillSprint" conflicts with a live US mark; owner chose **Wrenstep** after two shortlist rounds (`company/name-check.md`).
 - Renamed the app, docs and marketing; legal drafts renamed (name only) with the owner's OK.
-- Next: owner buys wrenstep.com, then the company mailbox and social handles (`ops/access-setup.md` Stage B).
+- Owner bought wrenstep.com (Squarespace Domains); confirmed at the .com registry.
+- Next: the company mailbox and social handles (`ops/access-setup.md` Stage B).
 
 ## 2026-12-14: setup continued (interactive session)
 - Owner approved continuing setup with full repo permission until production (`ops/decisions.md`).
