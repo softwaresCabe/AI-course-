@@ -13,11 +13,13 @@
     "voice": "node scripts/gen-voice.mjs",
     "typecheck": "npm run content && tsc --noEmit",
     "lint": "oxlint app components lib",
-    "test:e2e": "npm run content && node scripts/e2e.mjs"
+    "test:e2e": "npm run content && node scripts/e2e.mjs",
+    "kpis": "node scripts/kpis.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.10.0",
     "@electric-sql/pglite": "^0.6.3",
+    "@sentry/nextjs": "^11.27.0",
     "marked": "^18.2.1",
     "next": "^16.4.6",
     "pg": "^8.23.1",

@@ -10,6 +10,8 @@
       "Bash(npm run lint)",
       "Bash(npm run build)",
       "Bash(npm run test:e2e)",
+      "Bash(npm run kpis)",
+      "Bash(npm run kpis -- --json)",
       "Bash(node scripts/build-content.mjs:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
