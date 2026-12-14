@@ -84,7 +84,7 @@ Only these. Everything else waits for Monday.
 - Runs follow `CLAUDE.md`: no fabricated social proof, AI teachers disclosed, no third-party videos, no paid ads without the gate and owner approval.
 - Runs never post, send email to customers, spend money, change prices or change legal text unless that exact item was approved, and the approval is recorded in `ops/decisions.md` or the check-in file.
 - Every code change must pass `node scripts/build-content.mjs`, `npm run typecheck` and `npm run build` before it is committed.
-- Work goes on a branch and a pull request. The owner merges. Content-only pull requests can graduate to auto-merge once CI exists and the owner agrees.
+- Work goes on a branch and a pull request, and CI (`.github/workflows/ci.yml`) must pass. Until the move to production, Claude may merge its own pull requests once CI is green (owner decision 2026-12-14); after launch the owner merges unless a new decision says otherwise.
 
 ## 8. Getting more autonomous over time
 
