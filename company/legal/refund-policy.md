@@ -4,7 +4,7 @@
 
 *Last updated: [DATE]*
 
-We don't offer free trials. Instead, you can try SkillSprint's free courses first, and **every first purchase comes with a 14-day money-back guarantee.** If SkillSprint isn't right for you, email us within 14 days and we'll refund you in full. You don't need to give a reason, and we won't ask you to justify it.
+We don't offer free trials. Instead, you can try Wrenstep's free courses first, and **every first purchase comes with a 14-day money-back guarantee.** If Wrenstep isn't right for you, email us within 14 days and we'll refund you in full. You don't need to give a reason, and we won't ask you to justify it.
 
 ## What's covered
 

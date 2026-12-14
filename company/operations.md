@@ -1,4 +1,4 @@
-# SkillSprint operations: the AI-native operating model
+# Wrenstep operations: the AI-native operating model
 
 *How a solo founder plus five AI agent roles run the company each week. **The cadence in use is `ops/README.md`** (one weekly owner check-in, no daily approval windows); where they differ, `ops/README.md` wins. **Agents do the work, and the founder approves anything outward-facing.** Costs marked **(verify)** are list-price estimates to confirm when creating accounts.*
 
@@ -14,7 +14,7 @@
    - Agents don't hold production write credentials beyond their role.
    - Stripe refunds go through a capped, policy-checked tool.
    - No agent can delete user data, revoke certificates or change prices on its own.
-6. **Disclose AI.** Customer-facing replies written by an agent are signed "SkillSprint Support" and are labeled as AI-assisted in the footer ("Replies may be drafted with AI and reviewed by our team"). We never imply a human wrote something they didn't.
+6. **Disclose AI.** Customer-facing replies written by an agent are signed "Wrenstep Support" and are labeled as AI-assisted in the footer ("Replies may be drafted with AI and reviewed by our team"). We never imply a human wrote something they didn't.
 
 ---
 
@@ -168,7 +168,7 @@ Each agent is a Claude-powered role with its own system prompt, tools, permissio
 
 *Placeholders in `{curly}` are filled by the help desk. Every reply ends with the standard sign-off:*
 
-> — SkillSprint Support
+> — Wrenstep Support
 > *Replies may be drafted with AI assistance and reviewed by our team.*
 
 ### Macro 1: Refund request (within the 14-day guarantee)
@@ -177,7 +177,7 @@ Each agent is a Claude-powered role with its own system prompt, tools, permissio
 >
 > Hi {first_name},
 >
-> No problem, and thanks for giving SkillSprint a try. I've refunded **{amount}** to your {card_brand} ending in {last4}. You should see it in 5–10 business days, depending on your bank.
+> No problem, and thanks for giving Wrenstep a try. I've refunded **{amount}** to your {card_brand} ending in {last4}. You should see it in 5–10 business days, depending on your bank.
 >
 > Your {plan_name} plan has been cancelled, so you won't be charged again. You still have free access to the full *AI Quickstart* course and the first lesson of every course. Under our refund policy, certificates earned on the refunded plan are deactivated. Your *AI Quickstart* certificate stays valid.
 >
@@ -195,7 +195,7 @@ Each agent is a Claude-powered role with its own system prompt, tools, permissio
 >
 > Sorry about that. Sign-in links usually arrive within a minute. Here's what fixes it 9 times out of 10:
 >
-> 1. **Check spam, junk, or Promotions.** Search for "SkillSprint". The sender is {sender_address}.
+> 1. **Check spam, junk, or Promotions.** Search for "Wrenstep". The sender is {sender_address}.
 > 2. **Make sure it's the right address.** We have your account under **{masked_email}**. If you signed up with a different email, request the link there.
 > 3. **Work email?** Some company filters hold automated emails for a few minutes or block them. Try again in 5 minutes, or ask IT to allow {sender_domain}.
 > 4. **Use the newest link.** Each link works once and expires after {link_expiry_minutes} minutes. Requesting a new one cancels older ones.
@@ -245,7 +245,7 @@ Each agent is a Claude-powered role with its own system prompt, tools, permissio
 
 ### Macro 5: Team invoice request
 
-> **Subject:** Your SkillSprint Teams invoice
+> **Subject:** Your Wrenstep Teams invoice
 >
 > Hi {first_name},
 >

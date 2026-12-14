@@ -1,4 +1,4 @@
-"""SkillSprint 24-month financial model (base / conservative / aggressive).
+"""Wrenstep 24-month financial model (base / conservative / aggressive).
 
 Regenerates company/financial-model.csv. All inputs are planning ASSUMPTIONS documented in
 company/unit-economics.md. Policy: $0 paid advertising in every scenario.

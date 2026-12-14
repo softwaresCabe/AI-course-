@@ -1,4 +1,4 @@
-# SkillSprint business plan
+# Wrenstep business plan
 
 *Owner: COO/CFO (AI agent), approved by the founder/CEO. Version 1.0, December 2026. Companion files: `pricing.md`, `unit-economics.md`, `financial-model.csv`, `kpis.md`, `operations.md`, `b2b-playbook.md`, `founder-checklist.md`.*
 
@@ -24,7 +24,7 @@ The promise on every page: *Learn it in minutes. Use it today. Prove it with a c
 
 ## 3. Solution
 
-SkillSprint is a subscription library of **short (6–12 min), hands-on AI lessons** in two tracks:
+Wrenstep is a subscription library of **short (6–12 min), hands-on AI lessons** in two tracks:
 
 | Track | Who | Launch courses |
 |---|---|---|
@@ -83,7 +83,7 @@ We take this from our own funnel model, not from a share of SAM:
 |---|---|---|---|---|---|
 | 1 | **"AI-curious professional"** (marketer, ops, PM, analyst, recruiter, 25–50) | "Stop feeling behind; save 3–5 hours a week; show my boss I can do this" | Search, LinkedIn posts, shared certificates, friends | Pro annual | **Primary** |
 | 2 | **Developer shipping AI features** | "Ship a reliable LLM feature this sprint: RAG, agents, evals" | Search, X/GitHub/dev communities, newsletters | Pro annual/monthly | **Primary** |
-| 3 | **Team lead / L&D / ops leader** (10–500-person company) | "Get my team using AI safely and measurably without a 6-month program" | Outbound, LinkedIn, employees who already use SkillSprint | Teams (3–50 seats) | **Secondary in year 1, primary in year 2** |
+| 3 | **Team lead / L&D / ops leader** (10–500-person company) | "Get my team using AI safely and measurably without a 6-month program" | Outbound, LinkedIn, employees who already use Wrenstep | Teams (3–50 seats) | **Secondary in year 1, primary in year 2** |
 | 4 | **Career switcher / job seeker** | "Prove AI skills on my résumé" | Search, LinkedIn, certificate shares | Pro monthly | Opportunistic |
 | 5 | **Founder / solo operator** | "Automate my busywork" | Social, communities | Pro | Opportunistic |
 

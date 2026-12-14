@@ -39,7 +39,7 @@
 
 **CTA:** "Full lesson free, #01, link in bio" → `/s/s01` → `/courses/prompting-that-works`
 
-**Caption:** The 5-part prompt that fixes generic AI answers: Role, Task, Context, Format, Constraints. Screenshot it and try it on your next email. Works in ChatGPT, Claude or Gemini. 🤖 Narrated by Theo, SkillSprint's AI teacher.
+**Caption:** The 5-part prompt that fixes generic AI answers: Role, Task, Context, Format, Constraints. Screenshot it and try it on your next email. Works in ChatGPT, Claude or Gemini. 🤖 Narrated by Theo, Wrenstep's AI teacher.
 #chatgpttips #promptengineering #aitools #worksmarter #productivity
 
 ---
@@ -66,7 +66,7 @@
 
 **CTA:** "Start the course free, #02, link in bio" → `/s/s02` → `/courses/prompting-that-works`
 
-**Caption:** One line that makes ChatGPT, Claude or Gemini ask YOU the right questions before writing. Full prompt is in the pinned comment. 🤖 Narrated by Theo, SkillSprint's AI teacher.
+**Caption:** One line that makes ChatGPT, Claude or Gemini ask YOU the right questions before writing. Full prompt is in the pinned comment. 🤖 Narrated by Theo, Wrenstep's AI teacher.
 #aiprompts #chatgpt #productivityhacks #aiatwork
 
 ---
@@ -95,7 +95,7 @@
 
 **CTA:** "Start the course free, #03, link in bio" → `/s/s03` → `/courses/prompting-that-works`
 
-**Caption:** Stop describing the tone you want. Show it. Two examples beat ten adjectives. Template in the pinned comment. 🤖 Narrated by Theo, SkillSprint's AI teacher.
+**Caption:** Stop describing the tone you want. Show it. Two examples beat ten adjectives. Template in the pinned comment. 🤖 Narrated by Theo, Wrenstep's AI teacher.
 #promptengineering #copywriting #chatgpttips #aiforbusiness
 
 ---
@@ -123,7 +123,7 @@
 
 **CTA:** "Free course, #04, link in bio" → `/s/s04` → `/courses/ai-quickstart`
 
-**Caption:** AI hallucinations are confident and specific, and that's what makes them dangerous. Check numbers, names and citations before anything goes in a deck. 🤖 Narrated by Nova, SkillSprint's AI teacher.
+**Caption:** AI hallucinations are confident and specific, and that's what makes them dangerous. Check numbers, names and citations before anything goes in a deck. 🤖 Narrated by Nova, Wrenstep's AI teacher.
 #aihallucinations #chatgpt #factcheck #aiatwork #careertips
 
 ---
@@ -145,7 +145,7 @@
 
 **CTA:** "Free course, #05, link in bio" → `/s/s05` → `/courses/ai-quickstart`
 
-**Caption:** Using AI at work? Keep these out of the chat: personal data, secrets, confidential numbers. Use placeholders instead. You get the same output with zero risk. 🤖 Narrated by Nova, SkillSprint's AI teacher.
+**Caption:** Using AI at work? Keep these out of the chat: personal data, secrets, confidential numbers. Use placeholders instead. You get the same output with zero risk. 🤖 Narrated by Nova, Wrenstep's AI teacher.
 #aisafety #dataprivacy #chatgpt #aiatwork #cybersecurity
 
 ---
@@ -174,7 +174,7 @@
 
 **CTA:** "Free course, #06, link in bio" → `/s/s06` → `/courses/ai-quickstart`
 
-**Caption:** Chat with a PDF without trusting it blindly: make the AI quote its source and admit when something isn't there. Prompt in the pinned comment. 🤖 Narrated by Nova, SkillSprint's AI teacher.
+**Caption:** Chat with a PDF without trusting it blindly: make the AI quote its source and admit when something isn't there. Prompt in the pinned comment. 🤖 Narrated by Nova, Wrenstep's AI teacher.
 #chatgpttips #pdf #aitools #productivity #worksmarter
 
 ---
@@ -202,7 +202,7 @@
 
 **CTA:** "Start the course free, #07, link in bio" → `/s/s07` → `/courses/ai-writing-email`
 
-**Caption:** No + reason + alternative: the three-part structure for declining anything at work. Let AI draft it; you make sure the alternative is real. 🤖 Narrated by Iris, SkillSprint's AI teacher.
+**Caption:** No + reason + alternative: the three-part structure for declining anything at work. Let AI draft it; you make sure the alternative is real. 🤖 Narrated by Iris, Wrenstep's AI teacher.
 #emailtips #communicationskills #chatgpt #careeradvice #aiatwork
 
 ---
@@ -230,7 +230,7 @@
 
 **CTA:** "Start the course free, #08, link in bio" → `/s/s08` → `/courses/ai-writing-email`
 
-**Caption:** Make ChatGPT, Claude or Gemini write like you: turn 3 of your own emails into a reusable 8-rule style guide. 🤖 Narrated by Iris, SkillSprint's AI teacher.
+**Caption:** Make ChatGPT, Claude or Gemini write like you: turn 3 of your own emails into a reusable 8-rule style guide. 🤖 Narrated by Iris, Wrenstep's AI teacher.
 #writingtips #chatgpt #emailmarketing #productivity #aitools
 
 ---
@@ -258,7 +258,7 @@
 
 **CTA:** "Start the course free, #09, link in bio" → `/s/s09` → `/courses/ai-writing-email`
 
-**Caption:** Use AI as an editor, not a ghostwriter: cut 40%, ask first, and make it list what it removed. 🤖 Narrated by Iris, SkillSprint's AI teacher.
+**Caption:** Use AI as an editor, not a ghostwriter: cut 40%, ask first, and make it list what it removed. 🤖 Narrated by Iris, Wrenstep's AI teacher.
 #writing #emailtips #chatgpttips #worksmarter #businesswriting
 
 ---
@@ -286,7 +286,7 @@
 
 **CTA:** "Free lesson, #10, link in bio" → `/s/s10` → `/courses/ai-spreadsheets-data`
 
-**Caption:** Describe your sheet (app, tab, columns, headers) and AI writes the formula. Then check 3 rows by hand. Works for Excel and Google Sheets. 🤖 Narrated by Sol, SkillSprint's AI teacher.
+**Caption:** Describe your sheet (app, tab, columns, headers) and AI writes the formula. Then check 3 rows by hand. Works for Excel and Google Sheets. 🤖 Narrated by Sol, Wrenstep's AI teacher.
 #excel #googlesheets #exceltips #spreadsheets #aitools
 
 ---
@@ -314,7 +314,7 @@
 
 **CTA:** "Start the course free, #11, link in bio" → `/s/s11` → `/courses/ai-spreadsheets-data`
 
-**Caption:** =PROPER(TRIM(A2)) cleans messy names in seconds. But watch out for McDonald and van der Berg. Keep your original column! 🤖 Narrated by Sol, SkillSprint's AI teacher.
+**Caption:** =PROPER(TRIM(A2)) cleans messy names in seconds. But watch out for McDonald and van der Berg. Keep your original column! 🤖 Narrated by Sol, Wrenstep's AI teacher.
 #exceltips #googlesheets #datacleaning #spreadsheets #excel
 
 ---
@@ -340,7 +340,7 @@
 
 **CTA:** "Start the course free, #12, link in bio" → `/s/s12` → `/courses/ai-spreadsheets-data`
 
-**Caption:** 3 checks before you trust any AI data analysis: rows, method, recompute one number. Takes 2 minutes and saves your credibility. 🤖 Narrated by Sol, SkillSprint's AI teacher.
+**Caption:** 3 checks before you trust any AI data analysis: rows, method, recompute one number. Takes 2 minutes and saves your credibility. 🤖 Narrated by Sol, Wrenstep's AI teacher.
 #dataanalysis #excel #chatgpt #analytics #aiatwork
 
 ---
@@ -368,7 +368,7 @@
 
 **CTA:** "Start the course free, #13, link in bio" → `/s/s13` → `/courses/ai-marketing-content`
 
-**Caption:** Content calendar in 10 minutes: 1 idea × 5 angles = 20 distinct posts. (Write the customer stories yourself. Never let AI invent them.) 🤖 Narrated by Juno, SkillSprint's AI teacher.
+**Caption:** Content calendar in 10 minutes: 1 idea × 5 angles = 20 distinct posts. (Write the customer stories yourself. Never let AI invent them.) 🤖 Narrated by Juno, Wrenstep's AI teacher.
 #contentmarketing #socialmediatips #marketingtips #chatgpt #contentcreation
 
 ---
@@ -397,7 +397,7 @@
 
 **CTA:** "Free lesson, #14, link in bio" → `/s/s14` → `/courses/ai-marketing-content`
 
-**Caption:** Voice-of-customer research in 10 minutes: get AI to pull the exact phrases from your reviews, then use them as headlines. 🤖 Narrated by Juno, SkillSprint's AI teacher.
+**Caption:** Voice-of-customer research in 10 minutes: get AI to pull the exact phrases from your reviews, then use them as headlines. 🤖 Narrated by Juno, Wrenstep's AI teacher.
 #marketingtips #copywriting #customerresearch #contentmarketing #aitools
 
 ---
@@ -425,7 +425,7 @@
 
 **CTA:** "Start the course free, #15, link in bio" → `/s/s15` → `/courses/ai-marketing-content`
 
-**Caption:** A/B test angles, not random rewrites: same offer, same length, one variable. AI writes the variants; you get a real learning. 🤖 Narrated by Juno, SkillSprint's AI teacher.
+**Caption:** A/B test angles, not random rewrites: same offer, same length, one variable. AI writes the variants; you get a real learning. 🤖 Narrated by Juno, Wrenstep's AI teacher.
 #abtesting #conversionrateoptimization #copywriting #marketingtips #landingpage
 
 ---
@@ -455,7 +455,7 @@
 
 **CTA:** "Free lesson, #16, link in bio" → `/s/s16` → `/courses/ai-meetings-research`
 
-**Caption:** Meeting notes with AI, minus the invented owners. "Don't guess, write UNASSIGNED" turns gaps into follow-ups. 🤖 Narrated by Kai, SkillSprint's AI teacher.
+**Caption:** Meeting notes with AI, minus the invented owners. "Don't guess, write UNASSIGNED" turns gaps into follow-ups. 🤖 Narrated by Kai, Wrenstep's AI teacher.
 #meetingnotes #productivity #projectmanagement #chatgpt #aiatwork
 
 ---
@@ -483,7 +483,7 @@
 
 **CTA:** "Start the course free, #17, link in bio" → `/s/s17` → `/courses/ai-meetings-research`
 
-**Caption:** 10-minute meeting prep: stakeholder goals, likely questions, sharp questions to ask, and the decision you need. 🤖 Narrated by Kai, SkillSprint's AI teacher.
+**Caption:** 10-minute meeting prep: stakeholder goals, likely questions, sharp questions to ask, and the decision you need. 🤖 Narrated by Kai, Wrenstep's AI teacher.
 #meetings #careertips #productivity #leadership #aitools
 
 ---
@@ -511,7 +511,7 @@
 
 **CTA:** "Start the course free, #18, link in bio" → `/s/s18` → `/courses/ai-meetings-research`
 
-**Caption:** Better decisions with AI: compare options, then make it argue against its own pick and separate facts from assumptions. 🤖 Narrated by Kai, SkillSprint's AI teacher.
+**Caption:** Better decisions with AI: compare options, then make it argue against its own pick and separate facts from assumptions. 🤖 Narrated by Kai, Wrenstep's AI teacher.
 #decisionmaking #leadership #criticalthinking #chatgpt #management
 
 ---
@@ -538,7 +538,7 @@
 
 **CTA:** "Free lesson, #19, link in bio" → `/s/s19` → `/courses/no-code-ai-automation`
 
-**Caption:** Frequency, rules, cost of error: the 3-question audit that tells you what to automate first (and where to keep a human in the loop). 🤖 Narrated by Remy, SkillSprint's AI teacher.
+**Caption:** Frequency, rules, cost of error: the 3-question audit that tells you what to automate first (and where to keep a human in the loop). 🤖 Narrated by Remy, Wrenstep's AI teacher.
 #automation #nocode #zapier #productivity #operations
 
 ---
@@ -565,7 +565,7 @@
 
 **CTA:** "Start the course free, #20, link in bio" → `/s/s20` → `/courses/custom-ai-assistants`
 
-**Caption:** The 5-block template for custom GPT / Project / Gem instructions, plus the 5 test inputs that break most assistants. 🤖 Narrated by Ada, SkillSprint's AI teacher.
+**Caption:** The 5-block template for custom GPT / Project / Gem instructions, plus the 5 test inputs that break most assistants. 🤖 Narrated by Ada, Wrenstep's AI teacher.
 #customgpt #chatgpt #aiassistant #nocode #aitools
 
 ---
@@ -599,7 +599,7 @@
 
 **CTA:** "Start the course free, #21, link in bio" → `/s/s21` → `/courses/ai-coding-assistants`
 
-**Caption:** CLAUDE.md / AGENTS.md in 4 sections: commands, conventions, don'ts, definition of done. Keep it short and add a line when a mistake repeats. 🤖 Narrated by Orion, SkillSprint's AI teacher.
+**Caption:** CLAUDE.md / AGENTS.md in 4 sections: commands, conventions, don'ts, definition of done. Keep it short and add a line when a mistake repeats. 🤖 Narrated by Orion, Wrenstep's AI teacher.
 #claudecode #aicoding #softwareengineering #devtools #programming
 
 ---
@@ -626,7 +626,7 @@
 
 **CTA:** "Start the course free, #22, link in bio" → `/s/s22` → `/courses/ai-coding-assistants`
 
-**Caption:** Test-first with AI coding agents: you own the test, the agent owns the implementation, and "don't touch the tests" is non-negotiable. 🤖 Narrated by Orion, SkillSprint's AI teacher.
+**Caption:** Test-first with AI coding agents: you own the test, the agent owns the implementation, and "don't touch the tests" is non-negotiable. 🤖 Narrated by Orion, Wrenstep's AI teacher.
 #tdd #aicoding #softwaretesting #developers #codingtips
 
 ---
@@ -648,7 +648,7 @@
 
 **CTA:** "Start the course free, #23, link in bio" → `/s/s23` → `/courses/ai-coding-assistants`
 
-**Caption:** The AI code review checklist: dependencies (they can be hallucinated), security, error paths, provenance. Diff the lockfile, always. 🤖 Narrated by Orion, SkillSprint's AI teacher.
+**Caption:** The AI code review checklist: dependencies (they can be hallucinated), security, error paths, provenance. Diff the lockfile, always. 🤖 Narrated by Orion, Wrenstep's AI teacher.
 #codereview #appsec #aicoding #softwareengineering #devsecops
 
 ---
@@ -680,7 +680,7 @@
 
 **CTA:** "Start the course free, #24, link in bio" → `/s/s24` → `/courses/llm-apis-101`
 
-**Caption:** Reliable JSON from LLMs: schema → constrained output (structured output mode or a forced tool call) → zod safeParse → one retry with the error. 🤖 Narrated by Atlas, SkillSprint's AI teacher.
+**Caption:** Reliable JSON from LLMs: schema → constrained output (structured output mode or a forced tool call) → zod safeParse → one retry with the error. 🤖 Narrated by Atlas, Wrenstep's AI teacher.
 #typescript #llm #zod #aiengineering #webdev
 
 ---
@@ -709,7 +709,7 @@
 
 **CTA:** "Start the course free, #25, link in bio" → `/s/s25` → `/courses/llm-apis-101`
 
-**Caption:** Demystifying AI agents: call model → if tool_use, run the tool → send tool_result → repeat, with a turn cap. Your code runs the tools, not the model. 🤖 Narrated by Atlas, SkillSprint's AI teacher.
+**Caption:** Demystifying AI agents: call model → if tool_use, run the tool → send tool_result → repeat, with a turn cap. Your code runs the tools, not the model. 🤖 Narrated by Atlas, Wrenstep's AI teacher.
 #aiagents #llm #typescript #anthropic #aiengineering
 
 ---
@@ -731,7 +731,7 @@
 
 **CTA:** "Start the course free, #26, link in bio" → `/s/s26` → `/courses/llm-apis-101`
 
-**Caption:** Prompt caching 101: stable content first (tools, system, docs), variable content last. A timestamp at the top kills your cache hits. 🤖 Narrated by Atlas, SkillSprint's AI teacher.
+**Caption:** Prompt caching 101: stable content first (tools, system, docs), variable content last. A timestamp at the top kills your cache hits. 🤖 Narrated by Atlas, Wrenstep's AI teacher.
 #llm #promptcaching #aiengineering #backend #performance
 
 ---
@@ -755,7 +755,7 @@
 
 **CTA:** "Free lesson, #27, link in bio" → `/s/s27` → `/courses/how-llms-work`
 
-**Caption:** Tokens explained in 60 seconds: why LLMs struggle with spelling, why you're billed per token, and why some languages cost more. 🤖 Narrated by Vera, SkillSprint's AI teacher.
+**Caption:** Tokens explained in 60 seconds: why LLMs struggle with spelling, why you're billed per token, and why some languages cost more. 🤖 Narrated by Vera, Wrenstep's AI teacher.
 #llm #machinelearning #tokens #aiengineering #learnai
 
 ---
@@ -780,7 +780,7 @@
 
 **CTA:** "Start the course free, #28, link in bio" → `/s/s28` → `/courses/ai-agents-mcp`
 
-**Caption:** Prompt injection defense for AI agents: least privilege, read/write separation, human approval for irreversible actions, no secrets in context. 🤖 Narrated by Lumi, SkillSprint's AI teacher.
+**Caption:** Prompt injection defense for AI agents: least privilege, read/write separation, human approval for irreversible actions, no secrets in context. 🤖 Narrated by Lumi, Wrenstep's AI teacher.
 #aiagents #promptinjection #aisecurity #llm #mcp
 
 ---
@@ -809,7 +809,7 @@
 
 **CTA:** "Start the course free, #29, link in bio" → `/s/s29` → `/courses/rag-pgvector`
 
-**Caption:** Hybrid search on Postgres: pgvector for meaning + full-text for exact codes and IDs, merged with Reciprocal Rank Fusion. 🤖 Narrated by Ezra, SkillSprint's AI teacher.
+**Caption:** Hybrid search on Postgres: pgvector for meaning + full-text for exact codes and IDs, merged with Reciprocal Rank Fusion. 🤖 Narrated by Ezra, Wrenstep's AI teacher.
 #rag #postgres #pgvector #aiengineering #search
 
 ---
@@ -832,7 +832,7 @@
 
 **CTA:** "Start the course free, #30, link in bio" → `/s/s30` → `/courses/evals-guardrails`
 
-**Caption:** Eval-driven development in practice: 20–50 real inputs, expected behaviors, code graders first, LLM judge only where needed (and calibrated). 🤖 Narrated by Pip, SkillSprint's AI teacher.
+**Caption:** Eval-driven development in practice: 20–50 real inputs, expected behaviors, code graders first, LLM judge only where needed (and calibrated). 🤖 Narrated by Pip, Wrenstep's AI teacher.
 #llmevals #aiengineering #mlops #llm #softwaretesting
 
 ---

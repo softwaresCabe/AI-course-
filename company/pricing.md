@@ -1,4 +1,4 @@
-# SkillSprint pricing
+# Wrenstep pricing
 
 *The CEO set the pricing. This doc records it, explains the reasoning, defines the fences between plans, and proposes how we test it. Any competitor price quoted here is marked **(verify)**: confirm it on the competitor's site before using it in public copy or a sales conversation.*
 

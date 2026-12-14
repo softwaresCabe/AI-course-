@@ -1,4 +1,4 @@
-# SkillSprint KPIs
+# Wrenstep KPIs
 
 *What we measure, exactly how, and what "good" looks like in the first 90 days. The finance & ops agent produces the weekly KPI pack every Monday by 09:00 (founder's time zone) using these definitions. Targets come from the **base case** in `financial-model.csv`. They are targets to beat, not forecasts we're sure of.*
 

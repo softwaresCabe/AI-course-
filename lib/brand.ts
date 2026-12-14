@@ -1,7 +1,7 @@
-// Single source of truth for brand + pricing copy. "SkillSprint" is a working name:
-// change it here (and in content/marketing docs) once trademark/domain checks pass.
+// Single source of truth for brand + pricing copy. "Wrenstep" was chosen 2026-12-14 (see company/name-check.md);
+// wrenstep.com was unregistered at that time and is not bought yet.
 export const brand = {
-  name: 'SkillSprint',
+  name: 'Wrenstep',
   tagline: 'Learn an AI skill in minutes. Use it today.',
   description:
     'Short, hands-on AI courses taught by AI teachers — for professionals and developers. Practical skills, real exercises, verifiable certificates.',

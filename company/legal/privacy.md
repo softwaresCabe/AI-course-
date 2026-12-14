@@ -4,7 +4,7 @@
 
 *Last updated: [DATE]*
 
-This Privacy Policy explains how **[COMPANY LEGAL NAME]** ("SkillSprint," "we," "us"), [ADDRESS], collects, uses, shares, and protects personal information when you use our website, courses, AI tutor, certificates, and related services (the "Service").
+This Privacy Policy explains how **[COMPANY LEGAL NAME]** ("Wrenstep," "we," "us"), [ADDRESS], collects, uses, shares, and protects personal information when you use our website, courses, AI tutor, certificates, and related services (the "Service").
 
 **The short version:**
 - We collect what we need to run your account, teach you, grade your work, issue certificates, and bill you.
@@ -43,7 +43,7 @@ We don't knowingly collect sensitive personal information, and we ask you not to
 | Billing | Process payments, renewals, refunds, invoices, taxes, and fraud checks | Contract; legal obligation |
 | Communicate with you | Sign-in links, receipts, renewal reminders, service notices, support replies | Contract; legitimate interests |
 | Marketing | Newsletter, new-course announcements, tips. **You can unsubscribe anytime.** | Consent or legitimate interests (where allowed) |
-| Improve SkillSprint | Analyze which lessons work, fix bugs, evaluate tutor and grader quality, using de-identified or aggregated data where possible | Legitimate interests |
+| Improve Wrenstep | Analyze which lessons work, fix bugs, evaluate tutor and grader quality, using de-identified or aggregated data where possible | Legitimate interests |
 | Safety and integrity | Prevent fraud, cheating, abuse of the tutor, and security incidents; verify and revoke certificates | Legitimate interests; legal obligation |
 | Legal | Comply with law, enforce our Terms, respond to lawful requests | Legal obligation; legitimate interests |
 
@@ -154,7 +154,7 @@ No system is perfectly secure. If a breach affects your personal information, we
 
 ## Children
 
-SkillSprint is not directed at children. You must be at least **16** to create an account. We don't knowingly collect personal information from children under 16. If you believe a child has given us information, contact [SUPPORT EMAIL] and we'll delete it.
+Wrenstep is not directed at children. You must be at least **16** to create an account. We don't knowingly collect personal information from children under 16. If you believe a child has given us information, contact [SUPPORT EMAIL] and we'll delete it.
 
 ## Changes to this policy
 

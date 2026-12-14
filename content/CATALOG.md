@@ -1,4 +1,4 @@
-# SkillSprint launch catalog
+# Wrenstep launch catalog
 
 There are 14 live courses: 8 in AI at Work and 6 in AI Builder. Another 7 are "coming soon" with a waitlist, which we use to measure demand before writing them.
 Each course has its own **AI teacher persona**. The persona is always presented as AI-generated, with a stylized avatar and a synthetic voice, never a real person.

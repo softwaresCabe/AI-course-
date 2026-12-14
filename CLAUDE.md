@@ -1,6 +1,6 @@
-# Working on SkillSprint (notes for AI agents)
+# Working on Wrenstep (notes for AI agents)
 
-SkillSprint is an AI-skills education company: a Next.js 16 + Postgres + Stripe app, plus its content and business docs. Read `README.md` first.
+Wrenstep is an AI-skills education company: a Next.js 16 + Postgres + Stripe app, plus its content and business docs. Read `README.md` first.
 
 ## Ground rules
 - **Never fabricate social proof.** That means no invented testimonials, learner counts, ratings, logos or "as seen in". Use real data from `/admin` or nothing.

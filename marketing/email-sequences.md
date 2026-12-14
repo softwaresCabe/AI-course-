@@ -4,7 +4,7 @@
 
 ## Global settings
 
-- **From:** `{{founder_first_name}} at SkillSprint` (a real person on the team). Emails never come "from" an AI teacher persona. When we quote a teacher, we label them as AI.
+- **From:** `{{founder_first_name}} at Wrenstep` (a real person on the team). Emails never come "from" an AI teacher persona. When we quote a teacher, we label them as AI.
 - **Reply-to:** a monitored inbox. Replies are read by a human within 1 business day, and we invite replies often because they're our best research.
 - **Format:** plain-text-style (minimal design), one primary link per email, 50–200 words. Every email has a working unsubscribe link and our mailing address (CAN-SPAM/GDPR).
 - **UTM on every link:** `utm_source=newsletter&utm_medium=email&utm_campaign=<sequence>&utm_content=<email-id>`, where sequence is one of `onboarding`, `pro-convert`, `checkout`, `cert-loop`, `teams-nurture`, `winback`.
@@ -45,7 +45,7 @@ Conditional blocks are written as `[IF condition] … [ELSE] … [END]`. Transla
 
 Hi {{first_name}},
 
-Welcome to SkillSprint. I'm {{founder_first_name}}, one of the people who built it.
+Welcome to Wrenstep. I'm {{founder_first_name}}, one of the people who built it.
 
 Here's how this works: every lesson is 6–12 minutes and ends with you doing something real on your own work. Not watching. Doing.
 
@@ -68,7 +68,7 @@ One question: what's the one task you most want AI to help with this month? Hit 
 
 Hi {{first_name}},
 
-If you only remember one thing from SkillSprint, make it this. Every good prompt has 5 parts:
+If you only remember one thing from Wrenstep, make it this. Every good prompt has 5 parts:
 
 1. **Role.** Who should the AI be?
 2. **Task.** The exact job.
@@ -123,7 +123,7 @@ Both of these have their own 10-minute lesson in AI Quickstart (lessons 4 and 5)
 
 Hi {{first_name}},
 
-Lesson 1 of **every** SkillSprint course is free. Here's where I'd start, based on what you do:
+Lesson 1 of **every** Wrenstep course is free. Here's where I'd start, based on what you do:
 
 [IF track = builder]
 - **Using Copilot, Claude Code or Cursor?** → [Ship Faster with AI Coding Assistants](/courses/ai-coding-assistants)
@@ -153,7 +153,7 @@ P.S. Not sure? Reply with your job title and I'll suggest one.
 
 Hi {{first_name}},
 
-When you finish AI Quickstart and pass the short exam, you get a **SkillSprint certificate**, free.
+When you finish AI Quickstart and pass the short exam, you get a **Wrenstep certificate**, free.
 
 It's not a "watched the videos" badge. It means you:
 - passed a scenario-based exam (80% to pass), and
@@ -179,7 +179,7 @@ You've finished {{lessons_completed}} of 6 lessons. Pick up where you left off:
 
 Hi {{first_name}},
 
-You've been learning in **{{course_title}}**. Lesson 2 and everything after it are part of SkillSprint Pro.
+You've been learning in **{{course_title}}**. Lesson 2 and everything after it are part of Wrenstep Pro.
 
 Pro includes:
 - **Every course** in AI at Work and AI Builder (14 today, with new courses every month)
@@ -302,7 +302,7 @@ If something got in the way, reply and tell me. Common ones:
 
 ### A2 · 24 hours after the abandoned checkout
 **Subject:** One question before you decide
-**Preview:** What would make SkillSprint worth it for you?
+**Preview:** What would make Wrenstep worth it for you?
 
 Hi {{first_name}},
 
@@ -344,9 +344,9 @@ Anyone with that link can see what you were tested on, when, and your certificat
 
 If you'd like to post about it, here's a starting point. Rewrite it in your own words, because that always reads better:
 
-> I just earned the {{certificate_title}} certificate from SkillSprint. The most useful thing I learned: [ONE SPECIFIC SKILL, e.g. "the 5-part prompt"]. I've already used it for [REAL TASK]. Verify it here: {{verify_url}}
+> I just earned the {{certificate_title}} certificate from Wrenstep. The most useful thing I learned: [ONE SPECIFIC SKILL, e.g. "the 5-part prompt"]. I've already used it for [REAL TASK]. Verify it here: {{verify_url}}
 
-Tag SkillSprint if you post, and we'll cheer you on (with your permission, we may feature your post).
+Tag Wrenstep if you post, and we'll cheer you on (with your permission, we may feature your post).
 
 {{founder_first_name}}
 
@@ -386,7 +386,7 @@ Based on {{course_title}}, people often take {{recommended_course_title}} next: 
 
 Hi {{first_name}},
 
-Thanks for your interest in SkillSprint for {{company_name}}. Here's the rollout we recommend. It's designed around 10-minute lessons, so nobody has to find a free afternoon:
+Thanks for your interest in Wrenstep for {{company_name}}. Here's the rollout we recommend. It's designed around 10-minute lessons, so nobody has to find a free afternoon:
 
 - **Week 1, baseline:** everyone takes AI Quickstart (about an hour in total). It covers what AI is good and bad at, fact-checking, and what never to paste.
 - **Week 2, one course per role:** marketing → AI for Marketing; ops → No-Code Automation; engineers → AI Coding Assistants.
@@ -463,7 +463,7 @@ Could you help us with one thing? **Reply with the one reason you left.** Too ex
 
 ### WB2 · 30 days after access ends
 **Subject:** New since you left: {{new_courses_list}}
-*(Fallback: "What's new at SkillSprint this month")*
+*(Fallback: "What's new at Wrenstep this month")*
 **Preview:** And a small thank-you if you come back.
 
 Hi {{first_name}},
@@ -477,7 +477,7 @@ Since you left, we've added:
 
 If you'd like to come back, rejoin on the annual plan within the next 14 days and **we'll add a month free**, so you get 13 months for the price of 12. Your old progress picks up exactly where you left it.
 
-**→ [Rejoin SkillSprint](/pricing?utm_source=newsletter&utm_medium=email&utm_campaign=winback&utm_content=wb2)**
+**→ [Rejoin Wrenstep](/pricing?utm_source=newsletter&utm_medium=email&utm_campaign=winback&utm_content=wb2)**
 
 And if not, no hard feelings. Our weekly newsletter will keep sending you one free skill a week, unless you'd rather we didn't (unsubscribe below).
 
