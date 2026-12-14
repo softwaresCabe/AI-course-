@@ -770,10 +770,10 @@
         "type": "mcq",
         "prompt": "A colleague asked AI, 'Give me a VLOOKUP for my sheet,' and the formula returns #N/A on every row. What's the most effective next prompt?",
         "options": [
-          "One that names the app and version, both tabs' columns, sample rows from each, the target cell, and what to show when there is no match",
-          "'That didn't work. Try again.'",
-          "'Use XLOOKUP instead.'",
-          "'You are an expert. Be more careful this time.'"
+          "One that names the app and version, both tabs' columns, sample rows from each, the target cell and the no-match result",
+          "'That returned #N/A on every row. Please try again, double-check your work, and give me a corrected VLOOKUP formula.'",
+          "'Switch to XLOOKUP instead, since it's newer and more flexible, and wrap it in IFERROR so the #N/A errors disappear.'",
+          "'You are an expert Excel consultant. Explain the most common causes of #N/A in VLOOKUP and give me a better formula.'"
         ],
         "answer": 0,
         "explanation": "The AI failed because it guessed the layout. Describing the sheets, samples and edge case removes the guessing."
@@ -796,10 +796,10 @@
         "type": "mcq",
         "prompt": "You need to clean 2,000 customer records with names, emails and phone numbers. Your company hasn't approved any AI tool for customer data. What's the best approach?",
         "options": [
-          "Paste the records anyway; it's only 2,000 rows",
-          "Ask the AI to promise not to store the data",
-          "Upload the file after deleting the header row",
-          "Write a few fake rows that copy the messy formats, get cleaning formulas from AI, and apply them in your sheet"
+          "Paste the records anyway, since 2,000 rows is a small file and you'll delete the chat afterward",
+          "Ask the AI to promise not to store or train on the data before you paste in the full records",
+          "Upload the file after deleting the header row, so the AI can't tell what each column contains",
+          "Write a few fake rows with the same messy formats, get cleaning formulas, and apply them in your sheet"
         ],
         "answer": 3,
         "explanation": "Formulas only need the pattern, not the people. Fake samples keep real customer data out of unapproved tools."
@@ -827,10 +827,10 @@
         "type": "mcq",
         "prompt": "You upload a CSV of 2025 support tickets. In the describe step, the AI reports dates from January 1 to June 30, 2025, but your export covered the whole year. What do you do?",
         "options": [
-          "Analyze the first half and double the results",
-          "Ask the AI to fill in the missing months",
-          "Stop and resolve why half the year is missing before any analysis",
-          "Carry on; date ranges are often reported wrong"
+          "Analyze the first half of the year, then double the results to estimate the full year",
+          "Ask the AI to estimate the missing July to December months from the first-half trend",
+          "Stop and find out why half the year is missing before you run any analysis at all",
+          "Carry on with the analysis, then mention the shorter date range as a caveat at the end"
         ],
         "answer": 2,
         "explanation": "A wrong date range means a truncated or misread file. Every answer after this point would be built on half the data."
@@ -840,10 +840,10 @@
         "type": "mcq",
         "prompt": "Which question about an uploaded orders file will give the most reliable answer?",
         "options": [
-          "What's interesting in this data?",
-          "Define AOV as net revenue (gross minus discount) divided by number of orders, excluding returned orders. Show AOV by channel for each month as a table and state your filters.",
-          "Which channel is best?",
-          "Tell me everything you can about AOV."
+          "Look through this orders data and tell me the most interesting trends, patterns and outliers you can find, with a short explanation of each one.",
+          "Define AOV as net revenue (gross minus discount) divided by orders, excluding returns. Show AOV by channel for each month as a table and state your filters.",
+          "Which sales channel is performing best? Compare the channels on revenue, order count and average order value, and recommend where we should invest more.",
+          "Calculate the average order value for this file, explain what is driving it up or down, and suggest three ways we could increase it next quarter."
         ],
         "answer": 1,
         "explanation": "A defined metric, grouping, period, output format and stated filters make the answer precise and checkable."
@@ -875,10 +875,10 @@
         "type": "mcq",
         "prompt": "Trial-to-paid conversion went from 10% to 12%. Which sentence belongs in your report?",
         "options": [
-          "Conversion rose 2%.",
-          "Conversion rose 12%.",
-          "Conversion rose 2 percentage points (from 10% to 12%), a 20% relative increase.",
-          "Conversion rose 120%."
+          "Conversion rose 2%, from 10% to 12% of trials, a solid improvement.",
+          "Conversion rose 12%, a 2 percentage point gain on the 10% baseline.",
+          "Conversion rose 2 percentage points (10% to 12%), a 20% relative increase.",
+          "Conversion rose 20 percentage points, from 10% of trials to 12% of trials."
         ],
         "answer": 2,
         "explanation": "The rate moved 2 percentage points; relative to 10%, that is a 20% increase. Stating both avoids confusion."

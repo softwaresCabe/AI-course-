@@ -658,10 +658,10 @@
         "type": "mcq",
         "prompt": "You have messy notes for a board update and 20 minutes to present. What should you do first?",
         "options": [
-          "Paste the notes into a slide generator and pick a theme",
-          "Ask AI for an outline with action titles, using only facts in your notes, and test the titles alone",
-          "Find great images first",
-          "Write 20 slides of bullets"
+          "Paste the notes into an AI slide generator, pick a clean theme, then tidy the slides it makes",
+          "Ask AI for an outline with action titles, using only facts in your notes, and test the titles",
+          "Generate a strong cover image and a visual style first, so the deck has a consistent look",
+          "Turn each section of your notes into bullet slides first, then cut down to fit 20 minutes"
         ],
         "answer": 1,
         "explanation": "Story first: action titles and grounded facts, then design."
@@ -672,12 +672,12 @@
         "prompt": "Which slide title follows the one-message rule?",
         "options": [
           "Churn fell to 3% after we fixed onboarding",
-          "Customer feedback",
-          "Q2 overview and next steps",
-          "Miscellaneous updates"
+          "Customer feedback and churn: Q2 highlights",
+          "Q2 overview, key metrics and next steps",
+          "Onboarding changes and their impact on churn"
         ],
         "answer": 0,
-        "explanation": "A full-sentence takeaway tells the audience what to remember."
+        "explanation": "A full-sentence takeaway tells the audience what to remember. The others are topic labels that leave the audience to find the point."
       },
       {
         "id": "a3",
@@ -703,10 +703,10 @@
         "type": "mcq",
         "prompt": "Your image is nearly right, but the subject is centered and you need space for a headline. What's the best next step?",
         "options": [
-          "Start over with a new concept",
-          "Crop the headline smaller",
-          "Pick a different tool",
-          "'Keep everything the same, move the subject to the left third and leave the right side empty'"
+          "Start over with a new concept and a fresh prompt that mentions headline space",
+          "Keep the image and shrink the headline so it fits over the subject on the slide",
+          "Try the same prompt in a different image tool, which may frame the shot differently",
+          "'Keep everything the same, move the subject to the left third, leave the right empty'"
         ],
         "answer": 3,
         "explanation": "Iterate one change at a time and say what to keep."
@@ -716,10 +716,10 @@
         "type": "mcq",
         "prompt": "A campaign's eight images look like they came from eight different brands. What fixes this most reliably?",
         "options": [
-          "Asking for 'on-brand' in each prompt",
-          "Using a different model for each image",
+          "Adding 'on-brand, consistent with our other campaign images' to the end of each prompt",
+          "Generating all eight images in one session with the same model, so it remembers the look",
           "A written style block (medium, palette, lighting, composition, avoid) pasted into every prompt",
-          "Adding filters afterward"
+          "Applying the same color filter and border to every image afterward in your design tool"
         ],
         "answer": 2,
         "explanation": "A reusable style block keeps the look consistent."
@@ -729,10 +729,10 @@
         "type": "mcq",
         "prompt": "You need a chart showing exact monthly sign-ups for a deck. Which approach is right?",
         "options": [
-          "Ask an image model for a realistic chart",
-          "Build it from the data in a spreadsheet or chart tool",
-          "Describe the trend in a generated illustration",
-          "Copy a chart from a competitor's report"
+          "Ask an image model for a clean, realistic bar chart that shows the monthly figures",
+          "Build it from the sign-up data in a spreadsheet or chart tool, then add it to the deck",
+          "Describe the upward trend in a generated illustration and put the exact numbers in a caption",
+          "Ask a chat assistant to estimate the monthly numbers from your notes and draw the chart"
         ],
         "answer": 1,
         "explanation": "Exact numbers come from data and chart tools, not image models."
@@ -773,10 +773,10 @@
         "type": "mcq",
         "prompt": "Which statement about ownership of AI-generated images is most accurate?",
         "options": [
-          "It varies by country; in the US, material generated entirely by AI isn't protected by copyright, while human contributions can be",
-          "You always own full copyright in anything you generate",
-          "AI images are always public domain worldwide",
-          "The tool's company always owns them"
+          "It varies by country; in the US, purely AI-generated material isn't protected by copyright, but human contributions can be",
+          "You own full copyright in anything you generate with a paid plan, because the tool's terms assign all rights to you",
+          "AI-generated images are public domain everywhere, so anyone may reuse them freely, including competitors and agencies",
+          "The company that makes the AI tool owns the images, and you only receive a license to use them in your own work"
         ],
         "answer": 0,
         "explanation": "Rules vary. Check terms, policy and legal advice for important work."
@@ -786,9 +786,9 @@
         "type": "mcq",
         "prompt": "Your social video includes a realistic AI-generated person giving a testimonial. What's the right approach?",
         "options": [
-          "Post it without comment",
-          "Add a small 'AI' in the file name",
-          "Use a real customer's photo instead without asking",
+          "Post it as is, since the person isn't real and so nobody's rights or privacy are affected",
+          "Add a small 'AI' tag to the file name and the alt text, so it's technically disclosed",
+          "Swap in a real customer's photo with the same script, without asking, so it looks authentic",
           "Don't present a fake person as a real customer; if you use an AI presenter, label it clearly"
         ],
         "answer": 3,

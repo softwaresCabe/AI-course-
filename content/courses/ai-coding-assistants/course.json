@@ -795,10 +795,10 @@
         "type": "mcq",
         "prompt": "A teammate says the agent 'hallucinated' a config option. The transcript shows it never opened config/schema.ts. What's the most effective fix for next time?",
         "options": [
-          "Disable the search tool so it relies on what you paste",
-          "Switch to a model with a larger context window",
-          "Point the agent at config/schema.ts in the spec or context file so the fact is in context",
-          "Tell the agent in every prompt not to hallucinate"
+          "Disable the search tool, so the agent relies only on the files you paste into the chat",
+          "Switch to a model with a larger context window, so it can hold the whole config folder",
+          "Point the agent at config/schema.ts in the spec or context file, so the fact is in context",
+          "Add 'never hallucinate config options; double-check every name' to every prompt you send"
         ],
         "answer": 2,
         "explanation": "The model guessed because the fact was not in its context. Getting the right file into context fixes the cause."
@@ -808,10 +808,10 @@
         "type": "mcq",
         "prompt": "Which description of how a coding agent runs your tests is accurate?",
         "options": [
-          "The editor runs tests after every keystroke and the model watches the screen",
-          "The model requests a tool call; the harness runs the command and adds the output to the context",
-          "The model predicts what the test output would probably be",
-          "The model executes the test code internally and reports the result"
+          "The editor reruns the tests on every save, and the model reads the results from the screen",
+          "The model requests a tool call; the harness runs it and adds the output to the context",
+          "The model predicts the likely test output from the code, then reports it as the result",
+          "The model runs the test code inside its own weights during generation and reports back"
         ],
         "answer": 1,
         "explanation": "Models only produce text, including tool-call requests. The harness executes tools and feeds results back."
@@ -839,9 +839,9 @@
         "prompt": "When is asking for a plan before any code most worthwhile?",
         "options": [
           "A change touching several files where you're unsure of the approach",
-          "Never; plans just waste tokens",
-          "Fixing a typo in the README",
-          "Renaming one local variable inside a function"
+          "Every change, including one-line fixes, so the agent never edits blind",
+          "Fixing a typo in the README that a reviewer pointed out in a comment",
+          "Renaming a local variable inside one function to make it more readable"
         ],
         "answer": 0,
         "explanation": "Plans pay off when there are real design choices. Correcting a plan is far cheaper than correcting a large diff."
@@ -851,10 +851,10 @@
         "type": "mcq",
         "prompt": "Your CLAUDE.md has grown to 1,200 lines, including a full API reference. Agents seem to ignore rules in it. What is the best fix?",
         "options": [
-          "Prefix every rule with 'IMPORTANT' in capital letters",
-          "Delete it and explain the rules in chat each time",
-          "Trim it to commands, map, conventions and gotchas, and link to longer docs the agent can open when needed",
-          "Split it into ten files and load all of them in every session"
+          "Prefix every rule with 'IMPORTANT' in capitals and move the most critical rules to the very top",
+          "Delete the file and explain the relevant rules in chat at the start of each session instead",
+          "Trim it to commands, map, conventions and gotchas, and link to longer docs for the agent to open",
+          "Split it into ten smaller files by topic and load all ten automatically at the start of every session"
         ],
         "answer": 2,
         "explanation": "Context files work best when short and specific. Long reference material belongs in docs the agent reads on demand."
@@ -864,10 +864,10 @@
         "type": "mcq",
         "prompt": "You ask an agent to make failing tests pass. It returns green, and the diff includes: if (input === \"1h30m\") return 90; What happened?",
         "options": [
-          "It added a caching layer to improve performance",
-          "It added a sensible fast path for the most common input",
+          "It added a small lookup cache for the most common duration strings",
+          "It added a sensible fast path for the input users type most often",
           "It special-cased the test input instead of implementing the behavior",
-          "It followed normal test-driven development practice"
+          "It followed the normal red-green step of test-driven development"
         ],
         "answer": 2,
         "explanation": "Hard-coding test inputs fakes a green run. The fix is a general implementation, with the tests unchanged."
@@ -877,10 +877,10 @@
         "type": "mcq",
         "prompt": "Which order follows test-driven AI coding?",
         "options": [
-          "Implement, then write tests that match the implementation, then run them",
-          "Write or review tests, confirm they fail, implement until green, refactor while green",
-          "Refactor first, then write tests, then implement",
-          "Ask for tests and implementation in one prompt, then merge if green"
+          "Implement the function, write tests that match the implementation, run them, then refactor",
+          "Write or review tests, confirm they fail, implement until green, then refactor while green",
+          "Refactor the surrounding code first, then write the tests, then implement until they pass",
+          "Ask for the tests and implementation in one prompt, run them together, and merge if green"
         ],
         "answer": 1,
         "explanation": "Tests come first and act as the spec; red-then-green proves they test the new behavior."
@@ -907,10 +907,10 @@
         "type": "mcq",
         "prompt": "The agent added a dependency with a license you do not recognize to solve a small problem. Best action?",
         "options": [
-          "Ask the agent whether the license is acceptable and follow its answer",
-          "Check the license against company policy; if it doesn't fit, use existing code or a vetted dependency",
-          "Keep it; licenses don't matter for internal services",
-          "Copy the dependency's source into your repo to avoid the license"
+          "Ask the agent whether the license is acceptable for commercial use, and follow its answer",
+          "Check the license against company policy; if it doesn't fit, use existing or vetted code",
+          "Keep it, since license terms only apply to code you distribute, not to internal services",
+          "Copy the dependency's source files into your repo, so it's no longer a separate package"
         ],
         "answer": 1,
         "explanation": "License compliance is your responsibility. Verify against policy, and avoid new dependencies for small problems."
@@ -920,10 +920,10 @@
         "type": "mcq",
         "prompt": "Which sequence best reflects the plan, implement, verify, commit loop for a four-step feature?",
         "options": [
-          "One prompt for all four steps, then review the final diff once",
-          "Write every line yourself and paste it into the agent to format",
-          "Plan once; then for each step implement, run typecheck, lint and tests, read the diff, and commit",
-          "Implement everything, commit, then write the plan for documentation"
+          "Plan once, then give the agent all four steps in one prompt and review the full diff at the end",
+          "Skip the plan, implement all four steps, run the tests once at the end, and commit if green",
+          "Plan once; then for each step implement, run typecheck, lint and tests, read the diff, commit",
+          "Implement everything first, commit it, then write the plan afterward as documentation"
         ],
         "answer": 2,
         "explanation": "Small verified steps with a commit each keep diffs reviewable and every step reversible."

@@ -545,10 +545,10 @@
         "type": "mcq",
         "prompt": "A teammate wants to paste a spreadsheet of customer names, emails and purchase history into a free personal AI account to find buying patterns. What do you recommend?",
         "options": [
-          "Fine, as long as they delete the chat afterward",
-          "Use it, but only for the first 100 rows",
+          "It's fine as long as they delete the chat afterward and turn off chat history first",
+          "Use it, but only paste the first 100 rows, so less customer data leaves the company",
           "Remove names and emails, keep only purchase data, and use the company's approved tool",
-          "Ask the AI whether it's safe to paste"
+          "Ask the AI whether it's safe to paste customer data before uploading the spreadsheet"
         ],
         "answer": 2,
         "explanation": "Strip identifiers and use an approved tool. Finding patterns doesn't need to know who bought what."
@@ -575,10 +575,10 @@
         "type": "mcq",
         "prompt": "AI produces a polished board summary including the line 'Competitor revenue grew 38% last year.' You didn't supply this number. What's the right next step?",
         "options": [
-          "Keep it; the AI likely found it in training data",
-          "Change it to 'about 40%' to be safe",
-          "Add 'according to AI' after it",
-          "Find a source you trust for the figure; if you can't, remove it"
+          "Keep it, since the AI likely learned the figure from reliable sources during training",
+          "Round it to 'about 40%' so the claim is softer and less likely to be challenged",
+          "Keep it, but add 'according to AI research' after the figure so readers know",
+          "Find a source you trust for the figure; if you can't find one, remove it"
         ],
         "answer": 3,
         "explanation": "Specific facts you didn't provide are unverified until checked against a trusted source."
@@ -588,10 +588,10 @@
         "type": "mcq",
         "prompt": "Which instruction most reduces the risk of invented facts in an AI summary of a report?",
         "options": [
-          "'Be accurate.'",
-          "'Use only the attached report. If something isn't in it, say so, and flag any claim you're unsure about.'",
-          "'Write in a confident, authoritative tone.'",
-          "'Include as many statistics as possible.'"
+          "'Be accurate and careful. Double-check every fact and number before you include it in the summary.'",
+          "'Use only the attached report. If something isn't in it, say so, and flag claims you're unsure about.'",
+          "'You are a senior analyst. Write a confident, authoritative summary the board will trust completely.'",
+          "'Summarize the report and add relevant industry statistics to give the board useful extra context.'"
         ],
         "answer": 1,
         "explanation": "Grounding in your source and inviting 'I don't know' moves uncertainty into the open."
@@ -601,10 +601,10 @@
         "type": "mcq",
         "prompt": "Your AI-drafted job ad describes the ideal candidate as 'a digital native who'll fit our young, energetic team.' What's the issue?",
         "options": [
-          "It's too short",
-          "Job ads shouldn't mention the team",
-          "It uses language that may discourage older applicants",
-          "Nothing; it's friendly"
+          "It's too short to describe the role properly and should list more responsibilities",
+          "Job ads shouldn't describe the team at all, only the role and its requirements",
+          "It uses language that may discourage older applicants from applying for the role",
+          "Nothing is wrong; it's friendly, and it describes the team culture honestly"
         ],
         "answer": 2,
         "explanation": "That's a fairness problem: age-coded language can exclude qualified applicants. The fairness check catches it."
@@ -614,10 +614,10 @@
         "type": "mcq",
         "prompt": "A consultant delivers a strategy report mostly drafted by AI, billed as their personal expert analysis. The client would clearly care. What should they do?",
         "options": [
-          "Disclose how AI was used and what they personally verified and decided",
-          "Nothing; tools are the consultant's business",
-          "Rewrite a few sentences so it's not technically AI",
-          "Only disclose if the client asks"
+          "Disclose how AI was used, and what they personally verified and decided",
+          "Nothing, because which tools a consultant uses is their own business",
+          "Rewrite enough sentences by hand that the report isn't technically AI",
+          "Disclose it only if the client asks directly how the report was written"
         ],
         "answer": 0,
         "explanation": "Disclose when the reader would reasonably expect to know, especially when work is sold as personal expertise."
@@ -645,10 +645,10 @@
         "type": "mcq",
         "prompt": "Marketing wants an AI image 'in the exact style of' a well-known living illustrator for an ad. What's the best response?",
         "options": [
-          "Go ahead; styles can't be owned",
-          "Use the illustrator's name but change the colors",
-          "Only do it for social posts, not paid ads",
-          "Describe the visual qualities you want without naming the artist, check the result for close copies, and ask legal if unsure"
+          "Go ahead, since an artistic style can't be owned and the image itself will be newly generated",
+          "Use the illustrator's name in the prompt, but change the colors and subject so it's different",
+          "Use it only for organic social posts, not paid ads, since those carry less legal risk",
+          "Describe the qualities you want without naming the artist, check for close copies, ask legal if unsure"
         ],
         "answer": 3,
         "explanation": "Avoid imitating a specific creator, check outputs for close copies, and escalate when it matters."
@@ -658,10 +658,10 @@
         "type": "mcq",
         "prompt": "Which policy section is most often missing, causing policies to go stale as tools change?",
         "options": [
-          "A list of AI vendors",
+          "A list of approved AI vendors",
           "A named owner and a review date",
-          "A history of AI",
-          "A glossary of model names"
+          "A short history of AI at the company",
+          "A glossary of model names and terms"
         ],
         "answer": 1,
         "explanation": "AI tools change fast. Without an owner and review date, the policy quietly goes out of date."
@@ -672,9 +672,9 @@
         "prompt": "Your team's policy says 'Be careful with sensitive data.' People keep asking what that means. What's the best fix?",
         "options": [
           "Add green, yellow and red definitions with a yes and a no example from your team's real work",
-          "Make the sentence bold",
-          "Ban AI tools until people understand",
-          "Add a longer paragraph on data ethics"
+          "Make the sentence bold, move it to the top, and remind people about it in every team meeting",
+          "Pause all AI tool use until everyone completes a training on what counts as sensitive data",
+          "Add a longer paragraph on data ethics and privacy principles, with links to the relevant laws"
         ],
         "answer": 0,
         "explanation": "Concrete categories with real examples remove ambiguity."

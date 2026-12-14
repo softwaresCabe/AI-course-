@@ -721,9 +721,9 @@
         "prompt": "You need to announce a new returns process to 40 store managers at Bramble & Co. Which prompt will produce the most usable first draft?",
         "options": [
           "'You're Bramble & Co's operations manager. Write an announcement to store managers about the new returns process. Context: starts May 1; receipts now required for all refunds; managers have asked for fewer policy changes, so explain why this one matters. Format: subject line, 3 short paragraphs, then a 3-step checklist. Under 200 words, no corporate jargon.'",
-          "'Write an announcement about our new returns process.'",
-          "'Write a clear, engaging, professional announcement about returns that managers will love.'",
-          "'You are the best internal communicator in the world. Announce the returns change.'"
+          "'Write an announcement to our 40 store managers about the new returns process. Make it clear, friendly and professional, keep it short, and make sure they understand why it matters and what they need to do differently from now on.'",
+          "'You are the best internal communicator in the world, with decades of retail experience. Write a compelling, engaging, persuasive announcement about our returns change that store managers will love and actually read to the end.'",
+          "'Write three different versions of an announcement about the new returns process for store managers: one formal, one casual and one in between. Use bullet points where helpful, and pick the version you think is best.'"
         ],
         "answer": 0,
         "explanation": "Only this one gives the role, task, context (facts and audience concerns), format and constraints. The others leave the AI to guess."
@@ -733,10 +733,10 @@
         "type": "mcq",
         "prompt": "Your AI-written social posts don't sound like your brand, even though your prompt says 'witty, warm and confident.' What's the most effective change?",
         "options": [
-          "Add more adjectives to the prompt",
+          "Add more precise adjectives, like 'dry wit, warm but never gushing, quietly confident'",
           "Add 2–3 of your best past posts as labeled examples and say what to copy",
-          "Ask it to use more emojis",
-          "Tell it 'sound exactly like our brand'"
+          "Tell it 'sound exactly like our brand' and paste your company's About page",
+          "Ask for ten versions of each post and pick the one that sounds most like you"
         ],
         "answer": 1,
         "explanation": "Examples show the voice directly. Adjectives and 'sound like our brand' leave the AI guessing what your brand sounds like."
@@ -746,10 +746,10 @@
         "type": "mcq",
         "prompt": "You're tagging 200 survey responses by theme, and the AI labels near-identical comments differently. What's most likely to improve consistency?",
         "options": [
-          "Ask it to 'think harder'",
-          "Describe each theme with more adjectives",
-          "Add one labeled example per theme, including an edge case, and ask for exactly one label per response",
-          "Ask it to invent new themes as needed"
+          "Ask it to 'think carefully and be consistent' before labeling each response",
+          "Describe each theme in a detailed paragraph, without any example responses",
+          "Add one labeled example per theme, including an edge case, and ask for exactly one label",
+          "Send the responses in smaller batches of 20 so the AI has less to keep track of"
         ],
         "answer": 2,
         "explanation": "Labeled examples and a fixed output format are the most reliable way to get consistent categorization."
@@ -759,9 +759,9 @@
         "type": "mcq",
         "prompt": "A vendor email draft is accurate but 400 words long. You need it under 150 words with the same key points. Which follow-up is best?",
         "options": [
-          "'Too long.'",
-          "'Make it better, shorter and nicer.'",
-          "Start a new chat with the same original prompt",
+          "'This is too long. Please make it much shorter and punchier, and make sure it still sounds professional.'",
+          "Start a new chat with the same original prompt and keep regenerating until a shorter version appears",
+          "'Rewrite the whole email from scratch in under 150 words, using a different structure and opening.'",
           "'Keep the three key points and the closing ask. Change: cut to under 150 words by removing the background section.'"
         ],
         "answer": 3,
@@ -773,22 +773,22 @@
         "prompt": "An AI-written onboarding guide for new nurses is accurate but full of software-industry jargon. Which type of problem is this?",
         "options": [
           "Fit: it's aimed at the wrong audience",
-          "Content: the facts are invented",
-          "Shape: the format is wrong",
-          "Length: the guide is too long"
+          "Content: some of the facts are invented",
+          "Shape: the format and structure are off",
+          "Voice: the tone is too formal for nurses"
         ],
         "answer": 0,
-        "explanation": "The facts are fine; the audience is wrong. Fix it by restating who the readers are and what they already know."
+        "explanation": "The facts, format and tone aren't the issue; the audience is wrong. Fix it by restating who the readers are and what they already know."
       },
       {
         "id": "a7",
         "type": "mcq",
         "prompt": "You're asked to draft a hybrid-work policy for a 120-person company and you're not sure what it should cover. What's the best approach?",
         "options": [
-          "Ask for a complete policy immediately",
-          "Describe the task briefly and ask the AI to ask you up to 5 key questions before it writes",
-          "Ask for a policy that covers every possible situation",
-          "Copy another company's policy into the chat and ask for a rewrite"
+          "Ask for a complete policy right away, then fix whatever looks wrong",
+          "Describe the task briefly and ask the AI to ask you up to 5 key questions first",
+          "Ask for a policy that covers every possible situation, so nothing is missed",
+          "Paste another company's policy into the chat and ask the AI to adapt it for you"
         ],
         "answer": 1,
         "explanation": "When you don't know what you don't know, the interview surfaces the decisions that matter before the AI guesses at them."
@@ -798,10 +798,10 @@
         "type": "mcq",
         "prompt": "You need a project kickoff email in 10 minutes and don't want a back-and-forth. How do you avoid hidden guesses?",
         "options": [
-          "Ask it to make no assumptions at all",
-          "Skip review and send the first draft",
-          "Ask it to list its key assumptions, then write the draft, and correct any wrong assumptions in one follow-up",
-          "Ask 10 clarifying questions of your own first"
+          "Tell it to make no assumptions at all and to use only the facts in your prompt",
+          "Send the first draft as is, then fix any problems in a follow-up email later on",
+          "Ask it to list its key assumptions, then write the draft; correct any in one follow-up",
+          "Ask it to interview you with as many questions as it needs before it writes anything"
         ],
         "answer": 2,
         "explanation": "The assumptions list is the one-round version of the interview: you get a draft immediately and can see the guesses behind it."

@@ -835,10 +835,10 @@
         "type": "mcq",
         "prompt": "A colleague says, 'The AI told me our competitor raised prices 12% last month, so it must be true.' What's the best response?",
         "options": [
-          "It must be true, because the AI answered without hesitating",
-          "It must be true, because AI is trained on the whole internet",
-          "It must be false, because AI can't discuss competitors",
-          "Fluent isn't the same as accurate, so check a reliable source before repeating it"
+          "Trust it, because the AI gave a specific figure and a timeframe",
+          "Trust it, because AI models are trained on a huge amount of web data",
+          "Ask the AI again in a new chat, and trust it if the number matches",
+          "Fluent isn't accurate, so check a reliable source before repeating it"
         ],
         "answer": 3,
         "explanation": "AI predicts plausible text. A specific, recent figure about another company is exactly the kind of claim to verify."
@@ -861,10 +861,10 @@
         "type": "mcq",
         "prompt": "Which prompt best follows the Who / What / How briefing?",
         "options": [
-          "'Write a great announcement about stand-ups.'",
+          "'Write a great announcement for my team about the stand-up change. Make it friendly, clear, engaging and professional, and keep it short.'",
           "'I'm a team lead writing to my 8-person team. Announce that Friday stand-ups move to 9:30am from next week because of a new client call. Friendly, under 80 words.'",
-          "'Announce the stand-up change. Make it engaging, professional and amazing.'",
-          "'You are an expert communicator. Write something about our meetings.'"
+          "'You are an expert internal communicator with 20 years of experience. Write a polished, upbeat announcement about our meetings changing.'",
+          "'Announce the stand-up change to the team. Use a warm tone, add a little humor, and make sure everyone reads it and remembers it.'"
         ],
         "answer": 1,
         "explanation": "It names the audience and sender, gives the facts, and sets tone and length. The others rely on adjectives the AI has to guess at."
@@ -874,10 +874,10 @@
         "type": "mcq",
         "prompt": "You need ideas for a $500 customer appreciation event. Which sequence works best?",
         "options": [
-          "Ask for the single best idea and use it",
-          "Ask for 100 ideas with no constraints and pick one at random",
-          "Ask for 15 ideas within your budget and audience, then ask for the top 3 against your goal, with reasons",
-          "Ask it to choose the venue and book it for you"
+          "Ask for the single best idea for a customer event, then refine that one idea in follow-ups",
+          "Ask for 100 ideas with no constraints so you see everything, then pick your favorite yourself",
+          "Ask for 15 ideas within your budget and audience, then the top 3 against your goal, with reasons",
+          "Describe your customers in detail, then ask the AI to decide on the event and plan every step"
         ],
         "answer": 2,
         "explanation": "Quantity with real constraints first, then a reasoned shortlist. You keep the final decision."
@@ -907,9 +907,9 @@
         "prompt": "The AI quotes a contract clause correctly, but when you check the original, the next sentence says 'except for orders placed before January 2025.' What does this show?",
         "options": [
           "Read around every quote, because nearby context can change the meaning",
-          "The AI hallucinated the clause",
-          "Quotes are useless for verification",
-          "AI should only be used on one-page documents"
+          "The AI hallucinated the clause, so the grounding prompt didn't work",
+          "Quotes can't be used for verification, so read the whole contract",
+          "Only upload short documents, because AI misses details in long ones"
         ],
         "answer": 0,
         "explanation": "The quote was real but incomplete for your purpose. Reading the surrounding sentences is part of verifying."
@@ -919,10 +919,10 @@
         "type": "mcq",
         "prompt": "An AI-drafted blog post says 'a 2022 Harvard study found 41% of shoppers abandon carts over shipping costs.' The post goes live tomorrow. What should you do?",
         "options": [
-          "Ask the AI to confirm the study is real",
-          "Find the study yourself, and remove or replace the claim if you can't confirm it says that",
-          "Keep it, but soften it to 'research suggests'",
-          "Change 41% to 'about 40%' so it's less specific"
+          "Ask the AI to confirm the study is real and to give you the exact link to it",
+          "Find the study yourself; remove or replace the claim if you can't confirm it",
+          "Keep the claim, but soften the wording to 'research suggests' to be safe",
+          "Round 41% to 'about 40%' so the claim is less specific and harder to dispute"
         ],
         "answer": 1,
         "explanation": "A public post is red on the traffic light. Only the original source can confirm a statistic; softening the wording does not make it true."

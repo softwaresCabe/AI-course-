@@ -783,10 +783,10 @@
         "type": "mcq",
         "prompt": "You have 200 anonymized support tickets and want personas. Which first step gives the most trustworthy result?",
         "options": [
-          "Ask for 3 personas with names, ages and hobbies",
-          "Ask the AI which demographics usually buy your product",
-          "Tag each ticket by trigger, job, pain and objection, leaving blanks where a ticket doesn't say",
-          "Summarize all 200 tickets in one paragraph"
+          "Ask for 3 personas with names, ages, jobs and hobbies, based on the tickets",
+          "Ask the AI which demographics usually buy products like yours, then match tickets to them",
+          "Tag each ticket by trigger, job, pain and objection, leaving blanks where it doesn't say",
+          "Ask for a one-paragraph summary of all 200 tickets, then build personas from the summary"
         ],
         "answer": 2,
         "explanation": "Tagging every ticket ties later conclusions to evidence. The other options invite invention or lose detail."
@@ -814,10 +814,10 @@
         "type": "mcq",
         "prompt": "You're planning a month of social posts around one core idea. Which workflow works best?",
         "options": [
-          "Ask for 30 posts, then pick the best",
-          "Write one post and copy it to every platform",
-          "Ask for trending hashtags and write posts around them",
-          "Brief with real proof and banned words, then 10 angles, pick 4–6, write platform-specific posts, build a calendar, then edit by hand"
+          "Ask for 30 posts in one go with your product details and hashtags, then pick the best dozen and schedule them",
+          "Write one strong post yourself, then ask the AI to adapt it slightly for every platform and post it daily",
+          "Ask the AI for this month's trending hashtags and topics, then write one post around each of them",
+          "Brief with real proof and banned words, get 10 angles, pick 4–6, write per platform, schedule, then hand-edit"
         ],
         "answer": 3,
         "explanation": "A specific brief and chosen angles produce varied, credible posts; the human edit adds what AI cannot."
@@ -827,10 +827,10 @@
         "type": "mcq",
         "prompt": "Which A/B test will teach you the most?",
         "options": [
-          "'Get started' vs 'Start now' on the button",
-          "A new headline, new image and new price all at once vs the old page",
+          "'Get started' vs 'Start now' on the signup button, with the rest of the page unchanged",
+          "A new headline, new hero image and new price all at once, against the current page",
           "A time-saving headline vs a kid-approval headline, with everything else unchanged",
-          "The three headlines the AI rated as most persuasive"
+          "The three headlines the AI rated as most persuasive, run against each other at once"
         ],
         "answer": 2,
         "explanation": "It isolates one variable and tests two different customer motivations, so the result is a usable insight."
@@ -840,10 +840,10 @@
         "type": "mcq",
         "prompt": "One day into a landing page test, with 31 visitors, your new headline leads by 40%. What should you do?",
         "options": [
-          "Declare a winner and switch all traffic",
+          "Declare the new headline the winner and switch all traffic to it, since a 40% lead is large",
           "Keep it running until it reaches the sample size or run time you set before launch",
-          "Stop and test something else",
-          "Ask the AI whether the result is significant"
+          "Stop this test now and start a new one on the next element, since the trend is clear",
+          "Paste the numbers into an AI chat and ask whether the result is statistically significant"
         ],
         "answer": 1,
         "explanation": "Tiny samples swing wildly. Stopping early because one variant leads is a classic way to pick a false winner."
@@ -879,10 +879,10 @@
         "type": "mcq",
         "prompt": "Which approach is most likely to produce an article that ranks and reads well?",
         "options": [
-          "A brief based on real search results and original inputs, drafted section by section, edited by AI and then a human, and fact-checked",
-          "One prompt: 'Write a 2,000-word SEO article about [keyword]'",
-          "Publishing 50 short AI articles on related keywords",
-          "Rewording the top-ranking article"
+          "A brief based on real search results and original inputs, drafted section by section, then edited and fact-checked",
+          "One detailed prompt asking for a 2,000-word SEO article on the keyword, with headings, FAQs and a meta description",
+          "Publishing 50 short AI articles that each target a related keyword, so the site covers the whole topic quickly",
+          "Taking the top-ranking article for the keyword and asking the AI to reword and expand it into a longer version"
         ],
         "answer": 0,
         "explanation": "Original inputs and real editing make the article useful and distinct; the other approaches add nothing new."

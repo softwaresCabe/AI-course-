@@ -669,10 +669,10 @@
         "type": "mcq",
         "prompt": "A business case says '10 hours saved per week = $26,000 saved per year.' What's the most important missing piece?",
         "options": [
-          "A larger number",
-          "The vendor's logo",
+          "A more ambitious estimate, since leaders discount every business case by about half",
+          "The vendor's case studies, to show the savings are typical for teams like yours",
           "What the saved time will be used for, since hours don't become money automatically",
-          "A longer document"
+          "A detailed appendix with the hourly rates used for each person on the team"
         ],
         "answer": 2,
         "explanation": "Hours become value only when you decide how they're used."
@@ -682,10 +682,10 @@
         "type": "mcq",
         "prompt": "Which pilot design will give the clearest answer?",
         "options": [
-          "Everyone in the department, any use case they like, review in six months",
+          "Everyone in the department, any use case they like, with a review meeting in six months",
           "One use case, 3–8 people, a measured baseline, a pre-set threshold and a decision date",
-          "A small group with no baseline, asked at the end whether they liked it",
-          "Five use cases with five teams at once"
+          "A small volunteer group with no baseline, surveyed at the end on whether they liked it",
+          "Five use cases with five teams at once, so you learn as much as possible in one round"
         ],
         "answer": 1,
         "explanation": "Focus, a baseline and a threshold set in advance produce a clear decision."
@@ -695,10 +695,10 @@
         "type": "mcq",
         "prompt": "Why include at least one skeptic in the pilot group?",
         "options": [
-          "Their feedback surfaces real problems, and their buy-in is persuasive to others",
-          "To slow the pilot down",
-          "Skeptics use AI more",
-          "It's required by policy"
+          "Their feedback surfaces real problems, and their buy-in persuades others",
+          "Skeptics follow instructions more carefully, so the data is cleaner",
+          "Including them keeps expectations low, so the results look better",
+          "It balances out the enthusiasts, so the average result is accurate"
         ],
         "answer": 0,
         "explanation": "Skeptics find weaknesses early, and a convinced skeptic is your best advocate."
@@ -708,10 +708,10 @@
         "type": "mcq",
         "prompt": "You're announcing an AI pilot. Which message is most likely to build trust?",
         "options": [
-          "'This will make us 40% more efficient.'",
-          "'Using AI is now mandatory.'",
-          "No announcement; let people discover it",
-          "'We're piloting AI for ticket drafts to cut admin time so you can spend more on complex customers. We don't know yet how well it works; that's what the pilot is for.'"
+          "'Starting Monday, everyone will use AI for ticket drafts. Early tests suggest we'll be about 40% more efficient, so expect targets to rise.'",
+          "'Using AI for ticket drafts is now mandatory for the whole team. Training is optional, and the tool is simple enough to pick up on your own.'",
+          "'We're quietly testing an AI tool with a few people. We'll share details once we know it works, so please don't discuss it with the wider team.'",
+          "'We're piloting AI for ticket drafts to cut admin time, so you can spend more on complex customers. We don't know yet how well it works.'"
         ],
         "answer": 3,
         "explanation": "A clear goal, what it means for roles and honesty about unknowns."
@@ -739,10 +739,10 @@
         "type": "mcq",
         "prompt": "At day 30: adoption 75%, time per task down 35% (target 25%), quality unchanged, customer response time faster. What's the decision?",
         "options": [
-          "Stop",
-          "Fix and rerun",
+          "Stop, because quality didn't improve at all during the pilot",
+          "Fix the prompts and run another 30-day round before deciding",
           "Scale, with the same guardrails and a rollout plan",
-          "Extend the pilot another 90 days"
+          "Extend the pilot another 90 days to be completely sure"
         ],
         "answer": 2,
         "explanation": "All thresholds were met, so scale, keeping the guardrails that made it work."
@@ -752,10 +752,10 @@
         "type": "mcq",
         "prompt": "Six weeks after scaling, adoption drops from 75% to 45%. What's the best response?",
         "options": [
-          "Ignore it; the pilot proved it works",
-          "Find out why (friction, new hires untrained, prompts out of date) and address it, then keep measuring",
-          "Cancel the licenses",
-          "Make usage mandatory"
+          "Ignore it, since the pilot already proved the tool works and some dip is normal",
+          "Find out why (friction, untrained new hires, stale prompts), fix it and keep measuring",
+          "Cancel half the licenses to match actual usage, and revisit the decision next year",
+          "Make usage mandatory for all eligible tasks and track each person's adoption rate"
         ],
         "answer": 1,
         "explanation": "Adoption often dips after the pilot energy fades. Diagnose and fix, and keep measuring."

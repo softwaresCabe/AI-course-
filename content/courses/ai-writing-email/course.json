@@ -686,10 +686,10 @@
         "type": "mcq",
         "prompt": "You paste 25 email previews and ask the AI to triage them. Which addition will most improve the result?",
         "options": [
-          "'Be thorough.'",
-          "The full text and attachments of all 25 emails",
-          "A request to reply to all of them automatically",
-          "Your definition of urgent, e.g. 'a client deadline in the next 48 hours, or a teammate blocked on me'"
+          "'Be thorough, and sort every single email carefully into the right bucket.'",
+          "The full text and attachments of all 25 emails, so it has every detail",
+          "A request to draft replies to all 25 at the same time, to save a step",
+          "Your definition of urgent, e.g. 'a client deadline in the next 48 hours'"
         ],
         "answer": 3,
         "explanation": "Only you know your priorities. A concrete definition of urgent makes the sorting useful."
@@ -700,9 +700,9 @@
         "prompt": "A supplier asks to move a delivery from the 10th to the 14th. You can accept the 12th at the latest. Which prompt will give the best reply draft?",
         "options": [
           "Paste their email plus your bullets ('Can't do the 14th; the 12th is our latest; need confirmation by Friday') and a tone and length",
-          "'Reply to this supplier.'",
-          "'Negotiate the best date for us.'",
-          "'Write a firm reply.'"
+          "Paste their email and ask: 'Reply to this supplier in a firm but friendly tone, under 120 words, and protect our interests on the date.'",
+          "Paste their email and ask: 'Negotiate the best possible delivery date for us, and be polite but clear about what we can and can't accept.'",
+          "Describe the situation in one line and ask: 'Write a professional reply that keeps the relationship strong and gets us a good outcome.'"
         ],
         "answer": 0,
         "explanation": "You decide the substance; AI handles the wording. Without your bullets, it has to guess your position."
@@ -730,10 +730,10 @@
         "type": "mcq",
         "prompt": "Your AI drafts still sound generic even with a style guide pasted in. What is the most useful next step?",
         "options": [
-          "Make the guide three times longer",
-          "Stop using a style guide",
-          "Compare a draft with your real emails, find the differences and add specific rules (e.g. 'greet with just the first name; no exclamation marks')",
-          "Add 'sound more human' to the prompt"
+          "Make the guide much longer, with every habit you can think of, so the AI has more to work with",
+          "Drop the style guide and paste one of your recent emails each time instead, so it copies that",
+          "Compare a draft with your real emails, find the differences and add specific rules (e.g. 'no exclamation marks')",
+          "Add 'sound more human, natural and authentic, and avoid sounding like AI' to the top of the prompt"
         ],
         "answer": 2,
         "explanation": "Specific, observable rules close the gap. Vague instructions and longer guides usually do not."
@@ -743,10 +743,10 @@
         "type": "mcq",
         "prompt": "A client asks for a third round of revisions at no cost; the scope covers two. Which reply is best?",
         "options": [
-          "'We'll see what we can do and get back to you at some point.'",
-          "'Per section 4.2 of the agreement you signed, additional revisions are billable. Please review the contract.'",
-          "'Of course, happy to help!' (without telling the team or adjusting the budget)",
-          "'Thanks for the notes on round two. We can't add a third free round, since our scope covers two. I can quote a third round at our usual rate, or fold these changes into next month's launch phase. Which works better?'"
+          "'Thanks for the notes on round two. We'll see what we can do about a third round and come back to you once we've had a chance to look at our schedule and budget internally.'",
+          "'Per section 4.2 of the agreement you signed, additional revisions are billable at our standard rate. Please review the contract before requesting further changes to the work.'",
+          "'Of course, happy to help! We'll get started on the third round right away and send it over by Friday.' (without telling the team or adjusting the budget)",
+          "'Thanks for the notes. We can't add a third free round, since our scope covers two. I can quote a third round at our usual rate, or fold these into next month's phase. Which works better?'"
         ],
         "answer": 3,
         "explanation": "A clear, early no with one reason and real options. The others are vague, cold and legalistic, or a promise you cannot keep."
@@ -756,10 +756,10 @@
         "type": "mcq",
         "prompt": "Your team sent a client an invoice with the wrong amount. Which apology approach is best?",
         "options": [
-          "Own it with 'we', name the error and its impact, attach the corrected invoice and say what you've changed to prevent a repeat",
-          "'Sorry for any confusion this may have caused.'",
-          "Explain at length how the billing software caused the error",
-          "Send the corrected invoice without mentioning the mistake"
+          "Own it with 'we', name the error and its impact, attach the fix and say what you've changed",
+          "'Sorry for any confusion this may have caused. A corrected invoice is attached for your records.'",
+          "Explain in detail how the billing software caused the error, so the client knows it wasn't you",
+          "Send the corrected invoice with a short note that says 'updated version attached', and nothing else"
         ],
         "answer": 0,
         "explanation": "Ownership, specifics, the fix and prevention. Hedging, blaming tools or staying silent all erode trust."
@@ -769,10 +769,10 @@
         "type": "mcq",
         "prompt": "What is the main purpose of the 'recipient read'?",
         "options": [
-          "To have the AI decide whether to send the email",
+          "To have the AI decide whether the email is ready to send or needs another round",
           "To see how the recipient might feel and what they could misread, before you send",
-          "To make the email longer and more formal",
-          "To check spelling only"
+          "To have the AI rewrite the email in the recipient's preferred tone and style",
+          "To check the spelling, grammar and formatting before the email goes out"
         ],
         "answer": 1,
         "explanation": "It is a pre-send empathy check that catches defensive phrasing and buried points while you stay the author."
@@ -799,10 +799,10 @@
         "type": "mcq",
         "prompt": "You're writing a quarterly report with AI. What's the right sequence?",
         "options": [
-          "Draft, then outline, then send",
-          "Ask for the final report in one prompt, then skim it",
-          "Polish, then outline, then draft",
-          "Outline and approve it, then draft from your notes only with gaps marked, then polish, summarize and verify every number"
+          "Draft the full report from your notes, then outline it from the draft, then polish and send it",
+          "Ask for the final report in one detailed prompt, then skim it and fix anything that looks off",
+          "Outline and approve it, draft from your notes with gaps marked, then polish and verify every number",
+          "Write the executive summary first, then ask the AI to expand each summary point into a section"
         ],
         "answer": 3,
         "explanation": "Outline → draft → polish, with checks between each step, keeps structure, accuracy and voice under your control."

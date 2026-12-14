@@ -650,10 +650,10 @@
         "type": "mcq",
         "prompt": "Your team wants to cut LLM spend by 40%. Which first step gives the best information?",
         "options": [
-          "Switch to the cheapest model everywhere",
-          "Log usage, cost and latency per route and find the top spenders",
-          "Rewrite every prompt",
-          "Self-host immediately"
+          "Switch every route to the cheapest model, then fix the routes where quality drops",
+          "Log usage, cost and latency per route, and find the top spenders",
+          "Rewrite every prompt to be shorter, starting with the longest system prompts",
+          "Price out self-hosting an open model, since it's usually the biggest saving"
         ],
         "answer": 1,
         "explanation": "Measure first; a few routes usually drive most cost."
@@ -663,10 +663,10 @@
         "type": "mcq",
         "prompt": "Which per-request cost calculation is correct?",
         "options": [
-          "Input × input price + output × output price, with cached reads and writes priced separately",
-          "Total tokens × one price",
-          "Output tokens only",
-          "Request count × a flat fee"
+          "Input × input price + output × output price, with cache reads and writes priced separately",
+          "Total tokens (input plus output) × the model's single blended per-token price",
+          "Output tokens × output price, since input tokens are free on most current APIs",
+          "Input tokens × input price, plus a flat per-request fee that covers the output"
         ],
         "answer": 0,
         "explanation": "Input, output and cache tokens each have their own price."
@@ -676,10 +676,10 @@
         "type": "mcq",
         "prompt": "Which prompt order maximizes cache hits?",
         "options": [
-          "User question, then tools, then instructions",
-          "Timestamp first so the cache stays fresh",
-          "Randomize tool order for variety",
-          "Stable tools and instructions first, volatile date and question last"
+          "The user's question first, then the tool definitions, then the long instructions",
+          "A timestamp at the top so the cache stays fresh, then tools and instructions",
+          "Tools in a different order on each request, then the instructions and question",
+          "Stable tools and instructions first, then the volatile date and the question"
         ],
         "answer": 3,
         "explanation": "Caching matches the prefix, so stable content goes first."
@@ -689,10 +689,10 @@
         "type": "mcq",
         "prompt": "After adding cache_control, cache_read_input_tokens is zero on repeat requests. Which is the most likely cause?",
         "options": [
-          "The output is too long",
-          "Streaming is on",
+          "The responses are long, so the output tokens push the prefix out of the cache",
+          "Streaming is turned on, and streamed requests can't read from the prompt cache",
           "Something in the prefix changes per request, such as an ID or unsorted JSON",
-          "The question is after the breakpoint"
+          "The user's question sits after the breakpoint, so the prefix never matches"
         ],
         "answer": 2,
         "explanation": "Any change before the breakpoint breaks the match. The question belongs after it."
@@ -721,10 +721,10 @@
         "type": "mcq",
         "prompt": "A cascade sends every request to a small model and escalates 15% to a large one. How should you judge it?",
         "options": [
-          "By the small model's price",
+          "By the small model's per-token price, since it handles 85% of the traffic",
           "By accuracy and cost per task on an eval, including escalations",
-          "By how many requests it handles",
-          "By latency of the small model only"
+          "By how many requests per second it can handle at peak traffic",
+          "By the small model's p95 latency, since most users only see that tier"
         ],
         "answer": 1,
         "explanation": "Cost per task and quality on real examples decide it."
@@ -734,10 +734,10 @@
         "type": "mcq",
         "prompt": "Which workload is the best candidate for a batch API?",
         "options": [
-          "Live chat",
-          "Search autocomplete",
-          "Nightly summaries of the day's tickets",
-          "A user waiting for a document answer"
+          "Live chat replies for customers on the help page",
+          "Search autocomplete suggestions as a user types",
+          "Nightly summaries of the day's support tickets",
+          "Answers to questions about an uploaded document"
         ],
         "answer": 2,
         "explanation": "Nobody is waiting, so a delayed, cheaper path fits."
@@ -747,10 +747,10 @@
         "type": "mcq",
         "prompt": "Users complain a feature 'feels slow' even though total time hasn't changed. What helps most?",
         "options": [
-          "Streaming so the first tokens appear quickly",
-          "A batch API",
-          "Longer outputs",
-          "More retries"
+          "Streaming, so the first tokens appear quickly",
+          "Moving the feature to a batch API at night",
+          "A larger model that writes more complete answers",
+          "Automatic retries on any request over ten seconds"
         ],
         "answer": 0,
         "explanation": "Perceived speed depends on time to first token."
@@ -760,10 +760,10 @@
         "type": "mcq",
         "prompt": "A launch causes bursts of rate-limit errors. What's the most robust fix?",
         "options": [
-          "Retry immediately in a tight loop",
-          "Switch providers during the burst",
-          "Drop failed requests",
-          "A queue with a concurrency-limited worker pool, backoff and respect for retry-after"
+          "Retry each failed request immediately, in a loop, until it succeeds",
+          "Fail over to a second provider for the duration of each burst",
+          "Drop failed requests and ask users to try again in a few minutes",
+          "A queue with a limited worker pool, backoff and respect for retry-after"
         ],
         "answer": 3,
         "explanation": "Queues smooth bursts; backoff and retry-after avoid hammering the API."
@@ -773,10 +773,10 @@
         "type": "mcq",
         "prompt": "Self-hosting looks 60% cheaper based on peak GPU throughput. What's missing from the analysis?",
         "options": [
-          "Nothing",
+          "Nothing; peak throughput is the standard basis for GPU cost comparisons",
           "Idle GPU hours, operations time and a quality check on your eval",
-          "The model's name",
-          "The color of the dashboard"
+          "A comparison across GPU vendors, since prices vary by about 60%",
+          "The open model's license, since most forbid any commercial hosting"
         ],
         "answer": 1,
         "explanation": "Total cost includes idle time and people, and quality must hold."

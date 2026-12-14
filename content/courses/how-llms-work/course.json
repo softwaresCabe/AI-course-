@@ -649,10 +649,10 @@
         "type": "mcq",
         "prompt": "An LLM struggles to reverse the digits of a 12-digit order number reliably. Which tokenizer fact helps explain why?",
         "options": [
-          "Tokenizers convert numbers into English words before encoding",
-          "Long numbers are split into irregular multi-digit chunks, so the model never sees individual digits directly",
-          "Each digit is stored in a separate embedding table that is not trained",
-          "Tokenizers remove all digits before the text reaches the model"
+          "Tokenizers convert numbers into English words before encoding, which makes them long",
+          "Long numbers split into irregular multi-digit chunks, so the model rarely sees single digits",
+          "Each digit is stored in a separate embedding table that is frozen during pretraining",
+          "Tokenizers replace every number with a single placeholder token before training"
         ],
         "answer": 1,
         "explanation": "Digit-level tasks are harder when digits are grouped into tokens of varying length."
@@ -662,10 +662,10 @@
         "type": "mcq",
         "prompt": "Which property of embeddings makes semantic search work?",
         "options": [
-          "Embeddings compress text losslessly so it can be reconstructed",
+          "Embeddings compress text losslessly, so the original can be rebuilt exactly",
           "Texts with similar meanings map to vectors with high cosine similarity",
-          "The same word always gets the same vector in every model",
-          "Each dimension of an embedding corresponds to one dictionary word"
+          "The same word always gets the same vector, whichever model produced it",
+          "Each dimension of an embedding corresponds to one word in the dictionary"
         ],
         "answer": 1,
         "explanation": "Embedding models are trained to place similar meanings close together."
@@ -676,9 +676,9 @@
         "prompt": "In self-attention, what does applying softmax to each row of QKᵀ / √d_k produce?",
         "options": [
           "Weights saying how much each token attends to every other token, summing to 1 per row",
-          "The key vectors that each position offers to the others",
-          "A binary mask that marks which positions are allowed",
-          "The probability of each vocabulary token being generated next"
+          "The key vectors that each position offers to the others, normalized to unit length",
+          "A binary mask that marks which earlier positions each token is allowed to look at",
+          "The probability of each vocabulary token being generated next at that position"
         ],
         "answer": 0,
         "explanation": "The attention weights mix value vectors; next-token probabilities come from the LM head."
@@ -727,10 +727,10 @@
         "type": "mcq",
         "prompt": "Your support bot confidently invents a return policy for a product category its instructions do not cover. Which fix targets the root cause?",
         "options": [
-          "Put the real policy in context and instruct it to say it doesn't know when the policy doesn't cover a case",
-          "Fine-tune it on more general web text about retail",
-          "Shorten the system prompt so it is easier to follow",
-          "Raise the temperature so it explores more possible answers"
+          "Put the real policy in context and tell it to say it doesn't know when a case isn't covered",
+          "Fine-tune it on more general retail web text, so it learns what typical return policies say",
+          "Shorten the system prompt so the model can follow it more easily, and add 'be accurate'",
+          "Raise the temperature so it considers more possible answers before settling on one"
         ],
         "answer": 0,
         "explanation": "Training rewards fluent answers; grounding plus explicit permission to abstain counters the guess."
@@ -741,9 +741,9 @@
         "prompt": "Why are models trained with RL on math and code especially strong at those tasks?",
         "options": [
           "Answers can be checked automatically, giving a reliable reward for long reasoning",
-          "They use a special tokenizer that understands digits",
-          "Math and code always use fewer tokens than prose",
-          "They were pretrained exclusively on math and code"
+          "They use a special tokenizer that splits every number into its individual digits",
+          "Math and code use far fewer tokens than prose, so they get more training steps",
+          "They were pretrained only on math and code, so they have no other tasks to learn"
         ],
         "answer": 0,
         "explanation": "Verifiable rewards (correct answers, passing tests) make RL on reasoning practical."
@@ -753,10 +753,10 @@
         "type": "mcq",
         "prompt": "With the same top_p, what changes when you lower temperature from 1.2 to 0.2 (where the API allows it)?",
         "options": [
-          "The model uses fewer parameters for each token",
-          "Only latency changes; the outputs stay the same",
+          "The model uses fewer parameters for each token, so generation gets faster",
+          "Only latency changes; the outputs stay exactly the same between runs",
           "Probability concentrates on the top tokens, so outputs vary less between runs",
-          "The model becomes more knowledgeable about facts"
+          "The model draws on more of its knowledge, so factual answers become more accurate"
         ],
         "answer": 2,
         "explanation": "Temperature reshapes the distribution; it does not add knowledge or change model size."

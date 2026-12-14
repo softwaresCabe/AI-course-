@@ -676,10 +676,10 @@
         "type": "mcq",
         "prompt": "Your AI meeting notes say: 'Decision: Finance will credit the customer 5%.' In the transcript, the finance lead only asked whether they should. What went wrong, and what's the fix?",
         "options": [
-          "Nothing; it's a reasonable summary",
-          "The finance lead should have spoken more clearly",
-          "The transcript was too long; shorten it next time",
-          "A question was upgraded to a decision. Add a rule that only clearly agreed items count as decisions, and require a timestamp for each"
+          "Nothing serious; the summary is a reasonable reading, so just add a note that the credit amount is still to be confirmed",
+          "The transcript quality was poor; ask the finance lead to speak more clearly and rerun the same prompt on the next meeting",
+          "The transcript was too long for the AI; split it into shorter chunks next time and summarize each chunk separately",
+          "A question became a decision. Add a rule that only clearly agreed items count as decisions, with a timestamp for each"
         ],
         "answer": 3,
         "explanation": "Rules against inference plus timestamp evidence stop questions and suggestions from becoming fake decisions."
@@ -707,10 +707,10 @@
         "type": "mcq",
         "prompt": "Your manager needs to know whether a new data processing agreement creates risks for your company. Which approach is best?",
         "options": [
-          "Ask for a one-paragraph summary",
-          "Extract specific topics (data use, retention, breach notification, liability) with section numbers, quotes and NOT FOUND, then write a risk brief and verify the quotes",
-          "Ask the AI whether the agreement is safe to sign",
-          "Read only the first and last pages"
+          "Ask for a one-page summary of the agreement in plain English, then send it to your manager with a note to review it",
+          "Extract specific topics (data use, retention, breach notice, liability) with section numbers, quotes and NOT FOUND, then verify",
+          "Ask the AI whether the agreement is safe to sign and what it would change, then pass its recommendation to your manager",
+          "Ask the AI to compare the agreement with typical data processing agreements and list anything that looks unusual"
         ],
         "answer": 1,
         "explanation": "Targeted extraction with references serves the decision and can be verified; involve a qualified reviewer for the final call."
@@ -733,10 +733,10 @@
         "type": "mcq",
         "prompt": "A research report cites a page for the claim 'Range covers 95% of urban routes.' You open the page, and the 95% figure isn't there. What's the right verdict?",
         "options": [
-          "Keep it; the source is on the right topic",
-          "Keep the citation; readers rarely check",
-          "Change it to 90% to be cautious",
-          "Mark it unverified and don't use it unless you find a source that supports it"
+          "Keep the claim, since the page is on the right topic and probably supports it elsewhere",
+          "Keep the citation as is, because the research tool found it and readers rarely check",
+          "Soften the figure to 'around 90% of routes' so the claim is more cautious and defensible",
+          "Mark it unverified and don't use it unless you find a source that actually supports it"
         ],
         "answer": 3,
         "explanation": "A citation that doesn't contain the claim provides no support. Treat the claim as unverified."
@@ -773,9 +773,9 @@
         "prompt": "You set your criteria weights after scoring the options. What is the main risk?",
         "options": [
           "You may unconsciously choose weights that make your favorite win",
-          "The math will come out wrong",
-          "The AI can't handle weights set later",
-          "None, as long as the weights add up to 100%"
+          "The weighted totals will be miscalculated in the spreadsheet",
+          "The AI can't apply weights that were added after it scored",
+          "None, as long as the weights still add up to exactly 100%"
         ],
         "answer": 0,
         "explanation": "Weights chosen after seeing scores tend to justify a preference. Set them first and show them in the memo."
@@ -785,10 +785,10 @@
         "type": "mcq",
         "prompt": "You have 10 minutes before a client call. Which sequence matches the prep routine?",
         "options": [
-          "Ask AI to research the client from scratch, then join",
-          "Skim the email thread and improvise",
-          "Write the outcome, gather notes and numbers, run the brief prompt, then verify facts and pick top questions",
-          "Write a detailed script and read it during the call"
+          "Ask the AI to research the client from scratch on the web, read its summary, then join the call",
+          "Skim the email thread and last meeting's notes, then improvise, since ten minutes is too short for more",
+          "Write the outcome, gather notes and numbers, run the brief prompt, then verify facts and pick questions",
+          "Have the AI write a detailed script for the whole call, then read from it so you don't miss anything"
         ],
         "answer": 2,
         "explanation": "Outcome, context, brief and verification, in that order, give you a focused and accurate one-pager."
@@ -798,10 +798,10 @@
         "type": "mcq",
         "prompt": "Your brief's 'likely objections' section suggests offering a discount to calm the client. You don't have authority to give discounts. What should you do?",
         "options": [
-          "Offer it anyway; the brief suggested it",
-          "Ask the AI to rewrite the objection so it won't come up",
-          "Delete the objection from the brief",
-          "Move it to 'What not to promise' and prepare an honest line about who decides and when"
+          "Offer the discount if the client pushes back, since the brief suggested it and it may save the deal",
+          "Ask the AI to rewrite the objection section so the discount topic is less likely to come up on the call",
+          "Delete the objection from the brief, since you can't offer a discount and it will only distract you",
+          "Move it to 'What not to promise' and prepare an honest line about who decides on discounts and when"
         ],
         "answer": 3,
         "explanation": "The brief is a tool, not an authority. Plan an honest response that stays within what you can commit to."

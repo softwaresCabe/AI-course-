@@ -769,10 +769,10 @@
         "type": "mcq",
         "prompt": "A recruiting coordinator lists tasks. Which should she automate first?",
         "options": [
-          "Copying 40 weekly applications from a careers form into the tracker and notifying the hiring manager",
-          "Deciding which finalist gets the offer",
-          "Negotiating salary with candidates",
-          "Writing the annual hiring plan (once a year)"
+          "Copying 40 weekly applications from the careers form into the tracker and notifying the manager",
+          "Choosing which of the final candidates gets the offer, based on interview scorecards each week",
+          "Negotiating salary and start dates with candidates over email after an offer has been made",
+          "Writing the annual hiring plan, which pulls together budget, headcount and team requests"
         ],
         "answer": 0,
         "explanation": "Frequent, clear and low-risk: the top score on the 3-question audit."
@@ -791,10 +791,10 @@
         "type": "mcq",
         "prompt": "In a support-ticket workflow, the next step must route tickets to Billing, Technical or Sales. What should the AI step return?",
         "options": [
-          "The ticket text rewritten more politely",
-          "A sentiment score",
+          "The ticket text, rewritten more clearly so the next team can understand it quickly",
+          "A sentiment score from 1 to 10, so angry customers get routed to the right team first",
           "Exactly one of \"billing\", \"technical\" or \"sales\" (or \"other\" if unsure)",
-          "A paragraph explaining the ticket"
+          "A short paragraph explaining what the ticket is about and which team should own it"
         ],
         "answer": 2,
         "explanation": "Branches need exact, predictable values with a fallback."
@@ -821,10 +821,10 @@
         "type": "mcq",
         "prompt": "Before switching on an email classifier, what is the best test?",
         "options": [
-          "Send it one test email and check the label",
-          "Ask the AI if it is accurate",
-          "Run 20 real past emails through it and compare its labels to yours",
-          "Turn it on and fix problems as customers report them"
+          "Send it a few test emails you write yourself, one per category, and check each label",
+          "Ask the AI step how confident it is in its labels, and switch on if it says it's accurate",
+          "Run 20 real past emails through it and compare its labels with the ones you'd choose",
+          "Turn it on for everyone, then fix problems as customers and colleagues report them"
         ],
         "answer": 2,
         "explanation": "Real historical examples, compared against your own judgment, show accuracy and confusions before customers do."
@@ -847,10 +847,10 @@
         "type": "mcq",
         "prompt": "Sales disagrees with the AI's lead scores. What is the best fix?",
         "options": [
-          "Switch to a different AI model",
-          "Ask the AI to be more generous",
-          "Stop scoring leads",
-          "Rewrite the written scoring criteria in the prompt with sales, then retest on past leads"
+          "Switch the AI step to a larger, more capable model and keep the same prompt",
+          "Ask the AI in the prompt to be more generous with A grades for new leads",
+          "Let each sales rep override the score and stop tracking the AI's grades",
+          "Rewrite the scoring criteria in the prompt with sales, then retest on past leads"
         ],
         "answer": 3,
         "explanation": "Scores should apply explicit criteria. Change the criteria, then test against known examples."
@@ -886,10 +886,10 @@
         "type": "mcq",
         "prompt": "A manager wants an agent to \"handle vendor emails end to end, including paying invoices.\" What is the best response?",
         "options": [
-          "Build it with full access; agents are designed for this",
-          "Refuse to automate anything involving vendors",
-          "Start with a workflow or read-and-draft agent that prepares payments, with a named person approving each one",
-          "Let it pay invoices under $10,000 without review"
+          "Build it with full inbox and payment access, since handling multi-step tasks end to end is what agents are for",
+          "Refuse to automate anything involving vendors, since any mistake with suppliers or money is too risky",
+          "Start with a read-and-draft agent that prepares payments, with a named person approving each one",
+          "Let the agent pay invoices under $10,000 on its own, and have a person review larger ones before payment"
         ],
         "answer": 2,
         "explanation": "Keep humans in front of money. Start with read and draft permissions and add approval before any payment."
