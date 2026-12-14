@@ -17,7 +17,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 | Teacher voice audio | Not generated (browser voice fallback) |
 | Domain | wrenstep.com (Squarespace Domains, registered 2026-12-14; turn on auto-renew) |
 | Hosting, Stripe live, email sending | Not set up (owner decided: last) |
-| CI (GitHub Actions) | Content check, typecheck, lint, build on every pull request and on `main` |
+| CI (GitHub Actions) | Content check, typecheck, lint, build and the end-to-end learner journey (`npm run test:e2e`) on every pull request and on `main` |
 | Unattended-run permissions | Allow rules in `.claude/settings.json` (2026-12-14) |
 
 ## Open decisions for the owner
@@ -34,8 +34,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 3. Next courses from the coming-soon list, in this order until waitlist data exists: AI Safe at Work, AI for Leaders (both help B2B), AI for Sales, AI Presentations & Visuals, Inference Cost, Fine-tuning with LoRA, ML Foundations.
 4. Content bank: 30 days of approved posts and video scripts ready for launch.
 5. Live-check code samples that call real APIs (Builder courses) once a test key is available.
-6. Automated end-to-end test in the repo (sign-up, lesson, quiz, upgrade, certificate).
-7. Launch prep from `marketing/launch-plan.md`.
+6. Launch prep from `marketing/launch-plan.md`.
 
 ## Blocked
 

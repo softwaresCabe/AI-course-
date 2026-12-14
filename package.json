@@ -12,7 +12,8 @@
     "db:init": "node scripts/db-init.mjs",
     "voice": "node scripts/gen-voice.mjs",
     "typecheck": "npm run content && tsc --noEmit",
-    "lint": "oxlint app components lib"
+    "lint": "oxlint app components lib",
+    "test:e2e": "npm run content && node scripts/e2e.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.10.0",
