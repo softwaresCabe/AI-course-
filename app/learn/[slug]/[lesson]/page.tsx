@@ -12,6 +12,7 @@ import ExerciseBlock from '@/components/ExerciseBlock';
 import TutorChat from '@/components/TutorChat';
 import TeacherAvatar from '@/components/TeacherAvatar';
 import EmailStart from '@/components/EmailStart';
+import LessonFeedback from '@/components/LessonFeedback';
 
 type Params = { params: Promise<{ slug: string; lesson: string }> };
 
@@ -37,6 +38,9 @@ export default async function LessonPage({ params }: Params) {
   const done = user
     ? new Set((await q<{ lesson_slug: string }>('SELECT lesson_slug FROM lesson_progress WHERE user_id = $1 AND course_slug = $2', [user.id, course.slug])).map((r) => r.lesson_slug))
     : new Set<string>();
+  const vote = user && allowed
+    ? (await q<{ useful: boolean }>('SELECT useful FROM lesson_feedback WHERE user_id = $1 AND course_slug = $2 AND lesson_slug = $3', [user.id, course.slug, lesson.slug]))[0]
+    : undefined;
   if (allowed) await track('lesson_view', { course: course.slug, lesson: lesson.slug }, user?.id);
   else await track('paywall_view', { course: course.slug, lesson: lesson.slug }, user?.id);
   const nextHref = next ? `/learn/${course.slug}/${next.slug}` : course.assessment ? `/learn/${course.slug}/assessment` : `/courses/${course.slug}`;
@@ -111,7 +115,7 @@ export default async function LessonPage({ params }: Params) {
         ) : (
           <>
             <div className="mt-8">
-              <TeacherPlayer courseSlug={course.slug} lessonSlug={lesson.slug} teacher={course.teacher} slides={lesson.slides} hasAudio={hasNarrationAudio(course.slug, lesson.slug)} />
+              <TeacherPlayer courseSlug={course.slug} lessonSlug={lesson.slug} teacher={course.teacher} slides={lesson.slides} hasAudio={hasNarrationAudio(course.slug, lesson.slug)} signedIn={!!user} />
             </div>
 
             <div className="mt-12">
@@ -138,6 +142,10 @@ export default async function LessonPage({ params }: Params) {
               <div className="mt-5">
                 <QuizBlock course={course.slug} lesson={lesson.slug} questions={lesson.quiz.map(publicQuestion) as PQ[]} nextHref={nextHref} signedIn={!!user} />
               </div>
+            </div>
+
+            <div className="mt-8">
+              <LessonFeedback course={course.slug} lesson={lesson.slug} signedIn={!!user} initial={vote ? vote.useful : null} />
             </div>
 
             {!user && (

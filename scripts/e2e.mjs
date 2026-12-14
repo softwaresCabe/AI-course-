@@ -81,9 +81,9 @@ async function waitForServer() {
   throw new Error(`Server at ${BASE} did not come up within 3 minutes`);
 }
 
-async function startServer() {
+async function startServer(adminEmail) {
   if (process.env.E2E_BASE_URL) return;
-  const env = { ...process.env, DEV_FAKE_BILLING: '1', NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_FOUNDING_OFFER: '1', FOUNDING_START: new Date(Date.now() - 86_400_000).toISOString() };
+  const env = { ...process.env, ADMIN_EMAILS: adminEmail, DEV_FAKE_BILLING: '1', NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_FOUNDING_OFFER: '1', FOUNDING_START: new Date(Date.now() - 86_400_000).toISOString() };
   // Blank (not delete) provider keys: Next.js loads .env.local but never overrides variables that are already set,
   // so this keeps a developer's real keys out of the test. No email, no charges, no AI spend.
   for (const k of ['RESEND_API_KEY', 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'DATABASE_URL', 'ELEVENLABS_API_KEY']) env[k] = '';
@@ -110,7 +110,7 @@ async function main() {
   const paid = loadCourse(PAID_COURSE);
   const email = `e2e+${Date.now()}@example.com`;
 
-  await startServer();
+  await startServer(email);
   log(`Waiting for ${BASE} …`);
   await waitForServer();
 
@@ -138,6 +138,21 @@ async function main() {
   const fqBody = await json(fq);
   check(fq.status === 200 && fqBody.saved === true, 'quiz graded and progress saved');
   check(fqBody.results?.every((r) => r.correct || freeLesson.quiz.find((q) => q.id === r.id)?.type === 'short'), 'all objective answers marked correct');
+
+  log('\nLesson feedback and problem reports');
+  const secret = `e2e private comment ${Date.now()}`;
+  const lessonHtml = await (await http('GET', `/learn/${FREE_COURSE}/${freeLesson.slug}`)).text();
+  check(lessonHtml.includes('data-testid="lesson-feedback"'), 'lesson page shows "Was this lesson useful?"');
+  const vote = await http('POST', '/api/feedback', { kind: 'lesson', course: FREE_COURSE, lesson: freeLesson.slug, useful: false, comment: secret });
+  check(vote.status === 200, `lesson feedback saved (${vote.status})`);
+  const rs = await http('POST', '/api/feedback', { kind: 'problem', course: FREE_COURSE, lesson: freeLesson.slug, target: 'slide', ref: '1', category: 'typo', comment: 'e2e slide report' });
+  check(rs.status === 200, `slide problem report saved (${rs.status})`);
+  const rq = await http('POST', '/api/feedback', { kind: 'problem', course: FREE_COURSE, lesson: freeLesson.slug, target: 'question', ref: freeLesson.quiz[0].id, category: 'confusing' });
+  check(rq.status === 200, `question problem report saved (${rq.status})`);
+  const bad = await http('POST', '/api/feedback', { kind: 'problem', course: FREE_COURSE, lesson: freeLesson.slug, target: 'slide', ref: '999', category: 'typo' });
+  check(bad.status === 404, `report on a slide that doesn't exist is rejected (${bad.status})`);
+  const early = await http('POST', '/api/feedback', { kind: 'course', course: FREE_COURSE, stars: 5 });
+  check(early.status === 409, `course rating needs an exam attempt first (${early.status})`);
 
   log('\nPaywall');
   const paidLesson = paid.lessons[1];
@@ -174,6 +189,19 @@ async function main() {
     const cert = await http('GET', `/certificates/${examBody.certificateId}`);
     const html = await cert.text();
     check(cert.status === 200 && html.includes(name), 'public verification page shows the learner');
+  }
+
+  log('\nCourse rating and quality dashboard');
+  const rating = await http('POST', '/api/feedback', { kind: 'course', course: PAID_COURSE, stars: 4, recommend: true, comment: secret + ' (rating)' });
+  check(rating.status === 200, `course rating saved after the exam (${rating.status})`);
+  const coursePage = await (await http('GET', `/courses/${FREE_COURSE}`)).text();
+  check(!coursePage.includes(secret), 'private comments never appear on public pages');
+  if (!process.env.E2E_BASE_URL) {
+    const admin = await http('GET', '/admin');
+    const adminHtml = await admin.text();
+    check(admin.status === 200 && adminHtml.includes('Course quality'), `admin shows the course quality section (${admin.status})`);
+    check(adminHtml.includes(secret), 'admin shows the new private comment');
+    check(adminHtml.includes('e2e slide report'), 'admin shows the open problem report');
   }
 }
 

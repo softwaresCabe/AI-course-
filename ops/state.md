@@ -26,6 +26,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 ## Backlog (top = next)
 
+0. After launch: every Wednesday build starts with learner feedback (open problem reports, weakest lessons), per `ops/runbooks/weekly-build.md`. Shipped 2026-12-14.
 1. Generate teacher voice audio (needs an ElevenLabs key; see `ops/access-setup.md`).
 2. Next courses from the coming-soon list, in this order until waitlist data exists: Fine-tuning with LoRA, ML Foundations.
 3. Content bank: owner reviews Batch 1 in `marketing/content-bank.md` (drafts are checked and ready).

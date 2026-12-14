@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { QuestionInput, type PQ } from './QuizBlock';
+import ReportProblem from './ReportProblem';
+import CourseRating from './CourseRating';
 
 type Ans = number | number[] | string;
 interface Outcome {
@@ -14,7 +16,21 @@ interface Outcome {
   wrong: { prompt: string; correctAnswer: string; explanation: string }[];
 }
 
-export default function AssessmentRunner({ course, questions, project, defaultName }: { course: string; questions: PQ[]; project: { prompt: string; rubric: string[] }; defaultName: string }) {
+export default function AssessmentRunner({
+  course,
+  courseTitle,
+  questions,
+  project,
+  defaultName,
+  rated = false,
+}: {
+  course: string;
+  courseTitle: string;
+  questions: PQ[];
+  project: { prompt: string; rubric: string[] };
+  defaultName: string;
+  rated?: boolean;
+}) {
   const [answers, setAnswers] = useState<Record<string, Ans>>({});
   const [submission, setSubmission] = useState('');
   const [name, setName] = useState(defaultName);
@@ -49,6 +65,7 @@ export default function AssessmentRunner({ course, questions, project, defaultNa
           )}
           {!out.passed && <button onClick={() => setOut(null)} className="btn-ghost mt-6">Try again</button>}
         </div>
+        {!rated && <CourseRating course={course} courseTitle={courseTitle} />}
         <div className="card p-6">
           <h3 className="font-display text-lg font-bold">Project feedback · {out.project.earned}/{out.project.max}</h3>
           <p className="mt-2 text-sm text-ink-soft">{out.project.feedback}</p>
@@ -84,6 +101,9 @@ export default function AssessmentRunner({ course, questions, project, defaultNa
           <div className="text-xs font-bold text-ink-mute">Question {n + 1} of {questions.length}</div>
           <p className="mt-1 font-medium">{q.prompt}</p>
           <QuestionInput q={q} value={answers[q.id]} onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))} />
+          <div className="mt-3">
+            <ReportProblem course={course} lesson={null} target="exam_question" refId={q.id} signedIn label="Report a problem with this question" />
+          </div>
         </div>
       ))}
       <div className="card p-6">
