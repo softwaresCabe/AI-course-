@@ -1,6 +1,6 @@
 # Wrenstep launch catalog
 
-There are 14 live courses: 8 in AI at Work and 6 in AI Builder. Another 7 are "coming soon" with a waitlist, which we use to measure demand before writing them.
+There are 18 live courses: 12 in AI at Work and 6 in AI Builder. Another 3 are "coming soon" with a waitlist, which we use to measure demand before writing them.
 Each course has its own **AI teacher persona**. The persona is always presented as AI-generated, with a stylized avatar and a synthetic voice, never a real person.
 
 Lesson outlines are a starting point. Authors may refine titles and order but should keep the scope.
@@ -137,6 +137,19 @@ Lesson outlines are a starting point. Authors may refine titles and order but sh
 
 ---
 
+### ai-presentations-visuals
+- **Title:** AI for Slides, Images & Video: From Notes to Visuals
+- **Level:** Beginner
+- **Teacher:** `{"name":"Zara","role":"Your AI visual storytelling coach","style":"Creative, visual, concise","voice":"bright","color":"#E879F9"}`
+- **Outline:**
+  1. Turn messy notes into a deck outline
+  2. Write image prompts that give usable results
+  3. Keep visuals on-brand and consistent
+  4. Script and assemble a short video
+  5. Check rights, disclosure and brand safety
+
+---
+
 ## Track: AI Builder (developers)
 
 The source material for this track is the old AIE 600 course in `legacy/aie600-src/content/weeks/wNN.md` and `wNN.ts`. Reuse its technical substance, but restructure it into short, hands-on lessons.
@@ -220,7 +233,6 @@ The source material for this track is the old AIE 600 course in `legacy/aie600-s
 
 | slug | title | track |
 |---|---|---|
-| ai-presentations-visuals | AI for Slides, Images & Video | work |
 | fine-tuning-lora | Fine-Tune Open Models with LoRA & DPO | builder |
 | inference-cost | Fast & Cheap Inference: Serving, Caching, Routing | builder |
 | ml-foundations | ML Foundations for Software Engineers | builder |

@@ -1,15 +1,16 @@
 {
   "slug": "ai-presentations-visuals",
   "track": "work",
-  "status": "soon",
-  "title": "AI for Slides, Images & Video",
-  "subtitle": "Turn ideas into decks, visuals and short videos with AI, and know where the legal lines are.",
+  "status": "live",
+  "title": "AI for Slides, Images & Video: From Notes to Visuals",
+  "subtitle": "Turn messy notes into a clear deck, prompt images that fit your brand, script and assemble a short video, and stay on the right side of rights and disclosure.",
   "level": "Beginner",
   "outcomes": [
-    "Outline a persuasive deck with AI",
-    "Generate on-brand images",
-    "Script and assemble a short video",
-    "Understand copyright and disclosure basics"
+    "Turn rough notes into a deck outline with one message per slide",
+    "Write image prompts that give you usable, on-brand visuals",
+    "Keep a consistent look across a deck or campaign with a reusable style guide",
+    "Script, storyboard and assemble a short video with AI help",
+    "Check rights, disclosure and brand safety before anything goes public"
   ],
   "audience": [
     "Marketers",
@@ -18,8 +19,12 @@
     "Educators"
   ],
   "tools": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Microsoft Copilot",
     "AI image tools",
-    "AI slide tools",
+    "AI slide and video tools",
     "Canva"
   ],
   "teacher": {
@@ -30,45 +35,780 @@
     "color": "#E879F9"
   },
   "seo": {
-    "title": "AI for Slides, Images & Video (Coming Soon)",
-    "description": "Turn ideas into decks, visuals and short videos with AI, and know where the legal lines are. Join the waitlist for early access and a founding-member discount.",
+    "title": "AI for Slides, Images & Video: Practical Course",
+    "description": "Use AI to outline decks, prompt on-brand images, script short videos and check rights and disclosure, with clear, tool-agnostic steps.",
     "keywords": [
       "ai presentation maker",
       "ai slides",
       "ai image prompts",
-      "ai video creation"
+      "ai video creation",
+      "ai generated images copyright",
+      "consistent ai images"
     ]
   },
   "lessons": [
     {
       "slug": "from-messy-notes-to-a-deck-outline",
-      "title": "From messy notes to a deck outline",
+      "title": "Turn messy notes into a deck outline",
       "minutes": 8,
-      "summary": "From messy notes to a deck outline."
+      "summary": "You'll turn rough notes into a deck outline with one clear message per slide, before you touch any design tool.",
+      "slides": [
+        {
+          "title": "Design is the last step",
+          "points": [
+            "Most bad decks are unclear, not ugly",
+            "Fix the story first"
+          ],
+          "narration": "I'm Zara, your AI visual storytelling coach, and I'm AI-generated. Here's the secret most slide tools won't tell you. Most bad decks aren't ugly, they're unclear. Ten bullets per slide, no point of view, and the key ask buried on slide fourteen. AI slide generators can make that mess look polished, but it's still a mess. So in this lesson we fix the story first, and design comes last."
+        },
+        {
+          "title": "One message per slide",
+          "points": [
+            "Each slide title is a full sentence",
+            "Read only the titles: does the story work?"
+          ],
+          "narration": "The core rule is one message per slide, and the slide title says that message as a full sentence. Not Q3 results, but Q3 sales grew twelve percent, led by renewals. Here's a quick test. Read only the titles, top to bottom. If they tell the whole story on their own, the deck works. If they don't, no amount of design will save it."
+        },
+        {
+          "title": "The outline prompt",
+          "points": [
+            "Give audience, goal and the ask",
+            "Paste your raw notes",
+            "Ask for action titles and evidence"
+          ],
+          "code": "Audience: [WHO] Goal: [WHAT THEY SHOULD DECIDE OR DO]\nTime: [MINUTES]\nTurn my notes into a deck outline of [N] slides.\nFor each slide: an action title (a full-sentence takeaway),\n2-3 supporting points, and the evidence or visual it needs.\nUse only facts in my notes. Mark gaps as [NEED DATA].\n\n[PASTE NOTES]",
+          "narration": "Here's the prompt. Tell the AI who the audience is, what you want them to decide or do, and how much time you have. Paste your raw notes, even if they're a mess. Ask for action titles, a few supporting points, and the evidence or visual each slide needs. The last line matters most. Use only facts in my notes, and mark gaps. That keeps invented numbers out of your deck."
+        },
+        {
+          "title": "Shape the story",
+          "points": [
+            "Situation, problem, recommendation, ask",
+            "Put the ask early",
+            "Cut slides that don't earn their place"
+          ],
+          "narration": "Now shape it. A structure that works for most business decks is situation, problem, recommendation, and the ask. Put your recommendation early, because busy people may stop paying attention by slide ten. Then ask the AI to argue with you. Which slides could be cut without losing the argument? Which claims would a skeptical executive challenge? Cut and strengthen accordingly."
+        },
+        {
+          "title": "Then generate the slides",
+          "points": [
+            "Paste the approved outline into your slide tool",
+            "Check every number against the source",
+            "Simplify: fewer words, bigger visuals"
+          ],
+          "narration": "Only now do you open a slide tool. Many presentation apps and AI slide generators can turn an outline into draft slides. Paste your approved outline, not your raw notes. Then check every number against the source, because generators sometimes add filler statistics. And simplify. If a slide has more than about thirty words, move the detail to your speaker notes."
+        },
+        {
+          "title": "Your turn: outline a real deck",
+          "points": [
+            "Pick a deck you need this month",
+            "Run the outline prompt",
+            "Pass the titles-only test"
+          ],
+          "narration": "Your turn. Pick a real presentation you need to give soon. Run the outline prompt with your notes. Then do the titles-only test. Read just the titles out loud. If someone heard only those, would they get the message and know what you're asking for? Revise until the answer is yes. Keep this outline, because we'll add visuals to it in the next lessons."
+        }
+      ],
+      "exercise": {
+        "title": "Outline a real deck and pass the titles-only test",
+        "instructions": "1. Pick a presentation you need to give in the next month.\n2. Write down the audience, the goal (what they should decide or do) and your time slot.\n3. Run the outline prompt with your raw notes.\n4. Ask the AI which slides could be cut and which claims a skeptic would challenge. Revise.\n5. Read only the slide titles aloud. Revise until they tell the whole story.\n6. Fill or remove every [NEED DATA] gap with real numbers.",
+        "template": "Audience: [WHO]\nGoal: [WHAT THEY SHOULD DECIDE OR DO]\nTime: [MINUTES]\nTurn my notes into a deck outline of [N] slides, structured as situation, problem, recommendation, ask.\nFor each slide: an action title (a full-sentence takeaway), 2-3 supporting points, and the evidence or visual it needs.\nUse only facts in my notes. Mark gaps as [NEED DATA].\n\n[PASTE NOTES]",
+        "successCriteria": [
+          "Every slide title is a full-sentence takeaway",
+          "The titles alone tell the story and include the ask",
+          "The recommendation appears early",
+          "Every number comes from your notes or a checked source",
+          "No slide carries more than one main message"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "Which is the strongest slide title?",
+          "options": [
+            "Q3 results",
+            "Overview of sales performance",
+            "Q3 sales grew 12%, led by renewals",
+            "Sales: key numbers"
+          ],
+          "answer": 2,
+          "explanation": "An action title states the takeaway as a full sentence."
+        },
+        {
+          "id": "l1q2",
+          "type": "mcq",
+          "prompt": "When should you open an AI slide generator?",
+          "options": [
+            "After your outline and action titles are approved",
+            "First, so you can see options",
+            "Never; they're not useful",
+            "Only for the title slide"
+          ],
+          "answer": 0,
+          "explanation": "Fix the story first. A generator makes an unclear outline look polished, not clearer."
+        },
+        {
+          "id": "l1q3",
+          "type": "multi",
+          "prompt": "Which lines belong in a good outline prompt?",
+          "options": [
+            "Who the audience is",
+            "What they should decide or do",
+            "Use only facts in my notes; mark gaps",
+            "Add impressive statistics where helpful",
+            "Your time slot"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Context and grounding help. Asking for 'impressive statistics' invites invented numbers."
+        }
+      ]
     },
     {
       "slug": "prompting-image-models",
-      "title": "Prompting image models",
+      "title": "Write image prompts that give usable results",
       "minutes": 9,
-      "summary": "Prompting image models."
+      "summary": "You'll write image prompts with a clear subject, composition, style and constraints, and iterate quickly to a usable visual.",
+      "slides": [
+        {
+          "title": "'A picture of teamwork'",
+          "points": [
+            "Vague prompts give generic images",
+            "Specific prompts give usable ones"
+          ],
+          "narration": "Type a picture of teamwork into an image generator and you'll get the same glossy stock photo everyone else gets. Hands in a circle, perfect smiles, nothing anyone believes. Image models do what you describe, so vague prompts give generic results. In this lesson you'll learn a simple prompt structure that gets you images you'd actually put in a deck, a post or a newsletter."
+        },
+        {
+          "title": "The five-part image prompt",
+          "points": [
+            "Subject and action",
+            "Setting",
+            "Composition and framing",
+            "Style and lighting",
+            "Constraints"
+          ],
+          "code": "Subject: two colleagues reviewing a printed chart at a standing desk\nSetting: bright, small office, plants, late afternoon\nComposition: medium shot, subjects on the left third,\n  empty space on the right for a headline\nStyle: natural documentary photo, soft window light, muted colors\nConstraints: no text, no logos, wide 16:9",
+          "narration": "Here's a structure that works across most image tools. Subject and action, what's happening. Setting, where. Composition, how it's framed and where the empty space goes. Style and lighting, the look. And constraints, like no text, no logos, and the shape you need. That empty space line is a designer's trick. It leaves room for a headline on your slide."
+        },
+        {
+          "title": "Let a chat model help",
+          "points": [
+            "Describe the slide's message",
+            "Ask for three distinct visual concepts",
+            "Pick one, then write the prompt"
+          ],
+          "narration": "Not sure what to picture? Ask a chat assistant first. Give it your slide's message, say Q3 sales grew twelve percent led by renewals, and ask for three visual concepts that aren't clichés. One might be literal, one a metaphor, one a simple diagram. Pick the one that fits, then ask it to write the five-part prompt. Often the best answer is a chart, not a photo."
+        },
+        {
+          "title": "Iterate in small steps",
+          "points": [
+            "Change one thing at a time",
+            "Say what to keep",
+            "Generate a few variations, pick, refine"
+          ],
+          "narration": "Your first image is a draft. Iterate in small steps. Change one thing at a time, like the lighting or the camera angle, and say what to keep. Keep the composition, make it warmer. Many tools let you generate several variations at once, or edit just part of an image. Pick the closest, then refine. Three or four rounds usually gets you there."
+        },
+        {
+          "title": "Check before you use it",
+          "points": [
+            "Hands, text, faces and details",
+            "No real people or brands unless approved",
+            "Does it match the message?"
+          ],
+          "narration": "Before you use an image, look closely. Image models still slip on hands, small text, reflections and the details of objects. Check that no real person, logo or trademark crept in, unless you have the rights. And ask the most important question. Does this image actually support the slide's message, or is it just decoration? If it's decoration, consider leaving it out."
+        },
+        {
+          "title": "Your turn: one slide, one image",
+          "points": [
+            "Pick a slide from your outline",
+            "Brainstorm three concepts",
+            "Prompt, iterate, check"
+          ],
+          "narration": "Your turn. Take one slide from the outline you built in lesson one. Ask a chat assistant for three non-cliché visual concepts. Pick one and write a five-part prompt. Generate, then iterate at least twice, changing one thing each time. Check the result closely. Save your final prompt alongside the image, because you'll reuse it in the next lesson."
+        }
+      ],
+      "exercise": {
+        "title": "Create one usable image for a real slide",
+        "instructions": "1. Pick one slide from your Lesson 1 outline.\n2. Ask a chat assistant for three non-cliché visual concepts for its message (literal, metaphor, diagram).\n3. Choose one and write a five-part prompt: subject, setting, composition, style, constraints.\n4. Generate, then iterate at least twice, changing one thing each time.\n5. Check hands, text, faces, logos and details. Confirm it supports the message.\n6. Save the final prompt with the image.",
+        "template": "Subject: [WHO OR WHAT, DOING WHAT]\nSetting: [WHERE, TIME OF DAY]\nComposition: [SHOT TYPE], [WHERE THE SUBJECT SITS], [EMPTY SPACE FOR TEXT?]\nStyle: [PHOTO / ILLUSTRATION / 3D / DIAGRAM], [LIGHTING], [COLOR MOOD]\nConstraints: no text, no logos, no real people, [ASPECT RATIO]",
+        "successCriteria": [
+          "The prompt covers all five parts",
+          "You iterated at least twice, changing one thing at a time",
+          "The image has no visible errors, real people or third-party logos",
+          "The image supports the slide's message, not just decorates it",
+          "The final prompt is saved for reuse"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "Which prompt is most likely to give a usable slide image?",
+          "options": [
+            "'Teamwork'",
+            "'A beautiful, amazing, high-quality image of success'",
+            "'Make it like a famous stock photo'",
+            "'Two colleagues reviewing a chart at a standing desk, medium shot, subjects on the left, empty space right, soft window light, no text'"
+          ],
+          "answer": 3,
+          "explanation": "Specific subject, composition, style and constraints beat vague adjectives."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "Your image is close, but the lighting is too cold. What's the best next prompt?",
+          "options": [
+            "Start over with a new prompt",
+            "'Keep the composition and subjects; make the lighting warm late-afternoon sun'",
+            "'Better'",
+            "Change the subject, setting and style at once"
+          ],
+          "answer": 1,
+          "explanation": "Change one thing at a time and say what to keep."
+        },
+        {
+          "id": "l2q3",
+          "type": "multi",
+          "prompt": "What should you check before using an AI image?",
+          "options": [
+            "Hands and small details",
+            "Garbled text",
+            "Real people or third-party logos",
+            "Whether it supports the message",
+            "Whether it took under one second to generate"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explanation": "Look for common errors, rights issues and relevance. Speed doesn't matter."
+        }
+      ]
     },
     {
       "slug": "on-brand-visuals-and-consistency",
-      "title": "On-brand visuals and consistency",
-      "minutes": 10,
-      "summary": "On-brand visuals and consistency."
+      "title": "Keep visuals on-brand and consistent",
+      "minutes": 9,
+      "summary": "You'll write a reusable visual style guide prompt so every image in a deck or campaign looks like it belongs together.",
+      "slides": [
+        {
+          "title": "Five images, five styles",
+          "points": [
+            "Mixed styles look amateur",
+            "Consistency signals quality"
+          ],
+          "narration": "Here's a common sight. A deck with a watercolor on slide two, a glossy 3D render on slide five, and a photo on slide eight. Each image is fine on its own. Together they look amateur. Consistency is one of the cheapest ways to make your work look professional. In this lesson you'll build a reusable style block so every image you generate looks like it belongs to the same family."
+        },
+        {
+          "title": "Write a style block once",
+          "points": [
+            "Medium and look",
+            "Palette and lighting",
+            "Composition habits",
+            "What to avoid"
+          ],
+          "code": "STYLE BLOCK (paste into every prompt)\nMedium: flat vector illustration, simple shapes, no gradients\nPalette: deep purple #5B4BF5, amber #FFB020, off-white background\nLighting: none, flat color\nComposition: one clear subject, generous empty space\nAvoid: photorealism, text, logos, clutter, stock-photo poses",
+          "narration": "Write your style block once and reuse it. Name the medium and look, like flat vector illustration or natural documentary photography. List your brand colors. Hex codes are worth including, though image models follow them only loosely. Describe your composition habits and, importantly, what to avoid. Then paste the same block at the end of every image prompt. The subject changes, the style stays."
+        },
+        {
+          "title": "Use references, where allowed",
+          "points": [
+            "Many tools accept a reference image",
+            "Use your own brand assets",
+            "Not another artist's work"
+          ],
+          "narration": "Many image tools let you add a reference image, or save a style, so new images match it. This is powerful for consistency. Use your own approved brand assets as references, like a previous campaign image you own. Don't upload another artist's work or a competitor's ads to copy their look. That raises real rights and ethics issues, and it won't make your brand distinctive anyway."
+        },
+        {
+          "title": "Diagrams and charts",
+          "points": [
+            "Data charts: use real chart tools",
+            "Simple diagrams: AI can draft",
+            "Keep text editable"
+          ],
+          "narration": "Not every visual should be generated as an image. For charts with real data, use a spreadsheet or chart tool, because image models can't be trusted with exact numbers. For diagrams like a process flow, ask a chat assistant to draft the structure, then build it in your slide tool so the text stays editable. Use image generation for mood, metaphor and illustration, not for facts."
+        },
+        {
+          "title": "A light review checklist",
+          "points": [
+            "Same style block used?",
+            "Colors and mood consistent?",
+            "Readable at slide size?"
+          ],
+          "narration": "Before you finalize a set of visuals, put them side by side and review them together. Was the same style block used every time? Do the colors and mood feel consistent? Is anything distracting or off-brand? Are the images readable at the size they'll appear? If one image sticks out, regenerate it with the style block rather than trying to fix it with edits."
+        },
+        {
+          "title": "Your turn: a matching set",
+          "points": [
+            "Write your style block",
+            "Generate three images",
+            "Review them side by side"
+          ],
+          "narration": "Your turn. Write a style block for your team or project, including medium, palette, lighting, composition and what to avoid. Then generate images for three slides in your deck, using the same block each time. Lay them out side by side and review them together. Regenerate any image that doesn't match. Save the style block somewhere your team can reuse it."
+        }
+      ],
+      "exercise": {
+        "title": "Write a style block and generate a matching set of three images",
+        "instructions": "1. Write a style block: medium, palette (with hex codes), lighting, composition habits, what to avoid.\n2. Pick three slides from your outline that need visuals. If one needs a data chart, build it in a chart tool instead.\n3. Generate one image per slide, pasting the same style block into every prompt.\n4. Put all three side by side. Regenerate any that don't match.\n5. Save the style block where your team can reuse it.",
+        "template": "[SUBJECT AND SETTING FOR THIS SLIDE]\n\nSTYLE BLOCK\nMedium: [e.g., flat vector illustration / documentary photo]\nPalette: [BRAND COLORS WITH HEX CODES], [BACKGROUND]\nLighting: [e.g., soft natural light / flat color]\nComposition: [e.g., one clear subject, empty space for text]\nAvoid: [e.g., text, logos, photorealism, clutter, cliché poses]",
+        "successCriteria": [
+          "The style block covers medium, palette, lighting, composition and avoid",
+          "The same block was used for all three images",
+          "Data charts were built in a chart tool, not generated",
+          "The set looks consistent side by side",
+          "Any references used are your own or approved brand assets"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "What's the most reliable way to keep a set of AI images consistent?",
+          "options": [
+            "Paste the same written style block into every prompt",
+            "Use a different tool for each image",
+            "Ask for 'consistent style' each time",
+            "Generate everything in one prompt"
+          ],
+          "answer": 0,
+          "explanation": "A reusable style block keeps medium, palette and composition the same while the subject changes."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "You need a bar chart of last quarter's revenue by region. What should you do?",
+          "options": [
+            "Generate it with an image model",
+            "Ask an image model for a 'realistic chart'",
+            "Build it in a spreadsheet or chart tool from the real data",
+            "Skip the chart"
+          ],
+          "answer": 2,
+          "explanation": "Image models aren't reliable with exact numbers. Charts come from data."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "Which is the most appropriate reference image to upload for style matching?",
+          "options": [
+            "A competitor's latest ad",
+            "A well-known artist's painting",
+            "A random image from a search engine",
+            "An image from your own approved brand campaign"
+          ],
+          "answer": 3,
+          "explanation": "Use assets you own or are approved to use."
+        }
+      ]
     },
     {
       "slug": "short-videos-with-ai",
-      "title": "Short videos with AI",
-      "minutes": 8,
-      "summary": "Short videos with AI."
+      "title": "Script and assemble a short video",
+      "minutes": 10,
+      "summary": "You'll script, storyboard and assemble a 30–60 second video with AI help, keeping a human voice and checking every claim.",
+      "slides": [
+        {
+          "title": "Sixty seconds, start to finish",
+          "points": [
+            "Short video is everywhere",
+            "AI helps at every step",
+            "You still direct"
+          ],
+          "narration": "Short video is now part of almost every job, from product updates to internal training. And AI can help at every step. Drafting the script, planning shots, generating b-roll, writing captions and cleaning up audio. But you're still the director. In this lesson you'll make a thirty to sixty second video, using AI for the heavy lifting and keeping the judgment for yourself."
+        },
+        {
+          "title": "Script for the ear",
+          "points": [
+            "Hook in the first seconds",
+            "One idea, one call to action",
+            "About 130–150 spoken words per minute"
+          ],
+          "code": "Write a 45-second video script for [AUDIENCE] about [ONE IDEA].\nStructure: hook (first 3 seconds), problem, one key point\nwith an example, call to action.\nWrite for speaking: short sentences, no jargon.\nAbout 100-110 words. Use only facts I provide: [FACTS]",
+          "narration": "Start with the script, and write it for the ear. Open with a hook in the first few seconds, because viewers decide quickly. Cover one idea and end with one call to action. People speak roughly one hundred thirty to one hundred fifty words a minute, so a forty-five second script is around a hundred words. Read it out loud and cut anything that trips your tongue."
+        },
+        {
+          "title": "Storyboard in a table",
+          "points": [
+            "Line of script, visual, on-screen text",
+            "Mark what you'll film vs generate",
+            "Keep shots short"
+          ],
+          "narration": "Next, ask the AI to turn the script into a storyboard table. Each row is a line of the script, the visual that goes with it, and any on-screen text. Then mark each visual as something you'll film, a screen recording, a still image, or generated b-roll. Keep shots short, a few seconds each. This table becomes your shot list and your editing guide."
+        },
+        {
+          "title": "Assemble with AI helpers",
+          "points": [
+            "Generated clips for b-roll, not facts",
+            "Auto-captions, then proofread",
+            "Your own voice, or a clearly disclosed AI voice"
+          ],
+          "narration": "Now assemble. Many video editors have AI features for captions, cutting silences and resizing for different platforms. AI video generators can produce short b-roll clips, which work well for mood but shouldn't show things that didn't happen. Auto-captions are a must, since many people watch without sound, but proofread them. And use your own voice, or an AI voice that's clearly disclosed. Never clone someone's voice without their permission."
+        },
+        {
+          "title": "Check before you post",
+          "points": [
+            "Every claim is true",
+            "Names and captions are correct",
+            "Disclosure and approvals done"
+          ],
+          "narration": "Before anything goes public, check it. Is every claim true and approved? Are names, numbers and captions correct? Is any realistic generated footage labeled the way your platform and policy require? Does the music have a license that covers this use? And if it's for your company, has the right person approved it? A sixty second video can still create a sixty day problem."
+        },
+        {
+          "title": "Your turn: a 45-second video",
+          "points": [
+            "One idea, one call to action",
+            "Script, storyboard, assemble",
+            "Run the check, then share internally first"
+          ],
+          "narration": "Your turn. Pick one idea worth forty-five seconds, like a tip for your team or a product update. Use the script prompt, then turn it into a storyboard table. Assemble it with your editor of choice, adding captions. Run the pre-post checklist. Then share it with one colleague for feedback before anything goes public. Note which step AI saved you the most time on."
+        }
+      ],
+      "exercise": {
+        "title": "Make a 30–60 second video from script to captions",
+        "instructions": "1. Choose one idea and one call to action for a specific audience.\n2. Run the script prompt with the facts you'll use. Read it aloud and trim.\n3. Ask the AI to turn the script into a storyboard table: script line, visual, on-screen text, source (film, screen recording, image, generated).\n4. Assemble the video. Add captions and proofread them.\n5. Run the pre-post check: claims, names, captions, disclosure of realistic AI footage or voices, music license, approval.\n6. Share with one colleague for feedback before posting anywhere public.",
+        "template": "Write a [30/45/60]-second video script for [AUDIENCE] about [ONE IDEA].\nStructure: hook (first 3 seconds), problem, one key point with an example, call to action: [CTA].\nWrite for speaking: short sentences, no jargon, about [WORDS] words.\nUse only these facts: [FACTS].\nThen turn it into a storyboard table with columns: script line | visual | on-screen text | source (film / screen recording / image / generated).",
+        "successCriteria": [
+          "The video has one idea, a hook and a single call to action",
+          "The script length fits the time (about 130–150 words per minute)",
+          "A storyboard table guided the edit",
+          "Captions are present and proofread",
+          "The pre-post check was completed, including disclosure and approvals"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "About how many words fit in a 45-second spoken script?",
+          "options": [
+            "About 30",
+            "About 100",
+            "About 250",
+            "About 400"
+          ],
+          "answer": 1,
+          "explanation": "At roughly 130–150 words a minute, 45 seconds is about 100–110 words."
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "A colleague suggests cloning your CEO's voice with AI for a product video, without asking them. What's the right call?",
+          "options": [
+            "Go ahead; it's internal",
+            "Use a famous actor's voice instead",
+            "Clone it but lower the quality",
+            "Only clone a voice with the person's explicit permission, follow company policy, and disclose it"
+          ],
+          "answer": 3,
+          "explanation": "Voice cloning needs consent, policy approval and disclosure."
+        },
+        {
+          "id": "l4q3",
+          "type": "multi",
+          "prompt": "Which are good uses of AI in short video production?",
+          "options": [
+            "Drafting the script",
+            "Turning the script into a storyboard",
+            "Generating mood b-roll",
+            "Auto-captions you then proofread",
+            "Generating footage of a customer event that never happened"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explanation": "AI helps with drafting and production. Fabricated footage presented as real misleads viewers."
+        }
+      ]
     },
     {
       "slug": "rights-disclosure-and-brand-safety",
-      "title": "Rights, disclosure and brand safety",
+      "title": "Check rights, disclosure and brand safety",
       "minutes": 9,
-      "summary": "Rights, disclosure and brand safety."
+      "summary": "You'll run a simple pre-publish check on AI visuals and video covering rights, disclosure, privacy and brand safety.",
+      "slides": [
+        {
+          "title": "Fast to make, fast to regret",
+          "points": [
+            "AI visuals are easy to publish",
+            "Mistakes are public and permanent"
+          ],
+          "narration": "AI makes visuals fast, and that's exactly why this lesson matters. An image with a competitor's logo hidden in the background, a fake product photo, a realistic video nobody labeled as AI. These mistakes go public quickly and are hard to take back. I'm not a lawyer, and laws vary by country and change often. But a simple checklist catches most problems before they happen."
+        },
+        {
+          "title": "Who owns AI output?",
+          "points": [
+            "Depends on where you are and how it's made",
+            "Human creative input matters",
+            "Check your tool's terms and company policy"
+          ],
+          "narration": "Who owns an AI-generated image? It depends on the country and on how it was made. In the United States, for example, the Copyright Office has said that material generated entirely by AI isn't protected by copyright, while human creative contributions can be. Practically, that means a purely generated image may not be yours to protect. Check your tool's terms, your company policy, and get legal advice for anything important."
+        },
+        {
+          "title": "Don't copy what isn't yours",
+          "points": [
+            "No real logos or trademarks",
+            "No living artist's style on request",
+            "No real people without consent"
+          ],
+          "narration": "The bigger day-to-day risk is copying. Don't put other companies' logos or trademarked characters in your visuals. Avoid prompting for a specific living artist's style. And never create realistic images or video of real people, like customers, colleagues or public figures, without their consent. That includes voices. Also prefer tools whose terms suit commercial use, and check whether they offer any protection for business customers."
+        },
+        {
+          "title": "Disclose when it matters",
+          "points": [
+            "Realistic AI people, events, voices",
+            "Platform labels and local rules",
+            "When in doubt, label it"
+          ],
+          "narration": "When should you say something is AI-made? Always when it's realistic enough to be mistaken for real, like a photo of a person, an event, or a voice. Many social platforms require labels for realistic AI content, and some laws, including in the European Union, require disclosure for deepfakes. A simple illustrated icon may not need a label. When in doubt, label it. Trust is worth more than polish."
+        },
+        {
+          "title": "The pre-publish checklist",
+          "points": [
+            "Rights: logos, people, styles, music",
+            "Truth: no fake products or events",
+            "Disclosure, privacy, approval"
+          ],
+          "narration": "Here's the checklist to run before anything goes public. Rights: no third-party logos, real people without consent, or unlicensed music. Truth: no image or video that shows a product, result or event that isn't real. Disclosure: realistic AI content is labeled. Privacy: no personal data in prompts or visuals. And approval: the right person signed off. It takes two minutes and saves a lot of trouble."
+        },
+        {
+          "title": "Your turn: audit and fix",
+          "points": [
+            "Review the visuals from this course",
+            "Run the checklist",
+            "Write a one-page team guideline"
+          ],
+          "narration": "Your turn. Take the images and the video you made in this course and run the checklist on each one. Fix or replace anything that fails. Then turn what you learned into a one-page guideline for your team, covering approved tools, what's never allowed, when to label, and who approves. If your company already has an AI policy, align with it and link to it."
+        }
+      ],
+      "exercise": {
+        "title": "Audit your visuals and write a one-page team guideline",
+        "instructions": "1. Gather the images and video you made in this course.\n2. Run the pre-publish checklist on each: rights, truth, disclosure, privacy, approval.\n3. Fix or replace anything that fails, and note what you changed.\n4. Draft a one-page team guideline with AI help: approved tools, never-allowed items, when to label, who approves.\n5. If your company has an AI policy, align with it and link to it. Have someone review the draft.",
+        "template": "Draft a one-page guideline for my team on AI-generated images and video.\nOur context: [TEAM, WHAT WE PUBLISH, WHERE]\nApproved tools: [LIST OR 'check with IT']\nInclude sections: approved uses; never allowed (third-party logos, real people without consent, unlicensed music, fake products or events, personal data in prompts); when to label AI content; who approves before publishing.\nPlain language, bullet points, under 400 words. Note that it isn't legal advice and link to [COMPANY AI POLICY].",
+        "successCriteria": [
+          "Every visual from the course was checked against all five areas",
+          "Failures were fixed or replaced, with notes",
+          "The guideline covers approved uses, never-allowed items, labeling and approval",
+          "It aligns with any existing company policy",
+          "It says it isn't legal advice and names who to ask"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "mcq",
+          "prompt": "Your AI-generated product shot accidentally includes a well-known sportswear logo on a shoe. What should you do?",
+          "options": [
+            "Regenerate or edit the image to remove the logo before using it",
+            "Publish it; it's AI-generated so it's fine",
+            "Blur it slightly",
+            "Credit the brand in small print"
+          ],
+          "answer": 0,
+          "explanation": "Third-party trademarks don't belong in your visuals. Remove them."
+        },
+        {
+          "id": "l5q2",
+          "type": "mcq",
+          "prompt": "Which content most clearly needs an AI disclosure label?",
+          "options": [
+            "A flat illustrated icon of a lightbulb",
+            "A bar chart made in a spreadsheet",
+            "A realistic video of a person speaking that was generated by AI",
+            "A slide title suggested by a chat assistant"
+          ],
+          "answer": 2,
+          "explanation": "Realistic depictions of people, events or voices can be mistaken for real, so label them."
+        },
+        {
+          "id": "l5q3",
+          "type": "multi",
+          "prompt": "Which belong on a pre-publish checklist for AI visuals?",
+          "options": [
+            "No third-party logos or unconsented real people",
+            "No fake products, results or events",
+            "Realistic AI content is labeled",
+            "The right person approved it",
+            "The image was generated in under ten seconds"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explanation": "Rights, truth, disclosure and approval matter. Generation speed doesn't."
+        }
+      ]
     }
-  ]
+  ],
+  "prerequisites": "Basic use of an AI chat. Prompting That Works helps but isn't required.",
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "You have messy notes for a board update and 20 minutes to present. What should you do first?",
+        "options": [
+          "Paste the notes into a slide generator and pick a theme",
+          "Ask AI for an outline with action titles, using only facts in your notes, and test the titles alone",
+          "Find great images first",
+          "Write 20 slides of bullets"
+        ],
+        "answer": 1,
+        "explanation": "Story first: action titles and grounded facts, then design."
+      },
+      {
+        "id": "a2",
+        "type": "mcq",
+        "prompt": "Which slide title follows the one-message rule?",
+        "options": [
+          "Churn fell to 3% after we fixed onboarding",
+          "Customer feedback",
+          "Q2 overview and next steps",
+          "Miscellaneous updates"
+        ],
+        "answer": 0,
+        "explanation": "A full-sentence takeaway tells the audience what to remember."
+      },
+      {
+        "id": "a3",
+        "type": "multi",
+        "prompt": "Which parts belong in a strong image prompt?",
+        "options": [
+          "Subject and action",
+          "Composition, including space for text",
+          "Style and lighting",
+          "Constraints like 'no text, no logos'",
+          "The word 'masterpiece' repeated several times"
+        ],
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "Specific description beats hype words."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "Your image is nearly right, but the subject is centered and you need space for a headline. What's the best next step?",
+        "options": [
+          "Start over with a new concept",
+          "Crop the headline smaller",
+          "Pick a different tool",
+          "'Keep everything the same, move the subject to the left third and leave the right side empty'"
+        ],
+        "answer": 3,
+        "explanation": "Iterate one change at a time and say what to keep."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "A campaign's eight images look like they came from eight different brands. What fixes this most reliably?",
+        "options": [
+          "Asking for 'on-brand' in each prompt",
+          "Using a different model for each image",
+          "A written style block (medium, palette, lighting, composition, avoid) pasted into every prompt",
+          "Adding filters afterward"
+        ],
+        "answer": 2,
+        "explanation": "A reusable style block keeps the look consistent."
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "You need a chart showing exact monthly sign-ups for a deck. Which approach is right?",
+        "options": [
+          "Ask an image model for a realistic chart",
+          "Build it from the data in a spreadsheet or chart tool",
+          "Describe the trend in a generated illustration",
+          "Copy a chart from a competitor's report"
+        ],
+        "answer": 1,
+        "explanation": "Exact numbers come from data and chart tools, not image models."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "You're writing a 60-second explainer video script. About how long should it be?",
+        "options": [
+          "About 40 words",
+          "About 400 words",
+          "About 130–150 words",
+          "Length doesn't matter"
+        ],
+        "answer": 2,
+        "explanation": "People speak roughly 130–150 words per minute."
+      },
+      {
+        "id": "a8",
+        "type": "multi",
+        "prompt": "Which are acceptable in a short company video?",
+        "options": [
+          "AI-generated mood b-roll of a city at dawn",
+          "Your own recorded voice",
+          "An AI voice that's disclosed and approved",
+          "A cloned voice of a colleague without their permission",
+          "Generated footage of a customer event that didn't happen, presented as real"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Consent, honesty and disclosure rule out cloned voices without permission and fabricated events."
+      },
+      {
+        "id": "a9",
+        "type": "mcq",
+        "prompt": "Which statement about ownership of AI-generated images is most accurate?",
+        "options": [
+          "It varies by country; in the US, material generated entirely by AI isn't protected by copyright, while human contributions can be",
+          "You always own full copyright in anything you generate",
+          "AI images are always public domain worldwide",
+          "The tool's company always owns them"
+        ],
+        "answer": 0,
+        "explanation": "Rules vary. Check terms, policy and legal advice for important work."
+      },
+      {
+        "id": "a10",
+        "type": "mcq",
+        "prompt": "Your social video includes a realistic AI-generated person giving a testimonial. What's the right approach?",
+        "options": [
+          "Post it without comment",
+          "Add a small 'AI' in the file name",
+          "Use a real customer's photo instead without asking",
+          "Don't present a fake person as a real customer; if you use an AI presenter, label it clearly"
+        ],
+        "answer": 3,
+        "explanation": "Fake testimonials mislead. Realistic AI people must be clearly disclosed, never passed off as real customers."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "You're a marketing manager at Fernbrook, a small company that sells reusable meal-prep containers. You have 10 minutes at a retail buyer meeting to pitch a new stackable line, and you'll post a 30-second teaser video afterward. Using AI, (1) write a 5–7 slide outline with action titles, marking any data gaps; (2) write a style block and two image prompts for slides that need visuals; (3) write a 30-second video script (about 65–75 words) with a hook and one call to action; and (4) list the pre-publish checks you'll run on the video, including anything you'll label. Paste your work and the key prompts you used.",
+      "rubric": [
+        "Slide titles are full-sentence takeaways that tell the story alone, with the ask included and data gaps marked rather than invented",
+        "The style block covers medium, palette, lighting, composition and avoid, and the image prompts include subject, composition and constraints",
+        "The script fits 30 seconds, has a hook in the first seconds, one idea and one call to action, with no invented claims",
+        "The pre-publish checks cover rights, truth, disclosure of realistic AI content, privacy and approval",
+        "The prompts shown ground the AI in provided facts and limit invention"
+      ],
+      "modelAnswer": "1) OUTLINE: (1) Stackable containers solve the #1 complaint we hear: cluttered cupboards. (2) Our current line sells through at [NEED DATA: sell-through rate] in comparable stores. (3) The new line nests three sizes in the space of one. (4) It's dishwasher, freezer and microwave safe, and made of [NEED DATA: material]. (5) A shelf-ready display fits a standard end cap. (6) Launch plan: in-store demo plus 30-second social teaser. (7) Ask: a 12-store pilot starting next quarter.\n2) STYLE BLOCK: Medium: bright natural product photography. Palette: sage green, white, warm wood. Lighting: soft daylight from a window. Composition: one hero object, clean surface, empty space on the right. Avoid: text, logos, people's faces, clutter. PROMPT A (slide 3): three sage-green containers nested into one beside the same three set out separately, on a wooden kitchen counter, three-quarter view, + style block. PROMPT B (slide 5): a tidy end-cap shelf display of stacked containers in a bright store aisle, eye-level shot, + style block.\n3) SCRIPT (70 words): Your cupboard, but tidy. [Hook] Meal prep shouldn't mean an avalanche every time you open a door. Fernbrook's new stackable containers nest three sizes in the space of one, and go from freezer to microwave to dishwasher. Prep on Sunday, stack, and actually find the lid on Wednesday. Find them at [STORE] from [DATE]. Tap the link to see all three sizes.\n4) CHECKS: claims match spec sheet (dishwasher/freezer/microwave safe confirmed); no third-party logos or brands in shots; no real people generated; any realistic generated kitchen footage labeled per platform rules; music licensed for commercial social use; captions proofread; store name and date confirmed with buyer; manager approval before posting.\nPROMPTS: 'Turn my notes into a deck outline... use only facts in my notes, mark gaps as [NEED DATA].' 'Write a 30-second script... use only these facts...'",
+      "explanation": "Strong work starts with a clear story, uses a consistent visual style, keeps scripts tight and honest, and checks rights and disclosure before publishing."
+    }
+  }
 }
