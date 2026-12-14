@@ -4,6 +4,7 @@ Newest first. Every run must follow these. Only the owner adds or changes a deci
 
 | Date | Decision | Owner's words / notes |
 |---|---|---|
+| 2026-12-14 | Rename the company before buying a domain, mailbox or handles. "SkillSprint" stays the working name in the app until a new name is picked and cleared. | Chose "Rename (I shortlist options)" on the decision card. See `company/name-check.md`. |
 | 2026-12-14 | Continue setup as Claude recommends. Until the move to production, Claude has full permission for code and repo changes, including adding `.claude/settings.json` allow rules and merging its own pull requests once CI passes. Still never spends money, posts publicly, emails customers, or changes prices or legal text without asking first. Hosting stays last. | "Lets continue with set up as you reccomend. you have full permissions to do what is needed in this company until we move to prod." |
 | 2026-12-13 | Start the weekly flow. Owner time zone: Pacific. Scheduled runs: Monday 9:41 am check-in, Wednesday 1:17 pm build, Friday 11:23 am growth (all PT), in the "AI-course-" environment, push notifications on, no connectors attached. | "Yes, open the PR and create the scheduled runs. I am in PST zone" |
 | 2026-12-13 | Set up a day-to-day operating flow with owner check-ins before doing hosting. Hosting is the last step. | "As for hosting lets leave that for last. I want to first make sure we have a flow for you to run the company on that day to day." |
