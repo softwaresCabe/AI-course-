@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getLesson } from '@/lib/content';
 import { lessonAccess, textStreamResponse } from '@/lib/access';
-import { aiConfigured, chatWindow, recordUsage, reserveTutorMessage, tutorModelFor, tutorStream, type ChatMsg } from '@/lib/ai';
+import { aiConfigured, chatWindow, OFF_TOPIC_REPLY, onTopic, recordUsage, reserveTutorMessage, tutorModelFor, tutorStream, type ChatMsg } from '@/lib/ai';
 import { pricing } from '@/lib/brand';
 import { track } from '@/lib/db';
 
@@ -27,5 +27,11 @@ export async function POST(req: Request) {
     );
   await track('tutor_message', { course: found.course.slug, lesson: found.lesson.slug }, user.id);
   const used = (pro ? pricing.proTutorMessagesPerDay : pricing.freeTutorMessagesPerDay) - left;
+  const last = clean[clean.length - 1].content;
+  const prevReply = clean.length > 1 ? clean[clean.length - 2].content : undefined;
+  if (!(await onTopic(found.course, found.lesson, 'chat', last, prevReply, user.id))) {
+    await track('tutor_off_topic', { course: found.course.slug, lesson: found.lesson.slug }, user.id);
+    return new Response(OFF_TOPIC_REPLY(found.course), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+  }
   return textStreamResponse(tutorStream(found.course, found.lesson, clean, tutorModelFor(used)), (u) => recordUsage(user.id, u));
 }

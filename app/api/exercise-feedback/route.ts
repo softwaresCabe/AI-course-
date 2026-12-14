@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getLesson } from '@/lib/content';
 import { lessonAccess, textStreamResponse } from '@/lib/access';
-import { aiConfigured, exerciseFeedbackStream, recordUsage, reserveTutorMessage, tutorModelFor } from '@/lib/ai';
+import { aiConfigured, exerciseFeedbackStream, OFF_TOPIC_REPLY, onTopic, recordUsage, reserveTutorMessage, tutorModelFor } from '@/lib/ai';
 import { pricing } from '@/lib/brand';
 import { track } from '@/lib/db';
 
@@ -19,5 +19,9 @@ export async function POST(req: Request) {
   if (left < 0) return NextResponse.json({ error: pro ? 'Daily fair-use limit reached.' : 'You’ve used today’s free AI messages. Go Pro for 100/day.' }, { status: 429 });
   await track('exercise_feedback', { course: found.course.slug, lesson: found.lesson.slug }, user.id);
   const used = (pro ? pricing.proTutorMessagesPerDay : pricing.freeTutorMessagesPerDay) - left;
+  if (!(await onTopic(found.course, found.lesson, 'exercise', text, undefined, user.id))) {
+    await track('exercise_off_topic', { course: found.course.slug, lesson: found.lesson.slug }, user.id);
+    return new Response(OFF_TOPIC_REPLY(found.course), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+  }
   return textStreamResponse(exerciseFeedbackStream(found.course, found.lesson, text, tutorModelFor(used)), (u) => recordUsage(user.id, u));
 }
