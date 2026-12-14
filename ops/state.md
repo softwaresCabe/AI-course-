@@ -10,8 +10,8 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 | Item | Now |
 |---|---|
-| Live courses | 16 (85 lessons) |
-| Coming-soon courses (waitlist) | 5 |
+| Live courses | 17 (90 lessons) |
+| Coming-soon courses (waitlist) | 4 |
 | SEO guides | 8 |
 | Content bank (approved social posts) | 0 approved; drafts in `marketing/` |
 | Teacher voice audio | Not generated (browser voice fallback) |
@@ -23,15 +23,12 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 ## Open decisions for the owner
 
 1. AI model for tutor and grader: keep Claude Opus 5.5 (best quality, about 2x the modeled cost) or switch to Sonnet 5.5. Recommendation: Sonnet 5.5 for the tutor, Opus 5.5 for project grading.
-2. Founding Member offer limit: 1,000 members or 90 days, whichever comes first, with a live "spots left" page. Recommendation: yes.
-3. Affiliate terms (30% recurring for up to 12 months) and referral credit ($29 each, max 12 a year). Recommendation: approve both.
-4. MCP course teaches MCP SDK v2 (current stable) with a v1 note. Recommendation: keep.
 
 ## Backlog (top = next)
 
-1. Founding Member page with a live spots counter (needs decision 2).
+1. Founding Member page with a live spots counter (decided 2026-12-14: 1,000 members or 90 days).
 2. Generate teacher voice audio (needs an ElevenLabs key; see `ops/access-setup.md`).
-3. Next courses from the coming-soon list, in this order until waitlist data exists: AI for Sales, AI Presentations & Visuals, Inference Cost, Fine-tuning with LoRA, ML Foundations.
+3. Next courses from the coming-soon list, in this order until waitlist data exists: AI Presentations & Visuals, Inference Cost, Fine-tuning with LoRA, ML Foundations.
 4. Content bank: 30 days of approved posts and video scripts ready for launch.
 5. Live-check code samples that call real APIs (Builder courses) once a test key is available.
 6. Launch prep from `marketing/launch-plan.md`.

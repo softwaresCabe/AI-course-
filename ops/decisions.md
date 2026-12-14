@@ -4,6 +4,9 @@ Newest first. Every run must follow these. Only the owner adds or changes a deci
 
 | Date | Decision | Owner's words / notes |
 |---|---|---|
+| 2026-12-14 | Founding Member offer: $149 first year, capped at 1,000 members or 90 days, whichever comes first, with a live spots-left counter. | Chose "Yes, 1,000 or 90 days" on the decision card. |
+| 2026-12-14 | Affiliate program: 30% recurring for up to 12 months. Referral credit: $29 each, max 12 a year. | Chose "Approve both" on the decision card. |
+| 2026-12-14 | MCP course teaches SDK v2 (current stable) with a short v1 note. | Chose "Yes, v2 with v1 note" on the decision card. |
 | 2026-12-14 | Legal drafts: swap the name SkillSprint for Wrenstep only; no other legal text changes. | Chose "Yes, name swap only" on the decision card. |
 | 2026-12-14 | Company name: **Wrenstep** (wrenstep.com). Replaces "SkillSprint" in the app, docs and marketing. Legal pages are renamed only with separate approval. | "lets fo Wrenstep" |
 | 2026-12-14 | Rename the company before buying a domain, mailbox or handles. "Wrenstep" stays the working name in the app until a new name is picked and cleared. | Chose "Rename (I shortlist options)" on the decision card. See `company/name-check.md`. |
