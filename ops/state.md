@@ -26,7 +26,26 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 ## Backlog (top = next)
 
-1. Generate teacher voice audio for the remaining courses (`node scripts/gen-voice.mjs --only <slug>`, run on the owner's Mac; AI Quickstart done).
+1. **Teacher voice audio, remaining 18 live courses (owner runs, on their Mac).** For each, run `node scripts/gen-voice.mjs --only <slug>` (check ElevenLabs credit first; each course uses about what AI Quickstart did), then tell Claude which ones ran so it can check playback and commit `public/audio`, `content/audio-manifest.json` and `content/audio-hashes.json`. Tick each one off here.
+    - [x] ai-quickstart (2026-12-14)
+    - [ ] prompting-that-works
+    - [ ] ai-writing-email
+    - [ ] ai-safe-at-work
+    - [ ] ai-meetings-research
+    - [ ] ai-spreadsheets-data
+    - [ ] ai-presentations-visuals
+    - [ ] ai-marketing-content
+    - [ ] ai-sales-success
+    - [ ] ai-for-leaders
+    - [ ] no-code-ai-automation
+    - [ ] custom-ai-assistants
+    - [ ] ai-coding-assistants
+    - [ ] how-llms-work
+    - [ ] llm-apis-101
+    - [ ] rag-pgvector
+    - [ ] ai-agents-mcp
+    - [ ] evals-guardrails
+    - [ ] inference-cost
 2. Next courses from the coming-soon list, in this order until waitlist data exists: Fine-tuning with LoRA, ML Foundations.
 3. Content bank: owner reviews Batch 1 in `marketing/content-bank.md` (drafts are checked and ready).
 4. Live-check code samples that call real APIs (Builder courses) once a test key is available.
