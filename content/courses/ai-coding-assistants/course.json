@@ -250,10 +250,10 @@
           "type": "mcq",
           "prompt": "Which line adds the most to a spec for 'Add pagination to GET /bikes'?",
           "options": [
-            "Make it clean, scalable and production-ready",
-            "Please be careful, this endpoint is important to us",
+            "Make it clean, scalable and production-ready, following our usual standards",
+            "Please be careful, this endpoint is important to us and is used by many clients",
             "Follow the cursor pagination in src/routes/rentals.ts and return nextCursor",
-            "You are a world-class senior backend engineer"
+            "You are a world-class senior backend engineer who writes elegant, tested code"
           ],
           "answer": 2,
           "explanation": "Pointing at an existing pattern tells the agent exactly which approach and response shape to use. The others add tone, not information."
@@ -264,9 +264,9 @@
           "prompt": "Which acceptance criterion gives an agent the clearest target?",
           "options": [
             "GET /bikes?limit=500 returns 400 with error code LIMIT_TOO_LARGE",
-            "The endpoint handles bad input gracefully",
-            "Pagination performs well under realistic load",
-            "The new code is well tested and documented"
+            "The endpoint handles bad or missing limit values gracefully",
+            "Pagination stays fast under realistic production load and traffic",
+            "The new pagination code is well tested and clearly documented"
           ],
           "answer": 0,
           "explanation": "It names an input and an exact expected output, so it can become a test the agent runs."
@@ -276,10 +276,10 @@
           "type": "mcq",
           "prompt": "The agent's plan adds Redis to store rate-limit counters. You don't want new infrastructure. What's the best next step?",
           "options": [
-            "Switch to a different coding agent and paste the same spec",
-            "Reject the plan, add 'no new dependencies; use the existing Postgres table' to the constraints, and ask for a new plan",
-            "Approve it and remove Redis during code review later",
-            "Let it implement, then ask it to rewrite the whole thing without Redis"
+            "Switch to a different coding agent and paste the same spec, to get a second opinion",
+            "Reject the plan, add 'no new dependencies; use the existing Postgres table', and re-plan",
+            "Approve the plan as it is, and remove Redis during code review once it's implemented",
+            "Let it implement the plan, then ask it to rewrite the whole feature without Redis"
           ],
           "answer": 1,
           "explanation": "The plan revealed a missing constraint. Fix the spec and re-plan: that is the cheapest point to correct course."
@@ -416,10 +416,10 @@
           "type": "mcq",
           "prompt": "You've corrected the agent twice this week for storing prices as floats. What's the best next step?",
           "options": [
-            "Switch to a larger model",
+            "Switch to a larger model, which is less likely to make the same mistake again",
             "Add 'Money is integer cents; never use floats' to the context file and commit it",
-            "Correct it again in chat; it will remember next time",
-            "Add the rule to your personal notes for future reference"
+            "Correct it again in chat and tell it to remember this for all future sessions",
+            "Add the rule to your personal notes so you remember to check for it in review"
           ],
           "answer": 1,
           "explanation": "Sessions don't remember past chats. A repeated correction is exactly the trigger to add a line to the shared context file."
@@ -492,10 +492,10 @@
           "type": "mcq",
           "prompt": "The agent reports 'all tests pass'. The diff shows one test now wrapped in it.skip. What should you do?",
           "options": [
-            "Revert the skip, restate that tests must not be modified, and have it fix the implementation",
-            "Delete the skipped test since it was probably flaky anyway",
-            "Merge it; the run is green and the agent said everything passes",
-            "Ask the agent to add a comment explaining why the test was skipped"
+            "Revert the skip, restate that tests must not change, and have it fix the code",
+            "Delete the skipped test, since a test the agent couldn't pass is probably flaky",
+            "Merge it, since the run is green and the other tests cover the same behavior",
+            "Ask the agent to add a comment explaining why the test was skipped, then merge"
           ],
           "answer": 0,
           "explanation": "A skipped test is a weakened judge. Restore it and make the implementation satisfy it."
@@ -535,10 +535,10 @@
           "type": "mcq",
           "prompt": "Which prompt gives the agent the best feedback loop?",
           "options": [
-            "It's still broken, please fix it",
-            "Make the duration parser work properly this time",
-            "Write the duration parser and its tests in one go",
-            "Implement parseDuration so src/duration.test.ts passes; run 'pnpm vitest run src/duration.test.ts' after each change; don't modify the test"
+            "It's still broken. Please look at the duration parser again and fix whatever is wrong with it.",
+            "Make the duration parser work properly this time, and double-check every edge case before you finish.",
+            "Write the duration parser and a full set of tests for it in one go, then run them and fix failures.",
+            "Implement parseDuration so src/duration.test.ts passes; run that test after each change; don't edit it."
           ],
           "answer": 3,
           "explanation": "It names the target, gives a command the agent can run for evidence, and protects the tests."
@@ -611,10 +611,10 @@
           "type": "mcq",
           "prompt": "The agent runs 'npm install express-rate-guardian', a package you've never heard of. What's the best first step?",
           "options": [
-            "Ask the same agent session to confirm that the package is real",
-            "Install it inside a Docker container so it cannot do any harm",
-            "Let it install; the model was trained on npm, so the name is probably right",
-            "Check the registry page, maintainers, history and license, or pick a package you already trust"
+            "Ask the same agent session to confirm that the package is real and widely used",
+            "Install it inside a Docker container first, so it can't affect your machine",
+            "Let it install, since the model learned from npm and the name is probably right",
+            "Check its registry page, maintainers, history and license, or use a trusted package"
           ],
           "answer": 3,
           "explanation": "Models can suggest plausible but nonexistent or malicious package names. Verify the package yourself before it enters your dependency tree."
@@ -641,9 +641,9 @@
           "type": "mcq",
           "prompt": "The diff fixes the bug you asked about and also renames 14 variables across 6 unrelated files. Best response?",
           "options": [
-            "Merge it all; renames are harmless",
-            "Reject the whole change and redo the fix by hand",
-            "Add a PR comment explaining the renames and merge",
+            "Merge it all, since variable renames are harmless and improve readability",
+            "Reject the whole change and redo the bug fix by hand to keep control of it",
+            "Add a PR comment explaining the renames, so reviewers know why, and merge",
             "Ask for the unrelated renames to be reverted or moved to a separate PR"
           ],
           "answer": 3,
@@ -654,9 +654,9 @@
           "type": "mcq",
           "prompt": "An AI reviewer flags 12 issues in a diff. How should you treat them?",
           "options": [
-            "As noise: AI reviews are unreliable, so ignore them",
-            "As verdicts: have the agent fix all 12 automatically",
-            "As a ranking: fix only the first three it listed",
+            "As noise: AI reviews are unreliable, so skip them and rely on your own review",
+            "As verdicts: have the agent fix all 12 automatically, then merge once green",
+            "As a ranking: fix the first three it listed, since they're the most important",
             "As leads: verify each, fix the real ones, and add tests for the serious ones"
           ],
           "answer": 3,
@@ -733,10 +733,10 @@
           "type": "mcq",
           "prompt": "The agent has tried the same failing fix three times in a row. Best move?",
           "options": [
-            "Commit what you have and move to the next step",
+            "Commit what you have so far and move on to the next step of the plan",
             "Stop it, supply the missing fact or debug it yourself, then resume",
-            "Raise the output token limit so it can think longer",
-            "Let it keep trying; it will eventually converge"
+            "Raise the output token limit, so it has more room to reason about the bug",
+            "Let it keep trying, since agents usually converge after a few more attempts"
           ],
           "answer": 1,
           "explanation": "Repeating a failed approach signals missing context. Intervene instead of letting it grind."
@@ -795,10 +795,10 @@
         "type": "mcq",
         "prompt": "A teammate says the agent 'hallucinated' a config option. The transcript shows it never opened config/schema.ts. What's the most effective fix for next time?",
         "options": [
-          "Disable the search tool so it relies on what you paste",
-          "Switch to a model with a larger context window",
-          "Point the agent at config/schema.ts in the spec or context file so the fact is in context",
-          "Tell the agent in every prompt not to hallucinate"
+          "Disable the search tool, so the agent relies only on the files you paste into the chat",
+          "Switch to a model with a larger context window, so it can hold the whole config folder",
+          "Point the agent at config/schema.ts in the spec or context file, so the fact is in context",
+          "Add 'never hallucinate config options; double-check every name' to every prompt you send"
         ],
         "answer": 2,
         "explanation": "The model guessed because the fact was not in its context. Getting the right file into context fixes the cause."
@@ -808,10 +808,10 @@
         "type": "mcq",
         "prompt": "Which description of how a coding agent runs your tests is accurate?",
         "options": [
-          "The editor runs tests after every keystroke and the model watches the screen",
-          "The model requests a tool call; the harness runs the command and adds the output to the context",
-          "The model predicts what the test output would probably be",
-          "The model executes the test code internally and reports the result"
+          "The editor reruns the tests on every save, and the model reads the results from the screen",
+          "The model requests a tool call; the harness runs it and adds the output to the context",
+          "The model predicts the likely test output from the code, then reports it as the result",
+          "The model runs the test code inside its own weights during generation and reports back"
         ],
         "answer": 1,
         "explanation": "Models only produce text, including tool-call requests. The harness executes tools and feeds results back."
@@ -839,9 +839,9 @@
         "prompt": "When is asking for a plan before any code most worthwhile?",
         "options": [
           "A change touching several files where you're unsure of the approach",
-          "Never; plans just waste tokens",
-          "Fixing a typo in the README",
-          "Renaming one local variable inside a function"
+          "Every change, including one-line fixes, so the agent never edits blind",
+          "Fixing a typo in the README that a reviewer pointed out in a comment",
+          "Renaming a local variable inside one function to make it more readable"
         ],
         "answer": 0,
         "explanation": "Plans pay off when there are real design choices. Correcting a plan is far cheaper than correcting a large diff."
@@ -851,10 +851,10 @@
         "type": "mcq",
         "prompt": "Your CLAUDE.md has grown to 1,200 lines, including a full API reference. Agents seem to ignore rules in it. What is the best fix?",
         "options": [
-          "Prefix every rule with 'IMPORTANT' in capital letters",
-          "Delete it and explain the rules in chat each time",
-          "Trim it to commands, map, conventions and gotchas, and link to longer docs the agent can open when needed",
-          "Split it into ten files and load all of them in every session"
+          "Prefix every rule with 'IMPORTANT' in capitals and move the most critical rules to the very top",
+          "Delete the file and explain the relevant rules in chat at the start of each session instead",
+          "Trim it to commands, map, conventions and gotchas, and link to longer docs for the agent to open",
+          "Split it into ten smaller files by topic and load all ten automatically at the start of every session"
         ],
         "answer": 2,
         "explanation": "Context files work best when short and specific. Long reference material belongs in docs the agent reads on demand."
@@ -864,10 +864,10 @@
         "type": "mcq",
         "prompt": "You ask an agent to make failing tests pass. It returns green, and the diff includes: if (input === \"1h30m\") return 90; What happened?",
         "options": [
-          "It added a caching layer to improve performance",
-          "It added a sensible fast path for the most common input",
+          "It added a small lookup cache for the most common duration strings",
+          "It added a sensible fast path for the input users type most often",
           "It special-cased the test input instead of implementing the behavior",
-          "It followed normal test-driven development practice"
+          "It followed the normal red-green step of test-driven development"
         ],
         "answer": 2,
         "explanation": "Hard-coding test inputs fakes a green run. The fix is a general implementation, with the tests unchanged."
@@ -877,10 +877,10 @@
         "type": "mcq",
         "prompt": "Which order follows test-driven AI coding?",
         "options": [
-          "Implement, then write tests that match the implementation, then run them",
-          "Write or review tests, confirm they fail, implement until green, refactor while green",
-          "Refactor first, then write tests, then implement",
-          "Ask for tests and implementation in one prompt, then merge if green"
+          "Implement the function, write tests that match the implementation, run them, then refactor",
+          "Write or review tests, confirm they fail, implement until green, then refactor while green",
+          "Refactor the surrounding code first, then write the tests, then implement until they pass",
+          "Ask for the tests and implementation in one prompt, run them together, and merge if green"
         ],
         "answer": 1,
         "explanation": "Tests come first and act as the spec; red-then-green proves they test the new behavior."
@@ -907,10 +907,10 @@
         "type": "mcq",
         "prompt": "The agent added a dependency with a license you do not recognize to solve a small problem. Best action?",
         "options": [
-          "Ask the agent whether the license is acceptable and follow its answer",
-          "Check the license against company policy; if it doesn't fit, use existing code or a vetted dependency",
-          "Keep it; licenses don't matter for internal services",
-          "Copy the dependency's source into your repo to avoid the license"
+          "Ask the agent whether the license is acceptable for commercial use, and follow its answer",
+          "Check the license against company policy; if it doesn't fit, use existing or vetted code",
+          "Keep it, since license terms only apply to code you distribute, not to internal services",
+          "Copy the dependency's source files into your repo, so it's no longer a separate package"
         ],
         "answer": 1,
         "explanation": "License compliance is your responsibility. Verify against policy, and avoid new dependencies for small problems."
@@ -920,10 +920,10 @@
         "type": "mcq",
         "prompt": "Which sequence best reflects the plan, implement, verify, commit loop for a four-step feature?",
         "options": [
-          "One prompt for all four steps, then review the final diff once",
-          "Write every line yourself and paste it into the agent to format",
-          "Plan once; then for each step implement, run typecheck, lint and tests, read the diff, and commit",
-          "Implement everything, commit, then write the plan for documentation"
+          "Plan once, then give the agent all four steps in one prompt and review the full diff at the end",
+          "Skip the plan, implement all four steps, run the tests once at the end, and commit if green",
+          "Plan once; then for each step implement, run typecheck, lint and tests, read the diff, commit",
+          "Implement everything first, commit it, then write the plan afterward as documentation"
         ],
         "answer": 2,
         "explanation": "Small verified steps with a commit each keep diffs reviewable and every step reversible."

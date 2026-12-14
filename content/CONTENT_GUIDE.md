@@ -67,7 +67,7 @@ Fix every ERROR. Treat warnings as strong suggestions.
     - `instructions`: markdown with numbered steps. The learner does this in their own AI tool or editor in 5–10 minutes.
     - `template`: optional, a copyable prompt or code starter with `[BRACKETED]` placeholders.
     - `successCriteria`: 3–5 checkable statements.
-  - `quiz`: 3–4 quick-check questions per lesson, of type `mcq`, `multi` or `numeric`. Test *application* ("Which prompt will…", "What's the best next step…"), not trivia. Distractors must be plausible. Every question has an `explanation`.
+  - `quiz`: 3–4 quick-check questions per lesson, of type `mcq`, `multi` or `numeric`. Test *application* ("Which prompt will…", "What's the best next step…"), not trivia. Distractors must be plausible and about as long and specific as the correct answer, so the longest option is never a giveaway (the validator warns when it is). Every question has an `explanation`.
 - `assessment`: the certificate exam.
   - `passPercent`: 80.
   - `questions`: 10 scenario-based auto-graded questions covering every lesson.

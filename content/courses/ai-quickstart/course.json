@@ -149,10 +149,10 @@
           "type": "mcq",
           "prompt": "Using the 'brilliant new intern' model, what's the best way to get a useful first draft of a client update?",
           "options": [
-            "Type 'write a client update' and see what happens",
-            "Ask it to find the client's details on its own",
-            "Skip AI, because a new intern could never draft a client update",
-            "Brief it like a new hire (who the client is, what happened, what you need), then review the draft"
+            "Type 'write a client update' and see what it comes up with, then refine it",
+            "Ask it to look up the client and the project details on its own, then draft",
+            "Ask it to write the update in a polished, confident tone so it needs no review",
+            "Brief it like a new hire (client, what happened, what you need), then review"
           ],
           "answer": 3,
           "explanation": "An intern with no briefing has to guess. Give the context you would give a new teammate, then review before anything goes out."
@@ -250,10 +250,10 @@
           "type": "mcq",
           "prompt": "Which prompt is most likely to give you an email you can send with light edits?",
           "options": [
-            "'Write an email to a tenant about the repair.'",
+            "'Write an email to a tenant about the sink repair being moved to a different day. Apologize, keep it warm and professional, and make sure it sounds like it came from a real person.'",
             "'I manage a building. Write to a tenant: their sink repair moved from Tuesday to Friday 9–11am because a part is back-ordered. Apologize briefly and confirm the new time. Warm, under 100 words.'",
-            "'Write a really good, professional, friendly email about a repair.'",
-            "'Email a tenant about their sink. Make it perfect.'"
+            "'You are an expert property manager with excellent communication skills. Write a really good, professional, friendly email to a tenant about a repair that has been rescheduled.'",
+            "'Email a tenant about their sink repair. Make it perfect: clear, polite, apologetic and reassuring, with a strong subject line and a friendly sign-off from the building management team.'"
           ],
           "answer": 1,
           "explanation": "It covers Who (building manager to tenant), What (the facts the AI can't know) and How (tone and length). Adjectives alone don't supply facts."
@@ -263,10 +263,10 @@
           "type": "mcq",
           "prompt": "You're catching up on a 40-message project thread. Which request is most useful?",
           "options": [
-            "'Make this shorter.'",
-            "'Summarize this in one sentence.'",
-            "'Summarize this into decisions made, open questions, and action items with owners and deadlines.'",
-            "'Rewrite this thread in a friendlier tone.'"
+            "'Make this thread much shorter, keeping only the most important messages.'",
+            "'Summarize this whole thread in one clear sentence I can read in seconds.'",
+            "'Summarize this into decisions made, open questions, and actions with owners.'",
+            "'Rewrite this thread as a single friendly update I can forward to my team.'"
           ],
           "answer": 2,
           "explanation": "Shape the summary around what you will do with it. A generically shorter version still hides the decisions and the to-dos."
@@ -276,10 +276,10 @@
           "type": "mcq",
           "prompt": "Your brainstorm returned 15 ideas, mostly average. What is the best next step?",
           "options": [
-            "Close the chat and start over from scratch",
-            "Ask for 50 more ideas with no constraints",
-            "Go with the first idea on the list",
-            "Ask it to pick the 3 strongest for your specific goal and explain why"
+            "Close the chat and start over from scratch with a shorter prompt",
+            "Ask for 50 more ideas with no constraints, to widen the pool",
+            "Pick the first idea on the list, since the AI ranks them by quality",
+            "Ask it to pick the 3 strongest for your goal and explain why"
           ],
           "answer": 3,
           "explanation": "Quantity first, then judgment. A ranked shortlist against your goal turns a long list into a decision you still own."
@@ -381,10 +381,10 @@
           "type": "mcq",
           "prompt": "You upload a vendor contract and ask, 'What's the termination notice period?' Which addition makes the answer most trustworthy?",
           "options": [
-            "'Be thorough and accurate.'",
-            "'Answer like an experienced lawyer would.'",
-            "'Quote the exact sentence and section, and say \"Not in document\" if it isn't covered.'",
-            "'Keep the answer under 20 words.'"
+            "'Be thorough and accurate, and check the whole contract carefully before answering.'",
+            "'Answer like an experienced contracts lawyer would, including any typical caveats.'",
+            "'Quote the exact sentence and section; say \"Not in document\" if it isn't covered.'",
+            "'Keep the answer under 20 words, and give me the notice period in days only.'"
           ],
           "answer": 2,
           "explanation": "Quotes plus permission to say 'not there' make the answer checkable, and stop the AI filling gaps with what contracts usually say."
@@ -394,10 +394,10 @@
           "type": "mcq",
           "prompt": "The AI quotes a sentence saying refunds are allowed within 30 days. What is the best way to verify it?",
           "options": [
-            "Ask the AI, 'Are you sure?'",
-            "Ask the same question again in the same chat",
-            "Trust it, since it gave a direct quote",
-            "Search the original for the quoted words and read the sentences around it"
+            "Ask the AI 'Are you sure?' and see whether it stands by the quote",
+            "Ask the same question again in the same chat and compare the answers",
+            "Trust it, since a word-for-word quote can't be made up by the AI",
+            "Search the original for the quoted words and read the text around it"
           ],
           "answer": 3,
           "explanation": "Quotes can be paraphrased, misplaced or missing a nearby exception. Finding the sentence in the source is the real check."
@@ -424,10 +424,10 @@
           "type": "mcq",
           "prompt": "You ask whether the travel policy covers working from abroad, and the AI replies 'Not in document.' What's the best next step?",
           "options": [
-            "Assume it's allowed, since nothing forbids it",
+            "Assume working abroad is allowed, since nothing in the policy forbids it",
             "Skim the likely sections yourself, then confirm with HR if it's truly not covered",
-            "Ask the AI to answer from general knowledge and use that",
-            "Re-upload the file until it gives you an answer"
+            "Ask the AI to answer from general knowledge of typical travel policies instead",
+            "Re-upload the file in a new chat and ask again until it finds an answer for you"
           ],
           "answer": 1,
           "explanation": "'Not in document' is useful information, but confirm it. AI can miss content in long files, and the policy owner has the final word."
@@ -557,10 +557,10 @@
           "type": "mcq",
           "prompt": "Which prompt line best reduces the chance of invented facts?",
           "options": [
-            "'Be accurate.'",
-            "'You are a world-class researcher who never makes mistakes.'",
-            "'Use only the figures in the report I've pasted. If a figure isn't there, write [MISSING] instead of estimating.'",
-            "'Double-check your work before answering.'"
+            "'Be accurate and careful. Only include figures you are completely confident about.'",
+            "'You are a world-class researcher who never makes mistakes and always checks facts.'",
+            "'Use only the figures in the report I've pasted. If one isn't there, write [MISSING].'",
+            "'Double-check every number before answering, and tell me your sources at the end.'"
           ],
           "answer": 2,
           "explanation": "Supplying the source material plus an explicit alternative to guessing changes the AI's behavior. Telling it to 'be accurate' or casting it as an expert doesn't."
@@ -664,10 +664,10 @@
           "type": "mcq",
           "prompt": "You want help writing to a client about a late payment. Which version is safest while still useful?",
           "options": [
-            "The full email thread, including the client's name, account number and contacts",
-            "'[CLIENT A], a long-time customer, is 60 days late on an invoice of about $40K. Draft a firm, friendly reminder.'",
-            "A screenshot of the client's account page in your billing system",
-            "The client's name and invoice number, with everything else removed"
+            "The full email thread with the client's name, account number and contacts, so the advice fits",
+            "'[CLIENT A], a long-time customer, is 60 days late on about $40K. Draft a firm, friendly reminder.'",
+            "A screenshot of the client's account page in your billing system, with the overdue invoice visible",
+            "The client's name and invoice number, with the amounts and the rest of the thread removed first"
           ],
           "answer": 1,
           "explanation": "Placeholders and rounded numbers keep the situation intact for the AI while removing identifying details."
@@ -677,10 +677,10 @@
           "type": "mcq",
           "prompt": "You can't find any AI policy at your company. What's the best move?",
           "options": [
-            "Assume everything is allowed, since nothing is banned",
-            "Use your personal account so it doesn't involve the company",
-            "Ask your manager or IT, and treat sensitive data cautiously until you know",
-            "Stop using AI at work entirely"
+            "Assume everything is allowed, since nothing has been banned",
+            "Use your personal account, so it doesn't involve the company",
+            "Ask your manager or IT, and be cautious until you know",
+            "Stop using AI at work entirely until a policy is published"
           ],
           "answer": 2,
           "explanation": "No policy isn't permission. Ask, and default to the stricter option. A personal account usually means fewer protections, not more."
@@ -690,10 +690,10 @@
           "type": "mcq",
           "prompt": "What does the 'shared-screen test' check?",
           "options": [
-            "Whether the AI's output is formatted well enough to present",
-            "Whether your screen-sharing app works with AI tools",
-            "Whether your colleagues agree with the AI's answer",
-            "Whether you'd be comfortable if the text appeared on screen in front of the wrong people"
+            "Whether the AI's output is formatted well enough to present in a meeting",
+            "Whether your screen-sharing app blocks AI tools during video calls",
+            "Whether your colleagues would agree with the AI's answer if they saw it",
+            "Whether you'd be comfortable if the text appeared in front of the wrong people"
           ],
           "answer": 3,
           "explanation": "It's a quick gut check: if exposure would make you wince, redact it or don't paste it."
@@ -777,10 +777,10 @@
           "type": "mcq",
           "prompt": "Which of these is the strongest habit trigger?",
           "options": [
-            "'I'll try to use AI more this month.'",
-            "'When I get back from a client call, I'll paste my notes and ask for action items.'",
-            "'I'll use AI whenever I remember to.'",
-            "'I'll explore a new AI tool every Friday.'"
+            "'I'll try to use AI for at least an hour every day this month.'",
+            "'After a client call, I'll paste my notes and ask for action items.'",
+            "'I'll use AI whenever I remember to, especially on busy days.'",
+            "'I'll explore one new AI tool every Friday afternoon this quarter.'"
           ],
           "answer": 1,
           "explanation": "Good triggers tie AI to a moment that already happens, so you don't rely on motivation or memory."
@@ -799,10 +799,10 @@
           "type": "mcq",
           "prompt": "After two weeks, your log shows AI saves you nothing on one task because you rewrite every draft. What is the best move?",
           "options": [
-            "Keep going, because using AI is always more efficient",
-            "Stop using AI for everything",
-            "Skip checking those drafts to save time",
-            "Rework that prompt or drop the use case, and focus on the ones that do save time"
+            "Keep going, since the time savings usually show up after a month or two",
+            "Stop using AI for all your tasks, since this one shows it doesn't help",
+            "Skip checking those drafts, so the AI time finally beats doing it by hand",
+            "Rework that prompt or drop the use case, and focus on the ones that work"
           ],
           "answer": 3,
           "explanation": "The log exists to show what works. Fix or drop the losers, and never skip checking just to make the numbers look better."
@@ -835,10 +835,10 @@
         "type": "mcq",
         "prompt": "A colleague says, 'The AI told me our competitor raised prices 12% last month, so it must be true.' What's the best response?",
         "options": [
-          "It must be true, because the AI answered without hesitating",
-          "It must be true, because AI is trained on the whole internet",
-          "It must be false, because AI can't discuss competitors",
-          "Fluent isn't the same as accurate, so check a reliable source before repeating it"
+          "Trust it, because the AI gave a specific figure and a timeframe",
+          "Trust it, because AI models are trained on a huge amount of web data",
+          "Ask the AI again in a new chat, and trust it if the number matches",
+          "Fluent isn't accurate, so check a reliable source before repeating it"
         ],
         "answer": 3,
         "explanation": "AI predicts plausible text. A specific, recent figure about another company is exactly the kind of claim to verify."
@@ -861,10 +861,10 @@
         "type": "mcq",
         "prompt": "Which prompt best follows the Who / What / How briefing?",
         "options": [
-          "'Write a great announcement about stand-ups.'",
+          "'Write a great announcement for my team about the stand-up change. Make it friendly, clear, engaging and professional, and keep it short.'",
           "'I'm a team lead writing to my 8-person team. Announce that Friday stand-ups move to 9:30am from next week because of a new client call. Friendly, under 80 words.'",
-          "'Announce the stand-up change. Make it engaging, professional and amazing.'",
-          "'You are an expert communicator. Write something about our meetings.'"
+          "'You are an expert internal communicator with 20 years of experience. Write a polished, upbeat announcement about our meetings changing.'",
+          "'Announce the stand-up change to the team. Use a warm tone, add a little humor, and make sure everyone reads it and remembers it.'"
         ],
         "answer": 1,
         "explanation": "It names the audience and sender, gives the facts, and sets tone and length. The others rely on adjectives the AI has to guess at."
@@ -874,10 +874,10 @@
         "type": "mcq",
         "prompt": "You need ideas for a $500 customer appreciation event. Which sequence works best?",
         "options": [
-          "Ask for the single best idea and use it",
-          "Ask for 100 ideas with no constraints and pick one at random",
-          "Ask for 15 ideas within your budget and audience, then ask for the top 3 against your goal, with reasons",
-          "Ask it to choose the venue and book it for you"
+          "Ask for the single best idea for a customer event, then refine that one idea in follow-ups",
+          "Ask for 100 ideas with no constraints so you see everything, then pick your favorite yourself",
+          "Ask for 15 ideas within your budget and audience, then the top 3 against your goal, with reasons",
+          "Describe your customers in detail, then ask the AI to decide on the event and plan every step"
         ],
         "answer": 2,
         "explanation": "Quantity with real constraints first, then a reasoned shortlist. You keep the final decision."
@@ -907,9 +907,9 @@
         "prompt": "The AI quotes a contract clause correctly, but when you check the original, the next sentence says 'except for orders placed before January 2025.' What does this show?",
         "options": [
           "Read around every quote, because nearby context can change the meaning",
-          "The AI hallucinated the clause",
-          "Quotes are useless for verification",
-          "AI should only be used on one-page documents"
+          "The AI hallucinated the clause, so the grounding prompt didn't work",
+          "Quotes can't be used for verification, so read the whole contract",
+          "Only upload short documents, because AI misses details in long ones"
         ],
         "answer": 0,
         "explanation": "The quote was real but incomplete for your purpose. Reading the surrounding sentences is part of verifying."
@@ -919,10 +919,10 @@
         "type": "mcq",
         "prompt": "An AI-drafted blog post says 'a 2022 Harvard study found 41% of shoppers abandon carts over shipping costs.' The post goes live tomorrow. What should you do?",
         "options": [
-          "Ask the AI to confirm the study is real",
-          "Find the study yourself, and remove or replace the claim if you can't confirm it says that",
-          "Keep it, but soften it to 'research suggests'",
-          "Change 41% to 'about 40%' so it's less specific"
+          "Ask the AI to confirm the study is real and to give you the exact link to it",
+          "Find the study yourself; remove or replace the claim if you can't confirm it",
+          "Keep the claim, but soften the wording to 'research suggests' to be safe",
+          "Round 41% to 'about 40%' so the claim is less specific and harder to dispute"
         ],
         "answer": 1,
         "explanation": "A public post is red on the traffic light. Only the original source can confirm a statistic; softening the wording does not make it true."
