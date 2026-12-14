@@ -2,6 +2,12 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-14: automation repair and check-in recovery (interactive session)
+- The Monday check-in run worked but could not push: the scheduled runs are not authorized for this repository. Recovered its check-in from the run transcript into `ops/checkins/2026-12-14.md`.
+- Updated the three scheduled runs: Wrenstep name, start from main (old setup-branch fallback removed), merge own PRs on green CI per the 2026-12-14 decision, and print all ops/ output in the reply if a push is refused.
+- Blocked on owner: add softwaresCabe/AI-course- to each Wrenstep scheduled run at claude.ai/code/routines.
+- Next: Wednesday build (Fine-tuning with LoRA).
+
 ## 2026-12-14: course feedback and quality tracking (interactive session)
 - Learners can now tap "Was this lesson useful?" (with an optional private comment), rate a course 1–5 stars after the certificate exam (would-recommend + one open question), and report a problem on any slide, quiz question or exam question.
 - Quiz and exam answers are now recorded per question, so we can see the most-missed questions.

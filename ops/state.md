@@ -54,5 +54,6 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 ## Blocked
 
+- **Scheduled runs can't push** (found 2026-12-14): the repository is not attached to the Wrenstep scheduled runs. Owner adds it at claude.ai/code/routines. Runs paste their ops/ output in the reply until then.
 - Domain, company mailbox, Gmail connector, social accounts, scheduler, ElevenLabs and Stripe: waiting on the owner (`ops/access-setup.md` Stage B/C). wrenstep.com bought 2026-12-14 (Squarespace Domains, expires 2027-12-14, transfer lock on). Next owner step: Google Workspace mailbox on wrenstep.com.
 - Hosting: owner decided this is last.
