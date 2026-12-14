@@ -16,3 +16,19 @@ Founder checklist step 1.1 (trademark knockout search). This is a first pass fro
 Treat this as a close conflict and **pick a different name before buying a domain, mailbox or handles** (checklist 1.1 says stop on a close conflict). Keeping the name would need a paid attorney clearance opinion first (checklist 1.2), and even then SEO and handles would be crowded.
 
 The name lives in `lib/brand.ts`, so a rename in the app is a small change.
+
+## Owner decision (2026-12-14): rename
+
+Kevin chose to rename before buying anything. First-pass shortlist (web search only; US trademark database and domain availability still to check):
+
+| Candidate | What turned up | Risk |
+|---|---|---|
+| **Skillwright** ("a maker of skills") | No identical US mark found. Nearby: SKILLWISE and SKILLSRIGHT marks, SkillsRight nonprofit, one small "Skillwright" directory listing in Pakistan. | Low to medium |
+| **Tinkerlane** | No business or mark found under this name. | Low |
+| **Quillstep** | No business or mark found under this name. | Low |
+| **Nimbleskill** | No business or mark found under this name. | Low |
+| Mindstride | No identical hit, but Stride, Inc. (large K-12 education company) holds STRIDE marks in education. | Medium |
+
+Rejected: Learnlift (an existing learning app), Skillbloom (existing site), Minutecraft (too close to Minecraft).
+
+Next: check .com availability for the owner's pick, then a USPTO search (Classes 41, 9, 42) before buying the domain.

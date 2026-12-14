@@ -25,7 +25,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 2. Founding Member offer limit: 1,000 members or 90 days, whichever comes first, with a live "spots left" page. Recommendation: yes.
 3. Affiliate terms (30% recurring for up to 12 months) and referral credit ($29 each, max 12 a year). Recommendation: approve both.
 4. MCP course teaches MCP SDK v2 (current stable) with a v1 note. Recommendation: keep.
-5. Company name: "SkillSprint" has a live identical US mark (Class 42, skill-building platform) and a same-name course seller. See `company/name-check.md`. Recommendation: pick a new name before buying the domain.
+5. Company name: "SkillSprint" has a live identical US mark (Class 42, skill-building platform) and a same-name course seller. See `company/name-check.md`. Owner chose to rename (2026-12-14); shortlist in `company/name-check.md`, waiting on the owner's pick.
 
 ## Backlog (top = next)
 
