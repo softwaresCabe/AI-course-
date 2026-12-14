@@ -17,7 +17,7 @@ These are enough for the pre-launch schedule (Monday check-in, Wednesday build, 
 
 ## Stage B: before posting starts (pre-launch audience building, about 1–2 hours)
 
-6. **Domain and company mailbox.** Buy the domain once the name is cleared (trademark check in `company/founder-checklist.md`). Create a Google Workspace mailbox on it, such as `hello@` (and `support@` as an alias). Use a company account, not your personal one.
+6. **Domain done (2026-12-14):** wrenstep.com at Squarespace Domains. **Domain and company mailbox.** Buy the domain once the name is cleared (trademark check in `company/founder-checklist.md`). Create a Google Workspace mailbox on it, such as `hello@` (and `support@` as an alias). Use a company account, not your personal one.
 7. **Connect company tools to Claude** at claude.ai/customize/connectors, signed in with the company account:
    - **Gmail**: support inbox triage and drafts, and owner check-ins by email if you prefer.
    - **Google Calendar** (optional): booking B2B calls.

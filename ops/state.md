@@ -15,6 +15,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 | SEO guides | 8 |
 | Content bank (approved social posts) | 0 approved; drafts in `marketing/` |
 | Teacher voice audio | Not generated (browser voice fallback) |
+| Domain | wrenstep.com (Squarespace Domains, registered 2026-12-14; turn on auto-renew) |
 | Hosting, Stripe live, email sending | Not set up (owner decided: last) |
 | CI (GitHub Actions) | Content check, typecheck, lint, build on every pull request and on `main` |
 | Unattended-run permissions | Allow rules in `.claude/settings.json` (2026-12-14) |
@@ -38,5 +39,5 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 ## Blocked
 
-- Domain, company mailbox, Gmail connector, social accounts, scheduler, ElevenLabs and Stripe: waiting on the owner (`ops/access-setup.md` Stage B/C). Next owner step: buy wrenstep.com (unregistered on 2026-12-14; about $10–20/yr).
+- Domain, company mailbox, Gmail connector, social accounts, scheduler, ElevenLabs and Stripe: waiting on the owner (`ops/access-setup.md` Stage B/C). wrenstep.com bought 2026-12-14 (Squarespace Domains, expires 2027-12-14, transfer lock on). Next owner step: Google Workspace mailbox on wrenstep.com.
 - Hosting: owner decided this is last.
