@@ -10,8 +10,8 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 | Item | Now |
 |---|---|
-| Live courses | 14 (76 lessons) |
-| Coming-soon courses (waitlist) | 7 |
+| Live courses | 15 (80 lessons) |
+| Coming-soon courses (waitlist) | 6 |
 | SEO guides | 8 |
 | Content bank (approved social posts) | 0 approved; drafts in `marketing/` |
 | Teacher voice audio | Not generated (browser voice fallback) |
@@ -31,7 +31,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 1. Founding Member page with a live spots counter (needs decision 2).
 2. Generate teacher voice audio (needs an ElevenLabs key; see `ops/access-setup.md`).
-3. Next courses from the coming-soon list, in this order until waitlist data exists: AI Safe at Work, AI for Leaders (both help B2B), AI for Sales, AI Presentations & Visuals, Inference Cost, Fine-tuning with LoRA, ML Foundations.
+3. Next courses from the coming-soon list, in this order until waitlist data exists: AI for Leaders (helps B2B), AI for Sales, AI Presentations & Visuals, Inference Cost, Fine-tuning with LoRA, ML Foundations.
 4. Content bank: 30 days of approved posts and video scripts ready for launch.
 5. Live-check code samples that call real APIs (Builder courses) once a test key is available.
 6. Launch prep from `marketing/launch-plan.md`.
