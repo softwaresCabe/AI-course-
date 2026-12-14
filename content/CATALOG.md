@@ -111,6 +111,17 @@ Lesson outlines are a starting point. Authors may refine titles and order but sh
   3. Handle copyright, disclosure and customer trust
   4. Write your team's one-page AI policy
 
+### ai-for-leaders
+- **Title:** AI Strategy for Managers: Find, Prove & Scale Wins
+- **Level:** Intermediate
+- **Teacher:** `{"name":"Sage","role":"Your AI strategy coach","style":"Executive-brief style, numbers-minded, candid","voice":"calm","color":"#B45309"}`
+- **Outline:**
+  1. Map where AI can help your team most
+  2. Estimate the ROI of an AI use case honestly
+  3. Run a 30-day AI pilot that gives a clear answer
+  4. Lead the change: fears, training and guardrails
+  5. Measure impact and decide: scale, fix or stop
+
 ---
 
 ## Track: AI Builder (developers)
@@ -198,7 +209,6 @@ The source material for this track is the old AIE 600 course in `legacy/aie600-s
 |---|---|---|
 | ai-sales-success | AI for Sales & Customer Success | work |
 | ai-presentations-visuals | AI for Slides, Images & Video | work |
-| ai-for-leaders | AI Strategy for Managers: ROI, Rollout & Teams | work |
 | fine-tuning-lora | Fine-Tune Open Models with LoRA & DPO | builder |
 | inference-cost | Fast & Cheap Inference: Serving, Caching, Routing | builder |
 | ml-foundations | ML Foundations for Software Engineers | builder |

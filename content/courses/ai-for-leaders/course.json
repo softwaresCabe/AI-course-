@@ -1,25 +1,26 @@
 {
   "slug": "ai-for-leaders",
   "track": "work",
-  "status": "soon",
-  "title": "AI Strategy for Managers: ROI, Rollout & Teams",
-  "subtitle": "Find the highest-ROI AI use cases on your team, roll them out and measure the results.",
+  "status": "live",
+  "title": "AI Strategy for Managers: Find, Prove & Scale Wins",
+  "subtitle": "Find your team's highest-value AI use cases, estimate the payoff honestly, run a 30-day pilot and measure what actually changed.",
   "level": "Intermediate",
   "outcomes": [
-    "Map AI opportunities across a team",
-    "Estimate ROI before investing",
-    "Run a 30-day AI pilot",
-    "Measure adoption and impact"
+    "Map your team's work to find the AI opportunities worth pursuing first",
+    "Estimate ROI with a simple, honest model that includes review time and adoption",
+    "Plan and run a 30-day AI pilot with a clear success threshold",
+    "Lead the change: address fears, train people and set guardrails",
+    "Measure adoption and impact, then decide to scale, fix or stop"
   ],
   "audience": [
-    "Managers",
-    "Directors",
-    "Founders",
-    "Ops leaders"
+    "Managers and team leads",
+    "Directors and department heads",
+    "Founders of small companies",
+    "Operations and enablement leaders"
   ],
   "tools": [
     "Spreadsheets",
-    "Any AI assistant"
+    "Any AI assistant (ChatGPT, Claude, Gemini, Copilot)"
   ],
   "teacher": {
     "name": "Sage",
@@ -29,45 +30,751 @@
     "color": "#B45309"
   },
   "seo": {
-    "title": "AI Strategy for Managers: ROI, Rollout & Teams (Coming Soon)",
-    "description": "Find the highest-ROI AI use cases on your team, roll them out and measure the results. Join the waitlist for early access and a founding-member discount.",
+    "title": "AI Strategy for Managers: Use Cases, ROI & Pilots",
+    "description": "A practical AI strategy course for managers: map use cases, estimate ROI honestly, run a 30-day pilot, lead adoption and measure real impact.",
     "keywords": [
       "ai strategy for managers",
-      "ai roi",
+      "ai roi calculation",
+      "ai pilot program",
       "ai adoption plan",
-      "ai transformation"
+      "how to roll out ai to a team",
+      "measuring ai productivity"
     ]
   },
   "lessons": [
     {
       "slug": "the-ai-opportunity-map",
-      "title": "The AI opportunity map",
+      "title": "Map where AI can help your team most",
       "minutes": 8,
-      "summary": "The AI opportunity map."
+      "summary": "You'll map your team's recurring work and pick the two or three AI opportunities worth pursuing first.",
+      "slides": [
+        {
+          "title": "Everyone's experimenting, nothing's changing",
+          "points": [
+            "Scattered tools, no shared wins",
+            "Start from the work, not the tool"
+          ],
+          "narration": "I'm Sage, your AI strategy coach, and yes, I'm AI-generated. Here's a pattern I see on a lot of teams. Half the people use some AI tool, a few love it, and nobody can say what's actually better six months later. The fix isn't a fancier tool. It's starting from your team's work instead. In this lesson you'll build a simple map that shows where AI can genuinely help, and pick where to start."
+        },
+        {
+          "title": "List the recurring work",
+          "points": [
+            "Tasks done weekly or more",
+            "Hours per week, roughly",
+            "Who does them"
+          ],
+          "narration": "Start with a list. Ask each person on your team for the tasks they do at least weekly, with a rough number of hours. Think drafting customer replies, writing reports, summarizing meetings, cleaning data, researching accounts. Rough is fine. You're looking for the big rocks, not a time-tracking study. Most teams end up with fifteen to thirty tasks."
+        },
+        {
+          "title": "Score each task on three things",
+          "points": [
+            "Volume: hours per week",
+            "Fit: text-heavy, pattern-based work",
+            "Risk: cost of a mistake"
+          ],
+          "narration": "Now score each task from one to five on three things. Volume, meaning how many hours it eats. Fit, meaning how well it suits AI. Drafting, summarizing, classifying and first-pass research fit well. Judgment calls and relationship work fit less. And risk, meaning what happens if the output is wrong. A typo in an internal summary is cheap. A wrong figure in a client contract isn't."
+        },
+        {
+          "title": "The two-by-two",
+          "points": [
+            "High value, low risk: start here",
+            "High value, high risk: later, with review",
+            "Low value: skip"
+          ],
+          "narration": "Plot the tasks on a simple grid. Value on one axis, which is volume times fit, and risk on the other. High value and low risk is where you start. These are your quick wins. High value but high risk comes later, with a strong human review step. Low value tasks, you skip, even if they're fun to automate. Most teams find two or three clear starting points."
+        },
+        {
+          "title": "Avoid the shiny-object trap",
+          "points": [
+            "Don't start with the hardest problem",
+            "Don't start with a tool demo",
+            "Pick wins people will feel"
+          ],
+          "narration": "Two traps to avoid. Don't start with your hardest, most visible problem. If it fails, the whole team decides AI doesn't work here. And don't start from a vendor demo. Start with the work your team complains about most. Wins people feel personally, like an hour back every week, build the momentum you'll need for the bigger bets."
+        },
+        {
+          "title": "Your turn: build your map",
+          "points": [
+            "List 15 or more recurring tasks",
+            "Score volume, fit and risk",
+            "Circle your top two or three"
+          ],
+          "narration": "Your turn. Using the template, list at least fifteen recurring tasks from your team, with rough hours. Score each on volume, fit and risk. Then circle the two or three in the high-value, low-risk corner. Keep this map. In the next lesson, you'll put numbers on your top pick to see whether it's really worth the effort."
+        }
+      ],
+      "exercise": {
+        "title": "Build your team's AI opportunity map",
+        "instructions": "1. List at least 15 recurring tasks your team does weekly or more, with rough hours per week (ask the team; estimates are fine).\n2. Score each 1–5 for **volume**, **fit** (drafting, summarizing, classifying, research = high) and **risk** (cost of a mistake).\n3. Calculate value = volume × fit.\n4. Plot or sort: high value + low risk first.\n5. Circle your top two or three and write one sentence each on why.\n\nTip: you can paste your task list (green information only) into an AI assistant and ask it to suggest fit scores, then adjust them yourself.",
+        "template": "TASK | WHO | HOURS/WEEK | VOLUME (1-5) | FIT (1-5) | RISK (1-5) | VALUE (VOL x FIT)\n[TASK] | [ROLE] | [HOURS] | [ ] | [ ] | [ ] | [ ]\n...\nTOP PICKS: 1) [TASK] because [REASON] 2) ...",
+        "successCriteria": [
+          "At least 15 real recurring tasks are listed with rough hours",
+          "Each task has volume, fit and risk scores",
+          "Top picks are high value and low to medium risk",
+          "Each top pick has a one-sentence reason"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "Which task is the best first AI opportunity for a customer-support team?",
+          "options": [
+            "Deciding which enterprise customers get contract discounts",
+            "Fully automating refund approvals with no review",
+            "Drafting first replies to common how-to tickets, reviewed by an agent before sending",
+            "Rewriting the company's terms of service"
+          ],
+          "answer": 2,
+          "explanation": "High volume, good fit and low risk with review. The others are high-risk judgment calls."
+        },
+        {
+          "id": "l1q2",
+          "type": "multi",
+          "prompt": "Which kinds of work generally fit AI assistance well?",
+          "options": [
+            "Summarizing long documents",
+            "First drafts of routine emails",
+            "Final decisions on promotions",
+            "Classifying feedback into themes",
+            "Negotiating a key client renewal"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Drafting, summarizing and classifying fit well. Decisions about people and high-stakes relationship work don't."
+        },
+        {
+          "id": "l1q3",
+          "type": "mcq",
+          "prompt": "A director wants the first AI project to be the company's most complex, most visible process. What's the main risk?",
+          "options": [
+            "If it struggles, the organization may decide AI doesn't work here",
+            "It will be too cheap",
+            "Nobody will notice the results",
+            "It will finish too quickly"
+          ],
+          "answer": 0,
+          "explanation": "Early visible failures kill momentum. Start with quick wins people feel, then take on bigger bets."
+        }
+      ]
     },
     {
       "slug": "estimating-roi-honestly",
-      "title": "Estimating ROI honestly",
+      "title": "Estimate the ROI of an AI use case honestly",
       "minutes": 9,
-      "summary": "Estimating ROI honestly."
+      "summary": "You'll build a one-line ROI estimate that includes review time, adoption and costs, so you invest in wins that will actually show up.",
+      "slides": [
+        {
+          "title": "The slide that promised 40%",
+          "points": [
+            "Vendor math ignores review time",
+            "Vendor math assumes everyone uses it"
+          ],
+          "narration": "You've probably seen a slide claiming AI will save your team forty percent of its time. Then the pilot ends, and the real number is a fraction of that. The gap usually comes from two things the slide ignored. People still need time to review AI output. And not everyone uses the tool every time. In this lesson you'll build an estimate that includes both, so your numbers survive contact with reality."
+        },
+        {
+          "title": "The honest time-saved formula",
+          "points": [
+            "Hours on the task per week",
+            "Times percent faster with AI",
+            "Minus review time",
+            "Times adoption rate"
+          ],
+          "narration": "Here's the formula. Start with the hours your team spends on the task each week. Multiply by how much faster it gets with AI, measured on a few real examples, not guessed. Subtract the time people spend reviewing and fixing the output. Then multiply by the adoption rate, meaning the share of the time people actually use it. Early on, assuming half to two-thirds adoption is realistic."
+        },
+        {
+          "title": "A worked example",
+          "points": [
+            "40 hours a week on ticket replies",
+            "50% faster, 6 hours of review",
+            "70% adoption",
+            "About 10 hours a week saved"
+          ],
+          "code": "Weekly hours on task:      40\nTime saved at 50%:         20\nMinus review time:         -6\nNet if everyone uses it:   14\nTimes 70% adoption:        ~10 hours/week",
+          "narration": "Let's run it. A support team spends forty hours a week drafting ticket replies. Testing on twenty real tickets shows AI drafts make it about fifty percent faster, so twenty hours. But reviewing and editing takes about six hours a week, leaving fourteen. With seventy percent adoption, the honest estimate is about ten hours a week. That's still a strong result, and it's one you can actually hit."
+        },
+        {
+          "title": "Put a value on the hours, then subtract costs",
+          "points": [
+            "Hours times loaded hourly cost",
+            "Minus tool licenses and setup time",
+            "Note benefits you can't price"
+          ],
+          "narration": "To turn hours into money, multiply by a loaded hourly cost, which includes salary and overheads. Your finance team can give you a number to use. Then subtract the costs. Tool licenses, setup time, training time. Also note benefits that are real but hard to price, like faster response times or better consistency. Keep those separate, so the core number stays honest."
+        },
+        {
+          "title": "Hours saved aren't money saved",
+          "points": [
+            "Decide where the time goes",
+            "More output, better quality or capacity",
+            "Say it explicitly"
+          ],
+          "narration": "One more honesty point. Hours saved don't automatically become money saved. They become money only if you decide what happens to the time. Maybe the team handles more tickets without hiring, or spends the time on proactive outreach, or improves quality. Decide this up front and say it in your proposal. Leaders trust estimates that admit this far more than ones that don't."
+        },
+        {
+          "title": "Your turn: estimate your top pick",
+          "points": [
+            "Time 5 real examples with and without AI",
+            "Fill in the formula",
+            "Write a one-paragraph case"
+          ],
+          "narration": "Your turn. Take the top pick from your opportunity map. Time five real examples with and without AI, including the review. Fill in the formula with a realistic adoption rate. Turn it into a weekly value and subtract costs. Then write one paragraph you could send to your boss, including where the saved time will go."
+        }
+      ],
+      "exercise": {
+        "title": "Build an honest ROI estimate for one use case",
+        "instructions": "1. Pick the top use case from your opportunity map.\n2. Time **five real examples** done the usual way, then five with AI, including review and fixes.\n3. Fill in: weekly hours × % faster − review hours, × adoption rate (start with 50–70%).\n4. Multiply by a loaded hourly cost from finance (or a reasonable placeholder you label as such), then subtract tool, setup and training costs.\n5. Write a one-paragraph business case that says where the saved time will go, plus one benefit you can't price.",
+        "template": "USE CASE: [TASK]\nWeekly hours: [H]\n% faster (from 5 timed examples): [P]%\nWeekly review/fix hours: [R]\nAdoption assumption: [A]%\nNet hours/week = ([H] x [P]% - [R]) x [A]% = [N]\nValue/month = [N] x [HOURLY COST] x 4.3 = [$]\nCosts/month: [LICENSES + SETUP + TRAINING]\nWhere the time goes: [MORE OUTPUT / QUALITY / CAPACITY]\nUnpriced benefit: [E.G. FASTER RESPONSE]",
+        "successCriteria": [
+          "The speed-up comes from timed real examples, not a guess",
+          "Review time and adoption are both included",
+          "Costs are subtracted, and the hourly cost source is stated",
+          "The case says where the saved time will go"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "numeric",
+          "prompt": "A team spends 20 hours a week on report drafting. AI makes it 50% faster, review adds 4 hours a week, and adoption is 75%. How many net hours a week are saved?",
+          "answer": 4.5,
+          "tolerance": 0.05,
+          "unit": "hours",
+          "explanation": "(20 × 50% − 4) × 75% = (10 − 4) × 0.75 = 4.5 hours a week."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "Where should the 'percent faster' number in your estimate come from?",
+          "options": [
+            "The vendor's marketing materials",
+            "A general industry average",
+            "Asking the AI how much faster it is",
+            "Timing a handful of real tasks with and without AI, including review"
+          ],
+          "answer": 3,
+          "explanation": "Your own timed examples reflect your work, your tools and your review needs."
+        },
+        {
+          "id": "l2q3",
+          "type": "multi",
+          "prompt": "Which belong in an honest ROI estimate?",
+          "options": [
+            "Time spent reviewing AI output",
+            "An adoption rate below 100%",
+            "Tool license costs",
+            "The assumption that every saved hour is cash saved",
+            "A statement of where saved time will go"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "explanation": "Hours saved only become value when you decide how they're used. Assuming automatic cash savings overstates ROI."
+        }
+      ]
     },
     {
       "slug": "running-a-30-day-pilot",
-      "title": "Running a 30-day pilot",
+      "title": "Run a 30-day AI pilot that gives a clear answer",
       "minutes": 10,
-      "summary": "Running a 30-day pilot."
+      "summary": "You'll plan a 30-day pilot with a baseline, a small group, guardrails and a success threshold you set before you start.",
+      "slides": [
+        {
+          "title": "Pilots that never end",
+          "points": [
+            "No baseline, no answer",
+            "Success defined after the fact"
+          ],
+          "narration": "Many AI pilots end the same way. Three months in, people say it's going pretty well, but nobody can say whether to expand it, fix it, or stop it. That's because the pilot never had a baseline or a definition of success. In this lesson you'll design a thirty-day pilot that ends with a clear decision, because you decide what success looks like before you begin."
+        },
+        {
+          "title": "Five parts of a good pilot",
+          "points": [
+            "One use case, one team",
+            "Baseline measured first",
+            "Success threshold set up front",
+            "Guardrails and an owner"
+          ],
+          "narration": "A good pilot has five parts. One use case, so results are clear. A small group, usually three to eight people, including at least one skeptic. A baseline, measured in the week before you start. A success threshold, written down before day one. And guardrails with an owner, meaning the data rules, the review step, and one person accountable for running it."
+        },
+        {
+          "title": "Measure the baseline first",
+          "points": [
+            "Time per task",
+            "Volume completed",
+            "Quality or error rate"
+          ],
+          "narration": "The baseline is the step people skip, and it's the one that matters most. For one week before the pilot, measure how the work goes today. Time per task, how many get done, and a quality signal, like error rate, rework, or customer satisfaction. Keep it simple. A shared sheet where people log a handful of tasks is enough. Without this, you'll be comparing against memory, and memory is generous."
+        },
+        {
+          "title": "Set the threshold before you start",
+          "points": [
+            "Time saved: at least X%",
+            "Quality: no worse than baseline",
+            "Adoption: used in Y% of tasks"
+          ],
+          "narration": "Now write your success threshold. For example: at least twenty-five percent less time per task, quality no worse than the baseline, and the tool used for at least sixty percent of eligible tasks by week four. Set it before you start, and share it with the group. If you wait until the end, you'll unconsciously move the bar to match whatever happened."
+        },
+        {
+          "title": "The 30-day rhythm",
+          "points": [
+            "Week 1: set up, train, first uses",
+            "Weeks 2 and 3: weekly 15-minute check-ins",
+            "Week 4: measure and decide"
+          ],
+          "narration": "Here's the rhythm. Week one, set up the tool, train the group, and share a few good prompts. Weeks two and three, run a fifteen-minute check-in each week. What's working, what's not, which prompts to share. Week four, measure against the baseline and decide. Scale it, fix it and run another round, or stop. All three are good outcomes, because each one is a clear answer."
+        },
+        {
+          "title": "Your turn: write the one-page pilot plan",
+          "points": [
+            "Use case, group and owner",
+            "Baseline and threshold",
+            "Guardrails and decision date"
+          ],
+          "narration": "Your turn. Using the template, write a one-page pilot plan for your top use case. Name the group and the owner. Describe how you'll measure the baseline. Write the success threshold in numbers. List the guardrails, including the data rules and the review step. And put the decision date on the calendar. If someone can read your plan and know exactly what success means, you've done it right."
+        }
+      ],
+      "exercise": {
+        "title": "Write a one-page 30-day pilot plan",
+        "instructions": "1. Use your top use case and your ROI estimate.\n2. Pick a group of 3–8 people, including at least one skeptic, and name one owner.\n3. Define the baseline: what you'll measure in the week before (time per task, volume, a quality signal) and how (a shared sheet is fine).\n4. Write a numeric success threshold for time, quality and adoption.\n5. List the guardrails: approved tool, data rules and review step.\n6. Put the weekly check-ins and the decision date on the calendar.",
+        "template": "PILOT: [USE CASE]\nGroup: [NAMES/ROLES]   Owner: [NAME]\nBaseline (week 0): measure [TIME/TASK], [VOLUME], [QUALITY SIGNAL] via [METHOD]\nSuccess = time per task down [X]%, quality no worse than baseline, used in [Y]% of eligible tasks by week 4\nGuardrails: tool [APPROVED TOOL]; data [RULES]; review [WHO CHECKS WHAT]\nCheck-ins: [DAY/TIME] weekly, 15 min\nDecision date: [DATE] -> scale / fix and rerun / stop",
+        "successCriteria": [
+          "One use case, a named owner and a group of 3–8 people",
+          "A baseline is measured before the pilot starts",
+          "The success threshold is numeric and written before day one",
+          "Guardrails cover the tool, the data and the review step",
+          "A decision date is set with scale, fix or stop as options"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "Why set the pilot's success threshold before it starts?",
+          "options": [
+            "It makes the pilot shorter",
+            "It prevents moving the bar to match whatever happened",
+            "Vendors require it",
+            "It guarantees success"
+          ],
+          "answer": 1,
+          "explanation": "A threshold set in advance keeps the decision honest."
+        },
+        {
+          "id": "l3q2",
+          "type": "multi",
+          "prompt": "Which are signs of a well-designed pilot?",
+          "options": [
+            "A baseline measured before starting",
+            "Including at least one skeptic in the group",
+            "Five different use cases at once",
+            "A named owner and a decision date",
+            "Success defined as 'people seem to like it'"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "One use case, a baseline, a mixed group, an owner and a date. 'People like it' isn't a threshold."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "At day 30, time per task fell 30% (target 25%), but the error rate doubled. What's the best decision?",
+          "options": [
+            "Fix the review step and rerun a short pilot before scaling",
+            "Scale immediately; the time target was met",
+            "Stop; AI doesn't work for this",
+            "Extend the pilot indefinitely"
+          ],
+          "answer": 0,
+          "explanation": "Quality was part of the threshold. Fixing and rerunning gives a clear answer without scaling a quality problem."
+        }
+      ]
     },
     {
       "slug": "change-management-and-training",
-      "title": "Change management and training",
+      "title": "Lead the change: fears, training and guardrails",
       "minutes": 8,
-      "summary": "Change management and training."
+      "summary": "You'll plan how to introduce AI so people actually adopt it: address fears openly, train with real tasks and make the rules clear.",
+      "slides": [
+        {
+          "title": "The tool was fine. Adoption wasn't.",
+          "points": [
+            "Most AI rollouts stall on people",
+            "Silence reads as threat"
+          ],
+          "narration": "Here's a common story. A company buys an AI tool for everyone. Three months later, a small group uses it daily and most people have opened it once. The tool was fine. The rollout ignored the people side. In this lesson you'll plan three things that drive adoption: talking about fears openly, training with real tasks, and making the rules clear enough that people feel safe using it."
+        },
+        {
+          "title": "Name the fear out loud",
+          "points": [
+            "'Will this replace me?'",
+            "Say what the time is for",
+            "Be honest about what you don't know"
+          ],
+          "narration": "When managers introduce AI without saying why, people fill the silence with the worst case. Will this replace me? Say what you're actually trying to do. For example, we're using it to cut the admin load so you can spend more time with customers. Be honest about what you don't know yet. People can handle uncertainty. What erodes trust is feeling that something is being hidden."
+        },
+        {
+          "title": "Train with real tasks, not features",
+          "points": [
+            "Use the team's own work",
+            "Short sessions, then practice",
+            "Share prompts that worked"
+          ],
+          "narration": "Training works best with the team's actual work, not a tour of features. Run a short session where everyone does one real task with AI, like drafting a reply to an actual ticket. Then give people time to practice that week. Collect the prompts that worked into a shared library. A good prompt someone else already tested is the fastest way for a hesitant person to get a win."
+        },
+        {
+          "title": "Champions and permission",
+          "points": [
+            "One or two champions per team",
+            "Leaders use it visibly",
+            "Clear rules make people braver"
+          ],
+          "narration": "Pick one or two champions, people who are curious and respected, not necessarily the most technical. They answer questions and share wins. Use the tools yourself, visibly, including the mistakes you caught. And make the rules clear. People who aren't sure what's allowed tend to either avoid AI or use it quietly in risky ways. A one-page policy gives them permission to experiment safely."
+        },
+        {
+          "title": "Your turn: plan the rollout",
+          "points": [
+            "Write your why message",
+            "Plan one hands-on session",
+            "Name your champions"
+          ],
+          "narration": "Your turn. Write the short message you'll use to introduce the pilot. What you're trying to do, what it means for people's jobs, and what you don't know yet. Plan one forty-five-minute hands-on session using real tasks. Name one or two champions. Then list the questions you expect, and write honest answers for each."
+        }
+      ],
+      "exercise": {
+        "title": "Plan your team's AI rollout",
+        "instructions": "1. Write a 100–150 word **why message**: what you're trying to achieve, what it means for people's roles, and what you don't know yet.\n2. Plan a 45-minute hands-on session using 2–3 real team tasks.\n3. Name one or two champions and say why you picked them.\n4. List the five questions or worries you expect, with an honest answer to each.\n5. Link or attach your team's AI rules (the one-page policy from the AI Safe at Work course works well).",
+        "template": "WHY MESSAGE:\nWe're piloting [TOOL] for [TASK] because [GOAL]. For your role, this means [WHAT CHANGES]. What we don't know yet: [UNKNOWNS]. Questions go to [CHAMPION/OWNER].\n\nSESSION (45 min): 10 min demo on [REAL TASK] / 25 min everyone does [REAL TASK] / 10 min share prompts\nCHAMPIONS: [NAMES] because [REASON]\nEXPECTED QUESTIONS: 1) [Q] -> [HONEST ANSWER] ...",
+        "successCriteria": [
+          "The why message addresses job concerns directly and admits unknowns",
+          "The training session uses real team tasks, not a feature tour",
+          "Champions are named with a reason",
+          "At least five expected questions have honest answers",
+          "The team's AI rules are linked or attached"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "Team members seem anxious about a new AI tool but haven't said anything. What's the best first step?",
+          "options": [
+            "Wait until someone raises it",
+            "Make usage mandatory to speed up adoption",
+            "Address it directly: explain the goal, what it means for roles and what you don't know yet",
+            "Only invite enthusiastic people to use it"
+          ],
+          "answer": 2,
+          "explanation": "Silence reads as threat. Naming the concern and being honest builds trust."
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "Which training approach is most likely to drive adoption?",
+          "options": [
+            "A 90-minute tour of every feature",
+            "Emailing a link to the vendor's help center",
+            "Letting people figure it out on their own",
+            "A short session where everyone completes a real task, followed by a shared prompt library"
+          ],
+          "answer": 3,
+          "explanation": "Real tasks create real wins, and shared prompts lower the barrier for hesitant people."
+        },
+        {
+          "id": "l4q3",
+          "type": "multi",
+          "prompt": "What makes someone a good AI champion on a team?",
+          "options": [
+            "Curious about the tools",
+            "Respected by peers",
+            "Must be the most technical person",
+            "Willing to share what works and what doesn't",
+            "Has the most senior title"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "Champions need curiosity, credibility and generosity. Technical depth and seniority aren't required."
+        }
+      ]
     },
     {
       "slug": "measuring-impact",
-      "title": "Measuring impact",
+      "title": "Measure impact and decide: scale, fix or stop",
       "minutes": 9,
-      "summary": "Measuring impact."
+      "summary": "You'll measure adoption, time, quality and outcomes against your baseline, then make and communicate a clear decision.",
+      "slides": [
+        {
+          "title": "Day 30: now what?",
+          "points": [
+            "Opinions are not results",
+            "Compare against the baseline"
+          ],
+          "narration": "It's day thirty. Some people love the tool, some are lukewarm, and your boss wants to know whether to buy licenses for the whole department. Opinions won't answer that. Your baseline will. In this final lesson you'll measure four things, compare them with where you started, and turn the results into a clear decision you can defend."
+        },
+        {
+          "title": "Four layers of measurement",
+          "points": [
+            "Adoption: are people using it?",
+            "Efficiency: time per task",
+            "Quality: errors, rework, satisfaction",
+            "Outcomes: the business result"
+          ],
+          "narration": "Measure in four layers. Adoption, meaning the share of eligible tasks where people actually used AI. Efficiency, meaning time per task compared with baseline. Quality, meaning errors, rework, or customer satisfaction. And outcomes, the business result you cared about, like faster response times or more proposals sent. Each layer depends on the one before. If adoption is low, the other numbers don't mean much yet."
+        },
+        {
+          "title": "Read the pattern",
+          "points": [
+            "High adoption, low gains: improve prompts or workflow",
+            "Gains but low adoption: fix training or friction",
+            "Quality dropped: fix review before scaling"
+          ],
+          "narration": "The layers tell you what to do. High adoption with small gains usually means the workflow needs work, so improve the prompts or the process. Good gains but low adoption points to training or friction, so make it easier to use. And if quality dropped, fix the review step before you scale anything. Scaling a quality problem just makes it bigger."
+        },
+        {
+          "title": "Make the decision",
+          "points": [
+            "Scale: met the threshold",
+            "Fix and rerun: close, with a clear issue",
+            "Stop: no path to the threshold"
+          ],
+          "narration": "Now compare with the threshold you set before you started. If you met it, scale, with the same guardrails and a rollout plan. If you're close and know what's wrong, fix it and run another short round. If there's no realistic path, stop, and write down what you learned. Stopping a pilot that didn't work is a success. It saved you from a bigger, slower failure."
+        },
+        {
+          "title": "Report it in one page",
+          "points": [
+            "Result against threshold",
+            "What we learned",
+            "Decision and next step",
+            "What it costs"
+          ],
+          "narration": "Report it on one page. Start with the result against the threshold, in numbers. Then what you learned, including what didn't work. Then the decision and the next step, with costs. Leaders trust reports that show the misses alongside the wins. And keep measuring after you scale, because adoption often dips once the pilot energy fades."
+        },
+        {
+          "title": "Your turn: write the decision memo",
+          "points": [
+            "Four layers against baseline",
+            "Decision with reasoning",
+            "Next step and cost"
+          ],
+          "narration": "Your turn. Using your pilot data, or the practice data in the exercise if your pilot hasn't run yet, write a one-page decision memo. Show all four layers against the baseline. State the decision, scale, fix or stop, and why. Add the next step and the cost. That memo is the thing that turns an AI experiment into a team capability."
+        }
+      ],
+      "exercise": {
+        "title": "Write a one-page pilot decision memo",
+        "instructions": "1. Gather your pilot data, or use the practice data in the template if you haven't run a pilot yet.\n2. Report the four layers (adoption, efficiency, quality, outcome) against the baseline.\n3. Compare with the success threshold you set before the pilot.\n4. Decide **scale**, **fix and rerun** or **stop**, and explain why in two or three sentences.\n5. Add the next step, its cost and when you'll measure again.",
+        "template": "PRACTICE DATA (if needed): Threshold = time per task down 25%, quality no worse, used in 60% of eligible tasks.\nBaseline: 18 min per ticket reply, 4% of replies needed correction, CSAT 4.3.\nDay 30: used in 72% of eligible replies, 11 min per reply, 5% needed correction, CSAT 4.4.\n\nMEMO\nResult vs threshold: [ADOPTION] / [TIME] / [QUALITY] / [OUTCOME]\nWhat we learned: [2-3 BULLETS, INCLUDING A MISS]\nDecision: [SCALE / FIX AND RERUN / STOP] because [REASON]\nNext step and cost: [PLAN, LICENSES, TRAINING TIME]\nRe-measure on: [DATE]",
+        "successCriteria": [
+          "All four layers are reported against the baseline",
+          "The decision follows from the pre-set threshold",
+          "At least one miss or lesson is reported honestly",
+          "The next step has a cost and a re-measure date"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "mcq",
+          "prompt": "Time per task improved a lot, but only 20% of eligible tasks used the tool. What's most likely needed?",
+          "options": [
+            "Better prompts",
+            "Training and lower friction to raise adoption",
+            "Stopping the pilot",
+            "More expensive licenses"
+          ],
+          "answer": 1,
+          "explanation": "The gains are there for those who use it; adoption is the bottleneck."
+        },
+        {
+          "id": "l5q2",
+          "type": "numeric",
+          "prompt": "Baseline: 18 minutes per task. Day 30: 12 minutes per task. By what percent did time per task fall?",
+          "answer": 33.3,
+          "tolerance": 0.03,
+          "unit": "%",
+          "explanation": "(18 − 12) ÷ 18 = 0.333, so about 33%."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "A pilot shows no realistic path to its threshold. What's the best framing of stopping it?",
+          "options": [
+            "A failure to hide from leadership",
+            "A reason to never try AI again",
+            "A sign the threshold should have been lower",
+            "A success: it gave a clear answer cheaply, with lessons written down"
+          ],
+          "answer": 3,
+          "explanation": "A fast, clear 'no' is a good pilot outcome."
+        }
+      ]
     }
-  ]
+  ],
+  "prerequisites": "Basic hands-on use of an AI assistant. AI Quickstart or Prompting That Works helps.",
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "Your opportunity map shows 'drafting weekly client status reports' (high volume, good fit, low risk) and 'setting annual pricing' (low volume, high risk). Where should a first AI project start?",
+        "options": [
+          "Status reports",
+          "Annual pricing",
+          "Both at once",
+          "Neither; wait for better tools"
+        ],
+        "answer": 0,
+        "explanation": "High value and low risk is the right starting corner."
+      },
+      {
+        "id": "a2",
+        "type": "multi",
+        "prompt": "Which factors belong in scoring AI opportunities?",
+        "options": [
+          "Hours spent on the task",
+          "How well the task fits AI (drafting, summarizing, classifying)",
+          "The cost of a mistake",
+          "Which vendor has the best demo",
+          "Whether the task is fun to automate"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Volume, fit and risk. Demos and novelty don't measure value."
+      },
+      {
+        "id": "a3",
+        "type": "numeric",
+        "prompt": "A team spends 30 hours a week on proposal drafts. Timed examples show AI makes them 40% faster, review adds 5 hours a week, and you expect 60% adoption. How many net hours a week will be saved?",
+        "answer": 4.2,
+        "tolerance": 0.05,
+        "unit": "hours",
+        "explanation": "(30 × 40% − 5) × 60% = (12 − 5) × 0.6 = 4.2 hours."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "A business case says '10 hours saved per week = $26,000 saved per year.' What's the most important missing piece?",
+        "options": [
+          "A larger number",
+          "The vendor's logo",
+          "What the saved time will be used for, since hours don't become money automatically",
+          "A longer document"
+        ],
+        "answer": 2,
+        "explanation": "Hours become value only when you decide how they're used."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "Which pilot design will give the clearest answer?",
+        "options": [
+          "Everyone in the department, any use case they like, review in six months",
+          "One use case, 3–8 people, a measured baseline, a pre-set threshold and a decision date",
+          "A small group with no baseline, asked at the end whether they liked it",
+          "Five use cases with five teams at once"
+        ],
+        "answer": 1,
+        "explanation": "Focus, a baseline and a threshold set in advance produce a clear decision."
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "Why include at least one skeptic in the pilot group?",
+        "options": [
+          "Their feedback surfaces real problems, and their buy-in is persuasive to others",
+          "To slow the pilot down",
+          "Skeptics use AI more",
+          "It's required by policy"
+        ],
+        "answer": 0,
+        "explanation": "Skeptics find weaknesses early, and a convinced skeptic is your best advocate."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "You're announcing an AI pilot. Which message is most likely to build trust?",
+        "options": [
+          "'This will make us 40% more efficient.'",
+          "'Using AI is now mandatory.'",
+          "No announcement; let people discover it",
+          "'We're piloting AI for ticket drafts to cut admin time so you can spend more on complex customers. We don't know yet how well it works; that's what the pilot is for.'"
+        ],
+        "answer": 3,
+        "explanation": "A clear goal, what it means for roles and honesty about unknowns."
+      },
+      {
+        "id": "a8",
+        "type": "multi",
+        "prompt": "Which actions help adoption after a rollout?",
+        "options": [
+          "A shared library of prompts that worked",
+          "Visible use by the manager",
+          "One or two respected champions",
+          "Keeping the rules vague so people feel free",
+          "A long feature-tour webinar"
+        ],
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Shared prompts, visible leadership and champions help. Vague rules make people hesitate or take risks."
+      },
+      {
+        "id": "a9",
+        "type": "mcq",
+        "prompt": "At day 30: adoption 75%, time per task down 35% (target 25%), quality unchanged, customer response time faster. What's the decision?",
+        "options": [
+          "Stop",
+          "Fix and rerun",
+          "Scale, with the same guardrails and a rollout plan",
+          "Extend the pilot another 90 days"
+        ],
+        "answer": 2,
+        "explanation": "All thresholds were met, so scale, keeping the guardrails that made it work."
+      },
+      {
+        "id": "a10",
+        "type": "mcq",
+        "prompt": "Six weeks after scaling, adoption drops from 75% to 45%. What's the best response?",
+        "options": [
+          "Ignore it; the pilot proved it works",
+          "Find out why (friction, new hires untrained, prompts out of date) and address it, then keep measuring",
+          "Cancel the licenses",
+          "Make usage mandatory"
+        ],
+        "answer": 1,
+        "explanation": "Adoption often dips after the pilot energy fades. Diagnose and fix, and keep measuring."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "You manage a 9-person recruiting team at Calder Freight. Recruiters spend about 25 hours a week combined writing job ads and candidate outreach emails, and about 15 hours a week summarizing interview notes. The company has an approved AI assistant. Your director asks for a plan. Write a one-page AI pilot proposal for ONE of these use cases. Include: why you chose it (value and risk), an honest weekly time-saved estimate with your assumptions (speed-up, review time, adoption), the pilot group and owner, the baseline you'll measure, a numeric success threshold, guardrails (data and human review, including fairness), and the decision date with scale / fix / stop options. Paste your proposal.",
+      "rubric": [
+        "Picks one use case and justifies it on both value and risk",
+        "Gives an ROI estimate that includes review time and an adoption rate below 100%, with stated assumptions",
+        "Defines a measured baseline and a numeric success threshold covering time, quality and adoption, set before the pilot",
+        "Includes guardrails: approved tool, data rules for candidate information, human review, and a fairness check for people-related content",
+        "Names a small group with an owner, a decision date and scale / fix-and-rerun / stop options"
+      ],
+      "modelAnswer": "PILOT PROPOSAL: AI-assisted job ads and outreach (Calder Freight Recruiting)\nWhy: 25 hrs/week, strong fit (drafting), low-to-medium risk if a recruiter reviews everything. Interview summaries are higher risk (decisions about people), so they come later.\nEstimate: timed 5 ads and 5 emails: ~50% faster. 25 x 50% = 12.5 hrs, minus ~3.5 hrs review = 9 hrs, x 65% adoption = ~6 hrs/week. Saved time goes to sourcing for hard-to-fill driver roles.\nGroup: 4 recruiters including one skeptic; owner: senior recruiter (Maya Ortiz).\nBaseline (1 week before): time per ad and per outreach email, outreach reply rate, hiring-manager edits per ad.\nSuccess (set now): time per item down 30%+, reply rate no lower than baseline, hiring-manager edits no higher, used in 60%+ of eligible items by week 4.\nGuardrails: approved assistant only, work accounts; no candidate names, contact details or notes pasted (use roles and requirements); every ad and email reviewed by a recruiter; every ad checked for biased or exclusionary language (age-coded words, unnecessary requirements); AI never screens or ranks candidates.\nRhythm: weekly 15-min check-in; shared prompt library.\nDecision: Friday of week 4 with the director. Scale if thresholds met; fix and rerun 2 weeks if close; stop if no path.",
+      "explanation": "A strong proposal is focused, honest about the numbers, measurable and safe."
+    }
+  }
 }
