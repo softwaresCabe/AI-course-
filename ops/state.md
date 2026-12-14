@@ -27,26 +27,26 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 ## Backlog (top = next)
 
 0. After launch: every Wednesday build starts with learner feedback (open problem reports, weakest lessons), per `ops/runbooks/weekly-build.md`. Shipped 2026-12-14.
-1. **Teacher voice audio, remaining 18 live courses (owner runs, on their Mac).** For each, run `node scripts/gen-voice.mjs --only <slug>` (check ElevenLabs credit first; each course uses about what AI Quickstart did), then tell Claude which ones ran so it can check playback and commit `public/audio`, `content/audio-manifest.json` and `content/audio-hashes.json`. Tick each one off here.
+1. **Teacher voice audio, remaining 18 live courses (owner runs, on their Mac).** Done 2026-12-14: all 19 live courses voiced (PR #28). For each, run `node scripts/gen-voice.mjs --only <slug>` (check ElevenLabs credit first; each course uses about what AI Quickstart did), then tell Claude which ones ran so it can check playback and commit `public/audio`, `content/audio-manifest.json` and `content/audio-hashes.json`. Tick each one off here.
     - [x] ai-quickstart (2026-12-14)
-    - [ ] prompting-that-works
-    - [ ] ai-writing-email
-    - [ ] ai-safe-at-work
-    - [ ] ai-meetings-research
-    - [ ] ai-spreadsheets-data
-    - [ ] ai-presentations-visuals
-    - [ ] ai-marketing-content
-    - [ ] ai-sales-success
-    - [ ] ai-for-leaders
-    - [ ] no-code-ai-automation
-    - [ ] custom-ai-assistants
-    - [ ] ai-coding-assistants
-    - [ ] how-llms-work
-    - [ ] llm-apis-101
-    - [ ] rag-pgvector
-    - [ ] ai-agents-mcp
-    - [ ] evals-guardrails
-    - [ ] inference-cost
+    - [x] prompting-that-works (2026-12-14)
+    - [x] ai-writing-email (2026-12-14)
+    - [x] ai-safe-at-work (2026-12-14)
+    - [x] ai-meetings-research (2026-12-14)
+    - [x] ai-spreadsheets-data (2026-12-14)
+    - [x] ai-presentations-visuals (2026-12-14)
+    - [x] ai-marketing-content (2026-12-14)
+    - [x] ai-sales-success (2026-12-14)
+    - [x] ai-for-leaders (2026-12-14)
+    - [x] no-code-ai-automation (2026-12-14)
+    - [x] custom-ai-assistants (2026-12-14)
+    - [x] ai-coding-assistants (2026-12-14)
+    - [x] how-llms-work (2026-12-14)
+    - [x] llm-apis-101 (2026-12-14)
+    - [x] rag-pgvector (2026-12-14)
+    - [x] ai-agents-mcp (2026-12-14)
+    - [x] evals-guardrails (2026-12-14)
+    - [x] inference-cost (2026-12-14)
 2. Next courses from the coming-soon list, in this order until waitlist data exists: Fine-tuning with LoRA, ML Foundations.
 3. Content bank: owner reviews Batch 1 in `marketing/content-bank.md` (drafts are checked and ready).
 4. Live-check code samples that call real APIs (Builder courses) once a test key is available.
