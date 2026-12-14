@@ -84,7 +84,9 @@ async function waitForServer() {
 async function startServer() {
   if (process.env.E2E_BASE_URL) return;
   const env = { ...process.env, DEV_FAKE_BILLING: '1', NEXT_TELEMETRY_DISABLED: '1', NEXT_PUBLIC_FOUNDING_OFFER: '1', FOUNDING_START: new Date(Date.now() - 86_400_000).toISOString() };
-  for (const k of ['RESEND_API_KEY', 'ANTHROPIC_API_KEY', 'STRIPE_SECRET_KEY', 'DATABASE_URL']) delete env[k];
+  // Blank (not delete) provider keys: Next.js loads .env.local but never overrides variables that are already set,
+  // so this keeps a developer's real keys out of the test. No email, no charges, no AI spend.
+  for (const k of ['RESEND_API_KEY', 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'DATABASE_URL', 'ELEVENLABS_API_KEY']) env[k] = '';
   server = spawn(path.join(root, 'node_modules/.bin/next'), ['dev', '-p', String(PORT)], { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'] });
   const out = [];
   server.stdout.on('data', (d) => out.push(d));
