@@ -11,7 +11,8 @@ Newest first. One short entry per run.
 - Made the Wrenstep logo (wren mark), favicon, social avatar and link preview; palette in `marketing/brand.md`.
 - Wrote the AI for Slides, Images & Video course (5 lessons: deck outlines, image prompts, consistent style, short video, rights and disclosure).
 - Content bank: added `marketing/content-bank.md` (approval tracker, pre-approval check), 4 new video scripts (S31–S34), renamed "The Sprint" newsletter and "Sprint Hour" leftovers, reworded L16 (no learner claims before launch). Fixed `company/name-check.md`, where the rename had changed the SkillSprint conflict findings to "Wrenstep".
-- Next: Builder coming-soon courses; then keys and local .env setup with the owner.
+- Wrote the Fast & Cheap Inference course (5 lessons: cost logging, prompt caching, routing and cascades, batching and streaming, vLLM break-even).
+- Next: keys and local .env setup with the owner; Fine-tuning with LoRA and ML Foundations go to the Wednesday build runs.
 
 ## 2026-12-14: name chosen (interactive session)
 - "SkillSprint" conflicts with a live US mark; owner chose **Wrenstep** after two shortlist rounds (`company/name-check.md`).

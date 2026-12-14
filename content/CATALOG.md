@@ -1,6 +1,6 @@
 # Wrenstep launch catalog
 
-There are 18 live courses: 12 in AI at Work and 6 in AI Builder. Another 3 are "coming soon" with a waitlist, which we use to measure demand before writing them.
+There are 19 live courses: 12 in AI at Work and 7 in AI Builder. Another 2 are "coming soon" with a waitlist, which we use to measure demand before writing them.
 Each course has its own **AI teacher persona**. The persona is always presented as AI-generated, with a stylized avatar and a synthetic voice, never a real person.
 
 Lesson outlines are a starting point. Authors may refine titles and order but should keep the scope.
@@ -229,10 +229,22 @@ The source material for this track is the old AIE 600 course in `legacy/aie600-s
 
 ---
 
+### inference-cost
+- **Title:** Fast & Cheap Inference: Caching, Routing, Batching and Serving
+- **Level:** Advanced
+- **Teacher:** `{"name":"Flux","role":"Your inference performance coach","style":"Benchmarks first, pragmatic","voice":"crisp","color":"#0F766E"}`
+- **Outline:**
+  1. Find where your LLM time and money go
+  2. Make prompt caching actually hit
+  3. Route requests to the cheapest model that works
+  4. Batch offline work and stream interactive work
+  5. Decide whether self-hosting with vLLM pays
+
+---
+
 ## Coming soon (waitlist, to validate demand)
 
 | slug | title | track |
 |---|---|---|
 | fine-tuning-lora | Fine-Tune Open Models with LoRA & DPO | builder |
-| inference-cost | Fast & Cheap Inference: Serving, Caching, Routing | builder |
 | ml-foundations | ML Foundations for Software Engineers | builder |
