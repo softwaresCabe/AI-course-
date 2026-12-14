@@ -8,7 +8,8 @@ Newest first. One short entry per run.
 - Wrote the AI for Leaders course (5 lessons, quizzes, certificate exam).
 - Wrote the AI for Sales & Customer Success course. Owner decided Founding limit, affiliate/referral terms and MCP version.
 - Built the Founding Member page (/founding) with a real spots counter, enforced limit and end date; covered by the e2e test.
-- Next: brand assets, more courses.
+- Made the Wrenstep logo (wren mark), favicon, social avatar and link preview; palette in `marketing/brand.md`.
+- Next: AI for Slides, Images & Video course; content bank.
 
 ## 2026-12-14: name chosen (interactive session)
 - "SkillSprint" conflicts with a live US mark; owner chose **Wrenstep** after two shortlist rounds (`company/name-check.md`).
