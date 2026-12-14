@@ -4,9 +4,9 @@
 
 *Last updated: [DATE]*
 
-These Terms of Service ("Terms") are an agreement between you and **[COMPANY LEGAL NAME]** ("SkillSprint," "we," "us"), [ADDRESS]. They cover your use of the SkillSprint website, apps, courses, AI tutor, certificates and related services (the "Service").
+These Terms of Service ("Terms") are an agreement between you and **[COMPANY LEGAL NAME]** ("Wrenstep," "we," "us"), [ADDRESS]. They cover your use of the Wrenstep website, apps, courses, AI tutor, certificates and related services (the "Service").
 
-By creating an account, buying a plan, or using the Service, you agree to these Terms. If you're using SkillSprint on behalf of an organization (for example, on a Teams plan), you confirm you're authorized to accept these Terms for that organization, and "you" includes the organization.
+By creating an account, buying a plan, or using the Service, you agree to these Terms. If you're using Wrenstep on behalf of an organization (for example, on a Teams plan), you confirm you're authorized to accept these Terms for that organization, and "you" includes the organization.
 
 These Terms link to other policies that are part of them:
 - [Privacy Policy](/legal/privacy)
@@ -21,7 +21,7 @@ These Terms link to other policies that are part of them:
 - Our teachers are AI personas, and the AI tutor can make mistakes.
 - Don't cheat on exams, share your account, or misuse the AI tutor.
 
-## Who can use SkillSprint
+## Who can use Wrenstep
 
 - You must be at least **16 years old** to create an account. You must be at least 18 (or the age of majority where you live) to buy a paid plan.
 - You must give accurate account information, including the name you want on your certificates, and keep your email address current.
@@ -91,7 +91,7 @@ You agree **not** to:
 - Use the AI tutor or any part of the Service to create unlawful, harassing, hateful, sexually explicit, or harmful content, or to attempt to bypass safety measures ("jailbreaking").
 - Probe, scan or test the vulnerability of the Service without permission, or interfere with its operation. Report security issues to [SUPPORT EMAIL].
 - Upload malware, or content you don't have the right to share, including other people's personal data or your employer's confidential information.
-- Impersonate any person, or misrepresent a certificate or your affiliation with SkillSprint.
+- Impersonate any person, or misrepresent a certificate or your affiliation with Wrenstep.
 - Violate any law or the rights of others.
 
 We may investigate violations and may remove content, suspend or terminate accounts, and revoke certificates (see the [Certificate Policy](/legal/certificate-policy)).
@@ -106,14 +106,14 @@ We may investigate violations and may remove content, suspend or terminate accou
 
 ## Content and intellectual property
 
-- **Our content.** The Service, including courses, scripts, slides, narration, personas, assessments, software, and the SkillSprint name and logo, is owned by us or our licensors and protected by intellectual-property laws. While your plan is active (and for free content, while you have an account), we grant you a personal, non-exclusive, non-transferable, revocable license to access and use the Service for your own learning. Teams seat holders may also use it for their organization's internal training. All other rights are reserved.
+- **Our content.** The Service, including courses, scripts, slides, narration, personas, assessments, software, and the Wrenstep name and logo, is owned by us or our licensors and protected by intellectual-property laws. While your plan is active (and for free content, while you have an account), we grant you a personal, non-exclusive, non-transferable, revocable license to access and use the Service for your own learning. Teams seat holders may also use it for their organization's internal training. All other rights are reserved.
 - **Your content.** You own what you submit: exercise answers, projects, tutor messages, and feedback ("Your Content"). You grant us a worldwide, non-exclusive, royalty-free license to host, process, and display Your Content as needed to provide and improve the Service (for example, to answer your questions, grade your work, and show your certificate). We may use de-identified or aggregated data to improve our lessons and assessments. We **do not** use Your Content to train third-party AI models, and we do not publish Your Content without your permission, except where you choose to make a certificate public.
 - **Feedback.** If you send us suggestions, we may use them without obligation to you.
-- **Copyright complaints.** If you believe content on SkillSprint infringes your copyright, email [SUPPORT EMAIL] with the details required by the US Digital Millennium Copyright Act. Our designated agent is [DMCA AGENT NAME/ADDRESS].
+- **Copyright complaints.** If you believe content on Wrenstep infringes your copyright, email [SUPPORT EMAIL] with the details required by the US Digital Millennium Copyright Act. Our designated agent is [DMCA AGENT NAME/ADDRESS].
 
 ## Certificates
 
-Certificates confirm that the named learner completed a SkillSprint course and passed its assessment under our [Certificate Policy](/legal/certificate-policy). They are **not** academic credit, professional licenses, or accredited qualifications. We may revoke certificates as described in that policy, including when a related payment is refunded or charged back.
+Certificates confirm that the named learner completed a Wrenstep course and passed its assessment under our [Certificate Policy](/legal/certificate-policy). They are **not** academic credit, professional licenses, or accredited qualifications. We may revoke certificates as described in that policy, including when a related payment is refunded or charged back.
 
 ## Third-party services
 
@@ -121,7 +121,7 @@ The Service relies on third-party providers (for example, hosting, payments, ema
 
 ## Suspension and termination
 
-- **You** can stop using SkillSprint and delete your account at any time from your account settings or by emailing [SUPPORT EMAIL].
+- **You** can stop using Wrenstep and delete your account at any time from your account settings or by emailing [SUPPORT EMAIL].
 - **We** may suspend or terminate your access if you materially breach these Terms, if required by law, or to protect the Service or other users. Where reasonable, we'll notify you first and give you a chance to fix the problem.
 - If we terminate a paid plan without cause, we'll refund the unused part of your prepaid period.
 - Sections that by their nature should survive termination (including intellectual property, disclaimers, limitation of liability, and dispute resolution) survive.

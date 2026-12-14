@@ -1,4 +1,4 @@
-# SkillSprint social playbook
+# Wrenstep social playbook
 
 **Goal:** Turn short, genuinely useful videos and posts into free-lesson starts, then email subscribers, then Pro members. Growth is 100% organic. We don't boost posts, run Spark Ads, or buy promoted posts. See "Paid ads policy" in `launch-plan.md`.
 
@@ -208,7 +208,7 @@ Platform policies change. **Re-read each platform's current community guidelines
 - **YouTube** requires creators to disclose realistic altered or synthetic content (including synthetic voices that could be mistaken for real people) in the upload flow. **We disclose on every upload** and write "Narrated by an AI teacher" in the description.
 - **Meta (Instagram/Facebook)** applies "AI info" labels and asks creators to disclose photorealistic AI video and realistic-sounding audio. **We use the AI label on every Reel.**
 - **LinkedIn and X:** no single required toggle that we rely on. We state it in the post or caption: "Narrated by Theo, our AI teacher."
-- Every caption includes a disclosure line, e.g. "🤖 Narrated by Iris, SkillSprint's AI teacher." The persona never claims to be human, never claims personal experiences ("when I was a marketer…"), and never imitates a real person's voice or likeness.
+- Every caption includes a disclosure line, e.g. "🤖 Narrated by Iris, Wrenstep's AI teacher." The persona never claims to be human, never claims personal experiences ("when I was a marketer…"), and never imitates a real person's voice or likeness.
 
 **No engagement bait** (it gets reach demoted and erodes trust):
 - ❌ "Comment 'PROMPT' and I'll DM it to you" → ✅ put the prompt in a pinned comment or on screen.
@@ -223,4 +223,4 @@ Platform policies change. **Re-read each platform's current community guidelines
 - **Giveaways and contests** (e.g. free Pro for a year) must follow each platform's promotion rules: official rules, no purchase required, eligibility and jurisdiction limits. Run them only with a written rules page.
 - **Disclose partnerships:** any affiliate or partner content uses the platform's paid-partnership or branded-content tool and says "#ad" or "partner" in the caption, per FTC endorsement guidance.
 - **Health, finance and legal topics:** we don't make videos that give medical, legal or investment advice, even if the skill is "use AI for…". Stay on work productivity and engineering.
-- **Claims:** no "guaranteed," no income claims, no "certified" in a way that implies accreditation. Say "SkillSprint certificate," not "AI certification."
+- **Claims:** no "guaranteed," no income claims, no "certified" in a way that implies accreditation. Say "Wrenstep certificate," not "AI certification."

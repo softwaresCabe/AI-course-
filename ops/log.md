@@ -2,6 +2,11 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-14: name chosen (interactive session)
+- "SkillSprint" conflicts with a live US mark; owner chose **Wrenstep** after two shortlist rounds (`company/name-check.md`).
+- Renamed the app, docs and marketing. Legal pages wait for the owner's OK.
+- Next: owner buys wrenstep.com, then the company mailbox and social handles (`ops/access-setup.md` Stage B).
+
 ## 2026-12-14: setup continued (interactive session)
 - Owner approved continuing setup with full repo permission until production (`ops/decisions.md`).
 - Added `.claude/settings.json` allow rules so scheduled runs don't stall on permission prompts.

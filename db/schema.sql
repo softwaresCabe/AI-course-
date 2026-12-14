@@ -1,4 +1,4 @@
--- SkillSprint schema (Postgres 15+). Applied automatically on first use, or with `npm run db:init`.
+-- Wrenstep schema (Postgres 15+). Applied automatically on first use, or with `npm run db:init`.
 -- Idempotent: safe to run repeatedly.
 
 CREATE TABLE IF NOT EXISTS users (

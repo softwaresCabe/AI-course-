@@ -1,4 +1,4 @@
-# SkillSprint unit economics and financial model
+# Wrenstep unit economics and financial model
 
 *Companion to `financial-model.csv` (24 months × 3 scenarios) and `financial-model.py`, the script that generates the CSV. **Every number here is an assumption or a model output, not a measurement.** Inputs marked **(verify)** are vendor prices to confirm before launch. The finance agent re-runs the model monthly with actuals.*
 

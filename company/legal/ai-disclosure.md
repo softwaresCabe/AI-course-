@@ -1,12 +1,12 @@
 > Draft — have a qualified lawyer review before relying on this.
 
-## How SkillSprint uses AI
+## How Wrenstep uses AI
 
 *Last updated: [DATE]*
 
-SkillSprint teaches AI skills, and we use AI to do it. We want you to know exactly where AI is involved, what people are responsible for, and what to watch out for.
+Wrenstep teaches AI skills, and we use AI to do it. We want you to know exactly where AI is involved, what people are responsible for, and what to watch out for.
 
-| Part of SkillSprint | Uses AI? | What people do |
+| Part of Wrenstep | Uses AI? | What people do |
 |---|---|---|
 | **Teacher personas** (name, avatar, voice) | **Yes.** Fully AI-generated. | Designed, approved, and labeled by our team |
 | **Lesson narration** (voice) | **Yes.** Synthetic speech generated from our written scripts. | People write or approve every script |
@@ -19,11 +19,11 @@ SkillSprint teaches AI skills, and we use AI to do it. We want you to know exact
 
 ## Our AI teachers are not real people
 
-Every SkillSprint course has an **AI teacher persona**, for example "Nova, your AI onboarding coach."
-- **Personas are fictional characters.** Their names, avatars, and voices are generated with AI and created for SkillSprint. They don't depict, imitate, or represent any real person.
+Every Wrenstep course has an **AI teacher persona**, for example "Nova, your AI onboarding coach."
+- **Personas are fictional characters.** Their names, avatars, and voices are generated with AI and created for Wrenstep. They don't depict, imitate, or represent any real person.
 - **We never clone the voice or likeness of a real person.** Narration uses synthetic voices that are licensed for commercial use from our text-to-speech provider. We don't use voices or likenesses of public figures, employees, or customers.
 - **Personas are always labeled.** You'll see an "AI teacher" label on each course page and in the lesson player, and this disclosure is linked from every lesson.
-- Personas don't have personal experiences, credentials, or opinions. When a lesson says something like "I recommend…", it means "SkillSprint's lesson recommends…".
+- Personas don't have personal experiences, credentials, or opinions. When a lesson says something like "I recommend…", it means "Wrenstep's lesson recommends…".
 
 ## The AI tutor: helpful, but it can be wrong
 

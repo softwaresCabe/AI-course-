@@ -29,7 +29,7 @@ Volumes and difficulty aren't listed here on purpose. **Pull them from a keyword
 | 13 | **Agents and MCP** | how to build an ai agent, what is mcp, build mcp server typescript, prompt injection defense | I | Guide | `ai-agents-mcp` |
 | 14 | **Evals** | llm evals, how to evaluate llm output, llm as a judge, eval driven development, red teaming llm | I | Guide | `evals-guardrails` |
 | 15 | **Courses and certificates (commercial)** | ai course for beginners, ai certificate online, prompt engineering course, ai course for marketers, ai training for employees | C/T | Course pages + `/certificates` + `/teams` | All; Teams |
-| 16 | **Brand** | skillsprint, skillsprint certificate, skillsprint review | N | Home, `/verify`, `/pricing` | n/a |
+| 16 | **Brand** | wrenstep, wrenstep certificate, wrenstep review | N | Home, `/verify`, `/pricing` | n/a |
 
 **Commercial-intent pages win on proof.** Course pages target cluster 15 with real lesson lists, sample exercises, the free lesson embedded, the certificate preview and FAQs. We don't publish "best AI courses" listicles ranking ourselves first; they read as biased and they age badly.
 

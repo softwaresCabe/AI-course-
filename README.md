@@ -1,11 +1,11 @@
-# SkillSprint
+# Wrenstep
 
 **Learn an AI skill in minutes. Use it today.** Short, hands-on AI courses taught by AI teachers, with AI-coached exercises and verifiable certificates. There are two tracks:
 
 - **AI at Work:** for non-coders (marketing, ops, sales, managers, founders).
 - **AI Builder:** for developers (LLM APIs, RAG, agents, evals, AI coding assistants).
 
-> "SkillSprint" is a working name. Change it in `lib/brand.ts` once trademark and domain checks pass.
+> The name "Wrenstep" was chosen on 2026-12-14 after "SkillSprint" hit a trademark conflict (see `company/name-check.md`). It lives in `lib/brand.ts`.
 
 ## What's in this repo
 

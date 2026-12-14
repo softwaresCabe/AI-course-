@@ -1,4 +1,4 @@
-# SkillSprint 90-day go-to-market plan
+# Wrenstep 90-day go-to-market plan
 
 **Constraint:** bootstrapped, 100% organic. **There's no paid advertising in this plan** (see §10, Paid ads policy). We grow through short-form video, LinkedIn, SEO, email, community, referrals, affiliates (paid only on revenue), partnerships and founder-led B2B outreach.
 
@@ -97,8 +97,8 @@
 
 **Principles**
 1. **Read the rules and the sidebar before posting anything.** Many communities ban self-promotion or allow it only in specific threads or days. When in doubt, message the moderators first and ask.
-2. **Contribute first.** Aim for about 9 useful contributions (answers, worked examples, corrections) for every 1 post that mentions SkillSprint, and only where self-mention is allowed.
-3. **Always disclose:** "I work on SkillSprint" in any post or comment that mentions us.
+2. **Contribute first.** Aim for about 9 useful contributions (answers, worked examples, corrections) for every 1 post that mentions Wrenstep, and only where self-mention is allowed.
+3. **Always disclose:** "I work on Wrenstep" in any post or comment that mentions us.
 4. **Teach in the post.** Our posts contain the full value (the prompt, the formula, the code). A link is optional context, never the point.
 5. **Never:** multi-post the same text across communities, use sockpuppet accounts, DM people who didn't ask, or reply to unrelated threads with links.
 
@@ -139,13 +139,13 @@
 **Recruitment target:** 40 active affiliates by Day 90 (active = at least 1 referral). Process: shortlist 150 → personalized outreach (5/day) → onboarding call for the top 20 → a private affiliate Slack/Discord channel.
 
 **Affiliate outreach DM (LinkedIn/email):**
-> Hi {{first_name}}, I've been reading your posts on {{specific_topic}}. Your {{specific_post}} was exactly the kind of practical AI advice your audience seems to act on. We built SkillSprint: 10-minute, hands-on AI lessons with verifiable certificates (the teachers are AI personas and we disclose it everywhere). We're opening an affiliate program at 30% recurring for 12 months. If it's a fit, I'll set you up with free Pro access so you can judge the lessons first. No obligation to promote anything you don't like. Interested?
+> Hi {{first_name}}, I've been reading your posts on {{specific_topic}}. Your {{specific_post}} was exactly the kind of practical AI advice your audience seems to act on. We built Wrenstep: 10-minute, hands-on AI lessons with verifiable certificates (the teachers are AI personas and we disclose it everywhere). We're opening an affiliate program at 30% recurring for 12 months. If it's a fit, I'll set you up with free Pro access so you can judge the lessons first. No obligation to promote anything you don't like. Interested?
 
 ### 6.2 Partnerships (no money changes hands, or revenue-share only)
 
 | Partner type | Offer | Target by Day 90 |
 |---|---|---|
-| **Newsletters** (AI, marketing, ops, dev) | Swap: we feature their newsletter in ours, they feature a SkillSprint guide or free lesson. Or an affiliate deal. | 8 swaps |
+| **Newsletters** (AI, marketing, ops, dev) | Swap: we feature their newsletter in ours, they feature a Wrenstep guide or free lesson. Or an affiliate deal. | 8 swaps |
 | **Career coaches and outplacement firms** | A free "AI Quickstart for job seekers" kit (it's our free course plus a certificate); affiliate terms for Pro | 5 partners |
 | **Bootcamps and university career centers** | Graduates get AI Quickstart (free) and an alumni affiliate link | 3 partners |
 | **Automation/AI tool communities** (Zapier/Make/n8n-style ecosystems, prompt-library sites) | Co-created templates and guides; listed in their community or partner directories where available | 3 listings |
@@ -183,7 +183,7 @@
 - **Touch 1 (Day 0):**
   > Subject: AI training your team will actually finish
   >
-  > Hi {{first_name}}, {{personal_line: a recent post, a hire, a launch}}. A quick question: is getting the team consistently good with AI on your list this quarter? We run SkillSprint, 10-minute hands-on AI lessons (writing, spreadsheets, meetings, automation, and a developer track) with verifiable certificates. Our pilot is simple: your team takes our free AI Quickstart course over 2 weeks, we run a 30-minute kickoff, and you get a completion summary plus a recommended next course per role. It doesn't cost anything, and there's nothing to install. Worth a 15-minute call?
+  > Hi {{first_name}}, {{personal_line: a recent post, a hire, a launch}}. A quick question: is getting the team consistently good with AI on your list this quarter? We run Wrenstep, 10-minute hands-on AI lessons (writing, spreadsheets, meetings, automation, and a developer track) with verifiable certificates. Our pilot is simple: your team takes our free AI Quickstart course over 2 weeks, we run a 30-minute kickoff, and you get a completion summary plus a recommended next course per role. It doesn't cost anything, and there's nothing to install. Worth a 15-minute call?
 - **Touch 2 (Day 4):** one useful thing, no ask: the "never paste" carousel (L03) as a PDF for their team handbook.
 - **Touch 3 (Day 10):** "Closing the loop. If AI upskilling isn't a priority right now, no worries. Should I check back next quarter?"
 
@@ -225,7 +225,7 @@ These are planning assumptions. **Recalibrate at the end of week 4 and week 8** 
 
 ## 10. Paid ads policy
 
-**Default: no paid advertising.** SkillSprint grows 100% organically. That means no paid social, no boosted posts or Spark Ads, no sponsored newsletter placements paid in cash, no paid search, no display. **No paid spend is planned in this 90-day plan.**
+**Default: no paid advertising.** Wrenstep grows 100% organically. That means no paid social, no boosted posts or Spark Ads, no sponsored newsletter placements paid in cash, no paid search, no display. **No paid spend is planned in this 90-day plan.**
 
 **Allowed now (not counted as advertising):** affiliate commissions paid as a percentage of revenue (performance-based), revenue-share partnerships, and contra/swap deals.
 
@@ -239,7 +239,7 @@ These are planning assumptions. **Recalibrate at the end of week 4 and week 8** 
 6. **Pre-registered plan:** a one-page doc with the hypothesis, target CAC, attribution method (UTM + first-paid conversion within 30 days), the holdout or comparison approach, and the end date, written before spend starts.
 7. **Review:** results go to the weekly review. Scaling beyond $500 requires a new written decision, and the same gates apply to each increment.
 
-Affiliates and partners may not run paid ads using SkillSprint's name or trademarks (see the §6.1 terms), so the policy can't be sidestepped through partners.
+Affiliates and partners may not run paid ads using Wrenstep's name or trademarks (see the §6.1 terms), so the policy can't be sidestepped through partners.
 
 ---
 

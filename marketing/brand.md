@@ -1,6 +1,6 @@
-# SkillSprint brand foundation
+# Wrenstep brand foundation
 
-> **Working name.** "SkillSprint" is a working name pending trademark clearance (USPTO/EUIPO search in classes 9, 41 and 42), a domain decision and social-handle availability (TikTok, Instagram, YouTube, LinkedIn, X). Until the CEO signs off, keep the name out of anything hard to change: print, merch, partner contracts and the certificate PDF template. All copy in `marketing/` uses the name so we can find-and-replace in one pass.
+> **Working name.** "Wrenstep" is a working name pending trademark clearance (USPTO/EUIPO search in classes 9, 41 and 42), a domain decision and social-handle availability (TikTok, Instagram, YouTube, LinkedIn, X). Until the CEO signs off, keep the name out of anything hard to change: print, merch, partner contracts and the certificate PDF template. All copy in `marketing/` uses the name so we can find-and-replace in one pass.
 
 Assumed site routes used across these docs: `/courses/<slug>`, `/guides/<slug>`, `/pricing`, `/teams`, `/verify/<certificate-id>`, `/start` (link-in-bio hub), `/founding` (Founding Member offer), `/refer` (referral dashboard), `/affiliates`.
 
@@ -9,9 +9,9 @@ Assumed site routes used across these docs: `/courses/<slug>`, `/guides/<slug>`,
 ## 1. Positioning statement
 
 **For** working professionals and developers who need to get useful with AI *this week*, not after a 40-hour program,
-**SkillSprint is** a library of 6–12 minute, hands-on AI lessons
+**Wrenstep is** a library of 6–12 minute, hands-on AI lessons
 **that** end with you doing real work: a prompt that works, a report that's analyzed, an API call that runs. Then you prove it with a verifiable certificate.
-**Unlike** long video courses, marketplace grab-bags and free YouTube, every SkillSprint lesson is built around one task you finish in the lesson. Lessons are refreshed as tools change, and your certificate links to a public page that shows exactly what you were tested on.
+**Unlike** long video courses, marketplace grab-bags and free YouTube, every Wrenstep lesson is built around one task you finish in the lesson. Lessons are refreshed as tools change, and your certificate links to a public page that shows exactly what you were tested on.
 
 **Promise (on every page):** Learn it in minutes. Use it today. Prove it with a certificate.
 
@@ -109,7 +109,7 @@ How to say it: "Your teacher is AI. Your skills are real." Don't apologize for i
 - Teams: "Get your whole team AI-ready, and see who's done it."
 - Certificates: "A certificate anyone can verify in one click."
 
-**Video end card (always the same so it builds recall):** "Full lesson free at SkillSprint. Link in bio."
+**Video end card (always the same so it builds recall):** "Full lesson free at Wrenstep. Link in bio."
 
 ---
 

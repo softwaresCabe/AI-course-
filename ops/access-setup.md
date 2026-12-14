@@ -1,6 +1,6 @@
 # Access setup: step by step
 
-What the owner sets up so Claude can run SkillSprint, in order. Each step says what it unlocks. **Never paste a password, key or token into a chat.** Keys go in through the secure form Claude opens, or in the environment's settings.
+What the owner sets up so Claude can run Wrenstep, in order. Each step says what it unlocks. **Never paste a password, key or token into a chat.** Keys go in through the secure form Claude opens, or in the environment's settings.
 
 ## Stage A: start the weekly flow (now, about 15 minutes)
 
@@ -35,7 +35,7 @@ These are enough for the pre-launch schedule (Monday check-in, Wednesday build, 
 
 11. **Stripe.** Create the account, products and prices (`company/founder-checklist.md` Phase 4). Then give Claude a **restricted key** through the secure form, with read-only access to customers, subscriptions, charges, invoices and disputes. The "AI-course-" environment already allows Stripe's API. Refund permission can be added later, once you decide to allow in-policy refunds.
 12. **Hosting:** Vercel, a Postgres database (Neon), Resend for email, analytics (Plausible), following `README.md`. The product's own keys (including the Anthropic API key the tutor uses) go into Vercel's settings, not into Claude's environment.
-13. **Error monitoring.** Sentry is already connected to your Claude account. Create a SkillSprint project in it so the daily sweep can watch errors.
+13. **Error monitoring.** Sentry is already connected to your Claude account. Create a Wrenstep project in it so the daily sweep can watch errors.
 14. **Read-only metrics.** Make Claude an admin of the site (`ADMIN_EMAILS`) using a dedicated ops login, or give a read-only database URL through the environment settings, so check-ins have real KPIs.
 
 After Stage C, Claude adds the daily ops sweep and the monthly review (`ops/README.md` §2, Phase 2).

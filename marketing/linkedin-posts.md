@@ -3,7 +3,7 @@
 20 ready-to-post LinkedIn posts: 8 how-to (H), 5 contrarian takes (C), 4 document-carousel outlines (CAR) and 3 certificate/launch announcements (A). The schedule is in `content-calendar-30d.md`.
 
 **Posting rules**
-- **Author:** "Founder" posts go from the founder's personal profile (personal posts usually reach further than company pages); "Company" posts go from the SkillSprint page, and the founder reshares them with one line of their own.
+- **Author:** "Founder" posts go from the founder's personal profile (personal posts usually reach further than company pages); "Company" posts go from the Wrenstep page, and the founder reshares them with one line of their own.
 - **Links:** Put the link in the post body, with UTM `?utm_source=linkedin&utm_medium=social&utm_campaign=li-post&utm_content=lNN` (use `li-carousel` for carousels). For 2 weeks, A/B test link-in-body against link-in-first-comment, then keep the winner.
 - **No engagement bait:** no "comment YES for the template," no pods, no "agree?" endings. Questions at the end must be ones we'll actually read and use.
 - **Carousels:** upload as a PDF document post, 1080×1350 portrait, 8–10 slides, teacher color as the accent, big text (≥ 40pt body). Last slide: the course name and "lesson 1 free." No link on the slides; the link goes in the post.
@@ -102,7 +102,7 @@ Hot take: most online course certificates prove that you pressed "next" enough t
 
 That's not a knock on learners. It's how most completion certificates work: watch the videos, get the badge. Hiring managers know it, which is why so many of those badges get ignored.
 
-When we designed SkillSprint certificates, we set three rules:
+When we designed Wrenstep certificates, we set three rules:
 
 1. **You have to pass a scenario exam,** with questions like "here's the situation, what's your next step?", not trivia. Pass mark is 80%.
 2. **You have to submit a practical project.** For example: paste the prompt you used and the output it produced, or paste the function you wrote. It's graded against a public rubric.
@@ -134,7 +134,7 @@ Lesson 1 of "AI for Meetings & Research" is free: [link]
 ---
 
 ### L07 · A · Company · Founding Member launch
-**SkillSprint is live.** 🎉
+**Wrenstep is live.** 🎉
 
 Practical AI skills in 6–12 minute lessons. Every lesson ends with you doing real work, and every course ends with a certificate anyone can verify.
 
@@ -178,7 +178,7 @@ Unpopular opinion for someone selling courses: **most AI training is too long.**
 
 A 6-hour course feels thorough when you buy it. Then life happens. Most people never reach the end of long self-paced courses, and the skills they bought sit in module 4.
 
-We made every SkillSprint lesson 6 to 12 minutes, with one idea each, and every lesson ends with a task done on your own work. Not because attention spans are broken, but because:
+We made every Wrenstep lesson 6 to 12 minutes, with one idea each, and every lesson ends with a task done on your own work. Not because attention spans are broken, but because:
 
 - A 10-minute lesson fits between meetings. A 2-hour module waits for "a free afternoon" that never comes.
 - You remember what you *use*, and one skill used today beats ten skills bookmarked.
@@ -209,7 +209,7 @@ That's lesson 4 of "Prompting That Works" (lesson 1 is free): [link]
 ---
 
 ### L11 · A · Company · Certificates + "Add to LinkedIn"
-You can now add your SkillSprint certificate to LinkedIn in one click, and anyone who clicks it lands on a public verification page.
+You can now add your Wrenstep certificate to LinkedIn in one click, and anyone who clicks it lands on a public verification page.
 
 The verification page shows:
 ✅ the course and its skills
@@ -345,7 +345,7 @@ AI sticks when it's a habit, not an occasional experiment.
 ---
 
 ### L18 · A · Founder · Founding Member update + thank-you
-[NUMBER] people have become SkillSprint Founding Members since we launched [N] days ago.
+[NUMBER] people have become Wrenstep Founding Members since we launched [N] days ago.
 
 Some things they've told us (shared with permission):
 - "[REAL QUOTE 1]"
@@ -378,7 +378,7 @@ If you're responsible for getting your team "AI-ready," here's a rollout plan th
 
 Two things that make this work: 10-minute lessons fit between meetings, and the "show-and-tell" turns training into team practice.
 
-SkillSprint Teams: $25/seat/month billed annually, minimum 3 seats, with an admin progress dashboard. [link to /teams]
+Wrenstep Teams: $25/seat/month billed annually, minimum 3 seats, with an admin progress dashboard. [link to /teams]
 
 ---
 

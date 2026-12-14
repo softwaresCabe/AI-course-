@@ -1,4 +1,4 @@
-# How SkillSprint runs day to day
+# How Wrenstep runs day to day
 
 This is the operating system for the company. Claude runs the work on a schedule. The owner checks in once a week and is interrupted only for urgent items. `company/operations.md` describes the agent roles and the full approval matrix. This file is the cadence actually in use, and it overrides the daily approval windows in that doc.
 

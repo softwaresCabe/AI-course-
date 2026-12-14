@@ -28,7 +28,7 @@
 
 ## Phase 1: Name and legal foundation (week 1, ~5 h, ~$200–2,500)
 
-- [ ] **1.1 Trademark knockout search for "SkillSprint"** (≈ 1–2 h, $0):
+- [ ] **1.1 Trademark knockout search for "Wrenstep"** (≈ 1–2 h, $0):
   - Search the USPTO trademark database for identical and similar marks in Class 41 (education/training), Class 9 (downloadable software), and Class 42 (SaaS).
   - Search EUIPO/UKIPO if selling in Europe.
   - Do a web search, app-store search, domain availability check, and social-handle availability check.
@@ -42,7 +42,7 @@
 - [ ] **1.4 Get an EIN** from the IRS online. ~15 min, $0. Not needed if Atlas does it for you.
 - [ ] **1.5 Open a business bank account** (e.g., Mercury, Relay, or a local bank). ~1 h, typically $0 **(verify)**. Order a debit card for SaaS bills. Turn on 2FA.
 - [ ] **1.6 Get a business address** for legal pages, Stripe, and email footers (CAN-SPAM requires a physical postal address). A virtual mailbox costs ~$10–30/mo **(verify)** if you don't want to publish your home address. This becomes **[ADDRESS]**. ~30 min.
-- [ ] **1.7 File the trademark application** for "SkillSprint" (word mark), Class 41 at minimum, optionally Class 9/42. ~1 h, **~$350 per class at USPTO (verify current fee)**. Can wait until after launch, but filing early protects priority.
+- [ ] **1.7 File the trademark application** for "Wrenstep" (word mark), Class 41 at minimum, optionally Class 9/42. ~1 h, **~$350 per class at USPTO (verify current fee)**. Can wait until after launch, but filing early protects priority.
 
 ## Phase 2: Domain, email, and handles (week 1, ~3 h, ~$30–150 + domain)
 
@@ -86,15 +86,15 @@ The engineering agent configures these. **You create the accounts, hold the owne
 
 ## Phase 4: Stripe (week 2, ~4 h, fees only)
 
-- [ ] **4.1 Activate the Stripe account** with legal entity details, EIN, bank account, identity verification, and the business website (legal pages must be live, even as drafts behind a flag). Statement descriptor: **`SKILLSPRINT`**. Support email: [SUPPORT EMAIL]. *45 min*
+- [ ] **4.1 Activate the Stripe account** with legal entity details, EIN, bank account, identity verification, and the business website (legal pages must be live, even as drafts behind a flag). Statement descriptor: **`WRENSTEP`**. Support email: [SUPPORT EMAIL]. *45 min*
 - [ ] **4.2 Branding:** logo, colors, custom domain for Checkout if available. *15 min*
 - [ ] **4.3 Create products and prices.** Use these exact names, amounts, and lookup keys. *45 min*
 
   | Product | Price nickname | Amount | Billing | Lookup key | Notes |
   |---|---|---|---|---|---|
-  | **SkillSprint Pro** | **Pro Monthly** | **$29.00 USD** | Recurring, every 1 month | `pro_monthly_usd` | Never discounted |
-  | **SkillSprint Pro** | **Pro Annual** | **$199.00 USD** | Recurring, every 1 year | `pro_annual_usd` | Promoted default |
-  | **SkillSprint Teams** | **Teams Annual (per seat)** | **$300.00 USD per seat** | Recurring, every 1 year, per-unit quantity | `teams_annual_seat_usd` | Checkout: adjustable quantity, **minimum 3**. Invoices: "send invoice," Net 30. |
+  | **Wrenstep Pro** | **Pro Monthly** | **$29.00 USD** | Recurring, every 1 month | `pro_monthly_usd` | Never discounted |
+  | **Wrenstep Pro** | **Pro Annual** | **$199.00 USD** | Recurring, every 1 year | `pro_annual_usd` | Promoted default |
+  | **Wrenstep Teams** | **Teams Annual (per seat)** | **$300.00 USD per seat** | Recurring, every 1 year, per-unit quantity | `teams_annual_seat_usd` | Checkout: adjustable quantity, **minimum 3**. Invoices: "send invoice," Net 30. |
 
   Product description (both): "Practical AI skills in short, hands-on lessons. AI tutor and verifiable certificates included."
 
@@ -104,7 +104,7 @@ The engineering agent configures these. **You create the accounts, hold the owne
 
   | Coupon name | Type | Value | Duration | Applies to | Limits | ID |
   |---|---|---|---|---|---|---|
-  | **Founding Member** | Amount off | **$50.00 USD** | **Once** (first year only; renews at $199) | SkillSprint Pro. The app applies it **only** to `pro_annual_usd` checkouts. | **Max redemptions: 1,000**. Redeem-by: **launch + 90 days**, if 0.2 is approved. | `founding_member` |
+  | **Founding Member** | Amount off | **$50.00 USD** | **Once** (first year only; renews at $199) | Wrenstep Pro. The app applies it **only** to `pro_annual_usd` checkouts. | **Max redemptions: 1,000**. Redeem-by: **launch + 90 days**, if 0.2 is approved. | `founding_member` |
 
   Create **later** (after approval), not now:
   - **Student & Educator:** 40% off, once, annual only.

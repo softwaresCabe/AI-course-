@@ -1,4 +1,4 @@
-# SkillSprint B2B playbook: Teams
+# Wrenstep B2B playbook: Teams
 
 *Founder-led sales with agent support. The growth agent researches and drafts, and the founder sends, takes calls and closes. **No paid ads.** Pipeline comes from bottom-up signals (existing users at the same company), warm intros, LinkedIn, and targeted outbound to a small, well-researched list.*
 
@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Plan** | **SkillSprint Teams**: $25/seat/month **billed annually** ($300/seat/year), **minimum 3 seats** |
+| **Plan** | **Wrenstep Teams**: $25/seat/month **billed annually** ($300/seat/year), **minimum 3 seats** |
 | **Includes** | Everything in Pro for every seat: all courses in both tracks, AI tutor (fair use ~100 msgs/day), all certificates, new courses monthly |
 | **Plus** | **Admin dashboard:** invite/remove seats, see progress and completion by person and course, certificates earned, CSV export. Invoice billing (card, ACH, wire). Priority support (4 business hours). Onboarding call. |
 | **Volume** | 3–24 seats list. 25–99 seats: $270/seat. 100+: custom (floor $225). 2-year prepay: an extra −5%. All volume pricing needs founder approval (`pricing.md` §5). |
@@ -36,7 +36,7 @@
 | Size | 20–1,000 employees (sweet spot 50–300) |
 | Geography | English-speaking teams first (US/UK/CA/AU/IE), then English-working teams elsewhere |
 | Industry | Knowledge-work heavy: SaaS/tech, agencies (marketing, design, recruiting), professional services (consulting, accounting, legal ops), fintech, e-commerce, education businesses |
-| Trigger events | Rolled out ChatGPT/Claude/Gemini/Copilot company-wide · new "AI policy" announced · hiring for AI roles · leadership talking about AI on LinkedIn · ≥ 3 employees already on SkillSprint (strongest signal) |
+| Trigger events | Rolled out ChatGPT/Claude/Gemini/Copilot company-wide · new "AI policy" announced · hiring for AI roles · leadership talking about AI on LinkedIn · ≥ 3 employees already on Wrenstep (strongest signal) |
 | Disqualifiers (for now) | Requires SSO/SOC 2 on day one; regulated data handling that the training would touch (we don't need their data, so this is rarer than it sounds); needs non-English content |
 
 **Buyer personas:**
@@ -71,12 +71,12 @@
 >
 > The part most teams find hard isn't access, it's getting people from "tried it once" to using it every day without pasting the wrong data into it.
 >
-> I run SkillSprint: 10-minute, hands-on AI lessons for non-coders and developers, with an AI tutor on every lesson and certificates people earn by doing a real task. Managers get a dashboard showing who's actually done what.
+> I run Wrenstep: 10-minute, hands-on AI lessons for non-coders and developers, with an AI tutor on every lesson and certificates people earn by doing a real task. Managers get a dashboard showing who's actually done what.
 >
 > Would a free 30-day pilot for up to 10 people on your [marketing/ops/eng] team be useful? If not, no worries. A one-word "no" is a perfectly good reply.
 >
 > [Founder name]
-> Founder, SkillSprint · [link to 2-minute demo]
+> Founder, Wrenstep · [link to 2-minute demo]
 
 ### Touch 2 (day 4): email, give value first
 
@@ -111,11 +111,11 @@
 > Thanks,
 > [Founder name]
 
-**Bottom-up variant** (≥ 3 users already on SkillSprint at the same domain). Use this as touch 1 instead:
+**Bottom-up variant** (≥ 3 users already on Wrenstep at the same domain). Use this as touch 1 instead:
 
 > **Subject:** [N] people at [Company] are learning AI with us
 >
-> Hi [First name], a heads-up: [N] people at [Company] signed up for SkillSprint on their own in the last [period]. (We never share who without their consent.) Teams who want to support that usually move to a team plan so it's on the company card, everyone has access, and a manager can see progress. Want me to set up a 30-day pilot so you can see whether it's worth it?
+> Hi [First name], a heads-up: [N] people at [Company] signed up for Wrenstep on their own in the last [period]. (We never share who without their consent.) Teams who want to support that usually move to a team plan so it's on the company card, everyone has access, and a manager can see progress. Want me to set up a 30-day pilot so you can see whether it's worth it?
 
 *Privacy note: never name the individual users or share their progress without their consent. Aggregate counts only.*
 
@@ -132,9 +132,9 @@
 ## 4. Pilot proposal template
 
 ```markdown
-# SkillSprint pilot proposal: [Company]
+# Wrenstep pilot proposal: [Company]
 
-**Prepared for:** [Name, Title]  **Prepared by:** [Founder], SkillSprint  **Date:** [date]
+**Prepared for:** [Name, Title]  **Prepared by:** [Founder], Wrenstep  **Date:** [date]
 
 ## Goal
 Get [team/function, N people] using AI confidently in their daily work, measured by course completion
@@ -166,7 +166,7 @@ and a before/after time-saved survey, in 30 days.
 - Permission to use anonymized, aggregate results in a case study (optional)
 
 ## If it works: the conversion
-- **SkillSprint Teams:** [N] seats × $300/seat/year = **$[total]/year** (plus applicable tax)
+- **Wrenstep Teams:** [N] seats × $300/seat/year = **$[total]/year** (plus applicable tax)
   [volume pricing if ≥ 25 seats, founder-approved]
 - Pilot learners keep their progress and certificates
 - Decision date: [pilot end + 7 days]. 14-day money-back guarantee on the first invoice.
@@ -234,7 +234,7 @@ DPA available on request.
 - Billing contact and payment details. Card data is handled by Stripe; we never see full card numbers.
 
 **Do you need access to our systems, documents or customer data?**
-No. SkillSprint is standalone. Learners practice in their own AI tools under your existing policies. We tell learners **not** to paste confidential data into the tutor or submissions.
+No. Wrenstep is standalone. Learners practice in their own AI tools under your existing policies. We tell learners **not** to paste confidential data into the tutor or submissions.
 
 **Where is data stored and processed?**
 - Application hosting: Vercel.
@@ -253,14 +253,14 @@ No. SkillSprint is standalone. Learners practice in their own AI tools under you
 - We store tutor conversations to show learners their history and to improve quality. Retention: [12 months, confirm]. Learners can delete their own conversations.
 
 **Can admins see employees' tutor conversations?**
-No. Admins see enrollment, progress, completion, scores and certificates. Tutor conversations and free-text submissions are visible only to the learner and, for support and quality purposes, to SkillSprint under strict access controls.
+No. Admins see enrollment, progress, completion, scores and certificates. Tutor conversations and free-text submissions are visible only to the learner and, for support and quality purposes, to Wrenstep under strict access controls.
 
 **How do users sign in?**
 - Passwordless email magic links, single-use and time-limited.
 - SSO/SAML and SCIM are on the roadmap.
 - Admin actions are logged.
 
-**Who at SkillSprint can access our data?**
+**Who at Wrenstep can access our data?**
 - Production access is limited to the founder and to role-scoped automated agents operating under least-privilege credentials, with access logging.
 - We do not sell personal data.
 

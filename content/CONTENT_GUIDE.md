@@ -1,6 +1,6 @@
-# SkillSprint content guide
+# Wrenstep content guide
 
-SkillSprint teaches **practical AI skills in short, hands-on lessons** to two audiences:
+Wrenstep teaches **practical AI skills in short, hands-on lessons** to two audiences:
 
 - **AI at Work** (`track: "work"`): non-coders such as marketers, operators, salespeople, managers, founders, recruiters and analysts. They want to save hours this week. No code, no jargon without a plain-English definition.
 - **AI Builder** (`track: "builder"`): developers who want to ship AI features. They want real, runnable code (TypeScript first, Python where it's the norm), production patterns and honest trade-offs.

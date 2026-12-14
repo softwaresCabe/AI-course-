@@ -1,10 +1,10 @@
 > Draft — have a qualified lawyer review before relying on this.
 
-## What a SkillSprint certificate means
+## What a Wrenstep certificate means
 
 *Last updated: [DATE]*
 
-A SkillSprint certificate confirms that **the named learner completed a SkillSprint course and passed its certificate assessment**, on the date shown. Certificates are issued by **[COMPANY LEGAL NAME]** ("SkillSprint").
+A Wrenstep certificate confirms that **the named learner completed a Wrenstep course and passed its certificate assessment**, on the date shown. Certificates are issued by **[COMPANY LEGAL NAME]** ("Wrenstep").
 
 **What it is:**
 - Proof that the learner finished the course's lessons, which end in hands-on exercises.
@@ -29,7 +29,7 @@ A SkillSprint certificate confirms that **the named learner completed a SkillSpr
   - having someone else take the assessment;
   - sharing or using leaked answers;
   - trying to manipulate the AI grader (for example, hidden instructions in a submission).
-- **Human review.** If you disagree with an AI-graded result, select **Request review** within 30 days. A person at SkillSprint will review your submission against the rubric and reply within 10 business days. The reviewer's decision replaces the AI grade.
+- **Human review.** If you disagree with an AI-graded result, select **Request review** within 30 days. A person at Wrenstep will review your submission against the rubric and reply within 10 business days. The reviewer's decision replaces the AI grade.
 
 ## Verification
 
@@ -82,9 +82,9 @@ We may revoke a certificate if:
 
 If you delete your account, your certificates' verification pages will show "Not available," and your name is removed. We keep a minimal record (certificate ID, status, dates) without personal details, so we can still answer fraud inquiries about revoked certificates.
 
-## Use of the SkillSprint name and badge
+## Use of the Wrenstep name and badge
 
-You may display your certificate and the SkillSprint certificate badge to show that you earned it, linking to your verification page. You may not alter certificates, create look-alikes, or imply that SkillSprint endorses you beyond what the certificate states.
+You may display your certificate and the Wrenstep certificate badge to show that you earned it, linking to your verification page. You may not alter certificates, create look-alikes, or imply that Wrenstep endorses you beyond what the certificate states.
 
 ## Contact
 
