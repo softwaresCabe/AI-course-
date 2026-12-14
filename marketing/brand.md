@@ -1,6 +1,6 @@
 # Wrenstep brand foundation
 
-> **Working name.** "Wrenstep" is a working name pending trademark clearance (USPTO/EUIPO search in classes 9, 41 and 42), a domain decision and social-handle availability (TikTok, Instagram, YouTube, LinkedIn, X). Until the CEO signs off, keep the name out of anything hard to change: print, merch, partner contracts and the certificate PDF template. All copy in `marketing/` uses the name so we can find-and-replace in one pass.
+> **Name.** "Wrenstep" was chosen on 2026-12-14 (see `company/name-check.md`); wrenstep.com is registered. A web knockout search found no conflicting mark, but an attorney clearance search is still recommended before filing our own trademark or printing anything hard to change (merch, partner contracts).
 
 Assumed site routes used across these docs: `/courses/<slug>`, `/guides/<slug>`, `/pricing`, `/teams`, `/verify/<certificate-id>`, `/start` (link-in-bio hub), `/founding` (Founding Member offer), `/refer` (referral dashboard), `/affiliates`.
 
@@ -180,6 +180,27 @@ Math check for copy: $29 × 12 = $348. $199 is about 43% less. The $149 Founding
 - Captions are always on and burned in, and the key phrase in each beat is highlighted in the teacher's color.
 
 ---
+
+## 8b. Logo and palette
+
+The mark is a small, quick wren (the "wren" in Wrenstep) in amber on a rounded purple tile. Files are in `marketing/brand-assets/`:
+
+| File | Use |
+|---|---|
+| `wrenstep-mark.svg` | Master artwork (also `app/icon.svg`, the site favicon) |
+| `wrenstep-avatar-512.png`, `wrenstep-avatar-1024.png` | Social profile pictures |
+| `wrenstep-social-card-1200x630.png` | Default link preview (generated live by `app/opengraph-image.tsx`) |
+
+| Color | Hex | Use |
+|---|---|---|
+| Wren purple | `#5B4BF5` | Primary brand color, buttons, the logo tile |
+| Deep purple | `#3D2FD1` | Hover states, headings on light backgrounds |
+| Amber | `#FFB020` | The wren, highlights, "Use it today." |
+| Amber shadow | `#E08A00` | Wing detail only |
+| Ink | `#0F1222` | Body text, dark backgrounds |
+| Mint | `#12B886` | Success states, certificates |
+
+Rules: keep the mark on its purple tile; don't recolor the wren; leave clear space of at least a quarter of the tile's width around it; minimum size 16 px. The wordmark is the brand name set in the display font, extra bold, next to the mark.
 
 ## 9. Growth policy (founder decision)
 
