@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getUser, isAdmin } from '@/lib/auth';
 import { q, q1 } from '@/lib/db';
-import { getCourse } from '@/lib/content';
+import { getCourse, liveCourses } from '@/lib/content';
 import { TUTOR_MODEL } from '@/lib/ai';
+import { courseQuality } from '@/lib/quality.mjs';
+import AdminReportActions from '@/components/AdminReportActions';
 
 export const metadata: Metadata = { title: 'Company dashboard', robots: { index: false } };
 
@@ -70,6 +72,9 @@ export default async function Admin() {
     ['certificate_issued', 'Earned a certificate'],
   ];
   const top = Math.max(1, ...steps.map(([k]) => f[k] ?? 0));
+  const quality = await courseQuality((sql, params) => q(sql, params), liveCourses());
+  const pct = (x: number | null) => (x == null ? '–' : `${Math.round(x * 100)}%`);
+  const lessonTitle = (c: string, l: string | null) => (l ? getCourse(c)?.lessons.find((x) => x.slug === l)?.title ?? l : 'Certificate exam');
 
   return (
     <div className="container-x py-12">
@@ -126,6 +131,123 @@ export default async function Admin() {
             {topLessons.length === 0 && <li className="text-ink-mute">No completions yet.</li>}
           </ul>
         </div>
+      </div>
+
+      <h2 className="h-display mt-14 text-2xl" id="quality">Course quality</h2>
+      <p className="mt-1 text-sm text-ink-mute">
+        From real learner data only. A lesson is flagged once enough learners have been through it (at least {quality.minimumSamples.votes} votes, {quality.minimumSamples.completions} completions or {quality.minimumSamples.starters} starters). Comments and ratings are private and never shown publicly.
+      </p>
+      <div className="card mt-6 overflow-x-auto p-0">
+        <table className="w-full text-sm">
+          <thead className="text-left text-xs text-ink-mute">
+            <tr className="border-b border-canvas-line">
+              {['Course', 'Learners', 'Finished all lessons', 'Exam pass rate', 'Rating', 'Would recommend', 'Open reports'].map((h) => <th key={h} className="px-4 py-3 font-semibold">{h}</th>)}
+            </tr>
+          </thead>
+          <tbody className="tabular-nums">
+            {quality.courses.map((c) => (
+              <tr key={c.slug} className="border-b border-canvas-line last:border-0">
+                <td className="px-4 py-2 font-medium">{c.title}</td>
+                <td className="px-4 py-2">{c.learners}</td>
+                <td className="px-4 py-2">{c.finishedAllLessons}</td>
+                <td className="px-4 py-2">{c.exam ? `${pct(c.exam.passRate)} of ${c.exam.attempts}` : '–'}</td>
+                <td className="px-4 py-2">{c.rating ? `${c.rating.avg.toFixed(1)}★ (${c.rating.count})` : '–'}</td>
+                <td className="px-4 py-2">{pct(c.rating?.recommendRate ?? null)}</td>
+                <td className="px-4 py-2">{c.openReports || '–'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="card p-6">
+          <h3 className="font-display font-bold">Weakest lessons</h3>
+          <ul className="mt-4 space-y-3 text-sm">
+            {quality.weakestLessons.map((w) => (
+              <li key={w.course + w.lesson}>
+                <a className="font-medium underline-offset-2 hover:underline" href={`/learn/${w.course}/${w.lesson}`}>{w.lessonTitle}</a>
+                <span className="text-ink-mute"> · {w.courseTitle}</span>
+                <div className="text-xs text-red-500">{w.flags.join(' · ')}</div>
+              </li>
+            ))}
+            {quality.weakestLessons.length === 0 && <li className="text-ink-mute">No lesson is flagged yet.</li>}
+          </ul>
+        </div>
+        <div className="card p-6">
+          <h3 className="font-display font-bold">New comments (7 days)</h3>
+          <ul className="mt-4 space-y-3 text-sm">
+            {quality.newComments.map((m, i) => (
+              <li key={i}>
+                <div className="text-xs text-ink-mute">
+                  {getCourse(m.course)?.title ?? m.course}{m.kind === 'lesson' ? ` › ${lessonTitle(m.course, m.lesson)}` : ' (course rating)'} · {m.detail} · {m.at.slice(0, 10)}
+                </div>
+                <p className="mt-0.5 whitespace-pre-line">{m.comment}</p>
+              </li>
+            ))}
+            {quality.newComments.length === 0 && <li className="text-ink-mute">No new comments.</li>}
+          </ul>
+        </div>
+      </div>
+
+      <div className="card mt-6 p-6">
+        <h3 className="font-display font-bold">Open problem reports</h3>
+        <ul className="mt-4 space-y-3 text-sm">
+          {quality.openReports.map((r) => (
+            <li key={r.id} className="flex flex-wrap items-start justify-between gap-3 border-b border-canvas-line pb-3 last:border-0">
+              <div className="min-w-0">
+                <div className="text-xs text-ink-mute">
+                  #{r.id} · {getCourse(r.course)?.title ?? r.course} › {lessonTitle(r.course, r.lesson)} · {r.target === 'slide' ? `slide ${r.ref}` : `question ${r.ref}`} · {r.category} · {r.at.slice(0, 10)}
+                </div>
+                {r.comment && <p className="mt-0.5 whitespace-pre-line">{r.comment}</p>}
+              </div>
+              <AdminReportActions id={r.id} />
+            </li>
+          ))}
+          {quality.openReports.length === 0 && <li className="text-ink-mute">No open reports.</li>}
+        </ul>
+      </div>
+
+      <div className="mt-6 space-y-3">
+        {quality.courses.map((c) => (
+          <details key={c.slug} className="card p-0">
+            <summary className="cursor-pointer px-5 py-3 font-semibold">{c.title}: lesson by lesson</summary>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-left text-xs text-ink-mute">
+                  <tr className="border-y border-canvas-line">
+                    {['#', 'Lesson', 'Started', 'Completed', 'Completion', 'Drop-off', 'Avg quiz', 'Useful', 'Reports'].map((h) => <th key={h} className="px-4 py-2 font-semibold">{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody className="tabular-nums">
+                  {c.lessons.map((l) => (
+                    <tr key={l.slug} className={`border-b border-canvas-line last:border-0 ${l.flags.length ? 'bg-red-50' : ''}`} title={l.flags.join(' · ')}>
+                      <td className="px-4 py-2 text-ink-mute">{l.position}</td>
+                      <td className="px-4 py-2">{l.title}</td>
+                      <td className="px-4 py-2">{l.started}</td>
+                      <td className="px-4 py-2">{l.completed}</td>
+                      <td className="px-4 py-2">{pct(l.completionRate)}</td>
+                      <td className="px-4 py-2">{pct(l.dropOff)}</td>
+                      <td className="px-4 py-2">{l.avgQuiz == null ? '–' : `${Math.round(l.avgQuiz)}%`}</td>
+                      <td className="px-4 py-2">{l.usefulUp + l.usefulDown ? `${pct(l.usefulRate)} of ${l.usefulUp + l.usefulDown}` : '–'}</td>
+                      <td className="px-4 py-2">{l.openReports || '–'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {c.mostMissed.length > 0 && (
+              <div className="border-t border-canvas-line px-5 py-4 text-sm">
+                <div className="font-semibold">Most-missed questions</div>
+                <ul className="mt-2 space-y-1">
+                  {c.mostMissed.map((m) => (
+                    <li key={m.id}><span className="tabular-nums font-semibold">{pct(m.missRate)}</span> missed ({m.attempts} tries) · {lessonTitle(c.slug, m.lesson)} · {m.prompt}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </details>
+        ))}
       </div>
     </div>
   );

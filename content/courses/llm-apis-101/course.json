@@ -112,9 +112,9 @@
           "prompt": "Your chatbot answers the follow-up 'Make it shorter' with 'Make what shorter?'. What's the most likely bug?",
           "options": [
             "The code sends only the latest user message instead of the full history",
-            "The model needs a higher temperature to follow up",
-            "The system prompt is too long for the model to read",
-            "max_tokens is set too low for a follow-up answer"
+            "The temperature is too low for the model to infer what 'it' refers to",
+            "The system prompt is too long, so the model loses track of the earlier turn",
+            "max_tokens is set too low, so the model can't fit a rewritten answer"
           ],
           "answer": 0,
           "explanation": "The API is stateless. Your code must resend the previous turns, or the model has no idea what \"it\" refers to."
@@ -124,10 +124,10 @@
           "type": "mcq",
           "prompt": "A response comes back with stop_reason 'max_tokens'. What does it mean?",
           "options": [
-            "The model finished its answer normally",
-            "The output was cut off at your cap; raise max_tokens or request shorter output, and handle it in code",
-            "The prompt exceeded the model's context window and was truncated",
-            "You've used up your account's monthly token quota"
+            "The model finished its answer normally at a natural stopping point",
+            "The output was cut off at your cap; raise max_tokens or ask for less, and handle it",
+            "The prompt exceeded the model's context window, so the input was truncated",
+            "You've used up your account's monthly token quota, so generation stopped"
           ],
           "answer": 1,
           "explanation": "max_tokens means generation hit your output cap mid-answer. Treat it as an incomplete response."
@@ -138,9 +138,9 @@
           "prompt": "Which approach reliably gets the reply text from a Messages API response?",
           "options": [
             "Filter response.content for blocks of type 'text' and join their text",
-            "Call JSON.parse on response.content",
-            "Read response.content[0].text directly",
-            "Read a top-level response.text string"
+            "Call JSON.parse on response.content and read the text field it returns",
+            "Read response.content[0].text, since the first block holds the reply",
+            "Read the top-level response.text string that the SDK adds for convenience"
           ],
           "answer": 0,
           "explanation": "content is a list of typed blocks. The first block is not always text (for example thinking or tool_use blocks)."
@@ -384,10 +384,10 @@
           "type": "mcq",
           "prompt": "You're using a model without constrained structured output, and Zod validation fails. What's the best next step?",
           "options": [
-            "Drop the invalid fields and continue with the rest",
-            "Retry once, sending the validation error back and asking for corrected JSON only",
-            "Silently fill the missing fields with default values",
-            "Show the raw model text to the end user instead"
+            "Drop the invalid fields and continue with the ones that passed validation",
+            "Retry once, sending the validation error back and asking for corrected JSON",
+            "Fill the missing or invalid fields with safe default values and carry on",
+            "Show the raw model text to the end user so they can read the answer anyway"
           ],
           "answer": 1,
           "explanation": "The validation error tells the model exactly what to fix. Cap retries and raise a clear error if it still fails."
@@ -460,10 +460,10 @@
           "type": "mcq",
           "prompt": "A response has stop_reason 'tool_use' with two tool_use blocks. How should you send the results back?",
           "options": [
-            "One user message containing both tool_result blocks, each with its matching tool_use_id",
-            "An updated system prompt that lists both results",
-            "Two separate user messages, one for each tool result",
-            "Only the first result; the model will request the second again"
+            "One user message with both tool_result blocks, each with its matching tool_use_id",
+            "An updated system prompt that lists both results, then the same messages again",
+            "Two separate user messages in a row, one tool_result in each, in the same order",
+            "Only the first result for now; the model will request the second one again"
           ],
           "answer": 0,
           "explanation": "Return every result in a single user message, each tied to its tool_use_id, after appending the assistant turn."
@@ -588,10 +588,10 @@
           "type": "mcq",
           "prompt": "Your bot sends a 6,000-token help-center prompt with every question, but cache_read_input_tokens is always 0. The system prompt starts with the current timestamp. What's the fix?",
           "options": [
-            "Move the help center into the user message instead",
-            "Switch the endpoint to streaming responses",
-            "Increase max_tokens so the cache has room to fill",
-            "Move the timestamp after the cached help-center block, or drop it, so the prefix is identical each time"
+            "Move the help-center text into the user message, so the system prompt is short",
+            "Switch the endpoint to streaming, which is required for prompt caching to apply",
+            "Increase max_tokens so there's enough room in the request for the cache to fill",
+            "Move the timestamp after the cached help-center block, or drop it, so the prefix matches"
           ],
           "answer": 3,
           "explanation": "Caching matches on an exact prefix. Anything that changes per request must come after the cached part."
@@ -637,10 +637,10 @@
         "type": "mcq",
         "prompt": "A support chat has reached 40 turns, and each new reply is slower and more expensive. Why?",
         "options": [
-          "Streaming connections slow down over time",
-          "The full history is resent as input tokens on every request",
-          "The provider stores conversations and bills for storage",
-          "The model's weights grow as the conversation continues"
+          "Streaming connections degrade over long sessions, so each reply arrives more slowly",
+          "The full history is resent as input tokens on every request, so each turn costs more",
+          "The provider stores the conversation server-side and bills for storage as it grows",
+          "The model builds up internal state across turns, so each reply needs more compute"
         ],
         "answer": 1,
         "explanation": "The API is stateless, so every turn resends all earlier turns as input."
@@ -680,10 +680,10 @@
         "type": "mcq",
         "prompt": "Which combination gives the most reliable machine-readable extraction?",
         "options": [
-          "Asking for YAML because it is easier for humans to read",
-          "A regular expression over the model's prose answer",
+          "Ask for YAML instead of JSON, since it's more forgiving, then parse it with a YAML library",
+          "Ask for a natural-language answer, then pull the fields out with well-tested regular expressions",
           "Structured output with a JSON schema, then Zod validation, then business-rule checks",
-          "A prompt saying 'respond only in JSON, this is very important'"
+          "A prompt saying 'respond only in valid JSON, this is very important', plus a JSON.parse retry"
         ],
         "answer": 2,
         "explanation": "Constrain the shape, validate it yourself, then verify the values."
@@ -693,10 +693,10 @@
         "type": "mcq",
         "prompt": "Your extractor gets parsed_output null and stop_reason 'max_tokens'. What happened?",
         "options": [
-          "The model refused to process the ticket",
-          "Structured output is not enabled on your account",
-          "The output was cut off before the JSON was complete; raise max_tokens or request less output",
-          "Your Zod schema contains an invalid type"
+          "The model refused to process the ticket, so it returned no structured object",
+          "Structured output isn't enabled for your account, so the schema was ignored",
+          "Output was cut off before the JSON was complete; raise max_tokens or ask for less",
+          "Your Zod schema contains a type the API can't convert, so parsing silently failed"
         ],
         "answer": 2,
         "explanation": "max_tokens means generation stopped at your cap, so the object is incomplete."
@@ -706,10 +706,10 @@
         "type": "mcq",
         "prompt": "In a tool-use loop, after the model returns tool_use blocks, what must you append to messages before the tool results?",
         "options": [
-          "A new system prompt describing the tools again",
+          "A new system message that describes the available tools again for the next turn",
           "The assistant's full response content, including the tool_use blocks",
-          "Nothing; send the tool results on their own",
-          "Only the text blocks from the assistant response"
+          "Nothing; send the tool results on their own, since the API keeps the last turn",
+          "Only the text blocks from the assistant's response, without the tool_use blocks"
         ],
         "answer": 1,
         "explanation": "Each tool_result must follow the assistant turn that contains the matching tool_use block."
@@ -745,10 +745,10 @@
         "type": "mcq",
         "prompt": "Which prompt layout caches best across many different users' questions?",
         "options": [
-          "The user's question first, then the long fixed system prompt",
-          "Tool definitions in a random order on each request",
+          "The user's question first, so the model reads it early, then the long fixed system prompt",
+          "Tool definitions shuffled on each request, so no single tool is favored, then the question",
           "Tools and a long fixed system prompt first, a cache breakpoint, then the user's question",
-          "A request timestamp at the very top, then the fixed system prompt"
+          "A request timestamp at the very top for logging, then the fixed system prompt and question"
         ],
         "answer": 2,
         "explanation": "Caching reuses an identical prefix, so stable content must come first and varying content last."
@@ -758,10 +758,10 @@
         "type": "mcq",
         "prompt": "A nightly job tags 50,000 archived tickets, and nobody needs the results for hours. Best approach?",
         "options": [
-          "Run the job from a browser tab left open overnight",
-          "Stream each response live to an internal dashboard",
+          "Run 50,000 synchronous calls in parallel overnight from a script, as fast as rate limits allow",
+          "Stream each response to an internal dashboard so someone can watch the job's progress live",
           "Use a batch API with a small, fast model, and validate the outputs",
-          "Call the largest available model synchronously in a tight loop"
+          "Call the largest available model in a tight loop, so the tags are as accurate as possible"
         ],
         "answer": 2,
         "explanation": "Offline, high-volume, simple work suits batch processing and smaller models; validation still applies."

@@ -3,6 +3,7 @@ import { getLesson } from '@/lib/content';
 import { lessonAccess } from '@/lib/access';
 import { gradeAll, type Answer } from '@/lib/grading';
 import { q, track } from '@/lib/db';
+import { recordQuestionResults } from '@/lib/feedback';
 
 export async function POST(req: Request) {
   const { course: cs, lesson: ls, answers } = (await req.json().catch(() => ({}))) as { course?: string; lesson?: string; answers?: Record<string, Answer> };
@@ -12,6 +13,7 @@ export async function POST(req: Request) {
   const { user, allowed } = await lessonAccess(course, lesson);
   if (!allowed) return NextResponse.json({ error: 'Upgrade to Pro to unlock this lesson.' }, { status: 402 });
   const graded = gradeAll(lesson.quiz, answers || {});
+  await recordQuestionResults(user?.id ?? null, course.slug, lesson.slug, lesson.quiz, answers || {}, graded.results);
   if (user) {
     await q(
       `INSERT INTO lesson_progress (user_id, course_slug, lesson_slug, quiz_score) VALUES ($1,$2,$3,$4)

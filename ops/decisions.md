@@ -4,6 +4,7 @@ Newest first. Every run must follow these. Only the owner adds or changes a deci
 
 | Date | Decision | Owner's words / notes |
 |---|---|---|
+| 2026-12-14 | Build course feedback and quality tracking: one-tap "Was this lesson useful?" with an optional comment, a 1–5 star course rating after the certificate exam (plus would-recommend and one open question), "Report a problem" on every slide and question, and a course quality view in `/admin` and `npm run kpis`. Learner comments and ratings stay private; ratings are never shown publicly unless the owner approves, and never invented. All three weekly runs use the feedback (see the runbooks). | "yes" to the plan; "also please use this feedback to your advange in our automated weekly reviews" |
 | 2026-12-14 | Founding Member offer: $149 first year, capped at 1,000 members or 90 days, whichever comes first, with a live spots-left counter. | Chose "Yes, 1,000 or 90 days" on the decision card. |
 | 2026-12-14 | Affiliate program: 30% recurring for up to 12 months. Referral credit: $29 each, max 12 a year. | Chose "Approve both" on the decision card. |
 | 2026-12-14 | MCP course teaches SDK v2 (current stable) with a short v1 note. | Chose "Yes, v2 with v1 note" on the decision card. |

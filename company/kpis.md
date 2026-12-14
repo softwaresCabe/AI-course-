@@ -140,7 +140,13 @@ where s.started_at <= :t
 | **Certificate share rate** | % of certificates issued in the week with ≥ 1 `certificate_shared` within 7 days | events join certificates |
 | **Verification views** | `certificate_verified` events: proof that third parties look at our certificates | events |
 | **Exam pass rate / project appeal rate** | Passed ÷ attempted; appeals ÷ graded projects; overturned ÷ appeals | Quality of assessment |
-| **Lesson rating** | Mean of the 1–5 post-lesson rating; % of lessons below 4.2 | `events where name='lesson_rated'` |
+| **Lesson usefulness** | % "Yes" on the one-tap "Was this lesson useful?" at the end of each lesson; lessons under 70% (with ≥ 5 votes) are flagged | `lesson_feedback` table |
+| **Course rating** | Mean 1–5 stars and % would-recommend, asked after the certificate exam. Private: never published without the owner's approval | `course_ratings` table |
+| **Lesson completion and drop-off** | Per lesson: finished ÷ opened, and % of learners who finished the previous lesson but not this one | `lesson_progress`, `events` (`lesson_view`) |
+| **Most-missed questions** | Quiz and exam questions missed on more than half of attempts (≥ 8 attempts) | `question_results` table |
+| **Open problem reports** | Learner "Report a problem" items on slides and questions not yet fixed or dismissed | `problem_reports` table |
+
+All of these come from `lib/quality.mjs`, shown in `/admin` (Course quality) and in `npm run kpis` (the `quality` key in `--json`). Thresholds live at the top of that file.
 
 ### 3.6 Growth channels (organic)
 
@@ -198,7 +204,9 @@ Week 1 is launch week. Weeks 1–4 ≈ M1, 5–8 ≈ M2, and 9–13 ≈ M3 of `f
 | Any single user's AI cost | ≤ $10/month |
 | Support first response (median) | ≤ 8 business hours |
 | Chargebacks | ≤ 0.3% |
-| Lesson rating | ≥ 4.3/5 |
+| Lessons rated useful | ≥ 85% "Yes"; no lesson under 70% |
+| Course rating | ≥ 4.3/5 |
+| Open problem reports older than 7 days | 0 |
 | Approval queue age (median) | < 24h |
 
 **Stretch (aggressive case) markers:** 90-day active paid ≥ 350 and MRR ≥ $6k.

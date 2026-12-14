@@ -4,6 +4,7 @@ import { assessmentAccess } from '@/lib/access';
 import { gradeAll, type Answer } from '@/lib/grading';
 import { aiConfigured, gradeProject } from '@/lib/ai';
 import { q, q1, track } from '@/lib/db';
+import { recordQuestionResults } from '@/lib/feedback';
 import { issueCertificate, certificateUrl, linkedInAddUrl } from '@/lib/certificates';
 import { certificateEmail, sendEmail } from '@/lib/email';
 
@@ -62,6 +63,7 @@ export async function POST(req: Request) {
     passed,
     JSON.stringify({ objective: { earned: objective.earned, max: objective.max }, project: { fraction: grade.fraction, submission } }),
   ]);
+  await recordQuestionResults(user.id, course.slug, null, a.questions, body.answers || {}, objective.results);
   await track(passed ? 'assessment_passed' : 'assessment_failed', { course: course.slug, percent }, user.id);
 
   let certificateId: string | undefined;

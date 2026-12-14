@@ -125,10 +125,10 @@
           "type": "mcq",
           "prompt": "Your triage prompt keeps putting newsletters in REPLY TODAY. What is the most likely fix?",
           "options": [
-            "Tell it to 'try harder'",
-            "Define what 'urgent' means for your role, such as a client deadline within 48 hours",
-            "Paste the full text of every email",
-            "Add 'be smart about it' to the prompt"
+            "Tell it to 'sort more carefully and think about what really matters to me'",
+            "Define what 'urgent' means for your role, like a client deadline within 48 hours",
+            "Paste the full text of every email, so it can read each newsletter properly",
+            "Add 'newsletters are never urgent' and rerun it on the same set of emails"
           ],
           "answer": 1,
           "explanation": "The AI can't know your priorities. A concrete definition of urgent is what makes the sorting match your job."
@@ -138,10 +138,10 @@
           "type": "mcq",
           "prompt": "A client asks Summit Print Co. for a 15% discount, a Thursday call and the final proofs. Which prompt gets the best reply draft?",
           "options": [
-            "'Reply to this email professionally.'",
-            "'Reply to this and decide on the discount for me.'",
-            "Paste the email plus your bullets: 'No discount, but we can include free proofs; yes to Thursday 2pm; proofs by Monday.'",
-            "'Write a reply that keeps the client happy.'"
+            "Paste the email and ask: 'Reply to this professionally, covering the discount, the call and the proofs.'",
+            "Paste the email and ask: 'Reply to this and decide on the discount for me, based on what's fair.'",
+            "Paste the email plus your bullets: 'No discount, but free proofs; yes to Thursday 2pm; proofs Monday.'",
+            "Paste the email and ask: 'Write a warm reply that keeps this client happy and protects our margins.'"
           ],
           "answer": 2,
           "explanation": "You make the decisions; the AI handles the wording. Without your bullets it has to guess, including on the discount."
@@ -168,10 +168,10 @@
           "type": "mcq",
           "prompt": "Your company hasn't approved any AI tool for client email, and you want help replying about a pricing dispute. What's the best approach?",
           "options": [
-            "Describe the situation with placeholders instead of pasting the client's email, and ask which tools are approved",
-            "Paste the thread into your personal AI account",
-            "Paste it in, then delete the chat afterward",
-            "Forward the whole thread to a colleague's AI tool"
+            "Describe it with placeholders instead of pasting the email, and ask which tools are approved",
+            "Paste the thread into your personal AI account, since that isn't covered by company rules",
+            "Paste the thread into any AI tool, then delete the chat right afterward to remove the data",
+            "Forward the thread to a colleague who already uses an AI tool and ask them to draft it"
           ],
           "answer": 0,
           "explanation": "Placeholders keep the substance without the sensitive details. Deleting a chat afterward does not undo sending the data."
@@ -255,10 +255,10 @@
           "type": "mcq",
           "prompt": "You build a style guide from five samples, all of them apology emails. What is the likely problem?",
           "options": [
-            "Five samples are far too many",
+            "Five samples are too many, so the guide will be long and unfocused",
             "The guide will make you sound apologetic in every situation",
-            "AI can't analyze emails",
-            "Apology emails are too short to analyze"
+            "Apology emails are too short for the AI to find useful patterns in",
+            "The AI will copy the exact apology phrases into every future email"
           ],
           "answer": 1,
           "explanation": "The guide can only describe what it sees. Mix situations so it learns your general style, not one mood."
@@ -268,10 +268,10 @@
           "type": "mcq",
           "prompt": "The AI's style guide says you 'frequently use dashes for emphasis,' but you used one dash once. What should you do?",
           "options": [
-            "Start using more dashes to match the guide",
-            "Throw out the whole guide and start again",
-            "Delete or correct that rule, because AI analysis tends to exaggerate quirks",
-            "Add more samples that contain dashes"
+            "Start using more dashes in your writing, so the guide stays accurate",
+            "Throw out the whole guide and run the analysis again on new samples",
+            "Delete or correct that rule, because AI analysis exaggerates quirks",
+            "Add more samples that contain dashes, so the rule has better support"
           ],
           "answer": 2,
           "explanation": "Edit the guide so it describes you accurately. Exaggerated quirks become caricatures in every draft."
@@ -298,10 +298,10 @@
           "type": "mcq",
           "prompt": "What is the best way to test whether your style guide works?",
           "options": [
-            "Draft the same email with and without the guide and compare how many edits each needs",
-            "Ask the AI whether the guide is good",
-            "Keep adding rules until the guide feels complete",
-            "Use it once and assume it works"
+            "Draft the same email with and without the guide, and compare the edits each needs",
+            "Ask the AI to rate the guide out of ten and suggest improvements to weaker rules",
+            "Keep adding rules until the guide covers every situation you can think of",
+            "Use it on one email, and if the draft sounds fine, assume the guide works"
           ],
           "answer": 0,
           "explanation": "A side-by-side comparison on a real email shows whether the guide actually changes the output."
@@ -386,10 +386,10 @@
           "type": "mcq",
           "prompt": "A long-standing client asks Fieldstone Studio to add a full website redesign to a logo project at no extra cost. Which reply structure is best?",
           "options": [
-            "List every reason the request is unreasonable",
-            "Agree to avoid conflict, then quietly deliver less",
-            "Thank them, say no clearly up front, give one honest reason, and offer a scoped quote or a later start",
-            "Explain the background in three paragraphs before saying no at the end"
+            "Thank them, then list each reason the request is out of scope, with the contract terms",
+            "Agree to keep the relationship strong, then deliver a lighter redesign within budget",
+            "Thank them, say no clearly up front, give one honest reason, and offer a scoped quote",
+            "Explain the project's history and scope in detail, then decline in the final paragraph"
           ],
           "answer": 2,
           "explanation": "A clear, early no with one reason and a real alternative is respectful and keeps the relationship moving."
@@ -399,10 +399,10 @@
           "type": "mcq",
           "prompt": "Which sentence best follows situation, behavior, impact?",
           "options": [
-            "'You're always rude in meetings.'",
-            "'Some people feel you could be a better listener.'",
-            "'You need to work on your attitude in client calls.'",
-            "'In Tuesday's client call, you interrupted the client three times while they explained the issue, and they told me afterward they felt unheard.'"
+            "'You're often rude in meetings, and it's starting to affect how clients see our team.'",
+            "'Some people on the team feel you could be a better listener when clients are talking.'",
+            "'You need to work on your attitude in client calls, because it's making things harder.'",
+            "'In Tuesday's call, you interrupted the client three times, and they said they felt unheard.'"
           ],
           "answer": 3,
           "explanation": "It names when, what was observably done and the effect. The others are vague judgments the person can only argue with."
@@ -413,9 +413,9 @@
           "prompt": "Which is the strongest apology opening?",
           "options": [
             "'We sent your order to the wrong address, and I'm sorry: it cost you a day you didn't have.'",
-            "'We're sorry if you were inconvenienced.'",
-            "'Mistakes happen, and we appreciate your patience.'",
-            "'Unfortunately, there was an issue with the courier.'"
+            "'We're sorry if you were inconvenienced in any way by the recent delay with your order.'",
+            "'Mistakes happen in busy weeks, and we really appreciate your patience while we fix it.'",
+            "'Unfortunately, there was an issue with the courier, which delayed your delivery by a day.'"
           ],
           "answer": 0,
           "explanation": "It owns the mistake, is specific and acknowledges the impact. The others hedge, generalize or shift blame."
@@ -425,10 +425,10 @@
           "type": "mcq",
           "prompt": "You've drafted difficult feedback for a teammate. What's the best way to use AI next?",
           "options": [
-            "Ask it to decide whether the feedback is fair",
-            "Ask it to read the draft as your teammate and say what they might misread, without rewriting it",
-            "Ask it to make the email as long and detailed as possible",
-            "Paste your teammate's HR file so it has full context"
+            "Ask it to decide whether the feedback is fair and whether you should send it at all",
+            "Ask it to read the draft as your teammate and say what they might misread, without rewriting",
+            "Ask it to rewrite the email to be as gentle as possible, so your teammate isn't upset",
+            "Paste your teammate's HR file and past reviews, so it has the full context to judge"
           ],
           "answer": 1,
           "explanation": "The recipient read surfaces tone problems while you stay the author. Judgment stays with you, and HR records stay out of the tool."
@@ -505,10 +505,10 @@
           "type": "mcq",
           "prompt": "Why write your own rough draft before asking AI for help?",
           "options": [
-            "AI can't write first drafts at all",
-            "AI editing never makes mistakes",
-            "It removes the need to review the final version",
-            "Your draft carries your thinking and voice, and AI is strongest at tightening and clarifying it"
+            "AI first drafts are always generic, so they take longer to fix than writing your own",
+            "AI is less likely to make factual mistakes when it edits than when it writes from scratch",
+            "Starting from your own draft means you can skip reviewing the final edited version",
+            "Your draft carries your thinking and voice, and AI is strongest at tightening it"
           ],
           "answer": 3,
           "explanation": "Starting from your draft keeps the ideas and judgment yours. You still review every edit."
@@ -519,9 +519,9 @@
           "prompt": "You asked AI to 'tighten this' and it cut only a few words. What's the best follow-up?",
           "options": [
             "'Cut it by about 40% without losing any facts, and put the ask in the first sentence.'",
-            "'Tighten it more.'",
-            "'Make it better.'",
-            "'Rewrite it from scratch in your own words.'"
+            "'Tighten it more. Be much more aggressive this time, and don't be afraid to cut.'",
+            "'Make it better, clearer and more concise, the way a professional editor would.'",
+            "'Rewrite it from scratch in your own words, keeping roughly the same message.'"
           ],
           "answer": 0,
           "explanation": "A specific, measurable target gets a real edit. Vague asks get timid ones; rewriting from scratch throws away your voice."
@@ -632,10 +632,10 @@
           "type": "mcq",
           "prompt": "Why review the outline before asking for a full draft?",
           "options": [
-            "Fixing structure and key messages is much faster at the outline stage than in a finished draft",
-            "AI can't draft without an outline",
-            "Outlines never contain mistakes",
-            "It makes the final report longer"
+            "Fixing structure and key messages is much faster in an outline than in a finished draft",
+            "The AI can't write a long report without an outline, so the outline is a technical step",
+            "Outlines are short enough that the AI never gets them wrong, so they need little review",
+            "An approved outline lets the AI write a longer, more detailed report in the next step"
           ],
           "answer": 0,
           "explanation": "The outline is where emphasis and structure are decided. Changing them later means rewriting whole sections."
@@ -645,10 +645,10 @@
           "type": "mcq",
           "prompt": "Your notes don't include last quarter's customer satisfaction score, but the report has a section for it. Which instruction is best?",
           "options": [
-            "'Estimate a reasonable score.'",
-            "'If a figure isn't in my notes, write [NEEDS DATA: last quarter's CSAT] instead of estimating.'",
-            "'Use a typical industry average.'",
-            "'Skip any section you're unsure about without mentioning it.'"
+            "'If a figure isn't in my notes, estimate a reasonable value from the other numbers.'",
+            "'If a figure isn't in my notes, write [NEEDS DATA: last quarter's CSAT] instead.'",
+            "'If a figure isn't in my notes, use a typical industry average and say where it's from.'",
+            "'If you're unsure about a section, leave it out so the report stays clean and short.'"
           ],
           "answer": 1,
           "explanation": "Placeholders make gaps visible so you can fill them with real data. Estimates and silent omissions both mislead your reader."
@@ -658,10 +658,10 @@
           "type": "mcq",
           "prompt": "When should you write the executive summary?",
           "options": [
-            "First, before the outline",
-            "Never, because busy readers prefer the full report",
-            "Last, after the report is polished, so it reflects what the report actually says",
-            "Halfway through drafting"
+            "First, before the outline, so the summary guides the rest of the report",
+            "Right after the outline, so readers can review the summary while you draft",
+            "Last, after the report is polished, so it reflects what the report says",
+            "Halfway through drafting, once the main findings have become clear"
           ],
           "answer": 2,
           "explanation": "A summary written last summarizes the real content; one written first summarizes what you hoped to say."
@@ -686,10 +686,10 @@
         "type": "mcq",
         "prompt": "You paste 25 email previews and ask the AI to triage them. Which addition will most improve the result?",
         "options": [
-          "'Be thorough.'",
-          "The full text and attachments of all 25 emails",
-          "A request to reply to all of them automatically",
-          "Your definition of urgent, e.g. 'a client deadline in the next 48 hours, or a teammate blocked on me'"
+          "'Be thorough, and sort every single email carefully into the right bucket.'",
+          "The full text and attachments of all 25 emails, so it has every detail",
+          "A request to draft replies to all 25 at the same time, to save a step",
+          "Your definition of urgent, e.g. 'a client deadline in the next 48 hours'"
         ],
         "answer": 3,
         "explanation": "Only you know your priorities. A concrete definition of urgent makes the sorting useful."
@@ -700,9 +700,9 @@
         "prompt": "A supplier asks to move a delivery from the 10th to the 14th. You can accept the 12th at the latest. Which prompt will give the best reply draft?",
         "options": [
           "Paste their email plus your bullets ('Can't do the 14th; the 12th is our latest; need confirmation by Friday') and a tone and length",
-          "'Reply to this supplier.'",
-          "'Negotiate the best date for us.'",
-          "'Write a firm reply.'"
+          "Paste their email and ask: 'Reply to this supplier in a firm but friendly tone, under 120 words, and protect our interests on the date.'",
+          "Paste their email and ask: 'Negotiate the best possible delivery date for us, and be polite but clear about what we can and can't accept.'",
+          "Describe the situation in one line and ask: 'Write a professional reply that keeps the relationship strong and gets us a good outcome.'"
         ],
         "answer": 0,
         "explanation": "You decide the substance; AI handles the wording. Without your bullets, it has to guess your position."
@@ -730,10 +730,10 @@
         "type": "mcq",
         "prompt": "Your AI drafts still sound generic even with a style guide pasted in. What is the most useful next step?",
         "options": [
-          "Make the guide three times longer",
-          "Stop using a style guide",
-          "Compare a draft with your real emails, find the differences and add specific rules (e.g. 'greet with just the first name; no exclamation marks')",
-          "Add 'sound more human' to the prompt"
+          "Make the guide much longer, with every habit you can think of, so the AI has more to work with",
+          "Drop the style guide and paste one of your recent emails each time instead, so it copies that",
+          "Compare a draft with your real emails, find the differences and add specific rules (e.g. 'no exclamation marks')",
+          "Add 'sound more human, natural and authentic, and avoid sounding like AI' to the top of the prompt"
         ],
         "answer": 2,
         "explanation": "Specific, observable rules close the gap. Vague instructions and longer guides usually do not."
@@ -743,10 +743,10 @@
         "type": "mcq",
         "prompt": "A client asks for a third round of revisions at no cost; the scope covers two. Which reply is best?",
         "options": [
-          "'We'll see what we can do and get back to you at some point.'",
-          "'Per section 4.2 of the agreement you signed, additional revisions are billable. Please review the contract.'",
-          "'Of course, happy to help!' (without telling the team or adjusting the budget)",
-          "'Thanks for the notes on round two. We can't add a third free round, since our scope covers two. I can quote a third round at our usual rate, or fold these changes into next month's launch phase. Which works better?'"
+          "'Thanks for the notes on round two. We'll see what we can do about a third round and come back to you once we've had a chance to look at our schedule and budget internally.'",
+          "'Per section 4.2 of the agreement you signed, additional revisions are billable at our standard rate. Please review the contract before requesting further changes to the work.'",
+          "'Of course, happy to help! We'll get started on the third round right away and send it over by Friday.' (without telling the team or adjusting the budget)",
+          "'Thanks for the notes. We can't add a third free round, since our scope covers two. I can quote a third round at our usual rate, or fold these into next month's phase. Which works better?'"
         ],
         "answer": 3,
         "explanation": "A clear, early no with one reason and real options. The others are vague, cold and legalistic, or a promise you cannot keep."
@@ -756,10 +756,10 @@
         "type": "mcq",
         "prompt": "Your team sent a client an invoice with the wrong amount. Which apology approach is best?",
         "options": [
-          "Own it with 'we', name the error and its impact, attach the corrected invoice and say what you've changed to prevent a repeat",
-          "'Sorry for any confusion this may have caused.'",
-          "Explain at length how the billing software caused the error",
-          "Send the corrected invoice without mentioning the mistake"
+          "Own it with 'we', name the error and its impact, attach the fix and say what you've changed",
+          "'Sorry for any confusion this may have caused. A corrected invoice is attached for your records.'",
+          "Explain in detail how the billing software caused the error, so the client knows it wasn't you",
+          "Send the corrected invoice with a short note that says 'updated version attached', and nothing else"
         ],
         "answer": 0,
         "explanation": "Ownership, specifics, the fix and prevention. Hedging, blaming tools or staying silent all erode trust."
@@ -769,10 +769,10 @@
         "type": "mcq",
         "prompt": "What is the main purpose of the 'recipient read'?",
         "options": [
-          "To have the AI decide whether to send the email",
+          "To have the AI decide whether the email is ready to send or needs another round",
           "To see how the recipient might feel and what they could misread, before you send",
-          "To make the email longer and more formal",
-          "To check spelling only"
+          "To have the AI rewrite the email in the recipient's preferred tone and style",
+          "To check the spelling, grammar and formatting before the email goes out"
         ],
         "answer": 1,
         "explanation": "It is a pre-send empathy check that catches defensive phrasing and buried points while you stay the author."
@@ -799,10 +799,10 @@
         "type": "mcq",
         "prompt": "You're writing a quarterly report with AI. What's the right sequence?",
         "options": [
-          "Draft, then outline, then send",
-          "Ask for the final report in one prompt, then skim it",
-          "Polish, then outline, then draft",
-          "Outline and approve it, then draft from your notes only with gaps marked, then polish, summarize and verify every number"
+          "Draft the full report from your notes, then outline it from the draft, then polish and send it",
+          "Ask for the final report in one detailed prompt, then skim it and fix anything that looks off",
+          "Outline and approve it, draft from your notes with gaps marked, then polish and verify every number",
+          "Write the executive summary first, then ask the AI to expand each summary point into a section"
         ],
         "answer": 3,
         "explanation": "Outline → draft → polish, with checks between each step, keeps structure, accuracy and voice under your control."

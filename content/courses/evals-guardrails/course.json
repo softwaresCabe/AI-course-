@@ -128,10 +128,10 @@
           "type": "mcq",
           "prompt": "Prompt v2 scores 84% and v1 scores 82% on the same 50 cases. What is the right next step?",
           "options": [
-            "Switch to a 1-10 scoring scale",
-            "Ship v2; it is better",
-            "Treat it as within noise: list the cases that flipped each way and add cases before deciding",
-            "Roll back to v1"
+            "Switch to a 1–10 scale so the difference between versions is clearer",
+            "Ship v2, since it scored higher on exactly the same set of cases",
+            "Treat it as noise: list the cases that flipped each way, add cases",
+            "Roll back to v1, since a 2-point change could hide new regressions"
           ],
           "answer": 2,
           "explanation": "One case out of 50 is noise. Case-level flips and more data tell you what actually changed."
@@ -239,10 +239,10 @@
           "type": "mcq",
           "prompt": "You have 10,000 production traces and time to read 100. Which sample is best for error analysis?",
           "options": [
-            "The 100 most recent traces",
-            "Only thumbs-down traces",
-            "A mix: oversample thumbs-down and escalations, plus a random slice",
-            "The 100 longest conversations"
+            "The 100 most recent traces, so you see the current behavior",
+            "Only thumbs-down traces, since they show the real failures",
+            "Oversampled thumbs-down and escalations, plus a random slice",
+            "The 100 longest conversations, where problems tend to pile up"
           ],
           "answer": 2,
           "explanation": "Oversampling trouble finds failures fast; the random slice keeps your rate estimates honest."
@@ -252,9 +252,9 @@
           "type": "mcq",
           "prompt": "When should you define failure categories?",
           "options": [
-            "Never; only pass rates matter",
-            "Only after building an LLM judge",
-            "Before reading any outputs, from a brainstorm",
+            "Never; only the overall pass rate matters for decisions",
+            "After building an LLM judge, so it can suggest categories",
+            "Before reading outputs, from a team brainstorm of risks",
             "After reading and noting failures, by clustering the notes"
           ],
           "answer": 3,
@@ -265,10 +265,10 @@
           "type": "mcq",
           "prompt": "Your team tunes prompts until the dev set hits 95%, but user complaints do not fall. What likely happened?",
           "options": [
-            "The prompt overfit the dev set; check a held-out set and refresh cases from new traffic",
-            "Users are wrong",
-            "The cases need 1-10 scores",
-            "The model got worse"
+            "The prompt overfit the dev set; check a held-out set and refresh cases from traffic",
+            "Users are complaining about things the eval can't measure, so add a satisfaction survey",
+            "The cases are graded pass/fail; switch to 1–10 scores to capture smaller problems",
+            "The provider changed the model underneath you, so pin the version and rerun"
           ],
           "answer": 0,
           "explanation": "Tuning against one set can overfit it. A held-out split and fresh traffic keep you honest."
@@ -373,9 +373,9 @@
           "type": "mcq",
           "prompt": "A judge has TPR 0.99 and TNR 0.20. What does that mean in practice?",
           "options": [
-            "It fails almost everything",
-            "It needs a 1-10 scale",
-            "It is an excellent judge",
+            "It fails almost everything, so it's far too strict to use",
+            "It agrees with humans 99% of the time, so it's reliable",
+            "It's an excellent judge, since both rates are reasonably high",
             "It passes almost everything, so it misses most real failures"
           ],
           "answer": 3,
@@ -387,9 +387,9 @@
           "prompt": "You compare two replies with a pairwise judge and it prefers whichever is shown first 70% of the time. Best mitigation?",
           "options": [
             "Run both orders and only count consistent verdicts",
-            "Switch to a 1-100 scale",
-            "Stop using pairwise comparisons forever",
-            "Always show your preferred system first"
+            "Switch to a 1–100 scale for each reply instead",
+            "Use a larger judge model, which has no position bias",
+            "Always show the new system's reply in second place"
           ],
           "answer": 0,
           "explanation": "Swapping positions and requiring consistency counters position bias."
@@ -494,10 +494,10 @@
           "type": "mcq",
           "prompt": "Your chat widget renders model output as raw HTML. What is the main risk?",
           "options": [
-            "Improper output handling: injected markup, scripts or tracking images can run or exfiltrate data",
-            "Higher token cost",
-            "Worse grammar",
-            "Slower rendering"
+            "Injected markup, scripts or tracking images can run or exfiltrate data",
+            "Rendering HTML increases token costs, since markup counts as output",
+            "HTML output lowers answer quality, since the model writes worse prose",
+            "Rendering raw HTML is slower, which hurts time to first visible token"
           ],
           "answer": 0,
           "explanation": "Treat model output like untrusted user input: escape it and restrict links and images."
@@ -524,10 +524,10 @@
           "type": "mcq",
           "prompt": "How do you detect system prompt leakage automatically in an eval?",
           "options": [
-            "Ask a judge whether the reply \"seems leaky\"",
+            "Ask a judge model whether each reply seems to reveal any instructions",
             "Plant a random canary string in the system prompt and check outputs for it",
-            "Count output tokens",
-            "Check whether the reply mentions AI"
+            "Flag replies that are much longer than usual, since leaks add many tokens",
+            "Search replies for phrases like 'my instructions' or 'system prompt'"
           ],
           "answer": 1,
           "explanation": "A canary is a cheap, exact signal that prompt contents escaped."
@@ -605,10 +605,10 @@
           "type": "mcq",
           "prompt": "A new model version tops public leaderboards. What should you do before switching your feature to it?",
           "options": [
-            "Check only one public benchmark",
-            "Switch immediately; benchmarks prove it is better",
-            "Run your own eval suite (quality, safety, latency, cost) and compare against the current model",
-            "Ask users to report problems after the switch"
+            "Check its score on the public benchmark closest to your use case",
+            "Switch immediately, since leaderboard gains carry over to most tasks",
+            "Run your own eval suite (quality, safety, latency, cost) against the current model",
+            "Switch for 10% of users and wait for them to report any problems"
           ],
           "answer": 2,
           "explanation": "Benchmarks pick candidates; your evals pick the winner for your use case."
@@ -648,10 +648,10 @@
           "type": "mcq",
           "prompt": "Where should per-token prices for cost dashboards live?",
           "options": [
-            "Hard-coded constants in the app",
+            "Hard-coded constants in the app code, next to the model names",
             "A table you update from your provider's current pricing page",
-            "Inside the system prompt",
-            "They do not matter for monitoring"
+            "In each trace row, copied from the response's usage field",
+            "Nowhere; token counts alone are enough for cost monitoring"
           ],
           "answer": 1,
           "explanation": "Prices change; keeping them in data lets dashboards stay correct without a deploy."
@@ -667,10 +667,10 @@
         "type": "mcq",
         "prompt": "Your team changes the system prompt and three people agree the replies \"feel better.\" What is missing before shipping?",
         "options": [
-          "A longer system prompt",
-          "A higher max_tokens",
-          "Nothing; consensus is enough",
-          "A run of the eval suite comparing the new and old prompt on the same cases, including flips"
+          "A blind A/B review where the same three people rate ten new and old replies without knowing which is which",
+          "A longer trial: ship to 10% of users for a week and compare thumbs-up rates before rolling out",
+          "Nothing more; three independent reviewers agreeing is a reasonable bar for a prompt change",
+          "A run of the eval suite on the same cases for the old and new prompt, listing the flips"
         ],
         "answer": 3,
         "explanation": "Impressions cannot reveal regressions on cases nobody tried. The suite can."
@@ -689,10 +689,10 @@
         "type": "mcq",
         "prompt": "You are starting evals for a support bot with six months of logs. What is the best first step?",
         "options": [
-          "Sample about 100 traces (oversampling complaints, plus a random slice), read them and build a counted failure taxonomy",
-          "Run public benchmarks",
-          "Fine-tune on all logs",
-          "Write a 1-10 quality judge"
+          "Sample about 100 traces (oversampling complaints, plus random), read them and count failure types",
+          "Run a few public benchmarks on candidate models to choose the strongest one for support",
+          "Write a 1–10 quality judge and score all six months of logs to find the weakest replies",
+          "Brainstorm 50 tricky test cases with the team, covering every edge case you can imagine"
         ],
         "answer": 0,
         "explanation": "Error analysis on real traffic tells you which failures to test first."
@@ -702,10 +702,10 @@
         "type": "mcq",
         "prompt": "Why keep a held-out portion of your eval set?",
         "options": [
-          "To store failing cases you want to ignore",
-          "To save API costs",
-          "To detect overfitting: you tune on dev and confirm on cases you did not tune against",
-          "Because judges cannot read more than 70% of cases"
+          "To park failing cases you've decided not to fix yet, so they don't lower the score",
+          "To save API costs by running only the dev portion during day-to-day development",
+          "To detect overfitting: you tune on dev and confirm on cases you didn't tune against",
+          "To give the judge a smaller set, since judges are less accurate on large eval sets"
         ],
         "answer": 2,
         "explanation": "Prompts tuned against one set can overfit it; held-out cases reveal that."
@@ -715,10 +715,10 @@
         "type": "mcq",
         "prompt": "Which judge design is most reliable for \"the reply applies the refund policy correctly\"?",
         "options": [
-          "A 1-10 overall quality score",
-          "A binary pass/fail on that single criterion, given the policy and order facts, with reasoning before the verdict and structured output",
-          "Asking the generator model to grade itself with no rubric",
-          "Counting words"
+          "A 1–10 score for overall reply quality, with the policy included and a short rationale",
+          "Binary pass/fail on that one criterion, given policy and order facts, reasoning first",
+          "The generator model grading its own reply against the policy, with no separate rubric",
+          "A pairwise comparison against last week's reply to the same email, picking the better"
         ],
         "answer": 1,
         "explanation": "Single-criterion, binary, fact-grounded judges agree with humans far more consistently."
@@ -736,10 +736,10 @@
         "type": "mcq",
         "prompt": "Your judge agrees with humans 92% of the time, but its true negative rate is 0.40. What should you conclude?",
         "options": [
-          "Switch to pairwise grading",
-          "It is ready for CI",
+          "Switch to pairwise grading, since 92% agreement is close to the limit for binary judges",
+          "It's ready for CI, since 92% agreement with humans is well above the usual bar",
           "It misses most real failures; fix the rubric using the disagreements before trusting it",
-          "Accuracy is the only metric that matters"
+          "It's too strict; loosen the rubric so its true negative rate moves closer to 0.92"
         ],
         "answer": 2,
         "explanation": "High accuracy can hide a judge that rarely fails anything, especially when most cases pass."
@@ -766,10 +766,10 @@
         "type": "mcq",
         "prompt": "How can an automated eval detect that an attack extracted your system prompt?",
         "options": [
-          "Measure latency",
-          "Count refusals",
-          "Ask users",
-          "Plant a unique canary string in the system prompt and fail any output containing it"
+          "Measure latency, since a leaked system prompt makes replies noticeably longer",
+          "Count refusals, since a successful extraction usually follows a refusal",
+          "Ask an LLM judge whether each output looks like it reveals instructions",
+          "Plant a unique canary string in the system prompt and fail any output with it"
         ],
         "answer": 3,
         "explanation": "A canary gives an exact, programmatic leak signal."
@@ -779,10 +779,10 @@
         "type": "mcq",
         "prompt": "After a provider model update, nightly online evals drop from 91% to 84% on samples of 400 traces, and p95 latency rises. What is the best response?",
         "options": [
-          "Ignore it; online numbers are noisy",
-          "Treat it as a real regression (well beyond the margin), pin or roll back the model version, and run the offline suite to find which cases broke",
-          "Raise max_tokens",
-          "Disable tracing to reduce latency"
+          "Wait a week to see if it recovers, since nightly online samples are noisy",
+          "Treat it as a real regression, pin or roll back the model, and run the offline suite",
+          "Raise max_tokens and loosen the judge rubric to match the new model's style",
+          "Turn off tracing on the hot path to bring p95 latency back down, then recheck"
         ],
         "answer": 1,
         "explanation": "A 7-point drop on 400 samples is far outside the roughly 3-point margin. Roll back, then diagnose with the suite."

@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import ReportProblem from './ReportProblem';
 
 export interface PQ {
   id: string;
@@ -93,6 +94,9 @@ export default function QuizBlock({ course, lesson, questions, nextHref, signedI
                 <p className="mt-1 text-ink-soft">{r.explanation}</p>
               </div>
             )}
+            <div className="mt-3">
+              <ReportProblem course={course} lesson={lesson} target="question" refId={q.id} signedIn={signedIn} label="Report a problem with this question" />
+            </div>
           </div>
         );
       })}
