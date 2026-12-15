@@ -45,10 +45,19 @@ function code(n: number) {
 }
 export const randomCode = code;
 
+/**
+ * A same-site path to send someone to after sign-in, or /dashboard. Blocks open redirects:
+ * absolute URLs, protocol-relative "//host", and "/\\host" (browsers treat a backslash like a slash).
+ */
+export function safeNextPath(nextPath: string | null | undefined): string {
+  const p = String(nextPath || '');
+  return p.startsWith('/') && !p.startsWith('//') && !/[\\\u0000-\u001f]/.test(p) ? p : '/dashboard';
+}
+
 /** Create a one-time magic sign-in link (valid 30 minutes). */
 export async function createLoginLink(email: string, nextPath = '/dashboard') {
   const token = crypto.randomBytes(32).toString('base64url');
-  const safeNext = nextPath.startsWith('/') && !nextPath.startsWith('//') ? nextPath : '/dashboard';
+  const safeNext = safeNextPath(nextPath);
   await q("INSERT INTO login_tokens (token_hash, email, next_path, expires_at) VALUES ($1, $2, $3, now() + interval '30 minutes')", [
     sha256(token),
     normalizeEmail(email),

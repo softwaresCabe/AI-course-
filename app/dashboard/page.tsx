@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { getUser, hasPro } from '@/lib/auth';
+import { getUser, hasPro, type User } from '@/lib/auth';
 import { q, q1 } from '@/lib/db';
 import { courses, getCourse, liveCourses } from '@/lib/content';
 import { brand } from '@/lib/brand';
-import { billingSummary, type BillingSummary } from '@/lib/billing';
+import { billingConfigured, billingSummary, refreshFromStripe, type BillingSummary } from '@/lib/billing';
 import CourseCard from '@/components/CourseCard';
 import CopyField from '@/components/CopyField';
 
@@ -13,8 +13,13 @@ export const metadata: Metadata = { title: 'My learning', robots: { index: false
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ welcome?: string; billing?: string }> }) {
   const { welcome, billing: billingNotice } = await searchParams;
-  const user = await getUser();
+  let user = await getUser();
   if (!user) redirect('/login?next=/dashboard');
+  // Back from the Stripe portal: read the change from Stripe now, so the page never shows the old state.
+  if (billingNotice === 'updated' && user.stripe_customer_id && billingConfigured()) {
+    await refreshFromStripe(user).catch((e) => console.error('[billing] refresh failed', e));
+    user = (await q1<User>('SELECT * FROM users WHERE id = $1', [user.id])) ?? user;
+  }
   const pro = await hasPro(user);
   const sub = await billingSummary(user.id);
   // Courses with any activity: lessons opened (lesson_visits) or completed (lesson_progress), most recent first.
@@ -61,7 +66,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {welcome === 'pro' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">🎉 Welcome to Pro! Every course and certificate is unlocked. Your receipt is on its way.</div>}
       {welcome === 'teams' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">🎉 Your team is set up. Share the invite link below with your teammates.</div>}
       {billingNotice === 'already' && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">You already have a plan, so we didn’t start a new one. To switch plans, use “Change plan” below.</div>}
-      {billingNotice === 'updated' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your billing changes are saved. They can take a few seconds to show here.</div>}
+      {billingNotice === 'updated' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your billing changes are saved.</div>}
+      {billingNotice === 'resumed' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your plan is back on. Nothing was charged today.</div>}
       {billingNotice === 'unavailable' && <div className="mb-6 rounded-2xl bg-spark-soft p-4 font-medium">Billing is unavailable right now. Please try again in a minute, or email {brand.supportEmail}.</div>}
       {welcome === '1' && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">👋 You’re in! Start with the free AI Quickstart. Your first win takes about 8 minutes.</div>}
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -176,7 +182,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   );
 }
 
-const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : null);
+// UTC, the same calendar date Stripe shows on its pages and receipts (the server's own time zone can be a day off).
+const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : null);
 
 function PortalButton({ flow, label, primary }: { flow: string; label: string; primary?: boolean }) {
   return (
@@ -212,13 +219,20 @@ function PlanAndBilling({ sub }: { sub: BillingSummary }) {
           <p className="mt-1 text-sm text-ink-soft">
             <span className="font-semibold text-ink">{name}</span> · {line}
           </p>
+          {access && sub.cancelAtPeriodEnd && (
+            <p className="mt-2 text-sm text-ink-soft">Changed your mind? With Resume plan it renews{price ? ` at ${price}` : ''}{end ? ` on ${end}` : ''}. Nothing is charged today.</p>
+          )}
           {sub.status === 'past_due' && (
             <p className="mt-2 rounded-xl bg-spark-soft p-3 text-sm font-medium">Your last payment didn’t go through. Update your card to keep access. We’ll retry automatically.</p>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
           {(sub.status === 'past_due' || (!access && sub.status !== 'canceled')) && <PortalButton flow="payment_method" label="Update card" primary />}
-          {access && sub.cancelAtPeriodEnd && <PortalButton flow="home" label="Resume plan" primary />}
+          {access && sub.cancelAtPeriodEnd && (
+            <form action="/billing/resume" method="post">
+              <button className="btn-primary">Resume plan</button>
+            </form>
+          )}
           {live && <PortalButton flow="change_plan" label="Change plan" />}
           <PortalButton flow="home" label="Invoices & billing" />
           {live && <PortalButton flow="cancel" label="Cancel plan" />}

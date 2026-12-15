@@ -171,11 +171,17 @@ async function main() {
 
   log('\nCancel at period end, then resume');
   sub = await stripe.subscriptions.update(sub.id, { cancel_at_period_end: true });
+  // Coming back from the portal (?billing=updated) must show the change at once, without waiting for the webhook.
+  const back = (await (await http('GET', '/dashboard?billing=updated')).text()).replace(/&#x27;|&#39;/g, "'");
+  check(back.includes('Canceled. You keep full access until'), 'returning from the portal shows the cancel immediately');
   check(await dashHas('Canceled. You keep full access until'), 'dashboard says canceled, with the date access ends');
   d = await dashboard();
   check((await me()).pro === true, 'still Pro until the period ends');
   check(d.includes('Resume plan') && !d.includes('>Cancel plan<'), '"Resume plan" replaces "Cancel plan"');
-  sub = await stripe.subscriptions.update(sub.id, { cancel_at_period_end: false });
+  check(d.includes('Nothing is charged today'), 'resume explains the next charge and date');
+  r = await http('POST', '/billing/resume', null, {});
+  check((r.headers.get('location') || '').includes('billing=resumed'), 'Resume plan works from our own dashboard (one click)');
+  check((await stripe.subscriptions.retrieve(sub.id)).cancel_at_period_end === false, 'Stripe no longer has a cancel scheduled');
   check(await dashHas('renews automatically on'), 'resume puts the renewal back');
 
   log('\nChange plan: monthly → yearly');
@@ -233,8 +239,9 @@ async function main() {
     await stripe.subscriptions.update(team.id, { cancel_at: periodEnd });
     check(await dashHas('Canceled. You keep full access until'), 'cancel via cancel_at shows as canceled with an end date');
     check((await dashboard()).includes('Resume plan'), '"Resume plan" shown after a cancel_at cancel');
-    await stripe.subscriptions.update(team.id, { cancel_at: '' });
-    check(await dashHas('renews automatically on'), 'clearing cancel_at resumes the plan');
+    r = await http('POST', '/billing/resume', null, {});
+    check((await stripe.subscriptions.retrieve(team.id)).cancel_at === null, 'Resume plan clears a portal-style cancel_at');
+    check(await dashHas('renews automatically on'), 'resuming shows the renewal again');
     await stripe.subscriptions.cancel(team.id);
     check(await waitFor('free', async () => (await me()).pro === false), 'access removed when the team plan ends');
   } else log('  - STRIPE_PRICE_TEAMS_ANNUAL not set, skipping Teams');

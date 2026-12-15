@@ -5,10 +5,11 @@ Owner rule (2026-12-15): users must be able to manage their plan easily, and can
 ## How billing works
 
 - **Buy:** `/checkout?plan=…` → Stripe Checkout. The renewal terms (price, how often, how to cancel) show right above the pay button. A user who already has a plan that is still billing is sent to the dashboard instead, so nobody gets billed twice.
-- **Manage:** the dashboard has a **Plan & billing** card with the plan, price and renewal date, and plain buttons: **Change plan**, **Invoices & billing**, **Cancel plan**. When cancel is scheduled: **Resume plan**. When a payment fails: a warning and **Update card**.
+- **Manage:** the dashboard has a **Plan & billing** card with the plan, price and renewal date, and plain buttons: **Change plan**, **Invoices & billing**, **Cancel plan**. When cancel is scheduled: **Resume plan**, which works in one click from our dashboard and says the next charge and date. When a payment fails: a warning and **Update card**.
 - **Cancel:** "Cancel plan" opens Stripe's cancel confirmation directly (one click, then one confirm). No retention offer and no required survey. Access lasts until the end of the paid period, and the dashboard says so with the date.
 - **Plan changes:** monthly to yearly is charged now (prorated). Yearly to monthly, or fewer team seats, takes effect at the end of the paid period.
 - **Failed payment:** the subscription goes `past_due`, the user keeps access during Stripe's retries, and the dashboard asks them to update their card. If retries run out, the plan ends.
+- **Back from the portal:** the dashboard re-reads the subscription from Stripe, so a change shows at once. Dates are shown in UTC, like Stripe's own pages.
 - **Webhook:** `/api/stripe/webhook` re-reads each subscription from Stripe (events can arrive out of order) and mirrors it into `subscriptions` and `users`. A user's plan follows their best subscription, so an old canceled one never removes access.
 
 ## Setup and test (test mode)
@@ -23,10 +24,16 @@ Owner rule (2026-12-15): users must be able to manage their plan easily, and can
 
 Each step needs the owner. Claude never switches to live mode on its own.
 
-1. **Stripe account activation:** business details, bank account, statement descriptor ("WRENSTEP"), support email and phone on the public business profile.
-2. **Live setup:** with the live key, `npm run stripe:setup -- --live --webhook-url https://wrenstep.com/api/stripe/webhook`. Put the printed values in the host's env (`STRIPE_SECRET_KEY`, the price ids, `STRIPE_COUPON_FOUNDING`, `STRIPE_PORTAL_CONFIGURATION`, `STRIPE_WEBHOOK_SECRET`).
-3. **Stripe Dashboard settings** (Settings → Billing): turn on Smart Retries and the emails for failed payments and expiring cards, turn on receipts and refund emails, and turn on the upcoming renewal reminder for yearly plans.
-4. **Tax:** decide on Stripe Tax (`STRIPE_AUTOMATIC_TAX=1`) before launch.
-5. **Legal check (owner decision):** California's auto-renewal law (amended July 2025) expects online cancellation (done), a yearly reminder, and notice before an introductory price ends. The Founding price ($149 → $199 in year two) is an introductory price. Have the terms and reminder emails checked before launch.
-6. **Refunds:** the 14-day guarantee is handled by hand in the Stripe Dashboard (Payments → Refund), then cancel the subscription.
-7. **Smoke test in live mode** with a real card on Pro monthly, then refund and cancel it.
+1. **Stripe account activation:** business details, bank account, statement descriptor ("WRENSTEP"), support email and phone on the public business profile. Set the **public business name to Wrenstep**: in test mode customers see "Kevin Cabe sandbox", including in "you authorize … to charge you".
+2. **Live setup:** with the live key, `NEXT_PUBLIC_SITE_URL=https://wrenstep.com npm run stripe:setup -- --live --webhook-url https://wrenstep.com/api/stripe/webhook`. The site URL matters: the Terms and Privacy links on Stripe's pages come from it. Put the printed values in the host's env (`STRIPE_SECRET_KEY`, the price ids, `STRIPE_COUPON_FOUNDING`, `STRIPE_PORTAL_CONFIGURATION`, `STRIPE_WEBHOOK_SECRET`).
+3. **Stripe Dashboard settings** (Settings → Billing): turn on **receipt emails** (the dashboard promises a receipt after checkout), Smart Retries and the emails for failed payments and expiring cards, turn on receipts and refund emails, and turn on the upcoming renewal reminder for yearly plans.
+4. **Payment methods:** Checkout currently offers card, Apple Pay, Cash App Pay, Klarna, Amazon Pay and bank. Only card has been tested. Keep the ones you want (Settings → Payment methods).
+5. **Tax:** decide on Stripe Tax (`STRIPE_AUTOMATIC_TAX=1`) before launch.
+6. **Legal check (owner decision):** California's auto-renewal law (amended July 2025) expects online cancellation (done), a yearly reminder, and notice before an introductory price ends. The Founding price ($149 → $199 in year two) is an introductory price. Have the terms and reminder emails checked before launch.
+7. **Refunds:** the 14-day guarantee is handled by hand in the Stripe Dashboard (Payments → Refund), then cancel the subscription.
+8. **Smoke test in live mode** with a real card on Pro monthly, then refund and cancel it.
+
+## Tested so far (test mode, 2026-12-15)
+
+Passed: `npm run test:stripe` (all checks), and by hand: pay with 4242 on Checkout, monthly to yearly in the portal ($170 prorated), cancel in the portal (two clicks, no survey or offer), resume.
+Not yet tested: Teams paid through Checkout, completing Pro to Teams, yearly to monthly, the Founding price through to payment, 3-D Secure cards, receipt emails, anything in live mode.
