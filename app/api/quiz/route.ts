@@ -4,6 +4,7 @@ import { lessonAccess } from '@/lib/access';
 import { gradeAll, type Answer } from '@/lib/grading';
 import { q, track } from '@/lib/db';
 import { recordQuestionResults } from '@/lib/feedback';
+import { LESSON_PASS_PERCENT } from '@/lib/learning';
 
 export async function POST(req: Request) {
   const { course: cs, lesson: ls, answers } = (await req.json().catch(() => ({}))) as { course?: string; lesson?: string; answers?: Record<string, Answer> };
@@ -14,7 +15,10 @@ export async function POST(req: Request) {
   if (!allowed) return NextResponse.json({ error: 'Upgrade to Pro to unlock this lesson.' }, { status: 402 });
   const graded = gradeAll(lesson.quiz, answers || {});
   await recordQuestionResults(user?.id ?? null, course.slug, lesson.slug, lesson.quiz, answers || {}, graded.results);
-  if (user) {
+  // A lesson is complete once the quiz is passed. Lower scores still feed question stats above, but don't mark it done.
+  const completed = graded.percent >= LESSON_PASS_PERCENT;
+  let courseDone: number | undefined;
+  if (user && completed) {
     await q(
       `INSERT INTO lesson_progress (user_id, course_slug, lesson_slug, quiz_score) VALUES ($1,$2,$3,$4)
        ON CONFLICT (user_id, course_slug, lesson_slug) DO UPDATE SET quiz_score = GREATEST(lesson_progress.quiz_score, EXCLUDED.quiz_score)`,
@@ -22,5 +26,10 @@ export async function POST(req: Request) {
     );
     await track('lesson_completed', { course: course.slug, lesson: lesson.slug, score: graded.percent }, user.id);
   }
-  return NextResponse.json({ ...graded, saved: !!user });
+  if (user) {
+    const slugs = new Set(course.lessons.map((l) => l.slug));
+    const rows = await q<{ lesson_slug: string }>('SELECT lesson_slug FROM lesson_progress WHERE user_id = $1 AND course_slug = $2', [user.id, course.slug]);
+    courseDone = rows.filter((r) => slugs.has(r.lesson_slug)).length;
+  }
+  return NextResponse.json({ ...graded, saved: !!user, completed, passPercent: LESSON_PASS_PERCENT, courseDone, courseTotal: course.lessons.length });
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // End-to-end smoke test of the learner journey, run against a real Next.js dev server:
-//   sign-up (magic link) → free lesson quiz → paywall → upgrade (DEV_FAKE_BILLING) →
+//   sign-up (magic link) → free lesson quiz → progress/resume → paywall → upgrade (DEV_FAKE_BILLING) →
 //   paid lesson quiz → certificate exam + project → public certificate page.
 //
 // Usage: npm run test:e2e            (starts its own server on E2E_PORT, default 3100)
@@ -138,6 +138,19 @@ async function main() {
   const fqBody = await json(fq);
   check(fq.status === 200 && fqBody.saved === true, 'quiz graded and progress saved');
   check(fqBody.results?.every((r) => r.correct || freeLesson.quiz.find((q) => q.id === r.id)?.type === 'short'), 'all objective answers marked correct');
+  check(fqBody.completed === true && fqBody.courseDone === 1, `passing the quiz completes the lesson (${fqBody.courseDone}/${fqBody.courseTotal})`);
+
+  log('\nProgress and resume');
+  const failLesson = free.lessons[1];
+  const fail = await json(await http('POST', '/api/quiz', { course: FREE_COURSE, lesson: failLesson.slug, answers: {} }));
+  check(fail.completed === false && fail.courseDone === 1, 'a failed quiz does not mark the lesson complete');
+  await http('GET', `/learn/${FREE_COURSE}/${failLesson.slug}`);
+  const imp = await json(
+    await http('POST', '/api/progress', { items: { [`${FREE_COURSE}/${free.lessons[2].slug}`]: 100, [`${PAID_COURSE}/${paid.lessons[1].slug}`]: 100, [`${FREE_COURSE}/${free.lessons[3]?.slug}`]: 10 } }),
+  );
+  check(imp.imported === 1, `signed-out progress moves into the account, locked or failed lessons don't (${imp.imported})`);
+  const dash = await (await http('GET', '/dashboard')).text();
+  check(dash.includes('Up next:') && dash.includes(`/learn/${FREE_COURSE}/${failLesson.slug}`), 'dashboard Continue links straight to the next unfinished lesson');
 
   log('\nLesson feedback and problem reports');
   const secret = `e2e private comment ${Date.now()}`;

@@ -1,9 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { QuestionInput, type PQ } from './QuizBlock';
 import ReportProblem from './ReportProblem';
 import CourseRating from './CourseRating';
+import { useDraft } from './useDraft';
 
 type Ans = number | number[] | string;
 interface Outcome {
@@ -31,13 +32,26 @@ export default function AssessmentRunner({
   defaultName: string;
   rated?: boolean;
 }) {
-  const [answers, setAnswers] = useState<Record<string, Ans>>({});
-  const [submission, setSubmission] = useState('');
+  // Drafts survive a refresh or an accidental Back, so a long project answer is never lost.
+  const [answers, setAnswers, clearAnswers] = useDraft<Record<string, Ans>>(`exam:${course}:answers`, {});
+  const [submission, setSubmission, clearSubmission] = useDraft(`exam:${course}:project`, '');
   const [name, setName] = useState(defaultName);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [out, setOut] = useState<Outcome | null>(null);
   const answered = questions.filter((q) => answers[q.id] !== undefined && answers[q.id] !== '').length;
+  const dirty = !out && (answered > 0 || submission.trim().length > 0);
+
+  // Warn before closing the tab or reloading mid-exam (drafts are saved anyway, this is a second guard).
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
 
   async function submit() {
     if (answered < questions.length && !confirm(`You've answered ${answered} of ${questions.length} questions. Submit anyway?`)) return;
@@ -48,6 +62,10 @@ export default function AssessmentRunner({
     setBusy(false);
     if (!res.ok) return setErr(data.error || 'Could not grade your exam. Please try again.');
     setOut(data);
+    if (data.passed) {
+      clearAnswers();
+      clearSubmission();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -120,7 +138,7 @@ export default function AssessmentRunner({
       <div className="card p-6">
         <label className="text-sm font-semibold" htmlFor="certname">Name on your certificate</label>
         <input id="certname" value={name} onChange={(e) => setName(e.target.value)} className="input mt-2 max-w-md" placeholder="Your full name" />
-        <p className="mt-2 text-xs text-ink-mute">By submitting you confirm this is your own work. See the certificate policy.</p>
+        <p className="mt-2 text-xs text-ink-mute">Your answers are saved on this device as you go. By submitting you confirm this is your own work. See the certificate policy.</p>
         {err && <p className="mt-3 text-sm text-red-500">{err}</p>}
         <button onClick={submit} disabled={busy || submission.trim().length < 40 || name.trim().length < 2} className="btn-primary mt-4">
           {busy ? 'Grading… (about 20 seconds)' : 'Submit for grading'}

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { AiText, streamText } from './ai-text';
+import { useDraft } from './useDraft';
 
 export default function ExerciseBlock({
   course,
@@ -23,7 +24,7 @@ export default function ExerciseBlock({
   teacherName: string;
 }) {
   const [copied, setCopied] = useState(false);
-  const [attempt, setAttempt] = useState('');
+  const [attempt, setAttempt] = useDraft(`exercise:${course}/${lesson}`, '');
   const [feedback, setFeedback] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');

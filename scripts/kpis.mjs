@@ -35,7 +35,8 @@ const k = {
   users_total: await one('SELECT count(*)::int FROM users'),
   signups_7d: await one("SELECT count(*)::int FROM users WHERE created_at > now() - interval '7 days'"),
   signups_30d: await one("SELECT count(*)::int FROM users WHERE created_at > now() - interval '30 days'"),
-  active_learners_7d: await one("SELECT count(DISTINCT user_id)::int FROM lesson_progress WHERE completed_at > now() - interval '7 days'"),
+  // Anyone who opened a lesson, not only quiz passers (lesson_progress holds completed lessons only).
+  active_learners_7d: await one("SELECT count(DISTINCT user_id)::int FROM events WHERE name = 'lesson_view' AND user_id IS NOT NULL AND created_at > now() - interval '7 days'"),
   lessons_completed_7d: await one("SELECT count(*)::int FROM lesson_progress WHERE completed_at > now() - interval '7 days'"),
   paying_subscriptions: await one("SELECT count(*)::int FROM subscriptions WHERE status IN ('active','trialing','past_due')"),
   mrr_usd: (await one(`SELECT coalesce(sum(CASE WHEN interval = 'year' THEN amount_cents / 12.0 ELSE amount_cents END), 0)::float

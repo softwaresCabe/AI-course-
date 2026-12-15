@@ -33,6 +33,8 @@ export default function TeacherPlayer({
   hasAudio,
   signedIn = false,
   onFinished,
+  nextSectionId,
+  nextSectionLabel = 'Next: try it yourself',
 }: {
   courseSlug: string;
   lessonSlug: string;
@@ -41,13 +43,19 @@ export default function TeacherPlayer({
   hasAudio: boolean;
   signedIn?: boolean;
   onFinished?: () => void;
+  /** Element to scroll to when the narration ends (e.g. the exercise). */
+  nextSectionId?: string;
+  nextSectionLabel?: string;
 }) {
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
   const [captions, setCaptions] = useState(true);
   const [started, setStarted] = useState(false);
+  const [finished, setFinished] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const preloadRef = useRef<HTMLAudioElement | null>(null);
+  const rateRef = useRef(1);
   const playingRef = useRef(false);
   const slide = slides[i];
 
@@ -61,6 +69,7 @@ export default function TeacherPlayer({
       if (cur + 1 < slides.length) return cur + 1;
       playingRef.current = false;
       setPlaying(false);
+      setFinished(true);
       onFinished?.();
       return cur;
     });
@@ -75,21 +84,35 @@ export default function TeacherPlayer({
         const a = audioRef.current ?? new Audio();
         audioRef.current = a;
         a.src = `/audio/${courseSlug}/${lessonSlug}/${idx + 1}.mp3`;
-        a.playbackRate = rate;
+        a.playbackRate = rateRef.current;
         a.onended = () => playingRef.current && advance();
         a.play().catch(() => setPlaying(false));
+        // Fetch the next slide's audio now so there's no gap between slides.
+        if (idx + 1 < slides.length) {
+          const pre = preloadRef.current ?? new Audio();
+          preloadRef.current = pre;
+          pre.preload = 'auto';
+          pre.src = `/audio/${courseSlug}/${lessonSlug}/${idx + 2}.mp3`;
+        }
       } else if ('speechSynthesis' in window) {
         const u = new SpeechSynthesisUtterance(s.narration);
         const v = pickVoice(teacher.voice);
         if (v) u.voice = v;
-        u.rate = rate;
+        u.rate = rateRef.current;
         u.pitch = teacher.voice === 'bright' ? 1.08 : teacher.voice === 'calm' ? 0.95 : 1;
         u.onend = () => playingRef.current && advance();
         window.speechSynthesis.speak(u);
       }
     },
-    [advance, courseSlug, hasAudio, lessonSlug, rate, slides, stop, teacher.voice],
+    [advance, courseSlug, hasAudio, lessonSlug, slides, stop, teacher.voice],
   );
+
+  // Speed changes apply to the audio already playing instead of restarting the slide.
+  // (Browser speech voices pick up the new speed on the next slide.)
+  useEffect(() => {
+    rateRef.current = rate;
+    if (audioRef.current) audioRef.current.playbackRate = rate;
+  }, [rate]);
 
   // (Re)start narration when the slide changes while playing.
   useEffect(() => {
@@ -104,6 +127,15 @@ export default function TeacherPlayer({
 
   const toggle = () => {
     setStarted(true);
+    setFinished(false);
+    if (!playing && finished && i === slides.length - 1) {
+      // Replay from the start after the lesson ended.
+      playingRef.current = true;
+      setPlaying(true);
+      if (i === 0) speak(0);
+      else setI(0);
+      return;
+    }
     if (playing) {
       playingRef.current = false;
       setPlaying(false);
@@ -114,7 +146,10 @@ export default function TeacherPlayer({
       speak(i);
     }
   };
-  const go = (n: number) => setI(Math.max(0, Math.min(slides.length - 1, n)));
+  const go = (n: number) => {
+    setFinished(false);
+    setI(Math.max(0, Math.min(slides.length - 1, n)));
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -152,6 +187,18 @@ export default function TeacherPlayer({
         <div className="absolute bottom-3 right-3 sm:bottom-5 sm:right-6">
           <TeacherAvatar name={teacher.name} color={teacher.color} size={76} speaking={playing} />
         </div>
+        {finished && !playing && nextSectionId && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink/70 backdrop-blur-[2px] animate-fadeup">
+            <div className="text-sm font-semibold text-white/80">Nice. That’s the lesson.</div>
+            <button
+              onClick={() => document.getElementById(nextSectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-ink shadow-pop"
+            >
+              {nextSectionLabel} ↓
+            </button>
+            <button onClick={toggle} className="text-xs font-semibold text-white/70 underline hover:text-white">Replay lesson</button>
+          </div>
+        )}
         {!started && (
           <button onClick={toggle} className="absolute inset-0 flex items-center justify-center bg-ink/40 backdrop-blur-[2px] transition hover:bg-ink/30" aria-label="Play lesson">
             <span className="flex items-center gap-3 rounded-full bg-white px-6 py-3 font-semibold text-ink shadow-pop">
@@ -171,7 +218,7 @@ export default function TeacherPlayer({
           ‹
         </button>
         <button onClick={toggle} className="rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-ink">
-          {playing ? 'Pause' : started ? 'Resume' : 'Play'}
+          {playing ? 'Pause' : finished ? 'Replay' : started ? 'Resume' : 'Play'}
         </button>
         <button onClick={() => go(i + 1)} disabled={i === slides.length - 1} className="rounded-lg px-2 py-1.5 text-white/80 hover:bg-white/10 disabled:opacity-30" aria-label="Next slide">
           ›
