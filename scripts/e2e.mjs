@@ -131,6 +131,11 @@ async function main() {
   check((verify.headers.get('location') || '').includes('welcome=1'), 'new account lands on the welcome dashboard');
   let me = await json(await http('GET', '/api/me'));
   check(me.signedIn === true && me.pro === false, 'signed in on the free plan');
+  for (const evil of ['https://example.com/', '//example.com', '/\\example.com']) {
+    const lr = await http('GET', `/login?next=${encodeURIComponent(evil)}`);
+    const to = lr.headers.get('location') || '';
+    check(lr.status >= 300 && lr.status < 400 && to.endsWith('/dashboard'), `login ignores an off-site next (${evil})`);
+  }
 
   log('\nFree lesson quiz');
   const freeLesson = free.lessons[0];

@@ -133,6 +133,29 @@ function renewalTerms(plan: PlanKey, founding: boolean) {
   return `Renews automatically every year at $${pricing.teams.perSeatMonthly * 12} per seat until you cancel. ${cancel}`;
 }
 
+/**
+ * Pull the customer's subscriptions straight from Stripe and mirror them. Used when someone comes back from the
+ * portal, so the dashboard shows their change right away instead of waiting for the webhook.
+ */
+export async function refreshFromStripe(user: User) {
+  if (!user.stripe_customer_id) return;
+  const subs = await stripe().subscriptions.list({ customer: user.stripe_customer_id, status: 'all', limit: 10 });
+  for (const s of subs.data) await syncSubscription(s);
+}
+
+/** Undo a scheduled cancel from our own dashboard (one click, no portal detour). */
+export async function resumeSubscription(user: User) {
+  const sub = await billingSummary(user.id);
+  if (!sub || !sub.cancelAtPeriodEnd || !ACCESS_STATUSES.includes(sub.status)) return false;
+  const current = await stripe().subscriptions.retrieve(sub.stripeSubscriptionId);
+  const customerId = typeof current.customer === 'string' ? current.customer : current.customer.id;
+  if (customerId !== user.stripe_customer_id) return false;
+  const updated = await stripe().subscriptions.update(current.id, current.cancel_at ? { cancel_at: '' } : { cancel_at_period_end: false });
+  await syncSubscription(updated);
+  await track('subscription_resumed', { plan: sub.plan }, user.id);
+  return true;
+}
+
 export type PortalFlow = 'home' | 'cancel' | 'payment_method' | 'change_plan';
 
 /**
