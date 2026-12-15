@@ -199,8 +199,16 @@ export async function switchToTeams(user: User, seats: number, teamName: string)
     // If the card fails, nothing changes: the plan stays Pro.
     payment_behavior: 'pending_if_incomplete',
   });
+  if (updated.pending_update) {
+    // Payment declined (or needs extra bank approval): the plan stays Pro. Void the switch invoice so Stripe
+    // never retries it later and surprises the customer with a charge they were told didn't happen.
+    const inv = updated.latest_invoice;
+    const invId = typeof inv === 'string' ? inv : inv?.id;
+    if (invId) await stripe().invoices.voidInvoice(invId).catch((e) => console.error('[billing] void switch invoice failed', e));
+    await stripe().subscriptions.update(current.id, { metadata: current.metadata ?? {} }).catch(() => {});
+    throw new Error('payment for the switch did not go through');
+  }
   await syncSubscription(await stripe().subscriptions.retrieve(updated.id));
-  if (updated.pending_update) throw new Error('payment for the switch did not go through');
   await track('switched_to_teams', { seats: teamSeats(seats) }, user.id);
   return true;
 }

@@ -206,7 +206,8 @@ async function main() {
   const latest = (await stripe.subscriptions.retrieve(sub.id)).latest_invoice;
   await stripe.subscriptions.update(sub.id, { default_payment_method: pm.id });
   await stripe.invoices.pay(typeof latest === 'string' ? latest : latest.id, { payment_method: pm.id });
-  check(await dashHas('renews automatically on'), 'paying the invoice clears the warning');
+  // A past-due card also says "renews automatically", so wait for the warning itself to go away.
+  check(await waitFor('recovered', async () => !(await dashboard()).includes('Your last payment didn’t go through')), 'paying the invoice clears the warning');
 
   log('\nPro → Teams (one subscription, prorated)');
   if (process.env.STRIPE_PRICE_TEAMS_ANNUAL) {
@@ -242,6 +243,9 @@ async function main() {
       items: [{ price: process.env.STRIPE_PRICE_TEAMS_ANNUAL, quantity: 3 }],
       metadata: { plan: 'teams_annual', team_name: 'E2E Team' },
     });
+    // The plan that just ended also reads "Teams (3 seats)", so wait for the new team and access first.
+    await dashHas('Team: E2E Team');
+    await waitFor('pro', async () => (await me()).pro === true);
     check(await dashHas('Teams (3 seats)'), 'dashboard shows Teams (3 seats)');
     check((await dashboard()).includes('Team: E2E Team'), 'team section with invite link');
     check((await me()).pro === true, 'team owner has Pro access');
