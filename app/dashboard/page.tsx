@@ -17,10 +17,18 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   if (!user) redirect('/login?next=/dashboard');
   const pro = await hasPro(user);
   const sub = await billingSummary(user.id);
-  const progress = await q<{ course_slug: string; n: number; last: string }>(
-    'SELECT course_slug, count(*)::int AS n, max(completed_at) AS last FROM lesson_progress WHERE user_id = $1 GROUP BY course_slug ORDER BY last DESC',
+  // Courses with any activity: lessons opened (lesson_visits) or completed (lesson_progress), most recent first.
+  const progress = await q<{ course_slug: string; last: string }>(
+    `SELECT course_slug, max(t) AS last FROM (
+       SELECT course_slug, last_seen_at AS t FROM lesson_visits WHERE user_id = $1
+       UNION ALL
+       SELECT course_slug, completed_at AS t FROM lesson_progress WHERE user_id = $1
+     ) a GROUP BY course_slug ORDER BY last DESC`,
     [user.id],
   );
+  const doneRows = await q<{ course_slug: string; lesson_slug: string }>('SELECT course_slug, lesson_slug FROM lesson_progress WHERE user_id = $1', [user.id]);
+  const doneBy = new Map<string, Set<string>>();
+  for (const r of doneRows) (doneBy.get(r.course_slug) ?? doneBy.set(r.course_slug, new Set()).get(r.course_slug)!).add(r.lesson_slug);
   const certs = await q<{ id: string; course_slug: string; issued_at: string }>('SELECT id, course_slug, issued_at FROM certificates WHERE user_id = $1 AND revoked_at IS NULL ORDER BY issued_at DESC', [user.id]);
   const team = user.team_id ? await q1<{ id: string; name: string; seats: number; invite_code: string; owner_user_id: string }>('SELECT * FROM teams WHERE id = $1', [user.team_id]) : undefined;
   const isTeamOwner = team?.owner_user_id === user.id;
@@ -33,7 +41,18 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         [team!.id],
       )
     : [];
-  const inProgress = progress.map((p) => ({ course: getCourse(p.course_slug), done: p.n })).filter((x) => x.course && x.course.status === 'live');
+  const certSlugs = new Set(certs.map((c) => c.course_slug));
+  const inProgress = progress
+    .map((p) => getCourse(p.course_slug))
+    .filter((c): c is NonNullable<typeof c> => !!c && c.status === 'live')
+    .map((course) => {
+      const done = doneBy.get(course.slug) ?? new Set<string>();
+      const next = course.lessons.find((l) => !done.has(l.slug));
+      const doneCount = course.lessons.filter((l) => done.has(l.slug)).length;
+      return { course, doneCount, next, hasCert: certSlugs.has(course.slug) };
+    })
+    // Finished courses with a certificate drop out of "Continue"; they live under Certificates.
+    .filter((x) => x.next || !x.hasCert);
   const startedSlugs = new Set(progress.map((p) => p.course_slug));
   const suggestions = liveCourses().filter((c) => !startedSlugs.has(c.slug)).slice(0, 3);
 
@@ -68,9 +87,27 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           </div>
         ) : (
           <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {inProgress.map(({ course, done }) => (
-              <CourseCard key={course!.slug} course={course!} progress={done / course!.lessons.length} />
-            ))}
+            {inProgress.map(({ course, doneCount, next }) => {
+              const href = next ? `/learn/${course.slug}/${next.slug}` : course.assessment ? `/learn/${course.slug}/assessment` : `/courses/${course.slug}`;
+              return (
+                <div key={course.slug} className="card relative flex flex-col overflow-hidden p-5">
+                  <div className="absolute inset-x-0 top-0 h-1" style={{ background: course.teacher.color }} />
+                  <Link href={`/courses/${course.slug}`} className="font-display text-lg font-bold leading-snug text-ink hover:text-brand">{course.title}</Link>
+                  <div className="mt-1 text-xs font-medium text-ink-mute">{doneCount} of {course.lessons.length} lessons done</div>
+                  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-canvas-line">
+                    <div className="h-full rounded-full bg-mint" style={{ width: `${Math.round((doneCount / course.lessons.length) * 100)}%` }} />
+                  </div>
+                  <div className="mt-4 text-sm text-ink-soft">
+                    {next ? (
+                      <>Up next: <span className="font-semibold text-ink">{next.title}</span> · {next.minutes} min</>
+                    ) : (
+                      course.assessment ? 'All lessons done. Your certificate exam is ready.' : 'All lessons done.'
+                    )}
+                  </div>
+                  <Link href={href} className="btn-primary mt-4 self-start !py-2">{next ? (doneCount > 0 ? 'Continue →' : 'Start →') : course.assessment ? 'Take the exam 🎓' : 'Review course'}</Link>
+                </div>
+              );
+            })}
           </div>
         )}
       </section>

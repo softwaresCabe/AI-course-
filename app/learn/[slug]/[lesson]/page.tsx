@@ -42,7 +42,42 @@ export default async function LessonPage({ params }: Params) {
     ? (await q<{ useful: boolean }>('SELECT useful FROM lesson_feedback WHERE user_id = $1 AND course_slug = $2 AND lesson_slug = $3', [user.id, course.slug, lesson.slug]))[0]
     : undefined;
   if (allowed) await track('lesson_view', { course: course.slug, lesson: lesson.slug }, user?.id);
+  if (allowed && user)
+    await q(
+      `INSERT INTO lesson_visits (user_id, course_slug, lesson_slug) VALUES ($1,$2,$3)
+       ON CONFLICT (user_id, course_slug, lesson_slug) DO UPDATE SET last_seen_at = now()`,
+      [user.id, course.slug, lesson.slug],
+    );
   else await track('paywall_view', { course: course.slug, lesson: lesson.slug }, user?.id);
+  const nextLabel = next ? `Next: ${next.title}` : course.assessment ? 'Take the certificate exam 🎓' : 'Back to course';
+  const doneCount = course.lessons.filter((l) => done.has(l.slug)).length;
+  const outline = (
+    <ol className="space-y-1">
+      {course.lessons.map((l, i) => {
+        const active = l.slug === lesson.slug;
+        return (
+          <li key={l.slug}>
+            <Link href={`/learn/${course.slug}/${l.slug}`} aria-current={active ? 'page' : undefined} className={`flex items-start gap-3 rounded-xl px-3 py-2 text-sm ${active ? 'bg-white font-semibold text-ink shadow-card' : 'text-ink-soft hover:bg-white/60'}`}>
+              <span className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-md text-[11px] font-bold ${done.has(l.slug) ? 'bg-mint text-white' : 'bg-canvas-line text-ink-mute'}`}>
+                {done.has(l.slug) ? '✓' : i + 1}
+              </span>
+              <span className="leading-snug">
+                {l.title}
+                {!(course.free || l.free || pro) && <span className="ml-1 text-xs">🔒</span>}
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+      {course.assessment && (
+        <li>
+          <Link href={`/learn/${course.slug}/assessment`} className="flex gap-3 rounded-xl px-3 py-2 text-sm text-ink-soft hover:bg-white/60">
+            <span className="flex h-5 w-5 items-center justify-center">🎓</span> Certificate exam
+          </Link>
+        </li>
+      )}
+    </ol>
+  );
   const nextHref = next ? `/learn/${course.slug}/${next.slug}` : course.assessment ? `/learn/${course.slug}/assessment` : `/courses/${course.slug}`;
 
   return (
@@ -51,35 +86,18 @@ export default async function LessonPage({ params }: Params) {
       <aside className="no-print hidden lg:block">
         <div className="sticky top-24">
           <Link href={`/courses/${course.slug}`} className="text-xs font-semibold text-ink-mute hover:text-ink">← {course.title}</Link>
-          <ol className="mt-4 space-y-1">
-            {course.lessons.map((l, i) => {
-              const active = l.slug === lesson.slug;
-              return (
-                <li key={l.slug}>
-                  <Link href={`/learn/${course.slug}/${l.slug}`} className={`flex items-start gap-3 rounded-xl px-3 py-2 text-sm ${active ? 'bg-white font-semibold text-ink shadow-card' : 'text-ink-soft hover:bg-white/60'}`}>
-                    <span className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-md text-[11px] font-bold ${done.has(l.slug) ? 'bg-mint text-white' : 'bg-canvas-line text-ink-mute'}`}>
-                      {done.has(l.slug) ? '✓' : i + 1}
-                    </span>
-                    <span className="leading-snug">
-                      {l.title}
-                      {!(course.free || l.free || pro) && <span className="ml-1 text-xs">🔒</span>}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-            {course.assessment && (
-              <li>
-                <Link href={`/learn/${course.slug}/assessment`} className="flex gap-3 rounded-xl px-3 py-2 text-sm text-ink-soft hover:bg-white/60">
-                  <span className="flex h-5 w-5 items-center justify-center">🎓</span> Certificate exam
-                </Link>
-              </li>
-            )}
-          </ol>
+          <div className="mt-4">{outline}</div>
         </div>
       </aside>
 
       <article className="min-w-0">
+        <details className="no-print card mb-6 lg:hidden">
+          <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 text-sm font-semibold">
+            <span className="min-w-0 truncate">{course.title}</span>
+            <span className="flex-none text-xs font-medium text-ink-mute">{doneCount}/{course.lessons.length} done · Lessons ▾</span>
+          </summary>
+          <div className="border-t border-canvas-line p-2">{outline}</div>
+        </details>
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-mute">
           <span>Lesson {index + 1} of {course.lessons.length}</span>
           <span>·</span>
@@ -115,7 +133,7 @@ export default async function LessonPage({ params }: Params) {
         ) : (
           <>
             <div className="mt-8">
-              <TeacherPlayer courseSlug={course.slug} lessonSlug={lesson.slug} teacher={course.teacher} slides={lesson.slides} hasAudio={hasNarrationAudio(course.slug, lesson.slug)} signedIn={!!user} />
+              <TeacherPlayer courseSlug={course.slug} lessonSlug={lesson.slug} teacher={course.teacher} slides={lesson.slides} hasAudio={hasNarrationAudio(course.slug, lesson.slug)} signedIn={!!user} nextSectionId="practice" />
             </div>
 
             <div className="mt-12">
@@ -123,7 +141,7 @@ export default async function LessonPage({ params }: Params) {
               <Markdown source={lesson.body ?? ''} className="mt-4" />
             </div>
 
-            <div className="mt-12">
+            <div id="practice" className="mt-12 scroll-mt-24">
               <ExerciseBlock
                 course={course.slug}
                 lesson={lesson.slug}
@@ -136,11 +154,11 @@ export default async function LessonPage({ params }: Params) {
               />
             </div>
 
-            <div className="mt-12">
+            <div id="check" className="mt-12 scroll-mt-24">
               <div className="eyebrow">Quick check</div>
               <h2 className="mt-1 font-display text-2xl font-bold">Lock it in</h2>
               <div className="mt-5">
-                <QuizBlock course={course.slug} lesson={lesson.slug} questions={lesson.quiz.map(publicQuestion) as PQ[]} nextHref={nextHref} signedIn={!!user} />
+                <QuizBlock course={course.slug} lesson={lesson.slug} questions={lesson.quiz.map(publicQuestion) as PQ[]} nextHref={nextHref} nextLabel={nextLabel} signedIn={!!user} />
               </div>
             </div>
 
@@ -165,7 +183,7 @@ export default async function LessonPage({ params }: Params) {
                 <span />
               )}
               <Link href={nextHref} className="btn-primary">
-                {next ? `Next: ${next.title}` : course.assessment ? 'Take the certificate exam 🎓' : 'Back to course'} →
+                {nextLabel} →
               </Link>
             </div>
             <TutorChat

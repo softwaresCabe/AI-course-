@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import ReportProblem from './ReportProblem';
+import { useDraft } from './useDraft';
+import { saveLocalProgress } from './localProgress';
 
 export interface PQ {
   id: string;
@@ -62,9 +64,19 @@ export function QuestionInput({ q, value, onChange, disabled }: { q: PQ; value: 
   return null;
 }
 
-export default function QuizBlock({ course, lesson, questions, nextHref, signedIn }: { course: string; lesson: string; questions: PQ[]; nextHref: string; signedIn: boolean }) {
-  const [answers, setAnswers] = useState<Record<string, Ans>>({});
-  const [result, setResult] = useState<{ results: Result[]; percent: number; saved: boolean } | null>(null);
+interface QuizOutcome {
+  results: Result[];
+  percent: number;
+  saved: boolean;
+  completed: boolean;
+  passPercent: number;
+  courseDone?: number;
+  courseTotal: number;
+}
+
+export default function QuizBlock({ course, lesson, questions, nextHref, nextLabel, signedIn }: { course: string; lesson: string; questions: PQ[]; nextHref: string; nextLabel: string; signedIn: boolean }) {
+  const [answers, setAnswers, clearDraft] = useDraft<Record<string, Ans>>(`quiz:${course}/${lesson}`, {});
+  const [result, setResult] = useState<QuizOutcome | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const byId = Object.fromEntries((result?.results ?? []).map((r) => [r.id, r]));
@@ -72,11 +84,20 @@ export default function QuizBlock({ course, lesson, questions, nextHref, signedI
   async function submit() {
     setBusy(true);
     setErr('');
-    const res = await fetch('/api/quiz', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ course, lesson, answers }) });
-    const data = await res.json();
+    const res = await fetch('/api/quiz', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ course, lesson, answers }) }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : {};
     setBusy(false);
-    if (!res.ok) return setErr(data.error || 'Could not grade.');
+    if (!res?.ok) return setErr(data.error || 'Could not check your answers. Please try again.');
     setResult(data);
+    clearDraft();
+    if (data.completed && !signedIn) saveLocalProgress(course, lesson, data.percent);
+  }
+
+  /** Try again, keeping the answers that were already right. */
+  function retry() {
+    const keep = Object.fromEntries(Object.entries(answers).filter(([id]) => byId[id]?.correct));
+    setResult(null);
+    setAnswers(keep);
   }
 
   return (
@@ -105,20 +126,43 @@ export default function QuizBlock({ course, lesson, questions, nextHref, signedI
         <button onClick={submit} disabled={busy || Object.keys(answers).length === 0} className="btn-primary">
           {busy ? 'Checking…' : 'Check my answers'}
         </button>
+      ) : result.completed ? (
+        <div className="card animate-fadeup overflow-hidden border-mint" role="status">
+          <div className="flex flex-wrap items-center gap-4 bg-mint-soft p-5">
+            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-mint text-2xl text-white">✓</div>
+            <div className="flex-1">
+              <div className="font-display text-xl font-extrabold">Lesson complete · {Math.round(result.percent)}%</div>
+              <p className="text-sm text-ink-soft">
+                {signedIn && result.courseDone != null
+                  ? `${result.courseDone} of ${result.courseTotal} lessons done in this course.`
+                  : 'Saved on this device.'}
+                {!signedIn && (
+                  <>
+                    {' '}
+                    <Link href={`/login?next=${encodeURIComponent(nextHref)}`} className="font-semibold text-brand underline">Create a free account</Link> to keep your progress everywhere.
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
+          {signedIn && result.courseDone != null && (
+            <div className="h-1.5 bg-canvas-line">
+              <div className="h-full bg-mint transition-all" style={{ width: `${Math.round((result.courseDone / result.courseTotal) * 100)}%` }} />
+            </div>
+          )}
+          <div className="flex flex-wrap items-center justify-end gap-3 p-4">
+            <button onClick={retry} className="btn-ghost">Retake</button>
+            <Link href={nextHref} className="btn-primary">{nextLabel} →</Link>
+          </div>
+        </div>
       ) : (
-        <div className="card flex flex-wrap items-center gap-4 p-5">
+        <div className="card flex flex-wrap items-center gap-4 p-5" role="status">
           <div className="font-display text-3xl font-extrabold">{Math.round(result.percent)}%</div>
           <div className="flex-1 text-sm text-ink-soft">
-            {result.percent >= 80 ? 'Nice work. Lesson complete!' : 'Review the explanations above, then try again or move on.'}
-            {!result.saved && !signedIn && (
-              <>
-                {' '}
-                <Link href={`/login?next=/learn/${course}/${lesson}`} className="font-semibold text-brand underline">Sign in free</Link> to save your progress.
-              </>
-            )}
+            Almost. Score {result.passPercent}% or more to complete this lesson. Read the explanations above, then try again. Your correct answers are kept.
           </div>
-          <button onClick={() => { setResult(null); setAnswers({}); }} className="btn-ghost">Retry</button>
-          <Link href={nextHref} className="btn-primary">Continue →</Link>
+          <button onClick={retry} className="btn-primary">Try again</button>
+          <Link href={nextHref} className="text-sm font-semibold text-ink-mute underline hover:text-ink">Skip for now</Link>
         </div>
       )}
     </div>

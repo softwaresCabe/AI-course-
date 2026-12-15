@@ -163,3 +163,13 @@ CREATE TABLE IF NOT EXISTS question_results (
   created_at   timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS question_results_q ON question_results (course_slug, question_id);
+
+-- Lessons a learner has opened (for "Continue where you left off"). lesson_progress holds completed lessons only (quiz passed).
+CREATE TABLE IF NOT EXISTS lesson_visits (
+  user_id       uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  course_slug   text NOT NULL,
+  lesson_slug   text NOT NULL,
+  last_seen_at  timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, course_slug, lesson_slug)
+);
+CREATE INDEX IF NOT EXISTS visits_user_time ON lesson_visits (user_id, last_seen_at);
