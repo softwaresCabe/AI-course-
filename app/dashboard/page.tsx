@@ -11,8 +11,8 @@ import CopyField from '@/components/CopyField';
 
 export const metadata: Metadata = { title: 'My learning', robots: { index: false } };
 
-export default async function Dashboard({ searchParams }: { searchParams: Promise<{ welcome?: string; billing?: string }> }) {
-  const { welcome, billing: billingNotice } = await searchParams;
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ welcome?: string; billing?: string; team?: string }> }) {
+  const { welcome, billing: billingNotice, team: teamNotice } = await searchParams;
   let user = await getUser();
   if (!user) redirect('/login?next=/dashboard');
   // Back from the Stripe portal: read the change from Stripe now, so the page never shows the old state.
@@ -38,8 +38,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const team = user.team_id ? await q1<{ id: string; name: string; seats: number; invite_code: string; owner_user_id: string }>('SELECT * FROM teams WHERE id = $1', [user.team_id]) : undefined;
   const isTeamOwner = team?.owner_user_id === user.id;
   const members = isTeamOwner
-    ? await q<{ email: string; name: string | null; lessons: number; certs: number }>(
-        `SELECT u.email, u.name,
+    ? await q<{ id: string; email: string; name: string | null; lessons: number; certs: number }>(
+        `SELECT u.id, u.email, u.name,
            (SELECT count(*)::int FROM lesson_progress p WHERE p.user_id = u.id) AS lessons,
            (SELECT count(*)::int FROM certificates c WHERE c.user_id = u.id AND c.revoked_at IS NULL) AS certs
          FROM users u WHERE u.team_id = $1 ORDER BY lessons DESC`,
@@ -69,6 +69,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {billingNotice === 'updated' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your billing changes are saved.</div>}
       {billingNotice === 'resumed' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your plan is back on. Nothing was charged today.</div>}
       {billingNotice === 'unavailable' && <div className="mb-6 rounded-2xl bg-spark-soft p-4 font-medium">Billing is unavailable right now. Please try again in a minute, or email {brand.supportEmail}.</div>}
+      {teamNotice && TEAM_NOTICES[teamNotice] && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">{TEAM_NOTICES[teamNotice]}</div>}
       {welcome === '1' && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">👋 You’re in! Start with the free AI Quickstart. Your first win takes about 8 minutes.</div>}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -138,14 +139,24 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       </section>
 
       {isTeamOwner && team && (
-        <section className="mt-12">
+        <section id="team" className="mt-12">
           <h2 className="font-display text-xl font-bold">Team: {team.name}</h2>
-          <p className="mt-1 text-sm text-ink-mute">{members.length} of {team.seats} seats used. Share this invite link with teammates:</p>
+          <p className="mt-1 text-sm text-ink-mute">
+            {members.length} of {team.seats} seats used (you take one). Anyone with this link can join while seats are free:
+          </p>
           <div className="mt-3 max-w-xl"><CopyField value={`${brand.url}/teams/join/${team.invite_code}`} /></div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {user.stripe_customer_id && <PortalButton flow="change_plan" label="Add or remove seats" />}
+            <form action="/teams/manage" method="post">
+              <input type="hidden" name="action" value="reset_invite" />
+              <button className="btn-ghost">New invite link</button>
+            </form>
+          </div>
+          <p className="mt-2 text-xs text-ink-mute">Added seats are charged now for the rest of the year. Fewer seats take effect at renewal. A new invite link stops the old one working; people already on the team stay.</p>
           <div className="card mt-5 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-canvas-line text-ink-mute">
-                <tr><th className="p-3">Member</th><th className="p-3">Lessons completed</th><th className="p-3">Certificates</th></tr>
+                <tr><th className="p-3">Member</th><th className="p-3">Lessons completed</th><th className="p-3">Certificates</th><th className="p-3"></th></tr>
               </thead>
               <tbody>
                 {members.map((m) => (
@@ -153,11 +164,32 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                     <td className="p-3">{m.name || m.email}<div className="text-xs text-ink-mute">{m.name ? m.email : ''}</div></td>
                     <td className="p-3">{m.lessons}</td>
                     <td className="p-3">{m.certs}</td>
+                    <td className="p-3 text-right">
+                      {m.id === user.id ? (
+                        <span className="text-xs text-ink-mute">You (admin)</span>
+                      ) : (
+                        <form action="/teams/manage" method="post">
+                          <input type="hidden" name="action" value="remove" />
+                          <input type="hidden" name="email" value={m.email} />
+                          <button className="text-xs font-semibold text-ink-soft underline hover:text-ink">Remove</button>
+                        </form>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {team && !isTeamOwner && (
+        <section id="team" className="card mt-12 flex flex-wrap items-center justify-between gap-4 p-6">
+          <p className="text-sm text-ink-soft">You’re on <span className="font-semibold text-ink">{team.name}</span>. Your team admin manages billing.</p>
+          <form action="/teams/manage" method="post">
+            <input type="hidden" name="action" value="leave" />
+            <button className="btn-ghost">Leave team</button>
+          </form>
         </section>
       )}
 
@@ -242,3 +274,10 @@ function PlanAndBilling({ sub }: { sub: BillingSummary }) {
     </section>
   );
 }
+
+const TEAM_NOTICES: Record<string, string> = {
+  removed: 'Removed from your team. Their seat is free for someone else.',
+  invite_reset: 'New invite link created. The old link no longer works.',
+  left: 'You left the team. You’re on the free plan unless you have your own Pro plan.',
+  owner_cannot_leave: 'As the team admin you can’t leave your own team. To end it, use Cancel plan.',
+};
