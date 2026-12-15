@@ -34,8 +34,8 @@ These are enough for the pre-launch schedule (Monday check-in, Wednesday build, 
 ## Stage C: launch (hosting, last)
 
 11. **Stripe.** Create the account, products and prices (`company/founder-checklist.md` Phase 4). Then give Claude a **restricted key** through the secure form, with read-only access to customers, subscriptions, charges, invoices and disputes. The "AI-course-" environment already allows Stripe's API. Refund permission can be added later, once you decide to allow in-policy refunds.
-12. **Hosting:** Vercel, a Postgres database (Neon), Resend for email, analytics (Plausible), following `README.md`. The product's own keys (including the Anthropic API key the tutor uses) go into Vercel's settings, not into Claude's environment.
-13. **Done (2026-12-14): error monitoring.** Sentry project `cabesoftwares/wrenstep` (Next.js) created; the app reports to it when `NEXT_PUBLIC_SENTRY_DSN` is set (it is in `.env.example`). Claude reads issues through the Sentry connector. At hosting: add the same variable in Vercel.
+12. **Hosting:** Fly.io (decided 2026-12-15), a Postgres database (Neon), Resend for email, analytics (Plausible), following `ops/runbooks/hosting.md`. The product's own keys (including the Anthropic API key the tutor uses) go into Fly secrets, not into Claude's environment.
+13. **Done (2026-12-14): error monitoring.** Sentry project `cabesoftwares/wrenstep` (Next.js) created; the app reports to it when `NEXT_PUBLIC_SENTRY_DSN` is set (it is in `.env.example`). Claude reads issues through the Sentry connector. It is set in `fly.toml` build args.
 14. **Read-only metrics.** `npm run kpis` prints the weekly numbers (signups, active learners, subscriptions, MRR, Founding members, certificates, funnel, sources) in a read-only database session. At hosting, create a **read-only** Neon role and put its connection string as `KPI_DATABASE_URL` in the "AI-course-" cloud environment's settings (never in the repo or chat). In Neon's SQL editor, as the owner:
     ```sql
     CREATE ROLE wrenstep_readonly LOGIN PASSWORD '<generate one>';

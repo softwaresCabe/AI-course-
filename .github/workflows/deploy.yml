@@ -1,0 +1,37 @@
+name: Deploy to Fly
+
+# Deploys main after CI passes. Does nothing until the FLY_API_TOKEN repo
+# secret exists (create it with `fly tokens create deploy -a wrenstep`).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: fly-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - name: Skip until the Fly token is set
+        id: gate
+        run: if [ -n "$FLY_API_TOKEN" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "FLY_API_TOKEN not set; skipping deploy."; fi
+      - uses: actions/checkout@v7
+        if: steps.gate.outputs.go == '1'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+        if: steps.gate.outputs.go == '1'
+      - if: steps.gate.outputs.go == '1'
+        run: flyctl deploy --remote-only

@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+.next
+.data
+.env*
+!.env.example
+*.tsbuildinfo
+legacy
+ops
+company
+marketing
+Dockerfile
+fly.toml

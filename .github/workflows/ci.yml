@@ -32,3 +32,11 @@ jobs:
       - run: npm run build
       - name: End-to-end learner journey
         run: npm run test:e2e
+
+  docker:
+    # Proves the production image (Dockerfile used by Fly) still builds.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --build-arg NEXT_PUBLIC_SITE_URL=https://wrenstep.com -t wrenstep:ci .

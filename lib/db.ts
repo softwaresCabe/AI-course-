@@ -24,6 +24,8 @@ async function init(): Promise<Driver> {
     });
     driver = { query: (sql, params) => pool.query(sql, params as unknown[]) as never };
   } else {
+    // On a real host, never fall back silently to a local database that would lose data.
+    if (process.env.FLY_APP_NAME) throw new Error('[db] DATABASE_URL is not set. Set it with `fly secrets set DATABASE_URL=...`.');
     if (process.env.VERCEL) console.warn('[db] DATABASE_URL is not set — using ephemeral embedded Postgres. Set DATABASE_URL in production.');
     const { PGlite } = await import('@electric-sql/pglite');
     const dir = process.env.VERCEL ? undefined : path.join(process.cwd(), '.data/pglite');
