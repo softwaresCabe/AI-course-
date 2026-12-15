@@ -58,20 +58,7 @@ node scripts/build-content.mjs --only <course-slug>
 ## Deploy (about 30 minutes)
 
 1. **Neon:** create a Postgres database and copy `DATABASE_URL`. The schema applies itself on first request, or run `npm run db:init`.
-2. **Stripe:** create three recurring prices:
-   - Pro Monthly: $29.
-   - Pro Annual: $199.
-   - Teams Annual: $300 per seat.
-   - Optionally, a $50-off-once coupon for Founding Members.
-
-   Add a webhook to `https://<domain>/api/stripe/webhook` with these events:
-   - `checkout.session.completed`
-   - `customer.subscription.created`
-   - `customer.subscription.updated`
-   - `customer.subscription.deleted`
-   - `invoice.payment_failed`
-
-   Turn on the customer portal.
+2. **Stripe:** `npm run stripe:setup` creates the products, the three prices (from `lib/brand.ts`), the Founding coupon and a Customer Portal configuration, then prints the env lines to add. It refuses a live key unless you pass `--live`. Add `--webhook-url https://<domain>/api/stripe/webhook` to also create the webhook endpoint with the right events. Check the whole billing flow in test mode with `npm run test:stripe` (needs the Stripe CLI; see `ops/runbooks/billing.md`).
 3. **Resend:** verify your domain and get `RESEND_API_KEY`.
 4. **Anthropic:** get `ANTHROPIC_API_KEY`. The tutor and grader default to `claude-opus-5-5`. Set `TUTOR_MODEL` and/or `TUTOR_OVERFLOW_MODEL` to cheaper models to lower costs; see `company/unit-economics.md`.
 5. **Vercel:** import this repo, add every variable from `.env.example` (including `SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL` and `ADMIN_EMAILS`), then deploy.

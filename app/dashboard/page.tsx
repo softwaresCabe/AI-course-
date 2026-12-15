@@ -5,16 +5,18 @@ import { getUser, hasPro } from '@/lib/auth';
 import { q, q1 } from '@/lib/db';
 import { courses, getCourse, liveCourses } from '@/lib/content';
 import { brand } from '@/lib/brand';
+import { billingSummary, type BillingSummary } from '@/lib/billing';
 import CourseCard from '@/components/CourseCard';
 import CopyField from '@/components/CopyField';
 
 export const metadata: Metadata = { title: 'My learning', robots: { index: false } };
 
-export default async function Dashboard({ searchParams }: { searchParams: Promise<{ welcome?: string }> }) {
-  const { welcome } = await searchParams;
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ welcome?: string; billing?: string }> }) {
+  const { welcome, billing: billingNotice } = await searchParams;
   const user = await getUser();
   if (!user) redirect('/login?next=/dashboard');
   const pro = await hasPro(user);
+  const sub = await billingSummary(user.id);
   const progress = await q<{ course_slug: string; n: number; last: string }>(
     'SELECT course_slug, count(*)::int AS n, max(completed_at) AS last FROM lesson_progress WHERE user_id = $1 GROUP BY course_slug ORDER BY last DESC',
     [user.id],
@@ -39,6 +41,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     <div className="container-x py-12">
       {welcome === 'pro' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">🎉 Welcome to Pro! Every course and certificate is unlocked. Your receipt is on its way.</div>}
       {welcome === 'teams' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">🎉 Your team is set up. Share the invite link below with your teammates.</div>}
+      {billingNotice === 'already' && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">You already have a plan, so we didn’t start a new one. To switch plans, use “Change plan” below.</div>}
+      {billingNotice === 'updated' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your billing changes are saved. They can take a few seconds to show here.</div>}
+      {billingNotice === 'unavailable' && <div className="mb-6 rounded-2xl bg-spark-soft p-4 font-medium">Billing is unavailable right now. Please try again in a minute, or email {brand.supportEmail}.</div>}
       {welcome === '1' && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">👋 You’re in! Start with the free AI Quickstart. Your first win takes about 8 minutes.</div>}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -47,14 +52,12 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <p className="mt-1 text-sm text-ink-mute">{user.email} · {pro ? (team ? `Team: ${team.name}` : `Pro${user.plan_interval ? ` (${user.plan_interval}ly)` : ''}`) : 'Free plan'}</p>
         </div>
         <div className="flex gap-2">
-          {pro && user.stripe_customer_id ? (
-            <form action="/billing/portal" method="post"><button className="btn-ghost">Manage billing</button></form>
-          ) : !pro ? (
-            <Link href="/pricing" className="btn-primary">Go Pro</Link>
-          ) : null}
+          {!pro && <Link href="/pricing" className="btn-primary">Go Pro</Link>}
           <form action="/api/auth/logout" method="post"><button className="btn-ghost">Sign out</button></form>
         </div>
       </div>
+
+      {sub && user.stripe_customer_id && <PlanAndBilling sub={sub} />}
 
       <section className="mt-10">
         <h2 className="font-display text-xl font-bold">Continue</h2>
@@ -133,5 +136,58 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       )}
       <p className="mt-12 text-xs text-ink-mute">{courses.length} courses in the catalog · Questions? <a className="underline" href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a></p>
     </div>
+  );
+}
+
+const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : null);
+
+function PortalButton({ flow, label, primary }: { flow: string; label: string; primary?: boolean }) {
+  return (
+    <form action="/billing/portal" method="post">
+      <input type="hidden" name="flow" value={flow} />
+      <button className={primary ? 'btn-primary' : 'btn-ghost'}>{label}</button>
+    </form>
+  );
+}
+
+/**
+ * Plan & billing, near the top of the dashboard. "Cancel plan" is a plain, labeled button next to the others:
+ * one click opens Stripe's cancel confirmation, with no retention detours. Owner rule: cancelling is never hidden.
+ */
+function PlanAndBilling({ sub }: { sub: BillingSummary }) {
+  const name = sub.plan === 'teams' ? `Teams (${sub.seats} seats)` : `Pro ${sub.interval === 'month' ? 'monthly' : 'yearly'}`;
+  const price =
+    sub.amountCents != null
+      ? `$${(sub.amountCents / 100).toLocaleString('en-US', { minimumFractionDigits: sub.amountCents % 100 ? 2 : 0 })}/${sub.interval === 'month' ? 'month' : 'year'}`
+      : null;
+  const end = fmtDate(sub.currentPeriodEnd);
+  const access = ['active', 'trialing', 'past_due'].includes(sub.status);
+  const live = access && !sub.cancelAtPeriodEnd;
+  let line: string;
+  if (!access) line = sub.status === 'canceled' ? 'Your plan has ended. You’re on the free plan.' : 'Your plan isn’t active because a payment didn’t go through.';
+  else if (sub.cancelAtPeriodEnd) line = `Canceled. You keep full access until ${end ?? 'the end of this period'}, and you won’t be charged again.`;
+  else line = `${price ? `${price}, renews` : 'Renews'} automatically${end ? ` on ${end}` : ''}.`;
+  return (
+    <section id="billing" className="card mt-8 p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2 className="font-display text-lg font-bold">Plan &amp; billing</h2>
+          <p className="mt-1 text-sm text-ink-soft">
+            <span className="font-semibold text-ink">{name}</span> · {line}
+          </p>
+          {sub.status === 'past_due' && (
+            <p className="mt-2 rounded-xl bg-spark-soft p-3 text-sm font-medium">Your last payment didn’t go through. Update your card to keep access. We’ll retry automatically.</p>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {(sub.status === 'past_due' || (!access && sub.status !== 'canceled')) && <PortalButton flow="payment_method" label="Update card" primary />}
+          {access && sub.cancelAtPeriodEnd && <PortalButton flow="home" label="Resume plan" primary />}
+          {live && <PortalButton flow="change_plan" label="Change plan" />}
+          <PortalButton flow="home" label="Invoices & billing" />
+          {live && <PortalButton flow="cancel" label="Cancel plan" />}
+          {sub.status === 'canceled' && <Link href="/pricing" className="btn-ghost">See plans</Link>}
+        </div>
+      </div>
+    </section>
   );
 }
