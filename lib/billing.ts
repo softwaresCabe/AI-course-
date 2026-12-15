@@ -205,7 +205,8 @@ export async function switchToTeams(user: User, seats: number, teamName: string)
     const inv = updated.latest_invoice;
     const invId = typeof inv === 'string' ? inv : inv?.id;
     if (invId) await stripe().invoices.voidInvoice(invId).catch((e) => console.error('[billing] void switch invoice failed', e));
-    await stripe().subscriptions.update(current.id, { metadata: current.metadata ?? {} }).catch(() => {});
+    // Put the old team name back (Stripe merges metadata, so an empty string is what clears it).
+    await stripe().subscriptions.update(current.id, { metadata: { team_name: current.metadata?.team_name ?? '' } }).catch(() => {});
     throw new Error('payment for the switch did not go through');
   }
   await syncSubscription(await stripe().subscriptions.retrieve(updated.id));
