@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { consumeLoginToken, sessionValue, sessionCookieOptions, SESSION_COOKIE } from '@/lib/auth';
+import { appUrl } from '@/lib/request-url';
 
 export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('token') || '';
@@ -9,8 +10,8 @@ export async function GET(req: NextRequest) {
     utm = JSON.parse(decodeURIComponent(req.cookies.get('ss_utm')?.value || 'null'));
   } catch {}
   const result = token ? await consumeLoginToken(token, { ref, utm }) : null;
-  if (!result) return NextResponse.redirect(new URL('/login?expired=1', req.url));
-  const dest = new URL(result.next, req.url);
+  if (!result) return NextResponse.redirect(appUrl('/login?expired=1', req));
+  const dest = appUrl(result.next, req);
   if (result.isNew) dest.searchParams.set('welcome', '1');
   const res = NextResponse.redirect(dest);
   res.cookies.set(SESSION_COOKIE, sessionValue(result.user.id), sessionCookieOptions);

@@ -1,5 +1,5 @@
 // Liveness check for the host (Fly). Deliberately touches no database, so
-// health checks every few seconds don't keep the Neon compute awake.
+// a database problem doesn't take the app machine out of service.
 export const dynamic = 'force-dynamic';
 
 export function GET() {

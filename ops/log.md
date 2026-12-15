@@ -2,6 +2,14 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-15: first Fly deploy (interactive session)
+- Created the `wrenstep` Fly app (one machine, `sjc`) and the `wrenstep-db` Managed Postgres cluster. Public pages return 200 at wrenstep.fly.dev and the schema is applied.
+- Fixed: the Docker image left out `company/legal`, so every `/legal/*` page would have been missing.
+- Known: logs say `@sentry/server-runtime-injection` is missing from the standalone build, so some Sentry tracing spans aren't recorded.
+- Fixed: redirects after sign-in, sign-out and checkout went to `https://0.0.0.0:3000` behind Fly's proxy. Use `appUrl()` from `lib/request-url.ts`, never `req.url`, to build them.
+- Set up auto-deploy from `main` after CI passes.
+- Next: owner creates the Stripe webhook, changes the DNS, then runs the smoke test (`ops/runbooks/hosting.md`).
+
 ## 2026-12-15: billing ready for prod review (interactive session)
 - Owner asked: test every Stripe flow, make managing and cancelling easy, get to prod-ready.
 - Fixed: a second checkout could bill a subscriber twice; no visible Cancel button; no failed-payment notice; out-of-order webhooks could show stale status; scheduled cancels set via `cancel_at` were missed; first activation after 3-D Secure wasn't counted.

@@ -4,6 +4,7 @@ Newest first. Every run must follow these. Only the owner adds or changes a deci
 
 | Date | Decision | Owner's words / notes |
 |---|---|---|
+| 2026-12-15 | Database: **Fly Managed Postgres**, Developer plan, $4/month (`wrenstep-db`, San Jose). Replaces Neon Free in the hosting decision below. | Asked "what do we need neon for if we are using fly ?", first chose a self-run Fly Postgres, then "yes, create wrenstep-db on the $4 managed plan". |
 | 2026-12-15 | Hosting: **Fly.io** on the existing Fly account (replaces the Vercel plan), with Neon Free Postgres and Resend free email. Upgrade Neon when traffic needs it. | Approved the hosting spend ("Vercel Pro, free DB and email"), then asked "why is this project not being hosted in fly like my other forkline project?" and chose "Fly.io, reuse my account". Steps: `ops/runbooks/hosting.md`. |
 | 2026-12-15 | Pro pricing and free tier unchanged: $29/month or $199/year, Founding $149 first year. | Chose "Keep everything as is" on the decision card (options were widening the free tier or lowering Pro to $19/$149). |
 | 2026-12-15 | Teams price lowered to **$17/seat/month, billed yearly** ($204/seat/yr, min 3 seats). Pro unchanged for now. | Chose "Yes, $17/seat ($204/yr)" on the decision card. |

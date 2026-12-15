@@ -68,7 +68,7 @@
 The engineering agent configures these. **You create the accounts, hold the owner role, add billing, and grant the agent scoped access.**
 
 - [ ] **3.1 Fly.io** (decided 2026-12-15, replaces Vercel): create the `wrenstep` app on the existing Fly account (~$7–14/mo), set secrets, deploy, add the domain. Steps: `ops/runbooks/hosting.md`. *30 min*
-- [ ] **3.2 Neon:** create a project in AWS US West (Oregon), near Fly's `sjc`. Start on the Free plan; move to Launch (pay as you go) when traffic grows or longer restores are needed. *20 min*
+- [x] **3.2 Database** (done 2026-12-15): Fly Managed Postgres `wrenstep-db`, Developer plan, $4/mo, replaces Neon. Details: `ops/runbooks/hosting.md`.
 - [ ] **3.3 Anthropic Console:** *30 min*
   - Create the organization and add billing.
   - Prepay ~$100 initially.

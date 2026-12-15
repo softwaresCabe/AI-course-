@@ -8,7 +8,9 @@ node_modules
 *.tsbuildinfo
 legacy
 ops
-company
+# company/legal is compiled into the /legal/* pages at build time
+company/*
+!company/legal
 marketing
 Dockerfile
 fly.toml
