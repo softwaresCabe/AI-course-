@@ -378,7 +378,7 @@ If you're responsible for getting your team "AI-ready," here's a rollout plan th
 
 Two things that make this work: 10-minute lessons fit between meetings, and the "show-and-tell" turns training into team practice.
 
-Wrenstep Teams: $25/seat/month billed annually, minimum 3 seats, with an admin progress dashboard. [link to /teams]
+Wrenstep Teams: $17/seat/month billed annually, minimum 3 seats, with an admin progress dashboard. [link to /teams]
 
 ---
 

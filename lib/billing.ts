@@ -7,7 +7,7 @@ import { brand, pricing, type PlanKey } from './brand';
 // Stripe Billing. Create three recurring Prices in Stripe and put their IDs in env:
 //   STRIPE_PRICE_PRO_MONTHLY   $29 / month
 //   STRIPE_PRICE_PRO_ANNUAL    $199 / year
-//   STRIPE_PRICE_TEAMS_ANNUAL  $300 / seat / year  (quantity = seats)
+//   STRIPE_PRICE_TEAMS_ANNUAL  $204 / seat / year  (quantity = seats)
 // Optional: STRIPE_COUPON_FOUNDING (e.g. $50 off once → $149 first year), STRIPE_AUTOMATIC_TAX=1
 
 let stripeClient: Stripe | null = null;
@@ -156,6 +156,11 @@ export async function resumeSubscription(user: User) {
   return true;
 }
 
+/** Pro and Teams use separate portal settings, so a team plan can't be switched into a one-person Pro plan. */
+function portalConfiguration(plan: 'pro' | 'teams' | undefined) {
+  return plan === 'teams' ? process.env.STRIPE_PORTAL_CONFIGURATION_TEAMS : process.env.STRIPE_PORTAL_CONFIGURATION;
+}
+
 export type PortalFlow = 'home' | 'cancel' | 'payment_method' | 'change_plan';
 
 /**
@@ -165,7 +170,8 @@ export type PortalFlow = 'home' | 'cancel' | 'payment_method' | 'change_plan';
 export async function createPortal(user: User, flow: PortalFlow = 'home') {
   if (!user.stripe_customer_id) throw new Error('no customer');
   const returnUrl = `${brand.url}/dashboard?billing=updated`;
-  const sub = flow === 'cancel' || flow === 'change_plan' ? await billingSummary(user.id) : null;
+  const sub = await billingSummary(user.id);
+  const configuration = portalConfiguration(sub?.plan);
   const canAct = !!sub && ACCESS_STATUSES.includes(sub.status);
   let flowData: Stripe.BillingPortal.SessionCreateParams.FlowData | undefined;
   if (flow === 'payment_method') {
@@ -182,7 +188,7 @@ export async function createPortal(user: User, flow: PortalFlow = 'home') {
   const s = await stripe().billingPortal.sessions.create({
     customer: user.stripe_customer_id,
     return_url: `${brand.url}/dashboard`,
-    ...(process.env.STRIPE_PORTAL_CONFIGURATION ? { configuration: process.env.STRIPE_PORTAL_CONFIGURATION } : {}),
+    ...(configuration ? { configuration } : {}),
     ...(flowData ? { flow_data: flowData } : {}),
   });
   return s.url;
@@ -228,6 +234,10 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   }
   if (sub.metadata?.founding === '1' && ['active', 'trialing'].includes(sub.status)) {
     await q('UPDATE users SET founding_at = now() WHERE id = $1 AND founding_at IS NULL', [user.id]);
+  }
+  if (mapped.plan !== 'teams') {
+    // Safety net: if a team's subscription was ever switched to another plan, the team stops granting access.
+    await q("UPDATE teams SET status = 'canceled' WHERE stripe_subscription_id = $1", [sub.id]);
   }
   if (mapped.plan === 'teams') {
     const team = await q1<{ id: string }>('SELECT id FROM teams WHERE stripe_subscription_id = $1', [sub.id]);

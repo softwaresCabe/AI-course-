@@ -13,7 +13,7 @@ Statuses: **Draft** (written, checked by Claude), **Approved** (owner OK), **Sch
 Every draft below was checked for:
 
 - Brand name is Wrenstep everywhere (fixed leftovers: the newsletter is now "Wrenstep Weekly" and the live session "Wrenstep Office Hour").
-- Prices match `lib/brand.ts`: Pro $29/month or $199/year; Founding $149 first year, first 1,000 members or 90 days; Teams $25/seat/month billed annually.
+- Prices match `lib/brand.ts`: Pro $29/month or $199/year; Founding $149 first year, first 1,000 members or 90 days; Teams $17/seat/month billed annually.
 - No invented social proof. Learner counts and milestones are `[BRACKETED]` and filled only with real numbers. L16 was reworded from "what we see from learners" to "what we think", because we have no learners yet.
 - Every video caption carries the AI-teacher disclosure line, and every video CTA points to lesson 1 (free) or a free course, never straight to a paywall.
 - Voiceovers are 110–150 words.

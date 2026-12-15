@@ -8,7 +8,7 @@
 
 | | **Free** | **Pro** | **Teams** |
 |---|---|---|---|
-| **Price** | $0 | **$29/month** or **$199/year** (annual promoted: "$16.58/mo, billed $199 yearly, save 43%") | **$25/seat/month, billed annually** ($300/seat/yr), **minimum 3 seats** |
+| **Price** | $0 | **$29/month** or **$199/year** (annual promoted: "$16.58/mo, billed $199 yearly, save 43%") | **$17/seat/month, billed annually** ($204/seat/yr), **minimum 3 seats** |
 | **Launch offer** | — | **Founding Member: $149 for the first year** (then $199/yr) for the **first 1,000 annual members** | Founding pricing does not apply. A pilot is available instead (see `b2b-playbook.md`). |
 | **Courses** | Full *AI Quickstart* course + **lesson 1 of every course** | **All courses**, both tracks | All courses for every seat |
 | **New courses** | Lesson 1 of each new course | **New courses monthly** | Same as Pro |
@@ -47,7 +47,7 @@ Competitor models, described qualitatively. All prices **(verify)**:
 2. **Retention:** learners study in bursts. Monthly subscribers cancel between bursts, while annual subscribers come back for the next course.
 3. **Price perception:** "$16.58/mo" sits next to "$29/mo", which works as a strong anchor without discounting the monthly plan.
 
-**Why $25/seat/month annual for Teams.** We deliberately price Teams **above** individual annual ($300/seat/yr vs $199). The extra $101 per seat pays for what managers value: **admin visibility, invoicing and accountability**. It's still well below enterprise L&D library pricing. The "$25/seat/mo" framing matches how B2B buyers budget. The 3-seat minimum keeps one- and two-person "teams" on Pro and makes the smallest Teams deal $900/yr. This also blocks the obvious arbitrage: a single learner never pays less through Teams.
+**Why $17/seat/month annual for Teams (owner decision 2026-12-15, was $25).** At $25 a company paid more for Teams ($300/seat/yr) than for separate Pro plans ($199), while invoicing and CSV export weren't built yet. At $204/seat/yr Teams costs about the same as Pro, plus one bill, seat management and a progress dashboard. It needs roughly 50% more seats than $25 to earn the same, at an estimated ~92% margin. Revisit for new customers once invoicing and CSV export ship. The 3-seat minimum keeps one- and two-person "teams" on Pro and makes the smallest Teams deal $612/yr. A single learner still never pays less through Teams.
 
 **Why a 14-day money-back guarantee instead of a free trial.**
 - Trials attract tire-kickers who binge and leave. In education the core value (the content) can be consumed during a trial.

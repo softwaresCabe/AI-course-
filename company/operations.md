@@ -249,7 +249,7 @@ Each agent is a Claude-powered role with its own system prompt, tools, permissio
 >
 > Hi {first_name},
 >
-> Happy to help. Your invoice for **{seats} seats × $300/seat/year = {total}** (plus applicable tax) is attached and also available here: {hosted_invoice_url}
+> Happy to help. Your invoice for **{seats} seats × $204/seat/year = {total}** (plus applicable tax) is attached and also available here: {hosted_invoice_url}
 >
 > - **Invoice number:** {invoice_number}
 > - **Billing period:** {period_start} – {period_end}

@@ -96,7 +96,9 @@ async function coupon() {
   }
 }
 
-async function portal(pro, teams, prices) {
+// Two portal configurations: Pro customers can switch monthly <-> yearly, team admins can change seats.
+// Keeping them apart stops anyone turning a team plan into a one-person Pro plan while the team keeps access.
+async function portal(key, product) {
   const features = {
     customer_update: { enabled: true, allowed_updates: ['email', 'name', 'address', 'tax_id'] },
     invoice_history: { enabled: true },
@@ -111,10 +113,7 @@ async function portal(pro, teams, prices) {
       proration_behavior: 'always_invoice',
       // Moving from yearly to monthly (or fewer seats) waits until the paid period ends, so no one loses paid time.
       schedule_at_period_end: { conditions: [{ type: 'decreasing_item_amount' }, { type: 'shortening_interval' }] },
-      products: [
-        { product: pro.id, prices: [prices.monthly.id, prices.annual.id], adjustable_quantity: { enabled: false } },
-        { product: teams.id, prices: [prices.teams.id], adjustable_quantity: { enabled: true, minimum: P.minSeats, maximum: 500 } },
-      ],
+      products: [product],
     },
   };
   const business_profile = {
@@ -122,13 +121,13 @@ async function portal(pro, teams, prices) {
     privacy_policy_url: `${site}/legal/privacy`,
     terms_of_service_url: `${site}/legal/terms`,
   };
-  const existing = (await stripe.billingPortal.configurations.list({ limit: 100 })).data.find((c) => c.metadata?.wrenstep_key === 'portal_v1');
+  const existing = (await stripe.billingPortal.configurations.list({ limit: 100 })).data.find((c) => c.metadata?.wrenstep_key === key);
   if (existing) {
-    log('  ~ updating portal configuration');
+    log(`  ~ updating portal configuration ${key}`);
     return stripe.billingPortal.configurations.update(existing.id, { features, business_profile, default_return_url: `${site}/dashboard` });
   }
-  log('  + portal configuration');
-  return stripe.billingPortal.configurations.create({ features, business_profile, default_return_url: `${site}/dashboard`, metadata: { wrenstep_key: 'portal_v1' } });
+  log(`  + portal configuration ${key}`);
+  return stripe.billingPortal.configurations.create({ features, business_profile, default_return_url: `${site}/dashboard`, metadata: { wrenstep_key: key } });
 }
 
 const WEBHOOK_EVENTS = [
@@ -163,7 +162,12 @@ const prices = {
   teams: await price('wrenstep_teams_annual', teams.id, P.seatMonthly * 12 * 100, 'year'),
 };
 const c = await coupon();
-const conf = await portal(pro, teams, prices);
+const conf = await portal('portal_v1', { product: pro.id, prices: [prices.monthly.id, prices.annual.id], adjustable_quantity: { enabled: false } });
+const confTeams = await portal('portal_teams_v1', {
+  product: teams.id,
+  prices: [prices.teams.id],
+  adjustable_quantity: { enabled: true, minimum: P.minSeats, maximum: 500 },
+});
 const whUrl = opt('--webhook-url');
 const whSecret = whUrl ? await webhook(whUrl) : null;
 
@@ -173,4 +177,5 @@ log(`STRIPE_PRICE_PRO_ANNUAL=${prices.annual.id}`);
 log(`STRIPE_PRICE_TEAMS_ANNUAL=${prices.teams.id}`);
 log(`STRIPE_COUPON_FOUNDING=${c.id}`);
 log(`STRIPE_PORTAL_CONFIGURATION=${conf.id}`);
+log(`STRIPE_PORTAL_CONFIGURATION_TEAMS=${confTeams.id}`);
 if (whSecret) log(`STRIPE_WEBHOOK_SECRET=${whSecret}`);

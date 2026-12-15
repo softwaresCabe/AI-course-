@@ -31,7 +31,7 @@ export default function Teams() {
           <form action="/checkout" method="get" className="card self-start p-7">
             <input type="hidden" name="plan" value="teams_annual" />
             <div className="font-display text-xl font-bold">Start your team</div>
-            <p className="mt-1 text-sm text-ink-mute">${pricing.teams.perSeatMonthly}/seat/month, billed yearly. Minimum {pricing.teams.minSeats} seats.</p>
+            <p className="mt-1 text-sm text-ink-mute">${pricing.teams.perSeatMonthly}/seat/month, billed yearly. Minimum {pricing.teams.minSeats} seats, and you take one of them.</p>
             <label className="mt-5 block text-sm font-semibold" htmlFor="team">Team name</label>
             <input id="team" name="team" required maxLength={80} placeholder="Acme Marketing" className="input mt-1" />
             <label className="mt-4 block text-sm font-semibold" htmlFor="seats">Seats</label>

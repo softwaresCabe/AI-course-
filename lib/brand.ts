@@ -23,7 +23,7 @@ export const pricing = {
     annual: 199, // ≈ $16.58/mo — the default choice on the pricing page
     founding: 149, // first-year price for Founding Members (Stripe coupon)
   },
-  teams: { perSeatMonthly: 25, minSeats: 3 },
+  teams: { perSeatMonthly: 17, minSeats: 3 }, // owner decision 2026-12-15 (was $25)
   guaranteeDays: 14,
   freeTutorMessagesPerDay: 5,
   proTutorMessagesPerDay: 100,
