@@ -208,6 +208,19 @@ async function main() {
   await stripe.invoices.pay(typeof latest === 'string' ? latest : latest.id, { payment_method: pm.id });
   check(await dashHas('renews automatically on'), 'paying the invoice clears the warning');
 
+  log('\nPro → Teams (one subscription, prorated)');
+  if (process.env.STRIPE_PRICE_TEAMS_ANNUAL) {
+    r = await http('GET', '/checkout?plan=teams_annual&seats=3&team=Switch%20Team');
+    const sw = r.headers.get('location') || '';
+    check(sw.includes('/billing/switch-to-teams'), 'buying Teams as a Pro customer goes to the switch page, not a second checkout');
+    const page = await (await http('GET', sw.replace(/^https?:\/\/[^/]+/, ''))).text();
+    check(page.includes('Charged today') && page.includes('Keep my Pro plan'), 'switch page shows the amount due today and a way out');
+    r = await http('POST', '/billing/switch-to-teams/confirm', null, { seats: '3', team: 'Switch Team' });
+    check((r.headers.get('location') || '').includes('welcome=teams'), 'switch confirmed');
+    check(await dashHas('Teams (3 seats)'), 'dashboard shows Teams (3 seats) on the same subscription');
+    check((await stripe.subscriptions.list({ customer: customerId, status: 'active' })).data.length === 1, 'still exactly one active subscription');
+  } else log('  - STRIPE_PRICE_TEAMS_ANNUAL not set, skipping');
+
   log('\nSubscription ends');
   await stripe.subscriptions.cancel(sub.id);
   check(await waitFor('free', async () => (await me()).pro === false), 'access removed when the subscription ends');

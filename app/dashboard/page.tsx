@@ -35,7 +35,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const doneBy = new Map<string, Set<string>>();
   for (const r of doneRows) (doneBy.get(r.course_slug) ?? doneBy.set(r.course_slug, new Set()).get(r.course_slug)!).add(r.lesson_slug);
   const certs = await q<{ id: string; course_slug: string; issued_at: string }>('SELECT id, course_slug, issued_at FROM certificates WHERE user_id = $1 AND revoked_at IS NULL ORDER BY issued_at DESC', [user.id]);
-  const team = user.team_id ? await q1<{ id: string; name: string; seats: number; invite_code: string; owner_user_id: string }>('SELECT * FROM teams WHERE id = $1', [user.team_id]) : undefined;
+  const team = user.team_id ? await q1<{ id: string; name: string; seats: number; invite_code: string; owner_user_id: string }>("SELECT * FROM teams WHERE id = $1 AND status IN ('active', 'trialing', 'past_due')", [user.team_id]) : undefined;
   const isTeamOwner = team?.owner_user_id === user.id;
   const members = isTeamOwner
     ? await q<{ id: string; email: string; name: string | null; lessons: number; certs: number }>(
@@ -65,8 +65,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     <div className="container-x py-12">
       {welcome === 'pro' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">🎉 Welcome to Pro! Every course and certificate is unlocked. Your receipt is on its way.</div>}
       {welcome === 'teams' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">🎉 Your team is set up. Share the invite link below with your teammates.</div>}
-      {billingNotice === 'already' && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">You already have a plan, so we didn’t start a new one. To switch plans, use “Change plan” below.</div>}
+      {billingNotice === 'already' && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">You already have a plan, so we didn’t start a new one. To switch between monthly and yearly, use “Change plan” below. To move your team onto Teams, start from the Teams page.</div>}
       {billingNotice === 'updated' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your billing changes are saved.</div>}
+      {billingNotice === 'switch_failed' && <div className="mb-6 rounded-2xl bg-spark-soft p-4 font-medium">We couldn’t move you to Teams because the payment didn’t go through. Your Pro plan is unchanged. Update your card and try again.</div>}
       {billingNotice === 'resumed' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your plan is back on. Nothing was charged today.</div>}
       {billingNotice === 'unavailable' && <div className="mb-6 rounded-2xl bg-spark-soft p-4 font-medium">Billing is unavailable right now. Please try again in a minute, or email {brand.supportEmail}.</div>}
       {teamNotice && TEAM_NOTICES[teamNotice] && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">{TEAM_NOTICES[teamNotice]}</div>}
