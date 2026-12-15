@@ -5,7 +5,8 @@
 //   checkout sessions (monthly, Founding) with renewal terms → subscribe → access + dashboard billing card
 //   → double-checkout guard → portal deep links (cancel, change plan, card, home) → cancel at period end
 //   → resume → monthly→yearly switch → failed payment (past_due, keeps access, "Update card") → recovery
-//   → immediate cancel (back to free) → can subscribe again → bad webhook signature rejected.
+//   → immediate cancel (back to free) → can subscribe again → Teams (buy, seats, cancel via cancel_at)
+//   → bad webhook signature rejected.
 //
 // Needs: the Stripe CLI (`brew install stripe/stripe-cli/stripe`), and in .env.local a test key plus the
 // price ids from scripts/stripe-setup.mjs. Stop `npm run dev` first (both use the embedded database).
@@ -35,6 +36,7 @@ for (const k of ['STRIPE_PRICE_PRO_MONTHLY', 'STRIPE_PRICE_PRO_ANNUAL']) {
 }
 const stripe = new Stripe(key);
 const children = [];
+let customerId;
 let failures = 0;
 const log = (...a) => console.log(...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -83,7 +85,8 @@ const dashHas = (text) => waitFor(text, async () => (await dashboard()).includes
 
 // ---- processes ----
 function run(cmd, args, env) {
-  const p = spawn(cmd, args, { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'] });
+  // Own process group, so cleanup also stops anything the command starts (next dev workers, the CLI).
+  const p = spawn(cmd, args, { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
   const out = [];
   p.stdout.on('data', (d) => out.push(d));
   p.stderr.on('data', (d) => out.push(d));
@@ -104,7 +107,7 @@ async function webhookSecret() {
 async function main() {
   log('Starting Stripe CLI forwarder and app server (test mode)…');
   const secret = await webhookSecret();
-  const listen = run('stripe', ['listen', '--api-key', key, '--forward-to', `${BASE}/api/stripe/webhook`], process.env);
+  const listen = run('stripe', ['listen', '--api-key', key, '--all-snapshot', '--forward-to', `${BASE}/api/stripe/webhook`], process.env);
   const env = {
     ...process.env,
     STRIPE_WEBHOOK_SECRET: secret,
@@ -135,7 +138,7 @@ async function main() {
   const cs = csId ? await stripe.checkout.sessions.retrieve(csId) : null;
   check(cs?.mode === 'subscription' && cs?.custom_text?.submit?.message?.includes('Renews automatically every month'), 'renewal terms shown above the pay button');
   check(cs?.allow_promotion_codes === true, 'promo codes allowed on regular checkout');
-  const customerId = typeof cs?.customer === 'string' ? cs.customer : cs?.customer?.id;
+  customerId = typeof cs?.customer === 'string' ? cs.customer : cs?.customer?.id;
   if (!check(!!customerId, 'Stripe customer created for the user')) throw new Error('no customer');
 
   r = await http('GET', '/checkout?plan=pro_annual&founding=1');
@@ -183,7 +186,13 @@ async function main() {
   log('\nFailed payment');
   const bad = await stripe.paymentMethods.attach('pm_card_chargeCustomerFail', { customer: customerId });
   await stripe.customers.update(customerId, { invoice_settings: { default_payment_method: bad.id } });
-  await stripe.subscriptions.update(sub.id, { default_payment_method: bad.id, billing_cycle_anchor: 'now', proration_behavior: 'none', payment_behavior: 'allow_incomplete' });
+  // An immediate prorated charge on the failing card (a second unit, invoiced now) makes the payment fail.
+  await stripe.subscriptions.update(sub.id, {
+    default_payment_method: bad.id,
+    items: [{ id: sub.items.data[0].id, quantity: 2 }],
+    proration_behavior: 'always_invoice',
+    payment_behavior: 'allow_incomplete',
+  });
   check(await waitFor('past_due', async () => (await stripe.subscriptions.retrieve(sub.id)).status === 'past_due'), 'Stripe marks the subscription past due');
   check(await dashHas('Your last payment didn’t go through'), 'dashboard warns about the failed payment');
   check((await dashboard()).includes('Update card'), '"Update card" button shown');
@@ -201,11 +210,39 @@ async function main() {
   r = await http('GET', '/checkout?plan=pro_monthly');
   check((r.headers.get('location') || '').startsWith('https://checkout.stripe.com/'), 'a former subscriber can subscribe again');
 
+  log('\nTeams: buy, change seats, cancel the way the portal does');
+  if (process.env.STRIPE_PRICE_TEAMS_ANNUAL) {
+    r = await http('GET', '/checkout?plan=teams_annual&seats=3&team=E2E%20Team');
+    const tcs = (r.headers.get('location') || '').match(/cs_test_\w+/)?.[0];
+    const tSession = tcs ? await stripe.checkout.sessions.retrieve(tcs, { expand: ['line_items'] }) : null;
+    check(tSession?.line_items?.data[0]?.quantity === 3, 'Teams checkout for 3 seats');
+    check(tSession?.custom_text?.submit?.message?.includes('per seat'), 'Teams renewal terms say per seat');
+    let team = await stripe.subscriptions.create({
+      customer: customerId,
+      default_payment_method: pm.id,
+      items: [{ price: process.env.STRIPE_PRICE_TEAMS_ANNUAL, quantity: 3 }],
+      metadata: { plan: 'teams_annual', team_name: 'E2E Team' },
+    });
+    check(await dashHas('Teams (3 seats)'), 'dashboard shows Teams (3 seats)');
+    check((await dashboard()).includes('Team: E2E Team'), 'team section with invite link');
+    check((await me()).pro === true, 'team owner has Pro access');
+    team = await stripe.subscriptions.update(team.id, { items: [{ id: team.items.data[0].id, quantity: 5 }], proration_behavior: 'always_invoice' });
+    check(await dashHas('Teams (5 seats)'), 'seat change shows 5 seats');
+    // The portal schedules a cancel with cancel_at (newer API), not cancel_at_period_end.
+    const periodEnd = team.items.data[0].current_period_end;
+    await stripe.subscriptions.update(team.id, { cancel_at: periodEnd });
+    check(await dashHas('Canceled. You keep full access until'), 'cancel via cancel_at shows as canceled with an end date');
+    check((await dashboard()).includes('Resume plan'), '"Resume plan" shown after a cancel_at cancel');
+    await stripe.subscriptions.update(team.id, { cancel_at: '' });
+    check(await dashHas('renews automatically on'), 'clearing cancel_at resumes the plan');
+    await stripe.subscriptions.cancel(team.id);
+    check(await waitFor('free', async () => (await me()).pro === false), 'access removed when the team plan ends');
+  } else log('  - STRIPE_PRICE_TEAMS_ANNUAL not set, skipping Teams');
+
   log('\nWebhook security');
   r = await fetch(BASE + '/api/stripe/webhook', { method: 'POST', body: '{}', headers: { 'stripe-signature': 't=1,v1=bad' } });
   check(r.status === 400, `unsigned webhook rejected (${r.status})`);
 
-  await stripe.customers.del(customerId).catch(() => {});
 }
 
 main()
@@ -213,8 +250,20 @@ main()
     failures++;
     console.error('\n' + (e?.stack || e));
   })
-  .finally(() => {
-    for (const c of children) c.kill('SIGTERM');
+  .finally(async () => {
+    // Always clean up, even after a failure: delete the throwaway customer (cancels its subscriptions) and stop processes.
+    if (customerId) await stripe.customers.del(customerId).catch(() => {});
+    for (const c of children) {
+      try {
+        process.kill(-c.pid, 'SIGTERM');
+      } catch {}
+    }
+    await sleep(1500);
+    for (const c of children) {
+      try {
+        process.kill(-c.pid, 'SIGKILL');
+      } catch {}
+    }
     log(failures ? `\n${failures} check(s) failed` : '\nAll billing checks passed');
     process.exit(failures ? 1 : 0);
   });

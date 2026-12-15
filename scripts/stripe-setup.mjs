@@ -2,7 +2,7 @@
 // One-time Stripe setup for Wrenstep. Safe to re-run: it finds what already exists by lookup key / id.
 //
 // Creates (in whichever Stripe mode the key belongs to):
-//   - Products "Wrenstep Pro" and "Wrenstep Teams", and three recurring prices from lib/brand.ts
+//   - Products "Wrenstep Pro" and "Wrenstep Teams (per seat)", and three recurring prices from lib/brand.ts
 //   - The Founding Member coupon ($pro.annual - $pro.founding off, first year only)
 //   - A Customer Portal configuration with no dark patterns: cancel at period end in one step (no retention
 //     offer, no required survey), switch monthly <-> yearly, team seat changes, card updates, invoices
@@ -59,8 +59,12 @@ const stripe = new Stripe(key);
 const log = (...a) => console.log(...a);
 
 async function product(lookup, name, description) {
-  const found = await stripe.products.search({ query: `metadata['wrenstep_key']:'${lookup}'` }).catch(() => ({ data: [] }));
-  if (found.data[0]) return found.data[0];
+  // list, not search: search results lag a minute behind, so a quick re-run would create duplicates.
+  for await (const p of stripe.products.list({ active: true, limit: 100 })) {
+    if (p.metadata?.wrenstep_key !== lookup) continue;
+    if (p.name !== name || p.description !== description) return stripe.products.update(p.id, { name, description });
+    return p;
+  }
   log(`  + product ${name}`);
   return stripe.products.create({ name, description, metadata: { wrenstep_key: lookup } });
 }
@@ -98,7 +102,8 @@ async function portal(pro, teams, prices) {
     invoice_history: { enabled: true },
     payment_method_update: { enabled: true },
     // Cancel ends access at the end of the paid period. No retention coupon, no required reason survey.
-    subscription_cancel: { enabled: true, mode: 'at_period_end', proration_behavior: 'none', cancellation_reason: { enabled: false, options: [] } },
+    // (cancellation_reason is left out on purpose: that keeps the reason survey off.)
+    subscription_cancel: { enabled: true, mode: 'at_period_end', proration_behavior: 'none' },
     subscription_pause: { enabled: false },
     subscription_update: {
       enabled: true,
@@ -150,7 +155,8 @@ async function webhook(url) {
 
 log(`Stripe setup (${live ? 'LIVE' : 'test'} mode), prices from lib/brand.ts: Pro $${P.monthly}/mo, $${P.annual}/yr, Founding $${P.founding} first year, Teams $${P.seatMonthly}/seat/mo billed yearly`);
 const pro = await product('pro', 'Wrenstep Pro', 'Every course, certificate and the AI tutor.');
-const teams = await product('teams', 'Wrenstep Teams', 'Pro for every seat, plus the team dashboard.');
+// "per seat" is in the name because the portal's change-plan screen shows only the name and the unit price.
+const teams = await product('teams', 'Wrenstep Teams (per seat)', 'Pro for every seat, plus the team dashboard. Billed yearly per seat.');
 const prices = {
   monthly: await price('wrenstep_pro_monthly', pro.id, P.monthly * 100, 'month'),
   annual: await price('wrenstep_pro_annual', pro.id, P.annual * 100, 'year'),
