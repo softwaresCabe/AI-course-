@@ -37,3 +37,18 @@ Each step needs the owner. Claude never switches to live mode on its own.
 
 Passed: `npm run test:stripe` (all checks), and by hand: pay with 4242 on Checkout, monthly to yearly in the portal ($170 prorated), cancel in the portal (two clicks, no survey or offer), resume.
 Not yet tested: Teams paid through Checkout, completing Pro to Teams, yearly to monthly, the Founding price through to payment, 3-D Secure cards, receipt emails, anything in live mode.
+
+## Live Stripe ids (created 2026-12-15)
+
+Not secrets. These go in the host's environment at launch, never in `.env.local` (live ids don't work with a test key). The live webhook (and `STRIPE_WEBHOOK_SECRET`) comes after hosting.
+
+```
+STRIPE_PRICE_PRO_MONTHLY=price_1Un222A2GXK7PvEUfVF9ky8F
+STRIPE_PRICE_PRO_ANNUAL=price_1Un222A2GXK7PvEUZ9l8v5NH
+STRIPE_PRICE_TEAMS_ANNUAL=price_1Un222A2GXK7PvEUNHgAse7C
+STRIPE_COUPON_FOUNDING=wrenstep_founding_149
+STRIPE_PORTAL_CONFIGURATION=bpc_1Un223A2GXK7PvEUNsgbQOvG
+STRIPE_PORTAL_CONFIGURATION_TEAMS=bpc_1Un223A2GXK7PvEUJ0ccEDFf
+```
+
+Re-run live setup (updates in place): `NEXT_PUBLIC_SITE_URL=https://wrenstep.com node --env-file=.env.live.local scripts/stripe-setup.mjs --live`
