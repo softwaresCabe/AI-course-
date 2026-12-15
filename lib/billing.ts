@@ -7,7 +7,7 @@ import { brand, pricing, type PlanKey } from './brand';
 // Stripe Billing. Create three recurring Prices in Stripe and put their IDs in env:
 //   STRIPE_PRICE_PRO_MONTHLY   $29 / month
 //   STRIPE_PRICE_PRO_ANNUAL    $199 / year
-//   STRIPE_PRICE_TEAMS_ANNUAL  $300 / seat / year  (quantity = seats)
+//   STRIPE_PRICE_TEAMS_ANNUAL  $204 / seat / year  (quantity = seats)
 // Optional: STRIPE_COUPON_FOUNDING (e.g. $50 off once → $149 first year), STRIPE_AUTOMATIC_TAX=1
 
 let stripeClient: Stripe | null = null;

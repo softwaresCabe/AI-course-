@@ -28,7 +28,7 @@
 - **Monetization:**
   - **Free:** the full AI Quickstart course and its certificate, plus lesson 1 of every course.
   - **Pro:** $29/mo or $199/yr, with an optional Founding Member coupon.
-  - **Teams:** $25/seat/mo billed annually, with invite links and an admin progress table.
+  - **Teams:** $17/seat/mo billed annually, with invite links and an admin progress table.
   - Payments use Stripe Checkout, the billing portal and webhooks.
   - Referral reward is "give a month, get a month" as Stripe credit.
 - **Growth plumbing:**

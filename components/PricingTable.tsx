@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import { pricing } from '@/lib/brand';
 
 export default function PricingTable({
   monthly,
@@ -81,7 +82,7 @@ export default function PricingTable({
           <h2 className="font-display text-xl font-bold">Teams</h2>
           <p className="mt-1 text-sm text-ink-mute">Upskill everyone on AI</p>
           <div className="mt-5 flex items-baseline gap-2">
-            <span className="font-display text-5xl font-extrabold">$25</span>
+            <span className="font-display text-5xl font-extrabold">${pricing.teams.perSeatMonthly}</span>
             <span className="text-sm text-ink-mute">/seat/month</span>
           </div>
           <p className="mt-1 h-5 text-xs text-ink-mute">Billed yearly · from 3 seats</p>

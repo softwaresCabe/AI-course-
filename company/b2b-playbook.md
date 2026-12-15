@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Plan** | **Wrenstep Teams**: $25/seat/month **billed annually** ($300/seat/year), **minimum 3 seats** |
+| **Plan** | **Wrenstep Teams**: $17/seat/month **billed annually** ($204/seat/year), **minimum 3 seats** |
 | **Includes** | Everything in Pro for every seat: all courses in both tracks, AI tutor (fair use ~100 msgs/day), all certificates, new courses monthly |
 | **Plus** | **Admin dashboard:** invite/remove seats, see progress and completion by person and course, certificates earned, CSV export. Invoice billing (card, ACH, wire). Priority support (4 business hours). Onboarding call. |
 | **Volume** | 3–24 seats list. 25–99 seats: $270/seat. 100+: custom (floor $225). 2-year prepay: an extra −5%. All volume pricing needs founder approval (`pricing.md` §5). |
@@ -166,7 +166,7 @@ and a before/after time-saved survey, in 30 days.
 - Permission to use anonymized, aggregate results in a case study (optional)
 
 ## If it works: the conversion
-- **Wrenstep Teams:** [N] seats × $300/seat/year = **$[total]/year** (plus applicable tax)
+- **Wrenstep Teams:** [N] seats × $204/seat/year = **$[total]/year** (plus applicable tax)
   [volume pricing if ≥ 25 seats, founder-approved]
 - Pilot learners keep their progress and certificates
 - Decision date: [pilot end + 7 days]. 14-day money-back guarantee on the first invoice.

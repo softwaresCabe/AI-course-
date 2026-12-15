@@ -175,7 +175,7 @@
 1. The whole team takes **AI Quickstart**, which is free for everyone anyway, within 2 weeks.
 2. We run a 30-minute live kickoff (a human host) and a 30-minute wrap-up.
 3. We send the champion a short summary: how many started, completed and earned the certificate (from the free accounts the learners linked with their company email, and only with the learners' consent), plus 3 recommended role-specific courses.
-4. Close: convert to **Teams** ($25/seat/month billed annually, min 3 seats) for the dashboard and every course. The standard 14-day money-back guarantee applies.
+4. Close: convert to **Teams** ($17/seat/month billed annually, min 3 seats) for the dashboard and every course. The standard 14-day money-back guarantee applies.
 
 **Volume:** 15 personalized outreach messages/day, 4 days/week, from Day 29. Target 15 pilots started and 4 paid Teams accounts by Day 90.
 

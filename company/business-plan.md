@@ -97,7 +97,7 @@ The full rationale is in `pricing.md`.
 |---|---|---|
 | **Free** | $0 | Full *AI Quickstart* course, lesson 1 of every course, 5 AI tutor messages/day, free guides |
 | **Pro** | **$29/mo** or **$199/yr** (annual promoted, "$16.58/mo") | All courses, AI tutor (fair use ~100 msgs/day), all certificates, new courses monthly |
-| **Teams** | **$25/seat/mo billed annually** ($300/seat/yr), min 3 seats | Pro for every seat plus an admin progress dashboard and invoice billing |
+| **Teams** | **$17/seat/mo billed annually** ($204/seat/yr), min 3 seats | Pro for every seat plus an admin progress dashboard and invoice billing |
 | **Founding Member** | **$149 first year** (then $199/yr) | Pro annual. Limited to the first 1,000 annual members. |
 | **Guarantee** | 14-day money-back | Offered instead of a free trial |
 
