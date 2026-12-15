@@ -161,6 +161,59 @@ function portalConfiguration(plan: 'pro' | 'teams' | undefined) {
   return plan === 'teams' ? process.env.STRIPE_PORTAL_CONFIGURATION_TEAMS : process.env.STRIPE_PORTAL_CONFIGURATION;
 }
 
+/** The user's own Pro subscription that can be turned into a Teams plan (not already canceling, not a team). */
+async function switchablePro(user: User) {
+  const sub = await billingSummary(user.id);
+  if (!sub || sub.plan !== 'pro' || !['active', 'trialing'].includes(sub.status) || sub.cancelAtPeriodEnd) return null;
+  return sub;
+}
+
+const teamSeats = (n: unknown) => Math.max(pricing.teams.minSeats, Math.min(500, Math.floor(Number(n) || pricing.teams.minSeats)));
+
+/** What switching Pro → Teams costs today: Teams for the seats, minus credit for unused Pro time. */
+export async function previewSwitchToTeams(user: User, seats: number) {
+  const sub = await switchablePro(user);
+  if (!sub || !user.stripe_customer_id) return null;
+  const current = await stripe().subscriptions.retrieve(sub.stripeSubscriptionId);
+  const preview = await stripe().invoices.createPreview({
+    customer: user.stripe_customer_id,
+    subscription: current.id,
+    subscription_details: {
+      items: [{ id: current.items.data[0].id, price: priceId('teams_annual'), quantity: teamSeats(seats) }],
+      proration_behavior: 'always_invoice',
+    },
+  });
+  return { seats: teamSeats(seats), dueTodayCents: preview.amount_due, renewsYearlyCents: pricing.teams.perSeatMonthly * 12 * 100 * teamSeats(seats) };
+}
+
+/** Turn the user's Pro plan into a Teams plan in place (one subscription, prorated), so nobody is billed twice. */
+export async function switchToTeams(user: User, seats: number, teamName: string) {
+  const sub = await switchablePro(user);
+  if (!sub) return false;
+  const current = await stripe().subscriptions.retrieve(sub.stripeSubscriptionId);
+  // Team name first (pending_if_incomplete updates can't carry metadata), so the webhook names the team right.
+  await stripe().subscriptions.update(current.id, { metadata: { ...current.metadata, team_name: teamName.slice(0, 80) } });
+  const updated = await stripe().subscriptions.update(current.id, {
+    items: [{ id: current.items.data[0].id, price: priceId('teams_annual'), quantity: teamSeats(seats) }],
+    proration_behavior: 'always_invoice',
+    // If the card fails, nothing changes: the plan stays Pro.
+    payment_behavior: 'pending_if_incomplete',
+  });
+  if (updated.pending_update) {
+    // Payment declined (or needs extra bank approval): the plan stays Pro. Void the switch invoice so Stripe
+    // never retries it later and surprises the customer with a charge they were told didn't happen.
+    const inv = updated.latest_invoice;
+    const invId = typeof inv === 'string' ? inv : inv?.id;
+    if (invId) await stripe().invoices.voidInvoice(invId).catch((e) => console.error('[billing] void switch invoice failed', e));
+    // Put the old team name back (Stripe merges metadata, so an empty string is what clears it).
+    await stripe().subscriptions.update(current.id, { metadata: { team_name: current.metadata?.team_name ?? '' } }).catch(() => {});
+    throw new Error('payment for the switch did not go through');
+  }
+  await syncSubscription(await stripe().subscriptions.retrieve(updated.id));
+  await track('switched_to_teams', { seats: teamSeats(seats) }, user.id);
+  return true;
+}
+
 export type PortalFlow = 'home' | 'cancel' | 'payment_method' | 'change_plan';
 
 /**

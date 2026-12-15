@@ -206,7 +206,21 @@ async function main() {
   const latest = (await stripe.subscriptions.retrieve(sub.id)).latest_invoice;
   await stripe.subscriptions.update(sub.id, { default_payment_method: pm.id });
   await stripe.invoices.pay(typeof latest === 'string' ? latest : latest.id, { payment_method: pm.id });
-  check(await dashHas('renews automatically on'), 'paying the invoice clears the warning');
+  // A past-due card also says "renews automatically", so wait for the warning itself to go away.
+  check(await waitFor('recovered', async () => !(await dashboard()).includes('Your last payment didn’t go through')), 'paying the invoice clears the warning');
+
+  log('\nPro → Teams (one subscription, prorated)');
+  if (process.env.STRIPE_PRICE_TEAMS_ANNUAL) {
+    r = await http('GET', '/checkout?plan=teams_annual&seats=3&team=Switch%20Team');
+    const sw = r.headers.get('location') || '';
+    check(sw.includes('/billing/switch-to-teams'), 'buying Teams as a Pro customer goes to the switch page, not a second checkout');
+    const page = await (await http('GET', sw.replace(/^https?:\/\/[^/]+/, ''))).text();
+    check(page.includes('Charged today') && page.includes('Keep my Pro plan'), 'switch page shows the amount due today and a way out');
+    r = await http('POST', '/billing/switch-to-teams/confirm', null, { seats: '3', team: 'Switch Team' });
+    check((r.headers.get('location') || '').includes('welcome=teams'), 'switch confirmed');
+    check(await dashHas('Teams (3 seats)'), 'dashboard shows Teams (3 seats) on the same subscription');
+    check((await stripe.subscriptions.list({ customer: customerId, status: 'active' })).data.length === 1, 'still exactly one active subscription');
+  } else log('  - STRIPE_PRICE_TEAMS_ANNUAL not set, skipping');
 
   log('\nSubscription ends');
   await stripe.subscriptions.cancel(sub.id);
@@ -229,6 +243,9 @@ async function main() {
       items: [{ price: process.env.STRIPE_PRICE_TEAMS_ANNUAL, quantity: 3 }],
       metadata: { plan: 'teams_annual', team_name: 'E2E Team' },
     });
+    // The plan that just ended also reads "Teams (3 seats)", so wait for the new team and access first.
+    await dashHas('Team: E2E Team');
+    await waitFor('pro', async () => (await me()).pro === true);
     check(await dashHas('Teams (3 seats)'), 'dashboard shows Teams (3 seats)');
     check((await dashboard()).includes('Team: E2E Team'), 'team section with invite link');
     check((await me()).pro === true, 'team owner has Pro access');

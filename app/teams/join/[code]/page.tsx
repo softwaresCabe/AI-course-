@@ -5,6 +5,12 @@ import { q, q1, track } from '@/lib/db';
 
 export const metadata = { title: 'Join your team', robots: { index: false } };
 
+const LIVE = ['active', 'trialing', 'past_due'];
+async function currentTeamActive(teamId: string) {
+  const t = await q1<{ status: string }>('SELECT status FROM teams WHERE id = $1', [teamId]);
+  return !!t && LIVE.includes(t.status);
+}
+
 export default async function Join({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
   const user = await getUser();
@@ -13,7 +19,7 @@ export default async function Join({ params }: { params: Promise<{ code: string 
   let message: string;
   if (!team || !['active', 'trialing', 'past_due'].includes(team.status)) message = 'This invite link isn’t valid anymore. Ask your team admin for a new one.';
   else if (user.team_id === team.id) message = `You’re already on ${team.name}.`;
-  else if (user.team_id) message = 'You’re already on another team. Leave it from your dashboard first, then open this link again.';
+  else if (user.team_id && (await currentTeamActive(user.team_id))) message = 'You’re already on another team. Leave it from your dashboard first, then open this link again.';
   else {
     const used = await q1<{ n: number }>('SELECT count(*)::int AS n FROM users WHERE team_id = $1', [team.id]);
     if ((used?.n ?? 0) >= team.seats) message = `${team.name} has used all ${team.seats} seats. Ask your admin to add a seat.`;
