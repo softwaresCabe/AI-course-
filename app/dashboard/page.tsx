@@ -144,6 +144,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <p className="mt-1 text-sm text-ink-mute">
             {members.length} of {team.seats} seats used (you take one). Anyone with this link can join while seats are free:
           </p>
+          {members.length > team.seats && (
+            <p className="mt-3 rounded-xl bg-spark-soft p-3 text-sm font-medium">
+              Your team has {members.length - team.seats} more {members.length - team.seats === 1 ? 'person' : 'people'} than seats. Remove someone below or add seats.
+            </p>
+          )}
           <div className="mt-3 max-w-xl"><CopyField value={`${brand.url}/teams/join/${team.invite_code}`} /></div>
           <div className="mt-3 flex flex-wrap gap-2">
             {user.stripe_customer_id && <PortalButton flow="change_plan" label="Add or remove seats" />}

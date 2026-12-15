@@ -42,7 +42,7 @@ export default async function Pricing({ searchParams }: { searchParams: Promise<
           ['Can I cancel anytime?', 'Yes. Manage or cancel your plan from your dashboard in two clicks. You keep access until the end of the period you paid for.'],
           ['What’s the money-back guarantee?', `Email us within ${pricing.guaranteeDays} days of your first payment and we’ll refund it in full. No hoops.`],
           ['Do certificates expire?', 'No. Your certificates stay verifiable even if you cancel, unless revoked for misuse under our certificate policy.'],
-          ['Can my company pay?', 'Yes. Choose Teams for invoice billing and an admin dashboard, or expense Pro with the receipt Stripe emails you.'],
+          ['Can my company pay?', 'Yes. Choose Teams for one yearly bill and an admin dashboard, or expense Pro with the receipt Stripe emails you.'],
         ].map(([q, a]) => (
           <div key={q} className="card p-5">
             <div className="font-semibold">{q}</div>

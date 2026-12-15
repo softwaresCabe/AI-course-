@@ -89,7 +89,7 @@ export default function PricingTable({
             <li>✓ Everything in Pro for every seat</li>
             <li>✓ Admin dashboard: progress & certificates</li>
             <li>✓ Invite link, add seats anytime</li>
-            <li>✓ Invoice billing</li>
+            <li>✓ One yearly bill for the whole team</li>
           </ul>
           <Link href="/teams" className="btn-ghost mt-8">Set up a team</Link>
         </div>
