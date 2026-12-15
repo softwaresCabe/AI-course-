@@ -57,7 +57,7 @@ node scripts/build-content.mjs --only <course-slug>
 
 ## Deploy (about 30 minutes)
 
-1. **Neon:** create a Postgres database and copy `DATABASE_URL`. The schema applies itself on first request, or run `npm run db:init`.
+1. **Database:** Fly Managed Postgres. `fly mpg create`, then `fly mpg attach` sets `DATABASE_URL`. Any Postgres works. The schema applies itself on first request, or run `npm run db:init`.
 2. **Stripe:** `npm run stripe:setup` creates the products, the three prices (from `lib/brand.ts`), the Founding coupon and a Customer Portal configuration, then prints the env lines to add. It refuses a live key unless you pass `--live`. Add `--webhook-url https://<domain>/api/stripe/webhook` to also create the webhook endpoint with the right events. Check the whole billing flow in test mode with `npm run test:stripe` (needs the Stripe CLI; see `ops/runbooks/billing.md`).
 3. **Resend:** verify your domain and get `RESEND_API_KEY`.
 4. **Anthropic:** get `ANTHROPIC_API_KEY`. The tutor and grader default to `claude-opus-5-5`. Set `TUTOR_MODEL` and/or `TUTOR_OVERFLOW_MODEL` to cheaper models to lower costs; see `company/unit-economics.md`.

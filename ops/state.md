@@ -16,7 +16,8 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 | Content bank (approved social posts) | 0 approved; 34 video scripts, 20 LinkedIn posts and the email sequences tracked as drafts in `marketing/content-bank.md` |
 | Teacher voice audio | AI Quickstart: generated with ElevenLabs (35 slides, 6 lessons, 2026-12-14). Other courses: browser voice fallback |
 | Domain | wrenstep.com (Squarespace Domains, registered 2026-12-14; turn on auto-renew) |
-| Hosting, Stripe live, email sending | Not set up (owner decided: last) |
+| Hosting | Live at wrenstep.fly.dev with Fly Managed Postgres (2026-12-15). Not launched: wrenstep.com still points to Squarespace |
+| Email sending, AI tutor, checkout | Keys are set on Fly (2026-12-15), none tested in production yet. Sign-in waits on the wrenstep.com DNS change |
 | CI (GitHub Actions) | Content check, typecheck, lint, build and the end-to-end learner journey (`npm run test:e2e`) on every pull request and on `main` |
 | Unattended-run permissions | Allow rules in `.claude/settings.json` (2026-12-14) |
 
@@ -56,4 +57,6 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 - **Scheduled runs can't push** (found 2026-12-14): the repository is not attached to the Wrenstep scheduled runs. Owner adds it at claude.ai/code/routines. Runs paste their ops/ output in the reply until then.
 - Domain, company mailbox, Gmail connector, social accounts, scheduler, ElevenLabs and Stripe: waiting on the owner (`ops/access-setup.md` Stage B/C). wrenstep.com bought 2026-12-14 (Squarespace Domains, expires 2027-12-14, transfer lock on). Next owner step: Google Workspace mailbox on wrenstep.com.
-- Hosting: owner decided this is last.
+- Hosting: waiting on the owner for the Stripe webhook, the Squarespace DNS change and the smoke test (`ops/runbooks/hosting.md` steps 8, 9 and 11).
+- Legal pages are public on wrenstep.fly.dev with unfilled placeholders, and the privacy policy and `company/b2b-playbook.md` still name Neon (and, in the playbook, Vercel). Edits need owner approval.
+- `npm run kpis` can't reach the production database from the scheduled runs (`ops/access-setup.md` item 14).

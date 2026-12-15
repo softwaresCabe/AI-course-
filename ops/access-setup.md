@@ -34,16 +34,9 @@ These are enough for the pre-launch schedule (Monday check-in, Wednesday build, 
 ## Stage C: launch (hosting, last)
 
 11. **Stripe.** Create the account, products and prices (`company/founder-checklist.md` Phase 4). Then give Claude a **restricted key** through the secure form, with read-only access to customers, subscriptions, charges, invoices and disputes. The "AI-course-" environment already allows Stripe's API. Refund permission can be added later, once you decide to allow in-policy refunds.
-12. **Hosting:** Fly.io (decided 2026-12-15), a Postgres database (Neon), Resend for email, analytics (Plausible), following `ops/runbooks/hosting.md`. The product's own keys (including the Anthropic API key the tutor uses) go into Fly secrets, not into Claude's environment.
+12. **Hosting:** Fly.io (decided 2026-12-15), Fly Managed Postgres (`wrenstep-db`), Resend for email, analytics (Plausible), following `ops/runbooks/hosting.md`. The product's own keys (including the Anthropic API key the tutor uses) go into Fly secrets, not into Claude's environment.
 13. **Done (2026-12-14): error monitoring.** Sentry project `cabesoftwares/wrenstep` (Next.js) created; the app reports to it when `NEXT_PUBLIC_SENTRY_DSN` is set (it is in `.env.example`). Claude reads issues through the Sentry connector. It is set in `fly.toml` build args.
-14. **Read-only metrics.** `npm run kpis` prints the weekly numbers (signups, active learners, subscriptions, MRR, Founding members, certificates, funnel, sources) in a read-only database session. At hosting, create a **read-only** Neon role and put its connection string as `KPI_DATABASE_URL` in the "AI-course-" cloud environment's settings (never in the repo or chat). In Neon's SQL editor, as the owner:
-    ```sql
-    CREATE ROLE wrenstep_readonly LOGIN PASSWORD '<generate one>';
-    GRANT CONNECT ON DATABASE neondb TO wrenstep_readonly;
-    GRANT USAGE ON SCHEMA public TO wrenstep_readonly;
-    GRANT SELECT ON ALL TABLES IN SCHEMA public TO wrenstep_readonly;
-    ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO wrenstep_readonly;
-    ```
+14. **Read-only metrics.** `npm run kpis` prints the weekly numbers (signups, active learners, subscriptions, MRR, Founding members, certificates, funnel, sources) in a read-only database session. Create a read-only login with `fly mpg users create q49ypo43p8p017ln --username wrenstep_readonly --role reader`. **Open problem:** the database is reachable only from Fly's private network, so the "AI-course-" cloud environment can't connect to it directly with `KPI_DATABASE_URL`. Until that is solved, run the numbers on the owner's Mac through `fly mpg proxy`, or read them in `/admin`. Never put the connection string in the repo or chat.
     Traffic analytics (visitors, referrers) is optional and paid (Plausible); first-party events already cover the funnel.
 
 After Stage C, Claude adds the daily ops sweep and the monthly review (`ops/README.md` §2, Phase 2).

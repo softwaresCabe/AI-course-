@@ -272,7 +272,7 @@ Each agent is a Claude-powered role with its own system prompt, tools, permissio
 |---|---|---|---|
 | Domain + DNS | Registrar (e.g., Cloudflare/Namecheap) | ~$1–5 (≈ $15–60/yr) **(verify)** | |
 | Hosting | **Vercel** Pro | ~$20/member + usage ≈ **$20–60** **(verify)** | Audio via Vercel Blob or another object store + CDN |
-| Database | **Neon** Postgres (Launch-tier plan) | ≈ **$20–70** **(verify)** | Branch DBs for previews |
+| Database | **Fly Managed Postgres** (Developer plan) | **$4** | Next plan up is $38/mo |
 | Payments | **Stripe** (Billing, Tax, Checkout, Customer Portal) | **Variable** (in COGS: ~4.1% + $0.30) | Assumption, see `unit-economics.md` |
 | AI (product) | **Anthropic API**: Sonnet 5.5 tutor, Haiku 5.5 free/overflow, Opus 5.5 grading | **Variable** (COGS ≈ $0.85/Pro/month) | Usage dashboards and spend limits on |
 | AI (company agents) | **Claude** for the five agent roles | **≈ $800** (model "agents" line, base) | Budgeted separately from product COGS |
