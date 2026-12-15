@@ -2,6 +2,12 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-15: billing ready for prod review (interactive session)
+- Owner asked: test every Stripe flow, make managing and cancelling easy, get to prod-ready.
+- Fixed: a second checkout could bill a subscriber twice; no visible Cancel button; no failed-payment notice; out-of-order webhooks could show stale status; scheduled cancels set via `cancel_at` were missed; first activation after 3-D Secure wasn't counted.
+- Added a Plan & billing card on the dashboard, `npm run stripe:setup` (products, prices, coupon, no-dark-pattern portal) and `npm run test:stripe` (full test-mode run). See `ops/runbooks/billing.md`.
+- Next: owner runs setup and the test on their Mac in test mode; go-live steps in the runbook.
+
 ## 2026-12-14: automation repair and check-in recovery (interactive session)
 - The Monday check-in run worked but could not push: the scheduled runs are not authorized for this repository. Recovered its check-in from the run transcript into `ops/checkins/2026-12-14.md`.
 - Updated the three scheduled runs: Wrenstep name, start from main (old setup-branch fallback removed), merge own PRs on green CI per the 2026-12-14 decision, and print all ops/ output in the reply if a push is refused.

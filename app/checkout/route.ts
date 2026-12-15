@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getUser } from '@/lib/auth';
-import { billingConfigured, createCheckout } from '@/lib/billing';
+import { billingConfigured, createCheckout, hasLiveSubscription } from '@/lib/billing';
 import { q } from '@/lib/db';
 import type { PlanKey } from '@/lib/brand';
 import { foundingStatus } from '@/lib/founding';
@@ -28,6 +28,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(new URL('/pricing?unavailable=1', req.url));
   }
   try {
+    // Already subscribed: never start a second subscription (that would bill twice). Plan changes go through
+    // "Change plan" on the dashboard, which opens Stripe's portal and prorates.
+    if (await hasLiveSubscription(user)) return NextResponse.redirect(new URL('/dashboard?billing=already', req.url));
     const url = await createCheckout(user, plan, { founding, seats: Number(sp.get('seats') || 3), teamName: sp.get('team') || undefined });
     return NextResponse.redirect(url, 303);
   } catch (e) {

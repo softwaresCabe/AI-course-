@@ -2,7 +2,7 @@ import 'server-only';
 import Stripe from 'stripe';
 import { q, q1, track } from './db';
 import { randomCode, type User } from './auth';
-import { brand, type PlanKey } from './brand';
+import { brand, pricing, type PlanKey } from './brand';
 
 // Stripe Billing. Create three recurring Prices in Stripe and put their IDs in env:
 //   STRIPE_PRICE_PRO_MONTHLY   $29 / month
@@ -36,6 +36,63 @@ function planForPrice(price: string | undefined): { plan: 'pro' | 'teams'; inter
   return null;
 }
 
+/** Subscription statuses that still bill the customer (or are about to). A second checkout on top of one would double-charge. */
+const LIVE_STATUSES = ['active', 'trialing', 'past_due', 'unpaid', 'incomplete', 'paused'];
+/** Statuses that grant access. Keep in sync with `hasPro` in lib/auth.ts. */
+const ACCESS_STATUSES = ['active', 'trialing', 'past_due'];
+
+export interface BillingSummary {
+  stripeSubscriptionId: string;
+  plan: 'pro' | 'teams';
+  interval: 'month' | 'year' | null;
+  status: string;
+  seats: number;
+  amountCents: number | null;
+  currentPeriodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+}
+
+/** The user's current (or most recent) subscription, as mirrored from Stripe by the webhook. */
+export async function billingSummary(userId: string): Promise<BillingSummary | null> {
+  const row = await q1<{
+    stripe_subscription_id: string;
+    plan: 'pro' | 'teams';
+    interval: 'month' | 'year' | null;
+    status: string;
+    seats: number;
+    amount_cents: number | null;
+    current_period_end: string | Date | null;
+    cancel_at_period_end: boolean;
+  }>(
+    `SELECT * FROM subscriptions WHERE user_id = $1
+     ORDER BY (status = ANY($2)) DESC, (status = ANY($3)) DESC, updated_at DESC LIMIT 1`,
+    [userId, ACCESS_STATUSES, LIVE_STATUSES],
+  );
+  if (!row) return null;
+  return {
+    stripeSubscriptionId: row.stripe_subscription_id,
+    plan: row.plan,
+    interval: row.interval,
+    status: row.status,
+    seats: row.seats,
+    amountCents: row.amount_cents,
+    currentPeriodEnd: row.current_period_end ? new Date(row.current_period_end).toISOString() : null,
+    cancelAtPeriodEnd: row.cancel_at_period_end,
+  };
+}
+
+/**
+ * Does this user already have a subscription that is billing? Checks our mirror first, then Stripe itself,
+ * because the webhook can land a few seconds after checkout. Used to stop a second checkout (double billing).
+ */
+export async function hasLiveSubscription(user: User): Promise<boolean> {
+  const local = await q1('SELECT 1 FROM subscriptions WHERE user_id = $1 AND status = ANY($2) LIMIT 1', [user.id, LIVE_STATUSES]);
+  if (local) return true;
+  if (!user.stripe_customer_id) return false;
+  const subs = await stripe().subscriptions.list({ customer: user.stripe_customer_id, status: 'all', limit: 10 });
+  return subs.data.some((s) => LIVE_STATUSES.includes(s.status));
+}
+
 async function ensureCustomer(user: User) {
   if (user.stripe_customer_id) return user.stripe_customer_id;
   const customer = await stripe().customers.create({ email: user.email, name: user.name ?? undefined, metadata: { user_id: user.id } });
@@ -57,6 +114,8 @@ export async function createCheckout(user: User, plan: PlanKey, opts: { seats?: 
     customer_update: process.env.STRIPE_AUTOMATIC_TAX === '1' ? { address: 'auto' } : undefined,
     subscription_data: { metadata: { user_id: user.id, plan, team_name: opts.teamName?.slice(0, 80) || '', founding: coupon ? '1' : '' } },
     metadata: { user_id: user.id, plan, founding: coupon ? '1' : '' },
+    // Plain-language renewal terms right above the pay button (auto-renewal disclosure).
+    custom_text: { submit: { message: renewalTerms(plan, !!coupon) } },
     success_url: `${brand.url}/dashboard?welcome=${plan.startsWith('teams') ? 'teams' : 'pro'}`,
     cancel_url: `${brand.url}/pricing?canceled=1`,
   });
@@ -64,9 +123,45 @@ export async function createCheckout(user: User, plan: PlanKey, opts: { seats?: 
   return session.url!;
 }
 
-export async function createPortal(user: User) {
+function renewalTerms(plan: PlanKey, founding: boolean) {
+  const cancel = 'Cancel anytime from your Wrenstep dashboard. You keep access until the end of the period you paid for.';
+  if (plan === 'pro_monthly') return `Renews automatically every month at $${pricing.pro.monthly} until you cancel. ${cancel}`;
+  if (plan === 'pro_annual')
+    return founding
+      ? `Your first year is $${pricing.pro.founding}. After that it renews automatically every year at $${pricing.pro.annual} until you cancel. ${cancel}`
+      : `Renews automatically every year at $${pricing.pro.annual} until you cancel. ${cancel}`;
+  return `Renews automatically every year at $${pricing.teams.perSeatMonthly * 12} per seat until you cancel. ${cancel}`;
+}
+
+export type PortalFlow = 'home' | 'cancel' | 'payment_method' | 'change_plan';
+
+/**
+ * A Stripe Customer Portal session. `flow` deep-links straight to one task, so "Cancel plan" on the dashboard
+ * goes in one click to Stripe's cancel confirmation (no menus to hunt through, no retention offer).
+ */
+export async function createPortal(user: User, flow: PortalFlow = 'home') {
   if (!user.stripe_customer_id) throw new Error('no customer');
-  const s = await stripe().billingPortal.sessions.create({ customer: user.stripe_customer_id, return_url: `${brand.url}/dashboard` });
+  const returnUrl = `${brand.url}/dashboard?billing=updated`;
+  const sub = flow === 'cancel' || flow === 'change_plan' ? await billingSummary(user.id) : null;
+  const canAct = !!sub && ACCESS_STATUSES.includes(sub.status);
+  let flowData: Stripe.BillingPortal.SessionCreateParams.FlowData | undefined;
+  if (flow === 'payment_method') {
+    flowData = { type: 'payment_method_update', after_completion: { type: 'redirect', redirect: { return_url: returnUrl } } };
+  } else if (flow === 'cancel' && canAct && !sub.cancelAtPeriodEnd) {
+    flowData = {
+      type: 'subscription_cancel',
+      subscription_cancel: { subscription: sub.stripeSubscriptionId },
+      after_completion: { type: 'redirect', redirect: { return_url: returnUrl } },
+    };
+  } else if (flow === 'change_plan' && canAct) {
+    flowData = { type: 'subscription_update', subscription_update: { subscription: sub.stripeSubscriptionId } };
+  }
+  const s = await stripe().billingPortal.sessions.create({
+    customer: user.stripe_customer_id,
+    return_url: `${brand.url}/dashboard`,
+    ...(process.env.STRIPE_PORTAL_CONFIGURATION ? { configuration: process.env.STRIPE_PORTAL_CONFIGURATION } : {}),
+    ...(flowData ? { flow_data: flowData } : {}),
+  });
   return s.url;
 }
 
@@ -83,7 +178,10 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   }
   // current_period_end lives on the subscription item in recent API versions.
   const periodEnd = (item as unknown as { current_period_end?: number }).current_period_end ?? (sub as unknown as { current_period_end?: number }).current_period_end;
-  const periodEndIso = periodEnd ? new Date(periodEnd * 1000).toISOString() : null;
+  // A scheduled cancel shows up as cancel_at_period_end, or as cancel_at in newer API versions and portal flows.
+  const endsAt = sub.cancel_at ?? periodEnd;
+  const periodEndIso = endsAt ? new Date(endsAt * 1000).toISOString() : null;
+  const cancelScheduled = sub.cancel_at_period_end || sub.cancel_at != null;
   const seats = item.quantity ?? 1;
   const before = await q1<{ status: string }>('SELECT status FROM subscriptions WHERE stripe_subscription_id = $1', [sub.id]);
   await q(
@@ -91,15 +189,20 @@ export async function syncSubscription(sub: Stripe.Subscription) {
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9, now())
      ON CONFLICT (stripe_subscription_id) DO UPDATE SET status = EXCLUDED.status, seats = EXCLUDED.seats, amount_cents = EXCLUDED.amount_cents,
        current_period_end = EXCLUDED.current_period_end, cancel_at_period_end = EXCLUDED.cancel_at_period_end, plan = EXCLUDED.plan, interval = EXCLUDED.interval, updated_at = now()`,
-    [sub.id, user.id, mapped.plan, mapped.interval, sub.status, seats, (item.price.unit_amount ?? 0) * seats, periodEndIso, sub.cancel_at_period_end],
+    [sub.id, user.id, mapped.plan, mapped.interval, sub.status, seats, (item.price.unit_amount ?? 0) * seats, periodEndIso, cancelScheduled],
   );
-  await q('UPDATE users SET plan = $2, plan_status = $3, plan_interval = $4, plan_renews_at = $5 WHERE id = $1', [
-    user.id,
-    ['canceled', 'incomplete_expired', 'unpaid'].includes(sub.status) ? 'free' : mapped.plan,
-    sub.status,
-    mapped.interval,
-    periodEndIso,
-  ]);
+  // A customer can have more than one subscription over time (cancel, then resubscribe). The user's plan follows
+  // their best one, so a late event about an old, canceled subscription never takes away access they pay for.
+  const best = await billingSummary(user.id);
+  if (best) {
+    await q('UPDATE users SET plan = $2, plan_status = $3, plan_interval = $4, plan_renews_at = $5 WHERE id = $1', [
+      user.id,
+      ACCESS_STATUSES.includes(best.status) ? best.plan : 'free',
+      best.status,
+      best.interval,
+      best.currentPeriodEnd,
+    ]);
+  }
   if (sub.metadata?.founding === '1' && ['active', 'trialing'].includes(sub.status)) {
     await q('UPDATE users SET founding_at = now() WHERE id = $1 AND founding_at IS NULL', [user.id]);
   }
@@ -114,7 +217,8 @@ export async function syncSubscription(sub: Stripe.Subscription) {
       await q('UPDATE users SET team_id = $2 WHERE id = $1', [user.id, created!.id]);
     }
   }
-  if (!before && sub.status === 'active') {
+  // First time this subscription becomes active. A checkout that needed 3-D Secure starts as "incomplete".
+  if ((!before || before.status === 'incomplete') && sub.status === 'active') {
     await track('subscription_started', { plan: mapped.plan, interval: mapped.interval, seats }, user.id);
     await rewardReferral(user).catch((e) => console.error('[billing] referral reward failed', e));
   }

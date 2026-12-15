@@ -25,11 +25,16 @@ export async function POST(req: Request) {
       case 'customer.subscription.created':
       case 'customer.subscription.updated':
       case 'customer.subscription.deleted':
-        await syncSubscription(event.data.object as Stripe.Subscription);
+      case 'customer.subscription.paused':
+      case 'customer.subscription.resumed': {
+        // Stripe doesn't guarantee event order, so re-read the subscription instead of trusting a possibly stale payload.
+        const sub = event.data.object as Stripe.Subscription;
+        await syncSubscription(await stripe().subscriptions.retrieve(sub.id));
         break;
+      }
       case 'invoice.payment_failed': {
         const inv = event.data.object as Stripe.Invoice;
-        await track('payment_failed', { invoice: inv.id, customer: inv.customer });
+        await track('payment_failed', { invoice: inv.id, customer: typeof inv.customer === 'string' ? inv.customer : inv.customer?.id, attempt: inv.attempt_count });
         break;
       }
     }
