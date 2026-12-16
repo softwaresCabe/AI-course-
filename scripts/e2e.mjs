@@ -212,7 +212,10 @@ async function main() {
   const replay = await json(await http('POST', '/api/assessment', submission));
   check(replay.certificateId === examBody.certificateId && replay.attemptsRemaining === 2, 'retry recovers the original grade without a second attempt');
   const attempt = () => http('POST', '/api/assessment', { ...submission, answers: {}, requestId: crypto.randomUUID() });
-  check((await attempt()).status === 200, 'second attempt accepted');
+  const failed = await attempt();
+  check(failed.status === 200, 'second attempt accepted');
+  const review = await json(failed);
+  check(review.wrong.length > 0 && review.wrong.every(q => !q.correctAnswer && !q.explanation), 'failed exam gives review prompts without the answer key');
   const race = await Promise.all([attempt(), attempt(), attempt()]);
   check(race.filter(r => r.status === 200).length === 1 && race.every(r => [200, 409, 429].includes(r.status)), 'only one remaining attempt can be claimed');
   check((await attempt()).status === 429, 'daily exam limit enforced');

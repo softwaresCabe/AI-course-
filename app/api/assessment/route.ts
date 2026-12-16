@@ -89,7 +89,7 @@ export async function POST(req: Request) {
         attemptsRemaining: 3 - attempts.length,
         wrong: objective.results
           .filter((r) => !r.correct)
-          .map((r) => ({ prompt: a.questions.find((x) => x.id === r.id)!.prompt, correctAnswer: r.correctAnswer, explanation: r.explanation })),
+          .map((r) => ({ prompt: a.questions.find((x) => x.id === r.id)!.prompt, ...(passed ? { correctAnswer: r.correctAnswer, explanation: r.explanation } : {}) })),
       };
       await q('UPDATE assessment_requests SET outcome=$4 WHERE user_id=$1 AND course_slug=$2 AND request_id=$3', [...keys, JSON.stringify(outcome)]);
       return { outcome, cert };

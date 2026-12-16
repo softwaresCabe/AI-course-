@@ -84,9 +84,15 @@ async function startServer() {
   for (const k of ['RESEND_API_KEY', 'ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'DATABASE_URL', 'ELEVENLABS_API_KEY']) env[k] = '';
   // Test the production build when there is one (CI builds first): it is what people get, and it doesn't
   // recompile and reload pages mid-check like `next dev` does.
-  const prod = process.env.UI_DEV !== '1' && fs.existsSync(path.join(root, '.next/BUILD_ID'));
+  // The production server needs a real DB. Never inherit a developer's DATABASE_URL.
+  if (process.env.UI_DATABASE_URL) {
+    const db = new URL(process.env.UI_DATABASE_URL);
+    if (!['127.0.0.1', 'localhost'].includes(db.hostname) || db.pathname !== '/wrenstep_ui') throw new Error('Use a local wrenstep_ui database');
+    env.DATABASE_URL = db.href;
+  }
+  const prod = !!env.DATABASE_URL && process.env.UI_DEV !== '1' && fs.existsSync(path.join(root, '.next/BUILD_ID'));
   log(`Starting next ${prod ? 'start (production build)' : 'dev'} on :${PORT}`);
-  server = spawn(path.join(root, 'node_modules/.bin/next'), [prod ? 'start' : 'dev', '-p', String(PORT)], { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'] });
+  server = spawn(path.join(root, 'node_modules/.bin/next'), [prod ? 'start' : 'dev', '-H', '127.0.0.1', '-p', String(PORT)], { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'] });
   const out = [];
   server.stdout.on('data', (d) => out.push(d));
   server.stderr.on('data', (d) => out.push(d));

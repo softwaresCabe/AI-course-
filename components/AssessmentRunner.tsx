@@ -16,7 +16,7 @@ interface Outcome {
   objective: { earned: number; max: number };
   project: { earned: number; max: number; feedback: string; criteria: { criterion: string; score: number; comment: string }[] };
   certificateId?: string;
-  wrong: { prompt: string; correctAnswer: string; explanation: string }[];
+  wrong: { prompt: string; correctAnswer?: string; explanation?: string }[];
 }
 
 export default function AssessmentRunner({
@@ -45,6 +45,7 @@ export default function AssessmentRunner({
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [out, setOut] = useState<Outcome | null>(null);
+  const [order, setOrder] = useState(questions);
   const answered = questions.filter((q) => answers[q.id] !== undefined && String(answers[q.id]).trim() !== '').length;
   const dirty = !out && (answered > 0 || submission.trim().length > 0);
 
@@ -105,7 +106,10 @@ export default function AssessmentRunner({
             <Link href={`/certificates/${out.certificateId}`} className="btn-primary mt-6">View & share your certificate →</Link>
           )}
           {!out.passed && <p>{out.attemptsRemaining} attempts remaining in the current 24-hour window.</p>}
-          {!out.passed && <button onClick={() => setOut(null)} className="btn-ghost mt-6">Try again</button>}
+          {!out.passed && <button onClick={() => {
+            setOrder(previous => [...previous.slice(1), previous[0]]);
+            setOut(null);
+          }} className="btn-ghost mt-6">Try again</button>}
         </div>
         {!rated && <CourseRating course={course} courseTitle={courseTitle} />}
         <div className="card p-6">
@@ -123,11 +127,12 @@ export default function AssessmentRunner({
         {out.wrong.length > 0 && (
           <div className="card p-6">
             <h3 className="font-display text-lg font-bold">Questions to review · {out.objective.earned}/{out.objective.max}</h3>
+            {!out.passed && <Link href={`/courses/${course}`} className="text-sm underline">Review course lessons before retrying</Link>}
             <ul className="mt-4 space-y-4 text-sm">
               {out.wrong.map((w, i) => (
                 <li key={i}>
                   <div className="font-medium">{w.prompt}</div>
-                  <div className="mt-1 text-ink-soft">Answer: {w.correctAnswer}. {w.explanation}</div>
+                  {w.correctAnswer && <div className="mt-1 text-ink-soft">Answer: {w.correctAnswer}. {w.explanation}</div>}
                 </li>
               ))}
             </ul>
@@ -138,7 +143,7 @@ export default function AssessmentRunner({
 
   return (
     <div className="space-y-5">
-      {questions.map((q, n) => (
+      {order.map((q, n) => (
         <div key={q.id} className="card p-5">
           <div className="text-xs font-bold text-ink-mute">Question {n + 1} of {questions.length}</div>
           <p className="mt-1 font-medium">{q.prompt}</p>

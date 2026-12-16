@@ -16,6 +16,17 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local_ci
+          POSTGRES_DB: wrenstep_ui
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
@@ -34,6 +45,8 @@ jobs:
         run: npm run test:e2e
       - name: Browser UI check (desktop + phone, sign-up error states, accessibility)
         # Runs the production build from the step above in the runner's preinstalled Chrome.
+        env:
+          UI_DATABASE_URL: postgres://postgres:local_ci@127.0.0.1:5432/wrenstep_ui
         run: node scripts/ui-check.mjs
       - name: Upload UI check screenshots
         if: failure()

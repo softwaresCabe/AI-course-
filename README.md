@@ -77,9 +77,16 @@ Read `content/CONTENT_GUIDE.md`, then copy an existing course folder and rewrite
 
 Production requires `DATABASE_URL`. For remote databases, use a hostname matching the server certificate. The application, schema initializer and KPI script use full TLS verification. Configure the provider CA if the issuing authority is private. Test with staging credentials before deploying.
 
-Apply `db/schema.sql` with `npm run db:init` against a backed-up staging database first. This release adds the referral ledger, assessment request records, session revocation and login throttling. The current startup path also applies the idempotent schema, so the runtime role still needs schema permissions.
+Apply the frozen baseline and numbered migrations with `npm run db:init` against a backed-up staging database first. This release adds the referral ledger, assessment request records, session revocation and login throttling. The startup path also applies pending migrations in a transaction, so the runtime role still needs schema permissions.
 
 - Verify a new account, a returning account and team invitations. Confirm the owner sees a member only after acceptance.
 - Run the test-mode billing suite. Check for unresolved credits with `SELECT learner, created_at FROM referral_rewards WHERE learner_credit IS NULL OR referrer_credit IS NULL`. Reconcile with Stripe balance transactions using learner and side metadata before manually granting any credit.
 - On a shared browser, save an exam draft and sign out. Verify the next account opens an empty draft. Interrupt a grading request and retry unchanged to recover its result.
 - Confirm the deployed site URL, support email and company details in the rendered legal pages.
+
+### Release checks
+
+- Add a new numbered file under `db/migrations/` for each schema change. The runner verifies checksums for the baseline and previously applied files. Run `node scripts/check-migration.mjs` with a staging DATABASE_URL to rehearse an upgrade and repeat run in a temporary schema. The transaction rolls back.
+- `node --env-file=.env.local scripts/grader-check.mjs` makes three billable model calls using synthetic work. Stop other dev servers in the same checkout first.
+- For production UI checks, set `UI_DATABASE_URL` to a disposable local database named `wrenstep_ui`. The CI job provisions one. Without it the UI suite runs in development mode.
+- Configure `COMPANY_LEGAL_NAME`, `COMPANY_MAILING_ADDRESS` and `COMPANY_GOVERNING_STATE` on the server. Only use confirmed public details. Until the state is provided, the draft omits the state-specific venue and governing-law clauses.

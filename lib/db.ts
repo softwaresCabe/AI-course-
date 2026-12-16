@@ -1,5 +1,6 @@
 import 'server-only';
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { migrate } from './migrate.mjs';
 import { postgresOptions } from './postgres.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -55,13 +56,7 @@ async function init(): Promise<Driver> {
       transaction: (work) => pg.transaction((tx) => work(tx)),
     };
   }
-  const schema = fs.readFileSync(path.join(process.cwd(), 'db/schema.sql'), 'utf8');
-  if (process.env.DATABASE_URL) {
-    await driver.query(schema);
-  } else {
-    // PGlite's query() runs one statement at a time.
-    for (const stmt of schema.split(/;\s*\n/).map((s) => s.replace(/--.*$/gm, '').trim()).filter(Boolean)) await driver.query(stmt);
-  }
+  await driver.transaction((connection) => migrate(connection, !!process.env.DATABASE_URL));
   return driver;
 }
 

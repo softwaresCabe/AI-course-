@@ -23,12 +23,26 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function Legal({ params }: P) {
   const { doc } = await params;
-  const src = legalDocs[doc];
-  if (!src) notFound();
+  if (!Object.hasOwn(legalDocs, doc)) notFound();
+  const name = process.env.COMPANY_LEGAL_NAME?.trim();
+  const address = process.env.COMPANY_MAILING_ADDRESS?.trim();
+  const state = process.env.COMPANY_GOVERNING_STATE?.trim();
+  // Until the owner supplies these facts, keep the policies explicitly in draft.
+  const src = legalDocs[doc]
+    .split('\n')
+    .filter(line => state || !line.includes('[STATE]'))
+    .join('\n')
+    .replaceAll('[COMPANY LEGAL NAME]', name || 'the operator of Wrenstep')
+    .replaceAll('[ADDRESS]', address || 'Mailing address pending')
+    .replaceAll('[STATE]', state || '')
+    .replaceAll('{{SUPPORT_EMAIL}}', brand.supportEmail);
   return (
     <div className="container-x max-w-3xl py-14">
       <h1 className="h-display text-4xl">{TITLES[doc] ?? doc}</h1>
-      <Markdown source={src.replaceAll('{{SUPPORT_EMAIL}}', brand.supportEmail)} className="mt-8" />
+      {(!name || !address || !state) && (
+        <p className="mt-4 text-sm text-ink-soft">This draft is awaiting confirmation of the operator’s legal details and governing jurisdiction.</p>
+      )}
+      <Markdown source={src} className="mt-8" />
     </div>
   );
 }
