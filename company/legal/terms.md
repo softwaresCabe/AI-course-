@@ -1,178 +1,160 @@
-> Draft — have a qualified lawyer review before relying on this.
+> Draft: not yet reviewed by a lawyer.
 
-## About these terms
+*Last updated: December 15, 2026*
 
-*Last updated: [DATE]*
+These Terms of Service ("Terms") are an agreement between you and **[COMPANY LEGAL NAME]** ("Wrenstep," "we," "us"). They cover your use of the Wrenstep website, courses, AI tutor, certificates and related services (the "Service").
 
-These Terms of Service ("Terms") are an agreement between you and **[COMPANY LEGAL NAME]** ("Wrenstep," "we," "us"), [ADDRESS]. They cover your use of the Wrenstep website, apps, courses, AI tutor, certificates and related services (the "Service").
+By creating an account, buying a plan or using the Service, you agree to these Terms. If you use Wrenstep for an organization, you confirm that you're authorized to accept these Terms for it, and "you" includes that organization.
 
-By creating an account, buying a plan, or using the Service, you agree to these Terms. If you're using Wrenstep on behalf of an organization (for example, on a Teams plan), you confirm you're authorized to accept these Terms for that organization, and "you" includes the organization.
+The [Refund Policy](/legal/refund-policy) and [Certificate Policy](/legal/certificate-policy) are part of these Terms. Our [Privacy Policy](/legal/privacy) explains how we handle personal information, and our [AI Disclosure](/legal/ai-disclosure) explains how we use AI.
 
-These Terms link to other policies that are part of them:
-- [Privacy Policy](/legal/privacy)
-- [Refund Policy](/legal/refund-policy)
-- [Certificate Policy](/legal/certificate-policy)
-- [AI Disclosure](/legal/ai-disclosure)
+## Summary
 
-**Plain-English summary (not a substitute for the full Terms):**
-- Paid plans renew automatically until you cancel.
-- You can cancel anytime in two clicks, and you keep access until the end of the period you paid for.
+This summary is for convenience. The full Terms apply.
+
+- **Paid plans renew automatically until you cancel.** You can cancel online at any time and keep access until the end of the period you paid for.
 - First purchases come with a 14-day money-back guarantee.
-- Our teachers are AI personas, and the AI tutor can make mistakes.
-- Don't cheat on exams, share your account, or misuse the AI tutor.
+- Our teachers are AI personas, and the AI tutor and grader can make mistakes.
+- Certificates are not academic credit or professional licenses.
 
 ## Who can use Wrenstep
 
-- You must be at least **16 years old** to create an account. You must be at least 18 (or the age of majority where you live) to buy a paid plan.
-- You must give accurate account information, including the name you want on your certificates, and keep your email address current.
-- One account is for one person. Don't share your login. Sign-in links are personal and single-use.
-- You may not use the Service if you're barred from doing so under applicable law, including US sanctions and export laws.
+- You must be at least **16** to create an account, and at least 18 (or the age of majority where you live) to buy a plan.
+- Give accurate information, including the name you want on your certificates.
+- Each account is for one person. Keep access to your email secure, because we use it to sign you in.
+- You may not use the Service where the law prohibits it, including under US sanctions and export laws.
 
 ## Plans
 
-| Plan | What you get |
-|---|---|
-| **Free** | The full *AI Quickstart* course, the first lesson of every course, up to 5 AI tutor messages per day, and free guides |
-| **Pro** (monthly or annual) | All courses, the AI tutor under our fair-use policy (about 100 messages per day), all certificates, and new courses as we release them |
-| **Teams** (annual, minimum 3 seats) | Pro for each seat, plus an admin dashboard and invoice billing |
-| **Founding Member** (limited offer) | A Pro annual plan at a reduced first-year price, then our standard annual price at renewal, as described at purchase |
+| Plan | Price | What you get |
+|---|---|---|
+| **Free** | $0 | The full *AI Quickstart* course and certificate, the first lesson of every live course, and up to 5 AI messages a day |
+| **Pro monthly** | $29 per month | All live courses and certificates, and up to 100 AI messages a day |
+| **Pro annual** | $199 per year | The same as Pro monthly, billed yearly |
+| **Teams** | $204 per seat per year ($17 per seat per month, billed yearly), minimum 3 seats | Pro for each seat, plus a team dashboard. The team owner uses one seat. |
 
-We may add, change, or remove courses and features over time. We'll keep the core of what you paid for available during your current billing period. If we make a change that materially reduces your paid plan, you may cancel and request a pro-rated refund for the unused part of that period.
+Prices are in US dollars and don't include taxes, which are added where required. The price shown at checkout is the one that applies to your purchase.
 
-**Fair use of the AI tutor.**
-- The tutor is for your personal learning.
-- After a daily volume of messages, we may route your messages to a faster model. At the daily limit, the tutor pauses until the next day.
-- Automated, scripted, or bulk use of the tutor (including using it as a general-purpose AI service, or reselling access) is not allowed.
+**Founding Member offer.** When this offer is available, it gives you Pro annual for **$149 for the first year**. It then **renews at the standard annual price, currently $199 per year**, unless you cancel. Availability is limited as described on the offer page.
 
-## Payment, automatic renewal and cancellation
+**AI messages.** Tutor messages and exercise feedback requests both count toward your daily limit, which resets at midnight UTC. We may use a different AI model after heavy use in one day. The AI features are for learning from our courses. Automated, scripted or bulk use and reselling access are not allowed.
 
-**Automatic renewal disclosure.** When you buy a Pro or Teams plan:
-- **Your subscription automatically renews** at the end of each billing period (every month for monthly plans, every year for annual plans) **until you cancel.**
-- **We charge the payment method on file** at the then-current price for your plan, plus applicable taxes, at the start of each renewal period.
-- **The price and billing frequency** are shown to you before you buy and in your confirmation email.
-- **Founding Member pricing** applies to your first year only. Your plan then renews at our standard annual price (currently **$199/year**) unless you cancel.
-- **For annual plans,** we email you a reminder before each renewal, with the renewal date, the amount, and how to cancel. We send it at least [15–45, lawyer to confirm based on applicable state law] days before the renewal date.
-- **If the price changes,** we notify you by email at least 30 days in advance. The new price applies from your next renewal. You can cancel before then.
+**Changes to the Service.** We may add, change or remove courses and features. If a change significantly reduces what you get from a plan you've paid for, you may cancel and ask for a refund of the unused part of your current period.
 
-**How to cancel.**
-- You can cancel **anytime, online**: **Account → Billing → Cancel plan**. You can also email [SUPPORT EMAIL].
-- Cancellation stops future renewals. You keep access until the end of the period you've already paid for.
-- We don't charge cancellation fees, and we won't make you talk to anyone to cancel.
+## Automatic renewal and cancellation
 
-**Refunds.** We offer a **14-day money-back guarantee** on first purchases and on annual renewals, as described in our [Refund Policy](/legal/refund-policy). Except as stated there or required by law, payments are non-refundable and we don't provide refunds for partial periods.
+**Your plan renews automatically** at the end of each billing period, every month for monthly plans and every year for annual plans, **until you cancel**. At each renewal we charge your saved payment method the current price for your plan, plus any taxes.
 
-**Billing details.**
-- Payments are processed by our payment processor, Stripe. You authorize us and Stripe to charge your payment method for all amounts due.
-- If a payment fails, we'll retry and notify you. We may suspend paid features if payment isn't received.
-- Prices are shown in US dollars unless stated otherwise. Taxes (such as sales tax or VAT) are added where required.
+- **Renewal reminders.** If you have an annual plan, we'll email you 15 to 45 days before it renews with the renewal price and how to cancel.
+- **Price changes.** If the price of your plan goes up, we'll email you 7 to 30 days before the new price takes effect, with how to cancel. The new price applies from your next renewal. This doesn't include the end of a first-year offer, which is disclosed when you buy.
+- **How to cancel.** Sign in, go to **My learning → Plan & billing** and select **Cancel plan**, or email {{SUPPORT_EMAIL}}. There is no cancellation fee.
+- **After you cancel.** You won't be charged again. You keep access until the end of the period you've paid for, and then your account moves to the Free plan.
 
-**Teams plans.**
-- Teams plans are billed annually per seat, with a minimum of 3 seats.
-- Seats added mid-term are charged pro-rata to the renewal date.
-- Seats may be reduced at renewal.
-- The organization's admin may invite, remove and reassign seats, and can see each seat holder's progress, completion, scores and certificates. Admins **cannot** see tutor conversations.
-- Invoices are due on the terms stated on the invoice.
-- When a seat is removed, the learner keeps their own account on the Free plan, along with any certificates they earned.
+**Failed payments.** If a payment fails, we may retry it and ask you to update your card. We may end paid access if the payment isn't made.
 
-**EU/UK consumers.** If you're a consumer in the EU or UK, you may have a statutory right to withdraw from a digital-content purchase within 14 days. By starting to use paid content immediately, you ask us to begin supplying it during that period, and you acknowledge that your statutory withdrawal right may be lost once supply begins. Our 14-day money-back guarantee still applies.
+**Changing plans.** Moving from monthly to annual, or from Pro to Teams, takes effect right away, with credit for unused time. Moving from annual to monthly takes effect at the end of your paid period.
+
+**Payments.** Stripe processes payments for us. You authorize us and Stripe to charge your payment method for the amounts due.
+
+## Refunds
+
+We offer a 14-day money-back guarantee on first purchases and annual renewals, as described in our [Refund Policy](/legal/refund-policy). Apart from that policy, these Terms and your rights under the law, payments are non-refundable.
+
+**Consumers in the EU and UK.** You generally have 14 days to withdraw from an online purchase. You may lose that right for digital content once we start supplying it, but only if you expressly agreed to that and acknowledged the loss. Our 14-day guarantee applies either way.
+
+## Teams plans
+
+- The person who buys the plan is the team owner and is responsible for paying for it.
+- Anyone with the team's invite link can join while seats are available, so share it carefully. The owner can replace the link and remove members.
+- Seats added during the year are charged right away for the rest of the year. Seat reductions take effect at renewal.
+- The owner can see each member's name, email address, number of lessons completed and number of certificates.
+- Members who leave or are removed keep their account, progress and certificates, and lose the team's paid access.
+
+If your organization needs a data processing agreement, contact us before inviting your team.
+
+## Referral rewards
+
+When someone new signs up through your referral link and first subscribes to a paid plan, you each receive a **$29 credit** toward future Wrenstep charges. You can earn up to 12 referral credits in any 12-month period. Credits have no cash value and can't be transferred. You may not refer yourself, create fake accounts or send spam. We may cancel credits earned through abuse, and we may change or end the program for future referrals.
 
 ## Acceptable use
 
-You agree **not** to:
+You agree not to:
 
-- Share, sell, or transfer your account, or let others use your seat.
-- Copy, download in bulk, scrape, record, redistribute, or resell course content, narration, or assessments, or use them to build a competing product or train AI models.
-- **Cheat on assessments**, including:
-  - having someone else complete them;
-  - submitting work that isn't yours (other than AI assistance the assessment expressly allows);
-  - sharing exam questions or answers;
-  - automating answers;
-  - attempting to manipulate the AI grader (for example, with instructions hidden in your submission).
-- Use the AI tutor or any part of the Service to create unlawful, harassing, hateful, sexually explicit, or harmful content, or to attempt to bypass safety measures ("jailbreaking").
-- Probe, scan or test the vulnerability of the Service without permission, or interfere with its operation. Report security issues to [SUPPORT EMAIL].
-- Upload malware, or content you don't have the right to share, including other people's personal data or your employer's confidential information.
-- Impersonate any person, or misrepresent a certificate or your affiliation with Wrenstep.
-- Violate any law or the rights of others.
+- share or sell your account, or let someone else use your seat;
+- scrape, bulk-download, republish or resell our content, or use it to train AI models or build a competing product;
+- cheat on assessments, as described in the [Certificate Policy](/legal/certificate-policy), or try to manipulate the AI grader;
+- use the Service to create unlawful, harassing, hateful or sexually explicit content, or try to bypass its safety measures;
+- submit malware, confidential information, other people's personal data or anything you don't have the right to share;
+- probe, attack or disrupt the Service, or test its security without our permission;
+- impersonate anyone, or misrepresent a certificate or your connection with Wrenstep;
+- break the law or violate anyone's rights.
 
-We may investigate violations and may remove content, suspend or terminate accounts, and revoke certificates (see the [Certificate Policy](/legal/certificate-policy)).
+Please report security problems to {{SUPPORT_EMAIL}}.
 
-## AI features and AI-generated content
+## AI features
 
-- **AI teacher personas.** Each course is narrated by an **AI-generated teacher persona** with a synthetic voice and a stylized avatar. Personas are fictional. They are not real people and do not represent any real person. See our [AI Disclosure](/legal/ai-disclosure).
-- **AI tutor.** The tutor uses third-party AI models to answer your questions. **It can be wrong, incomplete, or out of date.** Verify important information, and don't rely on the tutor for legal, medical, financial, security-critical, or other professional advice.
-- **AI grading.** Some assessments, such as certificate projects, are graded with AI against a published rubric. You can request a human review as described in the Certificate Policy.
-- **Don't share sensitive data.** Don't enter confidential, regulated, or sensitive personal information into the tutor or submissions. Our [Privacy Policy](/legal/privacy) explains how we process what you send.
-- **Your outputs.** As between you and us, you may use the answers the tutor gives you for your own learning and work, subject to these Terms and applicable law. Similar outputs may be given to other users.
+- **Our teachers are AI.** They are fictional personas with synthetic voices, not real people.
+- **AI can be wrong.** Lessons are created with AI assistance, and the tutor, coach and grader produce automated responses. They may be inaccurate, incomplete or out of date. Check anything important.
+- **It isn't professional advice.** Don't rely on the Service for legal, medical, financial, security or other professional decisions.
+- **You can ask for a person.** If you disagree with an AI-graded certificate project, you can [request a human review](/legal/certificate-policy).
+- **Using AI responses.** As between you and us, you may use the responses you receive for your own learning and work. Other people may receive similar responses.
 
 ## Content and intellectual property
 
-- **Our content.** The Service, including courses, scripts, slides, narration, personas, assessments, software, and the Wrenstep name and logo, is owned by us or our licensors and protected by intellectual-property laws. While your plan is active (and for free content, while you have an account), we grant you a personal, non-exclusive, non-transferable, revocable license to access and use the Service for your own learning. Teams seat holders may also use it for their organization's internal training. All other rights are reserved.
-- **Your content.** You own what you submit: exercise answers, projects, tutor messages, and feedback ("Your Content"). You grant us a worldwide, non-exclusive, royalty-free license to host, process, and display Your Content as needed to provide and improve the Service (for example, to answer your questions, grade your work, and show your certificate). We may use de-identified or aggregated data to improve our lessons and assessments. We **do not** use Your Content to train third-party AI models, and we do not publish Your Content without your permission, except where you choose to make a certificate public.
-- **Feedback.** If you send us suggestions, we may use them without obligation to you.
-- **Copyright complaints.** If you believe content on Wrenstep infringes your copyright, email [SUPPORT EMAIL] with the details required by the US Digital Millennium Copyright Act. Our designated agent is [DMCA AGENT NAME/ADDRESS].
+**Our content.** We or our licensors own the Service, including its courses, narration, assessments, software, name and logo. While you have access, we give you a personal, non-exclusive, non-transferable, revocable license to use it for your own learning. You may use prompts, templates and code samples from lessons in your own work. All other rights are reserved.
 
-## Certificates
+**Your content.** You own what you submit. You give us a worldwide, non-exclusive, royalty-free license to host, process and display it as needed to run, protect and improve the Service. We won't publish your submissions or comments without your permission, and we don't let our AI provider train its models on them. Certificates are public to anyone with the link.
 
-Certificates confirm that the named learner completed a Wrenstep course and passed its assessment under our [Certificate Policy](/legal/certificate-policy). They are **not** academic credit, professional licenses, or accredited qualifications. We may revoke certificates as described in that policy, including when a related payment is refunded or charged back.
+**Suggestions.** We may use suggestions you send us without owing you anything.
+
+**Copyright complaints.** If you believe something on Wrenstep infringes your copyright, email {{SUPPORT_EMAIL}} with the work, the location of the material, your contact details, and a signed statement that you own the rights or are authorized to act and that your complaint is accurate and made in good faith.
 
 ## Third-party services
 
-The Service relies on third-party providers (for example, hosting, payments, email, AI models, and text-to-speech). Lessons may teach or link to third-party tools you use under their own terms. We aren't responsible for third-party services we don't control.
+Lessons may mention or link to other companies' products. Those products have their own terms, and we aren't responsible for them. Mentioning a product doesn't mean its maker endorses Wrenstep.
 
-## Suspension and termination
+## Ending your account
 
-- **You** can stop using Wrenstep and delete your account at any time from your account settings or by emailing [SUPPORT EMAIL].
-- **We** may suspend or terminate your access if you materially breach these Terms, if required by law, or to protect the Service or other users. Where reasonable, we'll notify you first and give you a chance to fix the problem.
-- If we terminate a paid plan without cause, we'll refund the unused part of your prepaid period.
-- Sections that by their nature should survive termination (including intellectual property, disclaimers, limitation of liability, and dispute resolution) survive.
+**You** can stop using Wrenstep at any time. To delete your account, email {{SUPPORT_EMAIL}} from your account's address. Cancel any paid plan first, because signing out or not using the Service doesn't cancel it.
+
+**We** may suspend or end your access if you seriously or repeatedly break these Terms, if the law requires it, or if it's needed to protect the Service or other people. Where reasonable, we'll tell you first and give you a chance to fix the problem. If we end a paid plan for a reason other than your breach, we'll refund the unused part of your current period.
+
+Sections that should continue after these Terms end will continue, including those on intellectual property, disclaimers, liability and disputes.
 
 ## Disclaimers
 
-The Service is provided **"as is" and "as available."** To the fullest extent permitted by law, we disclaim all warranties, express or implied, including merchantability, fitness for a particular purpose, and non-infringement.
-
-We don't guarantee:
-- any particular learning, career, or business outcome;
-- that the Service will be uninterrupted or error-free;
-- that AI-generated content will be accurate.
-
-Some jurisdictions don't allow certain disclaimers, so some of these may not apply to you.
+To the fullest extent the law allows, the Service is provided **"as is" and "as available,"** without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement. We don't promise any particular learning, career or business result, uninterrupted service, or that AI-generated content is accurate.
 
 ## Limitation of liability
 
-To the fullest extent permitted by law:
-- We won't be liable for indirect, incidental, special, consequential, or punitive damages, or for lost profits, data, or goodwill.
-- Our total liability for any claim relating to the Service is limited to the greater of **(a) the amount you paid us in the 12 months before the claim** or **(b) US $100.**
+To the fullest extent the law allows:
 
-Nothing in these Terms limits liability that can't be limited by law, including for fraud, gross negligence, or (where applicable) death or personal injury caused by negligence. It also doesn't affect your statutory rights as a consumer.
+- we aren't liable for indirect, incidental, special, consequential or punitive damages, or for lost profits, data or goodwill;
+- our total liability for all claims relating to the Service is limited to the greater of **the amount you paid us in the 12 months before the claim** or **US $100**.
 
-## Indemnity
+Nothing in these Terms limits liability that the law doesn't allow us to limit, or your statutory rights as a consumer. Some places don't allow certain exclusions, so parts of this section and the one above may not apply to you.
 
-If you use the Service for business purposes, you agree to defend and indemnify us against third-party claims arising from your breach of these Terms or misuse of the Service. This doesn't apply to consumers where prohibited by law.
+## Business users
 
-## Disputes and governing law
+If you use the Service for a business, you agree to defend and indemnify us against third-party claims caused by your breach of these Terms or misuse of the Service. This section doesn't apply to consumers.
 
-- **Talk to us first.** Most issues can be solved quickly at [SUPPORT EMAIL]. Before filing a claim, you agree to try to resolve the dispute informally for at least 30 days, and so do we.
-- **Governing law.** These Terms are governed by the laws of the State of [STATE] and applicable US federal law, without regard to conflict-of-laws rules.
-- **Where disputes are resolved.** [LAWYER TO CHOOSE ONE: (A) courts located in [COUNTY, STATE], with either party able to use small-claims court for eligible claims; or (B) binding individual arbitration under [ARBITRATION PROVIDER] consumer rules, with a class-action waiver, a small-claims carve-out, and a 30-day opt-out right.]
-- **Consumers outside the US.** If you're a consumer in the EU, UK, or elsewhere, you keep the protection of the mandatory laws of your country of residence and may bring claims in your local courts.
+## Disputes
+
+- **Talk to us first.** Email {{SUPPORT_EMAIL}}. You and we agree to try to resolve a dispute informally for at least 30 days before filing a claim.
+- **Governing law.** The laws of the State of [STATE] and applicable US federal law govern these Terms, regardless of conflict-of-laws rules.
+- **Courts.** Disputes will be resolved in the state or federal courts located in [STATE]. Either of us may use small claims court for a claim that qualifies.
+- **Consumers outside the US.** You keep any mandatory protections of the country where you live, and you may bring a claim in its courts where the law allows.
 
 ## Changes to these Terms
 
-We may update these Terms as the Service and the law change.
-- For material changes, we'll give at least **30 days' notice** by email or in the app before they take effect.
-- If you don't agree, you can cancel before the change takes effect, and you may request a pro-rated refund of any prepaid period remaining after that date.
-- Continued use after the effective date means you accept the updated Terms.
+We may update these Terms. If a change is significant, we'll give you at least 30 days' notice by email or in the Service before it takes effect. If you don't agree, you can cancel before then and ask for a refund of any prepaid period after that date. If you keep using the Service after a change takes effect, the new Terms apply to you. Price changes follow the notice rules in [Automatic renewal and cancellation](#automatic-renewal-and-cancellation).
 
 ## General
 
-- These Terms (with the linked policies) are the entire agreement between you and us about the Service.
-- If any part is unenforceable, the rest remains in effect.
-- Our failure to enforce a provision isn't a waiver.
-- You may not assign these Terms without our consent. We may assign them in connection with a merger, acquisition, or sale of assets, with notice to you.
-- We aren't liable for delays caused by events beyond our reasonable control.
+These Terms and the policies that form part of them are the whole agreement between us about the Service. If one part can't be enforced, the rest still applies. If we don't enforce a term, we haven't given up the right to do so later. You may not transfer these Terms without our consent. We may transfer them as part of a merger, acquisition or sale of assets. Neither of us is responsible for delays caused by events outside our reasonable control.
 
 ## Contact
 
-**[COMPANY LEGAL NAME]**
-[ADDRESS]
-[SUPPORT EMAIL]
+**[COMPANY LEGAL NAME]**\
+[ADDRESS]\
+{{SUPPORT_EMAIL}}

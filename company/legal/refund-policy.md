@@ -1,48 +1,60 @@
-> Draft — have a qualified lawyer review before relying on this.
+> Draft: not yet reviewed by a lawyer.
+
+*Last updated: December 15, 2026*
 
 ## Our 14-day money-back guarantee
 
-*Last updated: [DATE]*
+If Wrenstep isn't right for you, email us within 14 days of your first payment and we'll refund it in full. You don't need to give a reason.
 
-We don't offer free trials. Instead, you can try Wrenstep's free courses first, and **every first purchase comes with a 14-day money-back guarantee.** If Wrenstep isn't right for you, email us within 14 days and we'll refund you in full. You don't need to give a reason, and we won't ask you to justify it.
+You can also try Wrenstep before you pay. The *AI Quickstart* course and the first lesson of every live course are free.
 
 ## What's covered
 
-| Purchase | Refund window | What you get back |
+| Purchase | When to ask | What you get back |
 |---|---|---|
-| **Pro monthly**, first payment | 14 days from purchase | Full refund of that payment |
-| **Pro annual** (including **Founding Member**), first payment | 14 days from purchase | Full refund |
-| **Pro annual renewal** | 14 days from the renewal charge | Full refund of the renewal |
-| **Teams**, initial invoice | 14 days from the invoice date (or from seat activation, if later) | Full refund |
-| **Teams**, seats added mid-term | 14 days from when the seats were added | Refund for those added seats |
+| **Pro monthly**, first payment | Within 14 days of payment | The full payment |
+| **Pro annual**, first payment, including Founding Member | Within 14 days of payment | The full payment |
+| **Pro annual**, renewal | Within 14 days of the renewal charge | The full renewal payment |
+| **Teams**, first payment | Within 14 days of payment | The full payment |
+| **Teams**, renewal | Within 14 days of the renewal charge | The full renewal payment |
+| **Teams**, seats added during the year | Within 14 days of the charge | The payment for those seats |
 
 ## What's not covered
 
-- **Monthly renewals** after your first month. You can cancel anytime to stop future charges, and you keep access until the end of the month you've paid for. We don't refund partial months.
-- **Teams renewals** after 14 days, and seat reductions mid-term. Seats can be reduced at renewal.
-- Requests after the 14-day window, except where required by law or where we've made a material change that reduces your plan (see our [Terms](/legal/terms)).
+- Monthly renewals after your first payment, and unused parts of a month.
+- Teams seats you stop using during the year. You can reduce seats at renewal.
+- Requests made after the 14-day window.
 
-## How to request a refund
+We still give refunds in these cases where the law or our [Terms](/legal/terms) require it.
 
-Pick one:
-- Email **[SUPPORT EMAIL]** from your account email with the subject "Refund."
-- Use **Account → Billing → Request refund** (if shown) within the window.
+## How to ask for a refund
 
-We process eligible refunds within **2 business days**. Refunds go back to the original payment method and usually appear within **5–10 business days**, depending on your bank. When you're refunded, your paid plan ends right away and your account moves to the Free plan.
+Email **{{SUPPORT_EMAIL}}** from your account's email address with the subject "Refund."
 
-## Fair-use conditions
+We aim to process eligible refunds within 2 business days. The money goes back to your original payment method, usually within 5 to 10 business days depending on your bank.
 
-We keep the guarantee simple, so we also keep it fair:
+**Canceling is separate from a refund.** Selecting **Cancel plan** stops future charges but doesn't refund a past payment. If you want your money back, email us. When we refund a plan, we also cancel it for you.
 
-- **One guarantee per person.** The 14-day guarantee applies to your first purchase of each plan type. If you've already been refunded once, a repeat purchase isn't eligible, unless we decide otherwise as a courtesy.
-- **Certificates earned on a refunded plan are deactivated.** If you earned paid-course certificates during a period we refund, those certificates are revoked, and their verification pages show "not active." Your free *AI Quickstart* certificate is not affected. You can re-earn certificates later on an active plan, keeping your progress.
-- **Chargebacks.** Please contact us before disputing a charge with your bank; we'll almost always refund faster. If a payment is charged back, we treat it like a refund: your paid access ends and any certificates tied to it are deactivated.
-- **Abuse.** We may decline refunds where there's clear evidence of abuse, such as bulk-downloading content, sharing an account, or repeated purchase-and-refund cycles. Where the law gives you a right to a refund, we always honor it.
+## What happens after a refund
+
+- Your paid access ends and your account moves to the Free plan. You keep your account and progress.
+- We may revoke certificates you earned in paid courses during the refunded period. Your free *AI Quickstart* certificate isn't affected.
+- If you subscribe again later, you can retake the assessment to earn a certificate again.
+
+For a Teams refund, this applies to everyone on the team.
+
+## Fair use
+
+- The first-payment guarantee is available once per person or team. Annual renewals are covered each year.
+- We may decline a refund under this guarantee where there is clear evidence of abuse, such as bulk-downloading content or repeatedly buying and refunding.
+- If you see a charge you don't recognize, please email us first. We can usually fix it faster than your bank can. If a payment is charged back, we may end the paid access and revoke certificates tied to it.
 
 ## Your legal rights
 
-This policy is in addition to any rights you have under the law where you live. For example, consumers in the EU and UK have a statutory 14-day right of withdrawal for digital content, which may end once you start accessing paid content with your consent. Our guarantee covers the same 14 days regardless.
+This guarantee is in addition to your rights under the law. For example, consumers in the EU and UK generally have 14 days to withdraw from an online purchase. Nothing in this policy limits those rights.
 
 ## Contact
 
-[COMPANY LEGAL NAME], [ADDRESS], [SUPPORT EMAIL]
+**[COMPANY LEGAL NAME]**\
+[ADDRESS]\
+{{SUPPORT_EMAIL}}

@@ -1,65 +1,58 @@
-> Draft — have a qualified lawyer review before relying on this.
+> Draft: not yet reviewed by a lawyer.
 
-## How Wrenstep uses AI
+*Last updated: December 15, 2026*
 
-*Last updated: [DATE]*
+Wrenstep teaches AI skills, and we use AI to do it. This page explains where AI is involved and what to watch out for.
 
-Wrenstep teaches AI skills, and we use AI to do it. We want you to know exactly where AI is involved, what people are responsible for, and what to watch out for.
+## Where we use AI
 
-| Part of Wrenstep | Uses AI? | What people do |
-|---|---|---|
-| **Teacher personas** (name, avatar, voice) | **Yes.** Fully AI-generated. | Designed, approved, and labeled by our team |
-| **Lesson narration** (voice) | **Yes.** Synthetic speech generated from our written scripts. | People write or approve every script |
-| **Lesson scripts, slides, exercises, quizzes** | **Yes**, AI-assisted drafting | **Reviewed and edited by people** before publishing. Technical lessons are checked by a subject-matter reviewer. |
-| **AI tutor** | **Yes.** Answers come from an AI model in real time. | We design the tutor's instructions and test its quality, but **no person reviews each answer** before you see it |
-| **Certificate project grading** | **Yes.** AI grades against a published rubric. | **You can request human review** of any AI grade. Revocations are always decided by a person. |
-| **Quizzes and exams** | No. Graded automatically by fixed answer keys. | People write the questions and answers |
-| **Support replies** | Sometimes. Replies may be drafted with AI. | Our team reviews AI-drafted replies according to our internal policies. Refund, privacy, and legal matters are handled by a person. |
-| **Marketing content** (guides, posts) | Often AI-assisted | Reviewed and approved by a person before publishing |
+| Part of Wrenstep | How AI is used |
+|---|---|
+| **Teachers** | Fictional AI personas with drawn avatars and synthetic voices |
+| **Narration** | Computer-generated speech, made from our lesson scripts |
+| **Lessons, exercises, quizzes and guides** | Created with substantial help from AI, following our content standards |
+| **AI tutor and exercise coach** | An AI model replies in real time. No person checks the reply before you see it. |
+| **Certificate projects** | Graded by AI against a rubric you can see. You can ask for a human review. |
+| **Quizzes and exam questions** | Graded by software against fixed answers, not by AI |
+| **Support and operations** | AI may help draft replies, review feedback and analyze how the Service is used |
 
-## Our AI teachers are not real people
+## Our teachers aren't real people
 
-Every Wrenstep course has an **AI teacher persona**, for example "Nova, your AI onboarding coach."
-- **Personas are fictional characters.** Their names, avatars, and voices are generated with AI and created for Wrenstep. They don't depict, imitate, or represent any real person.
-- **We never clone the voice or likeness of a real person.** Narration uses synthetic voices that are licensed for commercial use from our text-to-speech provider. We don't use voices or likenesses of public figures, employees, or customers.
-- **Personas are always labeled.** You'll see an "AI teacher" label on each course page and in the lesson player, and this disclosure is linked from every lesson.
-- Personas don't have personal experiences, credentials, or opinions. When a lesson says something like "I recommend…", it means "Wrenstep's lesson recommends…".
+Each course has its own AI teacher. The names, personalities and avatars are fictional and don't represent any real person. We don't clone the voice or likeness of learners, employees or public figures.
 
-## The AI tutor: helpful, but it can be wrong
+Teachers are labeled as AI in the lesson player. They don't have personal experience or credentials. If a lesson says "I recommend," read it as a recommendation from the Wrenstep lesson.
 
-The tutor on each lesson is an AI model, currently provided by Anthropic, and it's grounded in that lesson's content. It's great for explanations, examples, and feedback on your practice work. Keep in mind:
+If recorded narration isn't available for a lesson, your browser may read the script aloud with its own built-in voice.
 
-- **It can make mistakes.** It may state things confidently that are incorrect or out of date. Check important facts, especially anything about products, prices, laws, or security.
-- **It isn't professional advice.** Don't rely on it for legal, medical, financial, or other professional decisions.
-- **Don't share sensitive information.** Don't paste confidential work data, passwords, or personal information about yourself or others into the tutor. See our [Privacy Policy](/legal/privacy) for how tutor messages are processed.
-- **There's a daily limit.** The tutor has daily message limits that depend on your plan. Automated use isn't allowed.
+## How we make lessons
 
-## AI grading and your right to a human review
+AI helps draft our lessons, and automated checks test their structure and completeness before they're published. Those checks can't catch every factual error, and not every lesson has been reviewed by an independent subject expert.
 
-- Certificate projects are graded by AI against a rubric you can see before you submit.
-- AI grading can be wrong. If you disagree with a result, select **Request review** within 30 days, and a person will re-grade your submission (see our [Certificate Policy](/legal/certificate-policy)).
-- No certificate is ever revoked by AI alone.
+AI products also change quickly, so details can go out of date. Check important facts against an official source, especially prices, laws, security advice and product features.
 
-## How we keep AI content accurate
+If you find a mistake, use **Report a problem** in the lesson or email {{SUPPORT_EMAIL}}.
 
-- **Human review before publishing.** No lesson goes live without human review and approval.
-- **Freshness checks.** AI tools change quickly. We review every lesson at least every 90 days and update lessons when the tools they teach change significantly. Each lesson shows a "last updated" date.
-- **Tutor and grader testing.** We test the tutor and grader against a set of known questions before changing models or instructions.
-- **Your reports matter.** If you spot an error in a lesson or a tutor answer, select **Report a problem** in the lesson or email [SUPPORT EMAIL]. We review every report.
+## The AI tutor can be wrong
 
-## Why we use AI teachers
+The tutor is given the lesson you're working on, which helps keep it on topic. It can still state things confidently that are incorrect or out of date.
 
-Generating narration from written scripts means that when AI products change, we can update a lesson in days rather than re-recording video. This keeps courses current and prices low. We think that's worth being upfront about, so we label it everywhere instead of hiding it.
+- **Check anything important** before you rely on it.
+- **Don't treat it as professional advice** on legal, medical, financial or similar matters.
+- **Don't paste sensitive information**, such as passwords, confidential work data or other people's personal details.
 
-## AI providers we use
+## AI grading and human review
 
-- **Anthropic:** AI models for the tutor and project grading.
-- **ElevenLabs** (or our then-current text-to-speech provider): synthetic narration voices.
-- We may use AI assistants internally to draft lessons, code, and support replies.
+AI grades certificate projects, and its grade affects whether you pass. If you disagree with it, email us within 30 days and a person will review your work. Only a person can decide to revoke a certificate. See our [Certificate Policy](/legal/certificate-policy).
 
-Our [Privacy Policy](/legal/privacy) explains what data each provider receives. Text-to-speech providers receive lesson scripts only, never your personal information.
+## Our AI providers
 
-## Questions
+- **Anthropic** provides the AI models for the tutor, exercise coach and project grading. It receives the text you submit to those features.
+- **ElevenLabs** generates recorded narration. It receives lesson scripts only, not learner data.
 
-Questions about how we use AI: [SUPPORT EMAIL]
-[COMPANY LEGAL NAME], [ADDRESS]
+Our [Privacy Policy](/legal/privacy) explains what is sent, what is kept and for how long.
+
+## Contact
+
+**[COMPANY LEGAL NAME]**\
+[ADDRESS]\
+{{SUPPORT_EMAIL}}

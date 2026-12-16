@@ -1,167 +1,145 @@
-> Draft — have a qualified lawyer review before relying on this.
+> Draft: not yet reviewed by a lawyer.
+
+*Last updated: December 15, 2026*
+
+This Privacy Policy explains how **[COMPANY LEGAL NAME]** ("Wrenstep," "we," "us") collects, uses, shares and protects personal information when you use our website, courses, AI tutor, certificates and related services (the "Service").
 
 ## Summary
 
-*Last updated: [DATE]*
-
-This Privacy Policy explains how **[COMPANY LEGAL NAME]** ("Wrenstep," "we," "us"), [ADDRESS], collects, uses, shares, and protects personal information when you use our website, courses, AI tutor, certificates, and related services (the "Service").
-
-**The short version:**
-- We collect what we need to run your account, teach you, grade your work, issue certificates, and bill you.
-- **We don't sell your personal information**, and we don't use your content to train third-party AI models.
-- Your questions to the AI tutor and your project submissions are processed by our AI provider (Anthropic) to generate answers and grades.
-- You can access, correct, export, or delete your data. Email [SUPPORT EMAIL].
+- We collect what we need to run your account, teach you, grade your work, issue certificates and bill you.
+- **We don't sell your personal information**, and we don't use advertising trackers.
+- What you send to the AI tutor, the exercise coach and the project grader is processed by our AI provider, Anthropic.
+- Certificate pages are public to anyone who has the link. They show your name, course, date and score.
+- You can ask us to access, correct, export or delete your data by emailing {{SUPPORT_EMAIL}}.
 
 ## Information we collect
 
-**Information you give us:**
-- **Account details:** name, email address, the name you want on certificates, and optionally your role, company, and learning goals.
-- **Learning activity:** lessons started and completed, exercise check-offs, quiz and exam answers and scores, project submissions, lesson ratings.
-- **AI tutor messages:** the questions you ask and the answers you receive.
-- **Payment information:** handled by Stripe. We receive your billing name, billing address or country, card brand, last four digits, and expiry date. We **never** receive or store your full card number.
-- **Teams information:** if your organization buys Teams, the admin gives us learners' names and work emails, and we receive the organization's billing details.
-- **Communications:** support requests, survey answers, waitlist sign-ups, and feedback.
+**Information you give us**
 
-**Information collected automatically:**
-- **Usage and device data:** pages viewed, features used, approximate location from IP address (country or region), browser and device type, referring page, and campaign or referral codes.
-- **Cookies and similar technologies:**
-  - *Essential* cookies keep you signed in and secure checkout.
-  - *Analytics* cookies help us understand how the Service is used. Where required by law, we ask your consent for non-essential cookies, and you can change your choice anytime in [Cookie settings].
-- **Security logs:** sign-in events, IP addresses, and actions taken in admin tools.
+- **Account details:** your email address, and your name when you enter it for a certificate. We don't use passwords.
+- **Learning activity:** lessons you open and complete, quiz scores, which questions you got right or wrong, exam attempts and scores, and the certificate projects you submit.
+- **AI messages:** what you type to the AI tutor and the exercise coach, and the replies. See [AI processing](#ai-processing).
+- **Feedback:** lesson ratings, course ratings, comments and problem reports. We don't publish them without your permission.
+- **Waitlists:** your email address and the course or offer you asked to hear about.
+- **Teams:** the team name, who owns it and who has joined.
+- **Support messages:** what you send us by email.
 
-**Information from others:**
-- An affiliate or referrer may tell us you came through their link (we receive a referral code, not your personal details).
-- Your Teams admin may invite you.
+**Payment information.** Stripe collects your payment details on its own pages. We never receive your full card number. We can see billing details in Stripe, such as your name, email, billing address, card brand, last four digits and payment history. Our own database keeps your Stripe customer ID, plan, price, status and renewal date.
 
-We don't knowingly collect sensitive personal information, and we ask you not to put any into the tutor or your submissions. That includes health, financial account numbers, government IDs, and confidential employer data.
+**Information collected automatically**
+
+- **Activity records:** actions such as signing up, viewing a lesson, sending a tutor message or starting checkout, with the time, and linked to your account if you're signed in. We also count your daily AI messages to apply usage limits.
+- **Referral and campaign information:** the referral code or campaign tags in the link that brought you here.
+- **Technical data:** our hosting and error-monitoring providers process data such as IP address, browser type, the page requested and error details to deliver and protect the Service. We've set our error monitoring not to attach IP addresses or account details by default.
+
+Please don't put sensitive information into the tutor, exercises, projects or feedback. That includes health details, financial account numbers, government IDs, passwords and confidential employer or customer data.
+
+## Cookies and browser storage
+
+| Name | Type | Purpose | How long |
+|---|---|---|---|
+| `ss_session` | Cookie | Keeps you signed in | 30 days |
+| `ss_ref` | Cookie | Remembers a referral code from the link you followed, so the right person gets credit | 30 days |
+| `ss_utm` | Cookie | Remembers the campaign tags in the link you followed, so we know which channels work | 30 days |
+| Lesson progress and drafts | Browser storage | Saves your progress while signed out, and your unsent exercise, quiz and exam answers on your device | Until submitted, moved to your account or cleared by you |
+
+The referral and campaign cookies are set only if your link contains those codes. We don't use third-party advertising or analytics cookies. You can block or clear cookies and storage in your browser, but you need the session cookie to stay signed in. Stripe sets its own cookies on its checkout and billing pages.
 
 ## How we use information
 
-| Purpose | Examples | Legal basis (EU/UK) |
-|---|---|---|
-| Provide the Service | Create your account, sign you in, deliver lessons, save progress, answer tutor questions, grade assessments, issue and host certificates | Contract |
-| Billing | Process payments, renewals, refunds, invoices, taxes, and fraud checks | Contract; legal obligation |
-| Communicate with you | Sign-in links, receipts, renewal reminders, service notices, support replies | Contract; legitimate interests |
-| Marketing | Newsletter, new-course announcements, tips. **You can unsubscribe anytime.** | Consent or legitimate interests (where allowed) |
-| Improve Wrenstep | Analyze which lessons work, fix bugs, evaluate tutor and grader quality, using de-identified or aggregated data where possible | Legitimate interests |
-| Safety and integrity | Prevent fraud, cheating, abuse of the tutor, and security incidents; verify and revoke certificates | Legitimate interests; legal obligation |
-| Legal | Comply with law, enforce our Terms, respond to lawful requests | Legal obligation; legitimate interests |
+| Purpose | Legal basis (EU/UK) |
+|---|---|
+| Provide the Service: sign you in, deliver lessons, save progress, answer tutor questions, grade work, issue and verify certificates | Contract |
+| Take payments, handle renewals and refunds, keep tax and accounting records | Contract; legal obligation |
+| Send sign-in links, certificates, billing notices and support replies | Contract; legitimate interests |
+| Send the waitlist updates you asked for, and news about Wrenstep. You can opt out at any time. | Consent, or legitimate interests where the law allows |
+| Improve lessons, fix problems and understand which features and channels work | Legitimate interests |
+| Apply referral rewards | Contract; legitimate interests |
+| Prevent fraud, cheating, abuse and security incidents | Legitimate interests |
+| Comply with the law and enforce our [Terms](/legal/terms) | Legal obligation; legitimate interests |
 
-**No automated decisions with legal effects.** AI grading helps decide whether you pass a certificate assessment. You can always ask for a **human review** of an AI-graded result (see our [Certificate Policy](/legal/certificate-policy)). We don't use automated decision-making that produces legal or similarly significant effects without human involvement.
+We don't make decisions that have legal or similarly significant effects on you using automated processing alone. AI grading affects whether you pass a certificate assessment, and you can ask for a [human review](/legal/certificate-policy).
 
 ## AI processing
 
-- **Tutor and grading.** When you message the AI tutor or submit a project, the text you send and relevant lesson context are sent to **Anthropic** (our AI model provider) to generate a response or grade.
-  - Under our commercial agreement, Anthropic processes this data on our behalf and **does not use it to train its models** [lawyer/engineering to confirm current terms and Anthropic's retention period].
-  - We store your tutor history so you can see past conversations. You can delete it in your account settings.
-- **Narration.** Our text-to-speech provider (**ElevenLabs** or our then-current TTS provider) receives **lesson scripts only**, never your personal information.
-- **No training on your content.** We don't sell or license your content for AI training, and we don't use it to train third-party models. We may use de-identified excerpts to test and improve our own tutor prompts and rubrics, for example as evaluation cases. We remove identifying details before doing so.
+**What we send to Anthropic.** When you message the tutor, ask for exercise feedback or submit a certificate project, we send your text and the related lesson or rubric to Anthropic. An automated check, also run on Anthropic's models, first decides whether tutor and exercise messages are about the course. We don't add your name, email or payment details, but Anthropic receives anything you type.
 
-## Who we share data with
+**What we keep.**
 
-We share personal information only as described here. **We do not sell personal information**, and we do not "share" it for cross-context behavioral advertising as defined by California law. [LAWYER: if advertising pixels are ever added, update this section and add a "Do Not Sell or Share" link and opt-out preference signal handling.]
+- **Tutor chats and exercise feedback:** we don't save the text in our database. We record that a message was sent, the lesson it related to and how much AI processing it used.
+- **Certificate projects:** we save your submission and score with your exam attempt, so we can review grades and investigate misconduct.
 
-**Service providers (processors).** They act on our instructions under contracts that protect your data:
+**What Anthropic keeps.** Anthropic acts as our service provider. Under its commercial terms, it doesn't train its models on this data. Its [published policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) is to delete API inputs and outputs within 30 days. It may keep them longer where the law requires or to enforce its usage policy, including up to 2 years for content flagged as a violation.
 
-| Provider | Purpose | Data involved | Location |
-|---|---|---|---|
-| **Vercel** | Website and application hosting | All data processed by the app; IP addresses, logs | [US / global edge, confirm] |
-| **Neon** | Database (Postgres) | Account, progress, certificates, tutor history, subscription records | [US region, confirm] |
-| **Stripe** | Payments, subscriptions, invoices, tax calculation, fraud prevention | Billing details, payment data, purchase history | US and global |
-| **Anthropic** | AI tutor answers and project grading | Tutor messages, submissions, lesson context; no payment data | US |
-| **Resend** | Transactional email and newsletters | Email address, name, email content, delivery data | [US, confirm] |
-| **ElevenLabs** (or our then-current TTS provider) | Generating teacher narration audio | Lesson scripts only; **no personal data** | [confirm] |
-| **[ANALYTICS PROVIDER, e.g., PostHog]** | Product analytics | Usage events, device data, pseudonymous IDs | [US/EU, confirm] |
-| **[HELP DESK PROVIDER]** | Support tickets | Name, email, message contents | [confirm] |
-| **[ERROR MONITORING PROVIDER, e.g., Sentry]** | Error and performance monitoring | Technical logs, which may include user IDs | [confirm] |
+**Running the company.** We also use AI assistants to help with work such as analyzing usage, reviewing learner feedback and drafting support replies. They may process personal information for those tasks.
 
-We keep this list current and will update it before adding a new provider that handles personal data.
+**Narration.** Lesson audio is generated in advance from our scripts. No learner data is sent to our voice provider.
 
-**Others we may share with:**
-- **Your organization:** if you use a Teams seat, your admin can see your enrollment, progress, completion, scores, and certificates. They **can't** see your tutor conversations or the text of your submissions.
-- **The public, by your choice:** certificate verification pages show your name on the certificate, the course, the issue date, and the verification status. You can hide a certificate from public view at any time; it then shows as "not available."
-- **Affiliates and referrers:** they receive aggregate or pseudonymous conversion data needed to pay commissions, not your contact details.
-- **Legal and safety:** we disclose information when required by law, or when necessary to protect rights, safety, or the integrity of the Service.
-- **Business transfers:** in a merger, acquisition, or sale of assets, information may transfer to the successor, subject to this policy.
+## Who we share information with
 
-## How long we keep data
+We **don't sell** personal information, and we don't share it for cross-context behavioral advertising.
 
-| Data | Retention |
+**Service providers**
+
+| Provider | What it does | Information involved |
+|---|---|---|
+| **Fly.io** | Hosts our app and database (primary region: California, US) | All data in the Service, and connection data such as IP addresses |
+| **Stripe** | Payments, subscriptions, invoices and fraud prevention | Email, name, billing and payment details |
+| **Anthropic** | AI tutor, exercise feedback, project grading and internal AI assistance | Text you submit and lesson context; information needed for internal tasks |
+| **Resend** | Sends our emails | Email address and message content, including your name on certificate emails |
+| **Sentry** | Error and performance monitoring (US) | Technical error data |
+
+Our email provider also handles messages you send to support.
+
+**Others**
+
+- **Your team admin.** If you use a Teams seat, the team owner can see your name, email address, number of lessons completed and number of certificates. The dashboard doesn't show them your tutor chats, submissions or feedback.
+- **The public.** Anyone with a certificate's link or ID can see the name on it, the course, issue date, score, skills covered and whether it is valid. We ask search engines not to index certificate pages.
+- **Referrals.** If you use someone's referral link and subscribe, they receive an account credit. We don't tell them who you are, but they may be able to work it out.
+- **Legal and safety.** We may disclose information when the law requires it, or when needed to protect people, our rights or the Service.
+- **Business transfers.** If we're involved in a merger, acquisition or sale of assets, information may pass to the successor, subject to this policy.
+
+## How long we keep information
+
+| Information | How long |
 |---|---|
-| Account and learning progress | While your account is open, plus up to 90 days after deletion (backups) |
-| Tutor conversations | [12 months] from the message date, unless you delete them sooner |
-| Certificates and verification records | While your account is open. After deletion, we keep a minimal revocation and verification log (certificate ID, status, date), without your name, to prevent fraud. |
-| Payment and tax records | As required by tax and accounting law (typically up to 7 years) |
-| Support tickets | [24 months] |
-| Analytics | Pseudonymous event data for up to [25 months] |
-| Security logs | Up to [12 months] |
+| Account, learning records, exam attempts, projects and feedback | While your account is open, or until you ask us to delete them |
+| Certificates | Until you ask us to remove them or delete your account |
+| Activity records | While we need them to run and improve the Service, or until you ask us to delete those linked to you |
+| Waitlist sign-ups | Until we've sent the updates you asked for, or you ask us to remove you |
+| Payment, tax and accounting records | As long as tax and accounting law requires |
+| Support messages | As long as needed to resolve your request and keep a record of it |
+
+When we delete your account, copies may remain in backups until those backups expire. We may keep limited records where needed to meet legal obligations, resolve disputes or prevent fraud.
 
 ## Your rights and choices
 
-**Everyone can:**
-- Access and download your data.
-- Correct your account details.
-- Delete your account.
-- Unsubscribe from marketing.
-- Hide certificates.
-- Manage cookies.
+Wherever you live, you can ask us to give you a copy of your data, correct it, delete it, remove a certificate from public view, or stop sending you marketing email. Email **{{SUPPORT_EMAIL}}** from your account's address with the subject "Privacy." We'll confirm that you control the account and respond within 30 days, unless the law allows more time and we tell you why we need it.
 
-Use your account settings or email [SUPPORT EMAIL]. We'll respond within 30 days, or sooner if the law requires.
+**European Economic Area, UK and Switzerland.** You may also have the right to restrict or object to our use of your data, to receive it in a portable format, and to withdraw consent at any time. You can always object to direct marketing. You can complain to your local data protection authority.
 
-**EU, UK, and EEA residents (GDPR / UK GDPR).** You have the right to:
-- access, rectify, or erase your personal data;
-- restrict or object to processing, including objecting to processing based on legitimate interests and to direct marketing at any time;
-- data portability;
-- withdraw consent at any time, where we rely on it;
-- lodge a complaint with your local data protection authority.
+**California and other US states.** Depending on your state, you may have the right to know what we collect, get a copy, correct it, delete it, opt out of sale, sharing or targeted advertising, and appeal a decision about your request. We don't sell or share personal information or use it for targeted advertising. We won't treat you differently for using your rights. You can use an authorized agent, and we may ask for proof of their authority. To appeal, reply to our decision with the word "Appeal."
 
-We transfer data to the US using appropriate safeguards, such as the EU Standard Contractual Clauses (and the UK Addendum) and, where applicable, providers' certifications under the EU-US Data Privacy Framework. [LAWYER: confirm whether an EU/UK representative under Art. 27 is required.]
+In the past 12 months we may have collected these categories of information: identifiers (such as email, name and IP address), commercial information (purchases), internet activity (use of the Service), and learning records. The sources, purposes and recipients are described above.
 
-**California residents (CCPA/CPRA)** and residents of other US states with comprehensive privacy laws (for example, Colorado, Connecticut, Virginia, Utah, Texas, Oregon) have the right to:
-- **Know/access** the categories and specific pieces of personal information we collect, use, and disclose.
-- **Delete** personal information.
-- **Correct** inaccurate personal information.
-- **Opt out of sale or sharing** and of targeted advertising. **We don't sell or share personal information**, and we don't use it for targeted advertising.
-- **Limit use of sensitive personal information.** We don't use sensitive personal information for purposes that require this right.
-- **Non-discrimination** for exercising your rights.
-- **Appeal** a decision about your request, where your state provides that right. Reply to our decision email with "Appeal."
+## International transfers
 
-You may use an authorized agent; we may verify your identity and the agent's authority. We verify requests by confirming control of your account email.
-
-**Categories of personal information collected in the last 12 months (CCPA):**
-- Identifiers (name, email, IP address).
-- Commercial information (purchases).
-- Internet activity (usage data).
-- Approximate geolocation.
-- Education information (learning records you create with us; **not** records from an educational institution).
-- Inferences (course recommendations).
-
-Sources, purposes, and recipients are described above.
-
-**Teams learners.** If your organization provides your seat, we process your learner data partly on your organization's behalf. Some requests may be handled together with your organization's admin.
+We and our main providers operate in the United States, so your information will be processed there. Where the law requires it, we rely on safeguards such as the Standard Contractual Clauses for transfers from Europe and the UK. Email us for more information.
 
 ## Security
 
-We use industry-standard safeguards, including:
-- encryption in transit (HTTPS/TLS);
-- encryption at rest provided by our infrastructure providers;
-- passwordless single-use sign-in links;
-- least-privilege access to production systems, with logging;
-- secret management;
-- regular dependency and security updates.
-
-No system is perfectly secure. If a breach affects your personal information, we'll notify you and regulators as required by law.
+We use measures including encrypted connections (HTTPS), single-use sign-in links that expire after 30 minutes, signed session cookies, and limits on who can access production systems. No system is completely secure. If a breach affects your information, we'll notify you and the authorities as the law requires.
 
 ## Children
 
-Wrenstep is not directed at children. You must be at least **16** to create an account. We don't knowingly collect personal information from children under 16. If you believe a child has given us information, contact [SUPPORT EMAIL] and we'll delete it.
+Wrenstep isn't meant for children. You must be at least 16 to create an account. If you believe a child under 16 has given us information, email us and we'll delete it.
 
 ## Changes to this policy
 
-We'll post updates here and change the "Last updated" date. For material changes, we'll notify you by email or in the app before they take effect.
+We'll post changes here and update the date above. If a change is significant, we'll tell you by email or in the Service before it takes effect.
 
 ## Contact
 
-**[COMPANY LEGAL NAME]**
-[ADDRESS]
-Privacy questions and requests: [SUPPORT EMAIL] (subject line "Privacy")
+**[COMPANY LEGAL NAME]**\
+[ADDRESS]\
+{{SUPPORT_EMAIL}}
