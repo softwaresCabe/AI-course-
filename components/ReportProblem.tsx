@@ -37,7 +37,7 @@ export default function ReportProblem({
   if (state === 'sent') return <span className={`text-xs ${dark ? 'text-white/70' : 'text-ink-mute'}`}>Thanks, we’ll look at it.</span>;
   if (!open)
     return (
-      <button type="button" onClick={() => setOpen(true)} className={`text-xs underline-offset-2 hover:underline ${link}`}>
+      <button type="button" onClick={() => setOpen(true)} className={`min-h-9 text-xs underline-offset-2 hover:underline ${link}`}>
         ⚑ {label}
       </button>
     );

@@ -1,12 +1,23 @@
+import { z } from 'zod';
 import { NextResponse } from 'next/server';
 import { getLesson } from '@/lib/content';
-import { lessonAccess, textStreamResponse } from '@/lib/access';
-import { aiConfigured, chatWindow, OFF_TOPIC_REPLY, onTopic, recordUsage, reserveTutorMessage, tutorModelFor, tutorStream, type ChatMsg } from '@/lib/ai';
+import { lessonAccess } from '@/lib/access';
+import { textStreamResponse } from '@/lib/textStream';
+import { aiConfigured, chatWindow, OFF_TOPIC_REPLY, onTopic, recordUsage, reserveTutorMessage, tutorModelFor, tutorStream } from '@/lib/ai';
 import { pricing } from '@/lib/brand';
 import { track } from '@/lib/db';
 
 export async function POST(req: Request) {
-  const { course: cs, lesson: ls, messages } = (await req.json().catch(() => ({}))) as { course?: string; lesson?: string; messages?: ChatMsg[] };
+  const input = z.object({
+    course: z.string(),
+    lesson: z.string(),
+    messages: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string() })),
+  }).safeParse(await req.json().catch(() => null));
+  if (!input.success) return NextResponse.json({ error: 'Invalid chat message.' }, { status: 400 });
+  const { course: cs, lesson: ls, messages } = input.data;
+  if ((messages.at(-1)?.content.length ?? 0) > 8000) {
+    return NextResponse.json({ error: 'Please shorten your message to 8,000 characters.' }, { status: 400 });
+  }
   const found = getLesson(String(cs), String(ls));
   if (!found) return NextResponse.json({ error: 'not found' }, { status: 404 });
   const { user, pro, allowed } = await lessonAccess(found.course, found.lesson);
@@ -14,8 +25,7 @@ export async function POST(req: Request) {
   if (!allowed) return NextResponse.json({ error: 'Upgrade to Pro to unlock this lesson.' }, { status: 402 });
   if (!aiConfigured()) return NextResponse.json({ error: 'The AI tutor isn’t configured on this server yet.' }, { status: 501 });
   const clean = chatWindow(
-    (Array.isArray(messages) ? messages : [])
-      .filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+    messages.filter(m => m.content.trim())
       .map((m) => ({ role: m.role, content: m.content.slice(0, 8000) })),
   );
   if (!clean.length || clean[0].role !== 'user' || clean[clean.length - 1].role !== 'user') return NextResponse.json({ error: 'bad request' }, { status: 400 });

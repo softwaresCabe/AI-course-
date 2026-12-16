@@ -53,7 +53,8 @@ export const randomCode = code;
  */
 export function safeNextPath(nextPath: string | null | undefined): string {
   const p = String(nextPath || '');
-  return p.startsWith('/') && !p.startsWith('//') && !/[\\\u0000-\u001f]/.test(p) ? p : '/dashboard';
+  const unsafe = p.includes('\\') || Array.from(p).some(char => char.charCodeAt(0) < 32);
+  return p.startsWith('/') && !p.startsWith('//') && !unsafe ? p : '/dashboard';
 }
 
 /** Create a one-time magic sign-in link (valid 30 minutes). */

@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { AiText, streamText } from './ai-text';
+import { AiText } from './ai-text';
+import { streamText } from './streamText';
 import { EXERCISE_LIMIT } from '@/lib/learning';
 import { useDraft } from './useDraft';
 
@@ -26,7 +27,7 @@ export default function ExerciseBlock({
   signedIn: boolean;
   teacherName: string;
 }) {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('Copy');
   const [attempt, setAttempt] = useDraft(`${owner}:exercise:${course}/${lesson}`, '');
   const [feedback, setFeedback] = useState('');
   const [busy, setBusy] = useState(false);
@@ -57,14 +58,19 @@ export default function ExerciseBlock({
             <div className="mb-2 flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-widest text-ink-mute">Template</span>
               <button
-                onClick={() => {
-                  navigator.clipboard.writeText(template);
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 1500);
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(template);
+                    setCopyStatus('Copied ✓');
+                  } catch {
+                    setCopyStatus('Select and copy the text below');
+                  }
+                  setTimeout(() => setCopyStatus('Copy'), 3000);
                 }}
-                className="text-xs font-semibold text-brand"
+                aria-live="polite"
+                className="min-h-9 px-2 text-xs font-semibold text-brand"
               >
-                {copied ? 'Copied ✓' : 'Copy'}
+                {copyStatus}
               </button>
             </div>
             <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-xl bg-[#14162B] p-4 font-mono text-[13px] leading-relaxed text-[#E7E9FF]">{template}</pre>

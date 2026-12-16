@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getLesson } from '@/lib/content';
-import { lessonAccess, textStreamResponse } from '@/lib/access';
+import { lessonAccess } from '@/lib/access';
+import { textStreamResponse } from '@/lib/textStream';
 import { aiConfigured, exerciseFeedbackStream, OFF_TOPIC_REPLY, onTopic, recordUsage, reserveTutorMessage, tutorModelFor } from '@/lib/ai';
 import { z } from 'zod';
 import { EXERCISE_LIMIT } from '@/lib/learning';

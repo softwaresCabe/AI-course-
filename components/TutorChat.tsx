@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import TeacherAvatar from './TeacherAvatar';
-import { AiText, streamText } from './ai-text';
+import { AiText } from './ai-text';
+import { streamText } from './streamText';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
@@ -29,7 +30,7 @@ export default function TutorChat({ course, lesson, teacher, signedIn, suggestio
     } catch (e) {
       setErr((e as Error).message);
       setMsgs(next.slice(0, -1));
-      setInput(text);
+      setInput(current => current || text);
     }
     setBusy(false);
   }
@@ -66,13 +67,13 @@ export default function TutorChat({ course, lesson, teacher, signedIn, suggestio
                 </div>
               ),
             )}
-            {err && <p className="text-sm text-red-500">{err}</p>}
+            {err && <p role="alert" className="text-sm text-red-500">{err}</p>}
             <div ref={end} />
           </div>
           {signedIn ? (
             <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex gap-2 border-t border-canvas-line p-3">
               <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={`Message ${teacher.name}…`} className="input !py-2" aria-label="Your question" />
-              <button className="btn-primary !px-4 !py-2" disabled={busy || !input.trim()}>↑</button>
+              <button aria-label="Send question" className="btn-primary !px-4 !py-2" disabled={busy || !input.trim()}>↑</button>
             </form>
           ) : (
             <div className="border-t border-canvas-line p-4 text-sm">

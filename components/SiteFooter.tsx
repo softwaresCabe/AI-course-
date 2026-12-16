@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { brand } from '@/lib/brand';
 import Logo from './Logo';
 
+const copyrightYear = new Date().getUTCFullYear();
+
 export default function SiteFooter() {
   const social = Object.entries(brand.social).filter(([, url]) => url);
   return (
@@ -26,7 +28,7 @@ export default function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-wrap justify-between gap-2 py-5 text-xs text-white/50">
-          <span>© {new Date().getFullYear()} {brand.name}. All lessons are original and narrated by AI teachers.</span>
+          <span>© {copyrightYear} {brand.name}. All lessons are original and narrated by AI teachers.</span>
           <a href={`mailto:${brand.supportEmail}`} className="hover:text-white">{brand.supportEmail}</a>
         </div>
       </div>

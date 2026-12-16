@@ -51,28 +51,33 @@ export default function TeacherPlayer({
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
   const [captions, setCaptions] = useState(true);
+  const [playbackError, setPlaybackError] = useState(false);
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const preloadRef = useRef<HTMLAudioElement | null>(null);
   const rateRef = useRef(1);
   const playingRef = useRef(false);
   const slide = slides[i];
 
   const stop = useCallback(() => {
-    audioRef.current?.pause();
+    if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.pause();
+      audioRef.current.onerror = null;
+    }
     if (typeof window !== 'undefined') window.speechSynthesis?.cancel();
   }, []);
 
-  const advance = useCallback(() => {
-    setI((cur) => {
-      if (cur + 1 < slides.length) return cur + 1;
-      playingRef.current = false;
-      setPlaying(false);
-      setFinished(true);
-      onFinished?.();
-      return cur;
-    });
+  const advance = useCallback((idx: number) => {
+    if (!playingRef.current) return;
+    if (idx + 1 < slides.length) {
+      setI(idx + 1);
+      return;
+    }
+    playingRef.current = false;
+    setPlaying(false);
+    setFinished(true);
+    onFinished?.();
   }, [slides.length, onFinished]);
 
   const speak = useCallback(
@@ -80,29 +85,36 @@ export default function TeacherPlayer({
       stop();
       const s = slides[idx];
       if (!s) return;
+      setPlaybackError(false);
+      const failed = () => {
+        playingRef.current = false;
+        setPlaying(false);
+        setCaptions(true);
+        setPlaybackError(true);
+      };
       if (hasAudio) {
-        const a = audioRef.current ?? new Audio();
-        audioRef.current = a;
+        // Reuse the element the learner started so the next slide keeps playback permission.
+        const a = audioRef.current;
+        if (!a) return failed();
         a.src = `/audio/${courseSlug}/${lessonSlug}/${idx + 1}.mp3`;
         a.playbackRate = rateRef.current;
-        a.onended = () => playingRef.current && advance();
-        a.play().catch(() => setPlaying(false));
-        // Fetch the next slide's audio now so there's no gap between slides.
-        if (idx + 1 < slides.length) {
-          const pre = preloadRef.current ?? new Audio();
-          preloadRef.current = pre;
-          pre.preload = 'auto';
-          pre.src = `/audio/${courseSlug}/${lessonSlug}/${idx + 2}.mp3`;
-        }
+        a.onended = () => advance(idx);
+        a.onerror = failed;
+        a.play().catch(() => {
+          if (a.onerror === failed) failed();
+        });
       } else if ('speechSynthesis' in window) {
         const u = new SpeechSynthesisUtterance(s.narration);
         const v = pickVoice(teacher.voice);
         if (v) u.voice = v;
         u.rate = rateRef.current;
         u.pitch = teacher.voice === 'bright' ? 1.08 : teacher.voice === 'calm' ? 0.95 : 1;
-        u.onend = () => playingRef.current && advance();
+        u.onend = () => advance(idx);
+        u.onerror = event => {
+          if (!['interrupted', 'canceled'].includes(event.error)) failed();
+        };
         window.speechSynthesis.speak(u);
-      }
+      } else failed();
     },
     [advance, courseSlug, hasAudio, lessonSlug, slides, stop, teacher.voice],
   );
@@ -196,7 +208,7 @@ export default function TeacherPlayer({
             >
               {nextSectionLabel} ↓
             </button>
-            <button onClick={toggle} className="text-xs font-semibold text-white/70 underline hover:text-white">Replay lesson</button>
+            <button onClick={toggle} className="min-h-9 text-xs font-semibold text-white/70 underline hover:text-white">Replay lesson</button>
           </div>
         )}
         {!started && (
@@ -208,24 +220,34 @@ export default function TeacherPlayer({
           </button>
         )}
       </div>
+      {hasAudio && <audio ref={audioRef} />}
+      {hasAudio && started && i + 1 < slides.length && (
+        <audio preload="auto" src={`/audio/${courseSlug}/${lessonSlug}/${i + 2}.mp3`} />
+      )}
+      {playbackError && (
+        <p role="status" className="px-5 py-3 text-sm">Audio couldn’t play. Use the captions and slide controls or press Resume to retry.</p>
+      )}
       {captions && started && (
         <p className="border-t border-white/10 bg-black/30 px-5 py-3 text-sm leading-relaxed text-white/85 sm:px-8" aria-live="polite">
           {slide.narration}
         </p>
       )}
       <div className="flex flex-wrap items-center gap-2 border-t border-white/10 px-4 py-3 sm:px-6">
-        <button onClick={() => go(i - 1)} disabled={i === 0} className="rounded-lg px-2 py-1.5 text-white/80 hover:bg-white/10 disabled:opacity-30" aria-label="Previous slide">
+        <button onClick={() => go(i - 1)} disabled={i === 0} className="min-h-10 min-w-10 rounded-lg px-2 py-1.5 text-white/80 hover:bg-white/10 disabled:opacity-30" aria-label="Previous slide">
           ‹
         </button>
         <button onClick={toggle} className="rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-ink">
           {playing ? 'Pause' : finished ? 'Replay' : started ? 'Resume' : 'Play'}
         </button>
-        <button onClick={() => go(i + 1)} disabled={i === slides.length - 1} className="rounded-lg px-2 py-1.5 text-white/80 hover:bg-white/10 disabled:opacity-30" aria-label="Next slide">
+        <button onClick={() => go(i + 1)} disabled={i === slides.length - 1} className="min-h-10 min-w-10 rounded-lg px-2 py-1.5 text-white/80 hover:bg-white/10 disabled:opacity-30" aria-label="Next slide">
           ›
         </button>
-        <div className="mx-2 flex flex-1 gap-1">
+        <div className="order-last flex basis-full flex-wrap gap-1 md:order-none md:flex-1">
           {slides.map((_, k) => (
-            <button key={k} onClick={() => go(k)} aria-label={`Slide ${k + 1}`} className={`h-1.5 flex-1 rounded-full transition ${k <= i ? '' : 'bg-white/15'}`} style={k <= i ? { background: teacher.color } : undefined} />
+            <button key={k} onClick={() => go(k)} aria-label={`Slide ${k + 1}`} aria-current={k === i ? 'step' : undefined}
+              className="min-h-10 min-w-8 flex-1 rounded px-0.5 hover:bg-white/10">
+              <span className="block h-1.5 rounded-full bg-white/15 transition" style={k <= i ? { background: teacher.color } : undefined} />
+            </button>
           ))}
         </div>
         <button
@@ -235,7 +257,7 @@ export default function TeacherPlayer({
         >
           {rate}×
         </button>
-        <button onClick={() => setCaptions((c) => !c)} className={`rounded-lg px-2 py-1.5 text-xs font-semibold hover:bg-white/10 ${captions ? 'text-white' : 'text-white/50'}`}>
+        <button aria-label="Captions" aria-pressed={captions} onClick={() => setCaptions((c) => !c)} className={`rounded-lg px-2 py-1.5 text-xs font-semibold hover:bg-white/10 ${captions ? 'text-white' : 'text-white/50'}`}>
           CC
         </button>
       </div>

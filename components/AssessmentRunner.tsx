@@ -64,9 +64,9 @@ export default function AssessmentRunner({
     if (answered < questions.length && !confirm(`You've answered ${answered} of ${questions.length} questions. Submit anyway?`)) return;
     setBusy(true);
     setErr('');
-    const requestId = request || crypto.randomUUID();
-    setRequest(requestId);
     try {
+      const requestId = request || crypto.randomUUID();
+      setRequest(requestId);
       const res = await fetch('/api/assessment', {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ course, answers, project: submission, name, requestId }),
