@@ -3,7 +3,7 @@
 1. **Load memory.** Read, in order: `CLAUDE.md`, `ops/README.md`, `ops/state.md`, `ops/decisions.md`, `ops/owner-inbox.md`, the newest file in `ops/checkins/`, and the last 10 entries of `ops/log.md`.
 2. **Respect decisions.** `ops/decisions.md` wins over any other doc. If two docs disagree and no decision settles it, pick the safer option and raise it in the next check-in.
 3. **Stay in your lane.** Use the lanes in `ops/README.md` §4. Never post, email customers, spend, change prices or legal text unless the exact item is approved in `ops/decisions.md` or a check-in file.
-4. **Check before committing.** For any change to code or content: `node scripts/build-content.mjs` (0 errors), `npm run typecheck`, `npm run build`, and `npm run test:e2e` for code changes.
+4. **Check before committing.** For any change to code or content: `node scripts/build-content.mjs` (0 errors), `npm run typecheck`, `npm run build`, and `npm run test:e2e` plus `npm run test:ui` for code changes.
 5. **Write memory back.**
    - Update `ops/state.md`: the backlog, metrics snapshot and open decisions.
    - Add one entry at the top of `ops/log.md`: date, run name, what was done, what's next, anything blocked.
