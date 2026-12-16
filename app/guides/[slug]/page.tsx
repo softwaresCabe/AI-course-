@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const g = getGuide((await params).slug);
   if (!g) return {};
-  return { title: g.title, description: g.description, keywords: g.keywords, alternates: { canonical: `/guides/${g.slug}` }, openGraph: { type: 'article', title: g.title, description: g.description } };
+  return { title: g.title, description: g.description, keywords: g.keywords, alternates: { canonical: `/guides/${g.slug}` }, openGraph: { type: 'article', title: g.title, description: g.description, url: `/guides/${g.slug}`, publishedTime: g.date } };
 }
 
 export default async function GuidePage({ params }: P) {
@@ -28,11 +28,23 @@ export default async function GuidePage({ params }: P) {
     headline: g.title,
     description: g.description,
     datePublished: g.date,
-    publisher: { '@type': 'Organization', name: brand.name, url: brand.url },
+    dateModified: g.date,
+    url: `${brand.url}/guides/${g.slug}`,
+    mainEntityOfPage: `${brand.url}/guides/${g.slug}`,
+    author: { '@type': 'Organization', name: brand.name, url: brand.url },
+    publisher: { '@type': 'Organization', name: brand.name, url: brand.url, logo: { '@type': 'ImageObject', url: `${brand.url}/brand/wrenstep-logo-512.png` } },
+  };
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Guides', item: `${brand.url}/guides` },
+      { '@type': 'ListItem', position: 2, name: g.title, item: `${brand.url}/guides/${g.slug}` },
+    ],
   };
   return (
     <div className="container-x grid max-w-6xl gap-12 py-14 lg:grid-cols-[1fr_300px]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbs]) }} />
       <article className="min-w-0">
         <Link href="/guides" className="text-sm font-semibold text-ink-mute hover:text-ink">← All guides</Link>
         <h1 className="h-display mt-3 text-4xl leading-tight">{g.title}</h1>

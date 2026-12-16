@@ -17,7 +17,8 @@ export const metadata: Metadata = {
   description: brand.description,
   openGraph: { siteName: brand.name, type: 'website' },
   twitter: { card: 'summary_large_image' },
-  alternates: { canonical: '/' },
+  // No site-wide canonical: each indexable page sets its own. A canonical here would be inherited by
+  // pages that forget theirs and tell Google they duplicate the home page.
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#5B4BF5' };
