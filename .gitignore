@@ -8,3 +8,4 @@ node_modules/
 lib/generated/
 next-env.d.ts
 *.tsbuildinfo
+.ui-check/

@@ -32,6 +32,17 @@ jobs:
       - run: npm run build
       - name: End-to-end learner journey
         run: npm run test:e2e
+      - name: Browser UI check (desktop + phone, sign-up error states, accessibility)
+        # Runs the production build from the step above in the runner's preinstalled Chrome.
+        run: node scripts/ui-check.mjs
+      - name: Upload UI check screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-check-screenshots
+          path: .ui-check/
+          if-no-files-found: ignore
+          retention-days: 14
 
   docker:
     # Proves the production image (Dockerfile used by Fly) still builds.
