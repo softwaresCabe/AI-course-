@@ -39,11 +39,13 @@ Run the commands from the local clone after `git pull`.
 8. **Domain:** both names are registered with Fly (`fly certs add`, done 2026-12-15). In Squarespace DNS (Domains > DNS), delete the four website A records for `@` and the `www` CNAME to `ext-sq.squarespace.com`. Add, for both `@` and `www`: A `66.241.125.30` and AAAA `2a09:8280:1::257:ac0e:0`. Keep the Resend and `_dmarc` records. Run `fly certs check wrenstep.com` until the certificate is issued. This replaces the "Coming Soon" page with the real site, so fill in the legal page placeholders first.
 9. **Stripe webhook:** before the domain goes live (otherwise someone could pay and not get Pro), run `node --env-file=.env.live.local scripts/stripe-setup.mjs --live --webhook-url https://wrenstep.com/api/stripe/webhook`. It prints the signing secret once. Then run `fly secrets set STRIPE_WEBHOOK_SECRET=whsec_...`; setting a secret restarts the app.
 10. **Auto-deploy (done 2026-12-15):** the GitHub repo secret `FLY_API_TOKEN` holds a deploy token for this app only (`fly tokens create deploy -a wrenstep`). Every merge to `main` deploys after CI passes. To replace the token, create a new one, update the secret, then revoke the old one with `fly tokens revoke`.
-11. **Smoke test:** sign in with an emailed link, open a lesson, buy Pro monthly with a real card, cancel from the dashboard, then refund the charge in Stripe.
+11. **Sentry source maps (optional, recommended):** in Sentry, create an organization auth token for `cabesoftwares` (Settings > Developer Settings > Organization Tokens; it only has release and source-map scopes). Save it as the GitHub repo secret `SENTRY_AUTH_TOKEN`, not a Fly secret: it is only needed while the image builds. Each deploy then uploads source maps and tags errors with the git commit as the release. Without it, deploys still work, but browser stack traces are minified.
+12. **Smoke test:** sign in with an emailed link, open a lesson, buy Pro monthly with a real card, cancel from the dashboard, then refund the charge in Stripe.
 
 ## Operating
 
-- Logs: `fly logs`. Status: `fly status`. Errors also go to Sentry (`cabesoftwares/wrenstep`).
+- Logs: `fly logs`. Status: `fly status`. Errors also go to Sentry (`cabesoftwares/wrenstep`): crashes, and every server `console.error` (so log real failures with `console.error` and expected noise with `console.warn`). Browser events go through a same-origin tunnel so ad blockers don't drop them.
+- Sentry alerts email Kevin for high-priority issues and for any new issue in production, and a Sentry uptime monitor checks `https://wrenstep.com/api/health` every 5 minutes.
 - Scale up: `fly scale count 2` (a second machine), or `fly scale memory 2048`.
 - Roll back: `fly releases`, then `fly deploy --image <previous image>`.
 - Database: `fly mpg status q49ypo43p8p017ln`; SQL prompt: `fly mpg connect q49ypo43p8p017ln`. It is reachable only from Fly's private network, so use `fly mpg proxy` to reach it from a laptop.
