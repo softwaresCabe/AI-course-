@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u('/teams'), lastModified: now, priority: 0.7 },
     { url: u('/founding'), lastModified: now, priority: 0.6 },
     { url: u('/guides'), lastModified: now, priority: 0.8 },
+    { url: u('/certificates'), lastModified: now, priority: 0.5 },
+    { url: u('/legal/ai-disclosure'), lastModified: now, priority: 0.4 },
     ...courses.map((c) => ({ url: u(`/courses/${c.slug}`), lastModified: now, priority: c.status === 'live' ? 0.9 : 0.5 })),
     ...courses
       .filter((c) => c.status === 'live')

@@ -17,7 +17,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { doc } = await params;
-  return { title: TITLES[doc] ?? 'Legal' };
+  return { title: TITLES[doc] ?? 'Legal', alternates: { canonical: `/legal/${doc}` } };
 }
 
 export default async function Legal({ params }: P) {
