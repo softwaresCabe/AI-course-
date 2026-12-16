@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 const nextConfig: NextConfig = {
   // PGlite (embedded Postgres used when DATABASE_URL is unset) ships WASM; keep it out of the bundle.
@@ -17,4 +18,15 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Uploads source maps to Sentry (cabesoftwares/wrenstep) so production stack traces
+// show real file names and lines. Only runs when SENTRY_AUTH_TOKEN is present at
+// build time (a Docker build secret on Fly, see Dockerfile); without it the build
+// skips the upload. Client source maps are deleted after upload, never served.
+export default withSentryConfig(nextConfig, {
+  org: 'cabesoftwares',
+  project: 'wrenstep',
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  release: { name: process.env.SENTRY_RELEASE || undefined },
+  silent: !process.env.CI,
+  telemetry: false,
+});

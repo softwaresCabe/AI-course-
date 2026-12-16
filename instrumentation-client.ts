@@ -8,6 +8,8 @@ if (dsn) {
     environment: process.env.NODE_ENV,
     tracesSampleRate: Number(process.env.NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE ?? 0.1),
     sendDefaultPii: false,
+    // Send browser events through our own server, so ad blockers don't drop them.
+    tunnel: true,
   });
 }
 

@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   try {
     event = stripe().webhooks.constructEvent(raw, req.headers.get('stripe-signature') || '', secret);
   } catch (e) {
-    console.error('[stripe] bad signature', e);
+    console.warn('[stripe] bad signature', e); // usually a bot or a misrouted request, not a bug
     return NextResponse.json({ error: 'bad signature' }, { status: 400 });
   }
   try {
