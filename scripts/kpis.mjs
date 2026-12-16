@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { postgresOptions } from '../lib/postgres.mjs';
 // Weekly company numbers, read-only, for check-ins and the owner.
 //   npm run kpis            → text summary
 //   npm run kpis -- --json  → JSON
@@ -12,7 +13,7 @@ const url = process.env.KPI_DATABASE_URL || process.env.DATABASE_URL;
 let query, close;
 if (url) {
   const { default: pg } = await import('pg');
-  const client = new pg.Client({ connectionString: url, ssl: /sslmode=require|neon\.tech|supabase/.test(url) ? { rejectUnauthorized: false } : undefined });
+  const client = new pg.Client(postgresOptions(url));
   await client.connect();
   await client.query('SET default_transaction_read_only = on');
   query = (sql, params) => client.query(sql, params).then((r) => r.rows);

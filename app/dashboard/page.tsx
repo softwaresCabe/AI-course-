@@ -6,7 +6,9 @@ import { q, q1 } from '@/lib/db';
 import { courses, getCourse, liveCourses } from '@/lib/content';
 import { brand } from '@/lib/brand';
 import { billingConfigured, billingSummary, refreshFromStripe, type BillingSummary } from '@/lib/billing';
+import { ACCESS_STATUSES, grantsAccess } from '@/lib/entitlements';
 import CourseCard from '@/components/CourseCard';
+import Logout from '@/components/Logout';
 import CopyField from '@/components/CopyField';
 
 export const metadata: Metadata = { title: 'My learning', robots: { index: false } };
@@ -15,9 +17,16 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const { welcome, billing: billingNotice, team: teamNotice } = await searchParams;
   let user = await getUser();
   if (!user) redirect('/login?next=/dashboard');
+  const isCheckout = welcome === 'pro' || welcome === 'teams';
+  let refreshed = false;
   // Back from the Stripe portal: read the change from Stripe now, so the page never shows the old state.
   if (billingNotice === 'updated' && user.stripe_customer_id && billingConfigured()) {
-    await refreshFromStripe(user).catch((e) => console.error('[billing] refresh failed', e));
+    try {
+      await refreshFromStripe(user);
+      refreshed = true;
+    } catch (error) {
+      console.error('[billing] refresh failed', error);
+    }
     user = (await q1<User>('SELECT * FROM users WHERE id = $1', [user.id])) ?? user;
   }
   const pro = await hasPro(user);
@@ -35,7 +44,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const doneBy = new Map<string, Set<string>>();
   for (const r of doneRows) (doneBy.get(r.course_slug) ?? doneBy.set(r.course_slug, new Set()).get(r.course_slug)!).add(r.lesson_slug);
   const certs = await q<{ id: string; course_slug: string; issued_at: string }>('SELECT id, course_slug, issued_at FROM certificates WHERE user_id = $1 AND revoked_at IS NULL ORDER BY issued_at DESC', [user.id]);
-  const team = user.team_id ? await q1<{ id: string; name: string; seats: number; invite_code: string; owner_user_id: string }>("SELECT * FROM teams WHERE id = $1 AND status IN ('active', 'trialing', 'past_due')", [user.team_id]) : undefined;
+  const team = user.team_id ? await q1<{ id: string; name: string; seats: number; invite_code: string; owner_user_id: string }>("SELECT * FROM teams WHERE id = $1 AND status = ANY($2)", [user.team_id, ACCESS_STATUSES]) : undefined;
   const isTeamOwner = team?.owner_user_id === user.id;
   const members = isTeamOwner
     ? await q<{ id: string; email: string; name: string | null; lessons: number; certs: number }>(
@@ -63,14 +72,21 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   return (
     <div className="container-x py-12">
-      {welcome === 'pro' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">🎉 Welcome to Pro! Every course and certificate is unlocked. Your receipt is on its way.</div>}
-      {welcome === 'teams' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">🎉 Your team is set up. Share the invite link below with your teammates.</div>}
+      {((welcome === 'pro' && !(user.plan === 'pro' && grantsAccess(user.plan_status))) ||
+        (welcome === 'teams' && !isTeamOwner)) && (
+        <div role="status" className="mb-6 rounded-2xl bg-brand-soft p-4">
+          Confirming your subscription. Please don’t pay again. <a className="underline" href={`/dashboard?billing=updated&welcome=${welcome}`}>Check payment status</a>
+          {' '}or <a className="underline" href={`mailto:${brand.supportEmail}`}>contact support</a> if this continues.
+        </div>
+      )}
+      {welcome === 'pro' && user.plan === 'pro' && grantsAccess(user.plan_status) && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">🎉 Welcome to Pro! Every course and certificate is unlocked. Your receipt is on its way.</div>}
+      {welcome === 'teams' && isTeamOwner && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">🎉 Your team is set up. Share the invite link below with your teammates.</div>}
       {billingNotice === 'already' && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">You already have a plan, so we didn’t start a new one. To switch between monthly and yearly, use “Change plan” below. To move your team onto Teams, start from the Teams page.</div>}
-      {billingNotice === 'updated' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your billing changes are saved.</div>}
+      {billingNotice === 'updated' && !isCheckout && refreshed && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your billing changes are saved.</div>}
       {billingNotice === 'switch_failed' && <div className="mb-6 rounded-2xl bg-spark-soft p-4 font-medium">We couldn’t move you to Teams because the payment didn’t go through. Your Pro plan is unchanged. Update your card and try again.</div>}
       {billingNotice === 'resumed' && <div className="mb-6 rounded-2xl bg-mint-soft p-4 font-medium">Your plan is back on. Nothing was charged today.</div>}
-      {billingNotice === 'unavailable' && <div className="mb-6 rounded-2xl bg-spark-soft p-4 font-medium">Billing is unavailable right now. Please try again in a minute, or email {brand.supportEmail}.</div>}
-      {teamNotice && TEAM_NOTICES[teamNotice] && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">{TEAM_NOTICES[teamNotice]}</div>}
+      {(billingNotice === 'unavailable' || (billingNotice === 'updated' && !refreshed && !isCheckout)) && <div className="mb-6 rounded-2xl bg-spark-soft p-4 font-medium">Billing is unavailable right now. Please try again in a minute, or email {brand.supportEmail}.</div>}
+      {teamNotice && Object.hasOwn(TEAM_NOTICES, teamNotice) && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">{TEAM_NOTICES[teamNotice]}</div>}
       {welcome === '1' && <div className="mb-6 rounded-2xl bg-brand-soft p-4 font-medium">👋 You’re in! Start with the free AI Quickstart. Your first win takes about 8 minutes.</div>}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -78,9 +94,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <h1 className="h-display mt-1 text-3xl sm:text-4xl">Hi{user.name ? `, ${user.name.split(' ')[0]}` : ''} 👋</h1>
           <p className="mt-1 text-sm text-ink-mute">{user.email} · {pro ? (team ? `Team: ${team.name}` : `Pro${user.plan_interval ? ` (${user.plan_interval}ly)` : ''}`) : 'Free plan'}</p>
         </div>
-        <div className="flex gap-2">
-          {!pro && <Link href="/pricing" className="btn-primary">Go Pro</Link>}
-          <form action="/api/auth/logout" method="post"><button className="btn-ghost">Sign out</button></form>
+        <div className="flex flex-wrap gap-2">
+          {!pro && !isCheckout && <Link href="/pricing" className="btn-primary">Go Pro</Link>}
+          <Logout />
         </div>
       </div>
 
@@ -243,7 +259,7 @@ function PlanAndBilling({ sub }: { sub: BillingSummary }) {
       ? `$${(sub.amountCents / 100).toLocaleString('en-US', { minimumFractionDigits: sub.amountCents % 100 ? 2 : 0 })}/${sub.interval === 'month' ? 'month' : 'year'}`
       : null;
   const end = fmtDate(sub.currentPeriodEnd);
-  const access = ['active', 'trialing', 'past_due'].includes(sub.status);
+  const access = grantsAccess(sub.status);
   const live = access && !sub.cancelAtPeriodEnd;
   let line: string;
   if (!access) line = sub.status === 'canceled' ? 'Your plan has ended. You’re on the free plan.' : 'Your plan isn’t active because a payment didn’t go through.';
@@ -282,6 +298,10 @@ function PlanAndBilling({ sub }: { sub: BillingSummary }) {
 }
 
 const TEAM_NOTICES: Record<string, string> = {
+  joined: 'You joined the team. Manage any personal subscription below.',
+  other: 'Leave your existing team before accepting another invitation.',
+  invalid: 'This invitation has changed. Ask the team admin for a fresh link.',
+  full: 'All seats are taken. Ask the team admin to add a seat.',
   removed: 'Removed from your team. Their seat is free for someone else.',
   invite_reset: 'New invite link created. The old link no longer works.',
   left: 'You left the team. You’re on the free plan unless you have your own Pro plan.',

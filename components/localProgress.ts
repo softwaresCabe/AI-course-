@@ -16,7 +16,8 @@ export function saveLocalProgress(course: string, lesson: string, percent: numbe
     const k = `${course}/${lesson}`;
     p[k] = Math.max(p[k] ?? 0, Math.round(percent));
     localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(p));
-  } catch {}
+    return true;
+  } catch { return false; }
 }
 
 /** Called once a learner is signed in: moves local progress into their account, then forgets it here. */

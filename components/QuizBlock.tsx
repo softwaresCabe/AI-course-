@@ -25,7 +25,7 @@ type Ans = number | number[] | string;
 export function QuestionInput({ q, value, onChange, disabled }: { q: PQ; value: Ans | undefined; onChange: (v: Ans) => void; disabled?: boolean }) {
   if (q.type === 'mcq')
     return (
-      <div className="mt-3 space-y-2">
+      <div role="group" aria-label={q.prompt} className="mt-3 space-y-2">
         {q.options!.map((o, i) => (
           <label key={i} className={`flex cursor-pointer gap-3 rounded-xl border p-3 text-sm transition ${value === i ? 'border-brand bg-brand-soft/50' : 'border-canvas-line hover:border-ink/20'}`}>
             <input type="radio" name={q.id} checked={value === i} onChange={() => onChange(i)} disabled={disabled} className="mt-0.5 accent-brand" />
@@ -37,7 +37,7 @@ export function QuestionInput({ q, value, onChange, disabled }: { q: PQ; value: 
   if (q.type === 'multi') {
     const arr = Array.isArray(value) ? value : [];
     return (
-      <div className="mt-3 space-y-2">
+      <div role="group" aria-label={q.prompt} className="mt-3 space-y-2">
         <p className="text-xs font-medium text-ink-mute">Select all that apply</p>
         {q.options!.map((o, i) => (
           <label key={i} className={`flex cursor-pointer gap-3 rounded-xl border p-3 text-sm transition ${arr.includes(i) ? 'border-brand bg-brand-soft/50' : 'border-canvas-line hover:border-ink/20'}`}>
@@ -57,7 +57,7 @@ export function QuestionInput({ q, value, onChange, disabled }: { q: PQ; value: 
   if (q.type === 'numeric')
     return (
       <div className="mt-3 flex items-center gap-2">
-        <input className="input max-w-[200px]" inputMode="decimal" value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)} disabled={disabled} aria-label="Your answer" />
+        <input className="input max-w-[200px]" inputMode="decimal" value={typeof value === 'string' ? value : ''} onChange={(e) => onChange(e.target.value)} disabled={disabled} aria-label={q.prompt} />
         {q.unit && <span className="text-sm text-ink-mute">{q.unit}</span>}
       </div>
     );
@@ -74,8 +74,8 @@ interface QuizOutcome {
   courseTotal: number;
 }
 
-export default function QuizBlock({ course, lesson, questions, nextHref, nextLabel, signedIn }: { course: string; lesson: string; questions: PQ[]; nextHref: string; nextLabel: string; signedIn: boolean }) {
-  const [answers, setAnswers, clearDraft] = useDraft<Record<string, Ans>>(`quiz:${course}/${lesson}`, {});
+export default function QuizBlock({ owner, course, lesson, questions, nextHref, nextLabel, signedIn }: { owner: string; course: string; lesson: string; questions: PQ[]; nextHref: string; nextLabel: string; signedIn: boolean }) {
+  const [answers, setAnswers, clearDraft] = useDraft<Record<string, Ans>>(`${owner}:quiz:${course}/${lesson}`, {});
   const [result, setResult] = useState<QuizOutcome | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -89,8 +89,12 @@ export default function QuizBlock({ course, lesson, questions, nextHref, nextLab
     setBusy(false);
     if (!res?.ok) return setErr(data.error || 'Could not check your answers. Please try again.');
     setResult(data);
-    clearDraft();
-    if (data.completed && !signedIn) saveLocalProgress(course, lesson, data.percent);
+    if (data.completed) {
+      clearDraft();
+      if (!data.saved && !saveLocalProgress(course, lesson, data.percent)) {
+        setErr('This browser blocked saving. Sign in and retake the quiz to save progress.');
+      }
+    }
   }
 
   /** Try again, keeping the answers that were already right. */
@@ -108,7 +112,7 @@ export default function QuizBlock({ course, lesson, questions, nextHref, nextLab
           <div key={q.id} className={`card p-5 ${r ? (r.correct ? 'border-mint/50' : 'border-red-300') : ''}`}>
             <div className="text-xs font-bold text-ink-mute">Question {n + 1}</div>
             <p className="mt-1 font-medium text-ink">{q.prompt}</p>
-            <QuestionInput q={q} value={answers[q.id]} onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))} disabled={!!result} />
+            <QuestionInput q={q} value={answers[q.id]} onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))} disabled={busy || !!result} />
             {r && (
               <div className={`mt-4 rounded-xl p-3 text-sm ${r.correct ? 'bg-mint-soft' : 'bg-red-50'}`}>
                 <div className="font-semibold">{r.correct ? '✓ Correct' : `✗ Not quite. Answer: ${r.correctAnswer}`}</div>
@@ -121,7 +125,7 @@ export default function QuizBlock({ course, lesson, questions, nextHref, nextLab
           </div>
         );
       })}
-      {err && <p className="text-sm text-red-500">{err}</p>}
+      {err && <p role="alert" className="text-sm text-red-500">{err}</p>}
       {!result ? (
         <button onClick={submit} disabled={busy || Object.keys(answers).length === 0} className="btn-primary">
           {busy ? 'Checking…' : 'Check my answers'}
@@ -133,19 +137,19 @@ export default function QuizBlock({ course, lesson, questions, nextHref, nextLab
             <div className="flex-1">
               <div className="font-display text-xl font-extrabold">Lesson complete · {Math.round(result.percent)}%</div>
               <p className="text-sm text-ink-soft">
-                {signedIn && result.courseDone != null
+                {result.saved && result.courseDone != null
                   ? `${result.courseDone} of ${result.courseTotal} lessons done in this course.`
-                  : 'Saved on this device.'}
-                {!signedIn && (
+                  : err ? 'Progress was not saved.' : 'Saved on this device.'}
+                {!result.saved && (
                   <>
                     {' '}
-                    <Link href={`/login?next=${encodeURIComponent(nextHref)}`} className="font-semibold text-brand underline">Create a free account</Link> to keep your progress everywhere.
+                    <Link href={`/login?next=${encodeURIComponent(nextHref)}`} className="font-semibold text-brand underline">{signedIn ? 'Sign in again' : 'Create a free account'}</Link> to keep your progress everywhere.
                   </>
                 )}
               </p>
             </div>
           </div>
-          {signedIn && result.courseDone != null && (
+          {result.saved && result.courseDone != null && (
             <div className="h-1.5 bg-canvas-line">
               <div className="h-full bg-mint transition-all" style={{ width: `${Math.round((result.courseDone / result.courseTotal) * 100)}%` }} />
             </div>

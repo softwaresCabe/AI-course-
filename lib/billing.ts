@@ -1,6 +1,8 @@
 import 'server-only';
-import Stripe from 'stripe';
-import { q, q1, track } from './db';
+import { ACCESS_STATUSES } from './entitlements';
+import { createHash } from 'node:crypto';
+import type Stripe from 'stripe';
+import { q, q1, track, transaction } from './db';
 import { randomCode, type User } from './auth';
 import { brand, pricing, type PlanKey } from './brand';
 
@@ -10,12 +12,9 @@ import { brand, pricing, type PlanKey } from './brand';
 //   STRIPE_PRICE_TEAMS_ANNUAL  $204 / seat / year  (quantity = seats)
 // Optional: STRIPE_COUPON_FOUNDING (e.g. $50 off once → $149 first year), STRIPE_AUTOMATIC_TAX=1
 
-let stripeClient: Stripe | null = null;
-export function stripe() {
-  if (!process.env.STRIPE_SECRET_KEY) throw new Error('STRIPE_SECRET_KEY not set');
-  if (!stripeClient) stripeClient = new Stripe(process.env.STRIPE_SECRET_KEY);
-  return stripeClient;
-}
+import { stripe, ensureCustomer } from './stripe';
+import { rewardReferral } from './referrals';
+export { stripe };
 export const billingConfigured = () => !!process.env.STRIPE_SECRET_KEY && !!process.env.STRIPE_PRICE_PRO_MONTHLY;
 
 const priceEnv: Record<PlanKey, string> = {
@@ -37,9 +36,7 @@ function planForPrice(price: string | undefined): { plan: 'pro' | 'teams'; inter
 }
 
 /** Subscription statuses that still bill the customer (or are about to). A second checkout on top of one would double-charge. */
-const LIVE_STATUSES = ['active', 'trialing', 'past_due', 'unpaid', 'incomplete', 'paused'];
-/** Statuses that grant access. Keep in sync with `hasPro` in lib/auth.ts. */
-const ACCESS_STATUSES = ['active', 'trialing', 'past_due'];
+const LIVE_STATUSES = [...ACCESS_STATUSES, 'unpaid', 'incomplete', 'paused'];
 
 export interface BillingSummary {
   stripeSubscriptionId: string;
@@ -93,17 +90,31 @@ export async function hasLiveSubscription(user: User): Promise<boolean> {
   return subs.data.some((s) => LIVE_STATUSES.includes(s.status));
 }
 
-async function ensureCustomer(user: User) {
-  if (user.stripe_customer_id) return user.stripe_customer_id;
-  const customer = await stripe().customers.create({ email: user.email, name: user.name ?? undefined, metadata: { user_id: user.id } });
-  await q('UPDATE users SET stripe_customer_id = $2 WHERE id = $1', [user.id, customer.id]);
-  return customer.id;
+export function createCheckout(user: User, plan: PlanKey, opts: { seats?: number; founding?: boolean; teamName?: string }) {
+  return transaction(async () => {
+    const current = await q1<User>('SELECT * FROM users WHERE id=$1 FOR UPDATE', [user.id]);
+    if (!current) return null;
+    return openCheckout(current, plan, opts);
+  });
 }
 
-export async function createCheckout(user: User, plan: PlanKey, opts: { seats?: number; founding?: boolean; teamName?: string } = {}) {
+async function openCheckout(user: User, plan: PlanKey, opts: { seats?: number; founding?: boolean; teamName?: string } = {}) {
   const customer = await ensureCustomer(user);
   const seats = plan === 'teams_annual' ? Math.max(3, Math.min(500, Math.floor(opts.seats || 3))) : 1;
   const coupon = opts.founding && plan === 'pro_annual' ? process.env.STRIPE_COUPON_FOUNDING : undefined;
+  const pending = await stripe().checkout.sessions.list({ customer, status: 'open', limit: 100 });
+  if (pending.has_more) throw new Error('Too many pending checkouts');
+  let reuse: string | undefined;
+  const selection = [priceId(plan), seats, coupon || '', opts.teamName?.slice(0, 80) || ''];
+  const key = createHash('sha256').update(JSON.stringify(selection)).digest('hex');
+  for (const previous of pending.data) {
+    if (previous.mode !== 'subscription' || previous.client_reference_id !== user.id) continue;
+    if (!reuse && previous.metadata?.selection === key && previous.url) reuse = previous.url;
+    else await stripe().checkout.sessions.expire(previous.id);
+  }
+  // A session may have completed while the customer was changing their selection.
+  if (await hasLiveSubscription({ ...user, stripe_customer_id: customer })) return null;
+  if (reuse) return reuse;
   const session = await stripe().checkout.sessions.create({
     mode: 'subscription',
     customer,
@@ -113,12 +124,12 @@ export async function createCheckout(user: User, plan: PlanKey, opts: { seats?: 
     automatic_tax: process.env.STRIPE_AUTOMATIC_TAX === '1' ? { enabled: true } : undefined,
     customer_update: process.env.STRIPE_AUTOMATIC_TAX === '1' ? { address: 'auto' } : undefined,
     subscription_data: { metadata: { user_id: user.id, plan, team_name: opts.teamName?.slice(0, 80) || '', founding: coupon ? '1' : '' } },
-    metadata: { user_id: user.id, plan, founding: coupon ? '1' : '' },
+    metadata: { selection: key, user_id: user.id, plan, founding: coupon ? '1' : '' },
     // Plain-language renewal terms right above the pay button (auto-renewal disclosure).
     custom_text: { submit: { message: renewalTerms(plan, !!coupon) } },
     success_url: `${brand.url}/dashboard?welcome=${plan.startsWith('teams') ? 'teams' : 'pro'}`,
     cancel_url: `${brand.url}/pricing?canceled=1`,
-  });
+  }, { idempotencyKey: 'checkout-' + crypto.randomUUID() });
   await track('checkout_started', { plan, seats, founding: !!coupon }, user.id);
   return session.url!;
 }
@@ -306,26 +317,8 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   // First time this subscription becomes active. A checkout that needed 3-D Secure starts as "incomplete".
   if ((!before || before.status === 'incomplete') && sub.status === 'active') {
     await track('subscription_started', { plan: mapped.plan, interval: mapped.interval, seats }, user.id);
-    await rewardReferral(user).catch((e) => console.error('[billing] referral reward failed', e));
   }
+  // Retry partial credits on webhook redelivery even if the subscription was mirrored.
+  if (sub.status === 'active' && user.referred_by) await rewardReferral(user);
   if (before && before.status !== 'canceled' && sub.status === 'canceled') await track('subscription_canceled', { plan: mapped.plan }, user.id);
-}
-
-/** "Give a month, get a month": a one-month credit for both people when a referred user first subscribes. */
-async function rewardReferral(user: User) {
-  if (!user.referred_by) return;
-  const already = await q1('SELECT 1 FROM events WHERE name = $1 AND user_id = $2', ['referral_rewarded', user.id]);
-  if (already) return;
-  const referrer = await q1<User>('SELECT * FROM users WHERE referral_code = $1 AND id <> $2', [String(user.referred_by), user.id]);
-  if (!referrer) return;
-  // Cap: 12 referral credits per referrer per rolling year (see marketing/launch-plan.md).
-  const given = await q1<{ n: number }>(
-    "SELECT count(*)::int AS n FROM events WHERE name = 'referral_rewarded' AND props->>'referrer' = $1 AND created_at > now() - interval '365 days'",
-    [referrer.id],
-  );
-  if ((given?.n ?? 0) >= 12) return;
-  const credit = { amount: -29_00, currency: 'usd', description: 'Referral reward: one free month' };
-  await stripe().customers.createBalanceTransaction(await ensureCustomer(user), credit);
-  await stripe().customers.createBalanceTransaction(await ensureCustomer(referrer), credit);
-  await track('referral_rewarded', { referrer: referrer.id }, user.id);
 }

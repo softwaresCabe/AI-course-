@@ -37,6 +37,7 @@ for (const k of ['STRIPE_PRICE_PRO_MONTHLY', 'STRIPE_PRICE_PRO_ANNUAL']) {
 const stripe = new Stripe(key);
 const children = [];
 let customerId;
+let referredCustomer;
 let failures = 0;
 const log = (...a) => console.log(...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -131,7 +132,9 @@ async function main() {
   check((await me()).pro === false, 'new user is on the free plan');
 
   log('\nCheckout sessions');
-  let r = await http('GET', '/checkout?plan=pro_monthly');
+  const sessions = await Promise.all([1, 2].map(() => http('GET', '/checkout?plan=pro_monthly')));
+  let r = sessions[0];
+  check(r.status === 303 && r.headers.get('location') === sessions[1].headers.get('location'), 'simultaneous checkouts reuse one Stripe session');
   let loc = r.headers.get('location') || '';
   check(r.status === 303 && loc.startsWith('https://checkout.stripe.com/'), `Pro monthly → Stripe Checkout (${r.status})`);
   const csId = loc.match(/cs_test_\w+/)?.[0];
@@ -143,6 +146,7 @@ async function main() {
 
   r = await http('GET', '/checkout?plan=pro_annual&founding=1');
   loc = r.headers.get('location') || '';
+  if (csId) check((await stripe.checkout.sessions.retrieve(csId)).status === 'expired', 'changing plan expires the earlier checkout');
   const fcs = loc.match(/cs_test_\w+/)?.[0] ? await stripe.checkout.sessions.retrieve(loc.match(/cs_test_\w+/)[0], { expand: ['discounts'] }) : null;
   if (process.env.STRIPE_COUPON_FOUNDING) {
     check(fcs?.discounts?.some((d) => (typeof d.coupon === 'string' ? d.coupon : d.coupon?.id) === process.env.STRIPE_COUPON_FOUNDING), 'Founding checkout applies the Founding coupon');
@@ -249,6 +253,18 @@ async function main() {
     check(await dashHas('Teams (3 seats)'), 'dashboard shows Teams (3 seats)');
     check((await dashboard()).includes('Team: E2E Team'), 'team section with invite link');
     check((await me()).pro === true, 'team owner has Pro access');
+    const invite = (await dashboard()).match(/\/teams\/join\/[A-Z0-9]+/)?.[0];
+    if (check(!!invite, 'owner has a team invite URL')) {
+      const owner = new Map(jar);
+      jar.clear();
+      const guest = await (await http('POST', '/api/auth/login', { email: `invite+${Date.now()}@example.com` })).json();
+      const verify = new URL(guest.devLink);
+      await http('GET', verify.pathname + verify.search);
+      const html = await (await http('GET', invite)).text();
+      check(html.includes('Accept invitation') && !(await me()).pro, 'viewing an invite requires consent and grants no access');
+      jar.clear();
+      for (const [key, value] of owner) jar.set(key, value);
+    }
     team = await stripe.subscriptions.update(team.id, { items: [{ id: team.items.data[0].id, quantity: 5 }], proration_behavior: 'always_invoice' });
     check(await dashHas('Teams (5 seats)'), 'seat change shows 5 seats');
     // The portal schedules a cancel with cancel_at (newer API), not cancel_at_period_end.
@@ -263,6 +279,25 @@ async function main() {
     check(await waitFor('free', async () => (await me()).pro === false), 'access removed when the team plan ends');
   } else log('  - STRIPE_PRICE_TEAMS_ANNUAL not set, skipping Teams');
 
+  log('\nReferral credits');
+  const code = (await dashboard()).match(/\?ref=([A-Z0-9]+)/)?.[1];
+  if (check(!!code, 'referral code displayed')) {
+    jar.clear();
+    jar.set('ss_ref', code);
+    const referred = await (await http('POST', '/api/auth/login', {email: `referred+${Date.now()}@example.com`})).json();
+    const verify = new URL(referred.devLink);
+    await http('GET', verify.pathname + verify.search);
+    const checkout = await http('GET', '/checkout?plan=pro_monthly');
+    const sessionId = checkout.headers.get('location')?.match(/cs_test_\w+/)?.[0];
+    referredCustomer = (await stripe.checkout.sessions.retrieve(sessionId)).customer;
+    const card = await stripe.paymentMethods.attach('pm_card_visa', {customer: referredCustomer});
+    await stripe.subscriptions.create({customer: referredCustomer, default_payment_method: card.id, items:[{price:process.env.STRIPE_PRICE_PRO_MONTHLY}]});
+    const credits = async id => (await stripe.customers.listBalanceTransactions(id)).data.filter(t => t.metadata?.learner && t.amount === -2900);
+    check(await waitFor('credits', async () => (await credits(customerId)).length === 1), 'referral credit issued');
+    await Promise.all([http('GET', '/dashboard?billing=updated'), http('GET', '/dashboard?billing=updated')]);
+    check((await credits(customerId)).length === 1 && (await credits(referredCustomer)).length === 1, 'repeated subscription sync leaves one credit on each account');
+  }
+
   log('\nWebhook security');
   r = await fetch(BASE + '/api/stripe/webhook', { method: 'POST', body: '{}', headers: { 'stripe-signature': 't=1,v1=bad' } });
   check(r.status === 400, `unsigned webhook rejected (${r.status})`);
@@ -276,6 +311,7 @@ main()
   })
   .finally(async () => {
     // Always clean up, even after a failure: delete the throwaway customer (cancels its subscriptions) and stop processes.
+    if (referredCustomer) await stripe.customers.del(referredCustomer).catch(() => {});
     if (customerId) await stripe.customers.del(customerId).catch(() => {});
     for (const c of children) {
       try {

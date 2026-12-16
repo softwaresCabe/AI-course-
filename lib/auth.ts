@@ -1,8 +1,9 @@
 import 'server-only';
+import { grantsAccess } from './entitlements';
 import crypto from 'node:crypto';
 import { cache } from 'react';
 import { cookies } from 'next/headers';
-import { q, q1, track } from './db';
+import { q, q1, track, transaction } from './db';
 import { brand } from './brand';
 
 export const SESSION_COOKIE = 'ss_session';
@@ -10,6 +11,7 @@ const SESSION_DAYS = 30;
 
 export interface User {
   id: string;
+  session_version: number;
   email: string;
   name: string | null;
   plan: 'free' | 'pro' | 'teams';
@@ -55,15 +57,22 @@ export function safeNextPath(nextPath: string | null | undefined): string {
 }
 
 /** Create a one-time magic sign-in link (valid 30 minutes). */
-export async function createLoginLink(email: string, nextPath = '/dashboard') {
+export async function createLoginLink(email: string, nextPath = '/dashboard', source?: string | null) {
   const token = crypto.randomBytes(32).toString('base64url');
   const safeNext = safeNextPath(nextPath);
-  await q("INSERT INTO login_tokens (token_hash, email, next_path, expires_at) VALUES ($1, $2, $3, now() + interval '30 minutes')", [
-    sha256(token),
-    normalizeEmail(email),
-    safeNext,
-  ]);
-  return `${brand.url}/auth/verify?token=${token}`;
+  const digest = source ? hmac(source) : null;
+  return transaction(async () => {
+    // Serialize the short count-and-insert only, never the email provider call.
+    await q('SELECT id FROM login_gate WHERE id=1 FOR UPDATE');
+    const recent = await q1<{recipient:number; source:number; total:number}>(`
+      SELECT count(*) FILTER (WHERE email=$1)::int AS recipient,
+             count(*) FILTER (WHERE source_digest=$2)::int AS source, count(*)::int AS total
+      FROM login_tokens WHERE expires_at > now()+interval '20 minutes'`, [email, digest]);
+    if (!recent || recent.recipient >= 3 || recent.source >= 30 || recent.total >= 1000) return null;
+    await q(`INSERT INTO login_tokens(token_hash,email,next_path,expires_at,source_digest)
+      VALUES ($1,$2,$3,now()+interval '30 minutes',$4)`, [sha256(token), email, safeNext, digest]);
+    return `${brand.url}/auth/verify?token=${token}`;
+  });
 }
 
 /** Consume a magic-link token; creates the user on first sign-in. */
@@ -87,9 +96,9 @@ export async function consumeLoginToken(token: string, extras: { ref?: string | 
   return { user: user!, next: row.next_path || '/dashboard', isNew };
 }
 
-export function sessionValue(userId: string) {
+export function sessionValue(userId: string, version: number) {
   const exp = Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400;
-  const payload = `${userId}.${exp}`;
+  const payload = `${userId}.${exp}.${version}.${crypto.randomBytes(16).toString('hex')}`;
   return `${payload}.${hmac(payload)}`;
 }
 export const sessionCookieOptions = {
@@ -100,40 +109,53 @@ export const sessionCookieOptions = {
   maxAge: SESSION_DAYS * 86400,
 };
 
-function verifySession(value: string | undefined): string | null {
+function verifySession(value: string | undefined) {
   if (!value) return null;
-  const [id, exp, sig] = value.split('.');
-  if (!id || !exp || !sig) return null;
-  const expected = hmac(`${id}.${exp}`);
-  if (expected.length !== sig.length || !crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(sig))) return null;
-  if (Number(exp) < Date.now() / 1000) return null;
-  return id;
+  const parts = value.split('.');
+  const sig = parts.pop();
+  const [id, exp, version = '0'] = parts;
+  // Older sessions have no version or nonce. They expire normally or on global logout.
+  if (![2, 4].includes(parts.length) || !sig || !/^[A-Za-z0-9_-]{43}$/.test(sig)) return null;
+  const expected = hmac(parts.join('.'));
+  if (!crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(sig))) return null;
+  if (Number(exp) <= Date.now() / 1000) return null;
+  return { id, exp, version, digest: sha256(value) };
+}
+
+export async function revokeSession(everywhere: boolean) {
+  const session = verifySession((await cookies()).get(SESSION_COOKIE)?.value);
+  if (!session) return;
+  if (everywhere && await getUser()) {
+    await q('UPDATE users SET session_version=session_version+1 WHERE id=$1 AND session_version=$2', [session.id, session.version]);
+  } else {
+    await q('INSERT INTO revoked_sessions VALUES ($1,to_timestamp($2)) ON CONFLICT DO NOTHING', [session.digest, session.exp]);
+  }
+  await q('DELETE FROM revoked_sessions WHERE expires_at <= now()');
 }
 
 /** The signed-in user for this request, or null. Cached per request. */
 export const getUser = cache(async (): Promise<User | null> => {
   const jar = await cookies();
-  const id = verifySession(jar.get(SESSION_COOKIE)?.value);
-  if (!id) return null;
+  const session = verifySession(jar.get(SESSION_COOKIE)?.value);
+  if (!session) return null;
   try {
-    return (await q1<User>('SELECT * FROM users WHERE id = $1', [id])) ?? null;
+    return (await q1<User>(`SELECT * FROM users WHERE id=$1 AND session_version=$2
+      AND NOT EXISTS (SELECT 1 FROM revoked_sessions WHERE digest=$3)`, [session.id, session.version, session.digest])) ?? null;
   } catch (e) {
     console.error('[auth] user lookup failed', e);
     return null;
   }
 });
 
-const ACTIVE = new Set(['active', 'trialing', 'past_due']);
-
 /** Does this user have paid access (Pro, or a seat on an active team)? */
 export const hasPro = cache(async (user: User | null): Promise<boolean> => {
   if (!user) return false;
-  if (user.plan === 'pro' && ACTIVE.has(user.plan_status || '')) return true;
+  if (user.plan === 'pro' && grantsAccess(user.plan_status)) return true;
   if (user.team_id) {
     const team = await q1<{ status: string }>('SELECT status FROM teams WHERE id = $1', [user.team_id]);
-    if (team && ACTIVE.has(team.status)) return true;
+    if (team && grantsAccess(team.status)) return true;
   }
-  if (user.plan === 'teams' && ACTIVE.has(user.plan_status || '')) return true;
+  if (user.plan === 'teams' && grantsAccess(user.plan_status)) return true;
   return false;
 });
 

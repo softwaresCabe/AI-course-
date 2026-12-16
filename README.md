@@ -71,3 +71,14 @@ node scripts/build-content.mjs --only <course-slug>
 ## Adding a course
 
 Read `content/CONTENT_GUIDE.md`, then copy an existing course folder and rewrite it. Run `node scripts/build-content.mjs --only <slug>` until there are no errors, set `"status": "live"`, and add the slug to `content/catalog-order.json`. Courses with `"status": "soon"` show a waitlist instead of lessons. Use the waitlist counts in `/admin` to decide what to build next.
+
+## Production verification
+
+Production requires `DATABASE_URL`. For remote databases, use a hostname matching the server certificate. The application, schema initializer and KPI script use full TLS verification. Configure the provider CA if the issuing authority is private. Test with staging credentials before deploying.
+
+Apply `db/schema.sql` with `npm run db:init` against a backed-up staging database first. This release adds the referral ledger, assessment request records, session revocation and login throttling. The current startup path also applies the idempotent schema, so the runtime role still needs schema permissions.
+
+- Verify a new account, a returning account and team invitations. Confirm the owner sees a member only after acceptance.
+- Run the test-mode billing suite. Check for unresolved credits with `SELECT learner, created_at FROM referral_rewards WHERE learner_credit IS NULL OR referrer_credit IS NULL`. Reconcile with Stripe balance transactions using learner and side metadata before manually granting any credit.
+- On a shared browser, save an exam draft and sign out. Verify the next account opens an empty draft. Interrupt a grading request and retry unchanged to recover its result.
+- Confirm the deployed site URL, support email and company details in the rendered legal pages.

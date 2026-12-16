@@ -48,7 +48,7 @@ export default async function LessonPage({ params }: Params) {
        ON CONFLICT (user_id, course_slug, lesson_slug) DO UPDATE SET last_seen_at = now()`,
       [user.id, course.slug, lesson.slug],
     );
-  else await track('paywall_view', { course: course.slug, lesson: lesson.slug }, user?.id);
+  else if (!allowed) await track('paywall_view', { course: course.slug, lesson: lesson.slug }, user?.id);
   const nextLabel = next ? `Next: ${next.title}` : course.assessment ? 'Take the certificate exam 🎓' : 'Back to course';
   const doneCount = course.lessons.filter((l) => done.has(l.slug)).length;
   const outline = (
@@ -142,7 +142,7 @@ export default async function LessonPage({ params }: Params) {
             </div>
 
             <div id="practice" className="mt-12 scroll-mt-24">
-              <ExerciseBlock
+              <ExerciseBlock key={`${user?.id}:${course.slug}:${lesson.slug}`} owner={user?.id ?? 'guest'}
                 course={course.slug}
                 lesson={lesson.slug}
                 title={lesson.exercise.title}
@@ -157,8 +157,9 @@ export default async function LessonPage({ params }: Params) {
             <div id="check" className="mt-12 scroll-mt-24">
               <div className="eyebrow">Quick check</div>
               <h2 className="mt-1 font-display text-2xl font-bold">Lock it in</h2>
+              <p className="mt-2 text-sm text-ink-soft">Pass this check to mark the lesson complete. You can move ahead and come back anytime.</p>
               <div className="mt-5">
-                <QuizBlock course={course.slug} lesson={lesson.slug} questions={lesson.quiz.map(publicQuestion) as PQ[]} nextHref={nextHref} nextLabel={nextLabel} signedIn={!!user} />
+                <QuizBlock key={`${user?.id}:${course.slug}:${lesson.slug}`} owner={user?.id ?? 'guest'} course={course.slug} lesson={lesson.slug} questions={lesson.quiz.map(publicQuestion) as PQ[]} nextHref={nextHref} nextLabel={nextLabel} signedIn={!!user} />
               </div>
             </div>
 
@@ -182,7 +183,7 @@ export default async function LessonPage({ params }: Params) {
               ) : (
                 <span />
               )}
-              <Link href={nextHref} className="btn-primary">
+              <Link href={nextHref} className="btn-ghost">
                 {nextLabel} →
               </Link>
             </div>

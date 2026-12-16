@@ -1,17 +1,15 @@
 import { NextResponse } from 'next/server';
 import { createLoginLink, isValidEmail, normalizeEmail } from '@/lib/auth';
 import { emailConfigured, loginEmail, sendEmail } from '@/lib/email';
-import { q1 } from '@/lib/db';
+import { z } from 'zod';
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => ({}))) as { email?: string; next?: string };
-  const email = normalizeEmail(String(body.email || ''));
+  const input = z.object({ email: z.string().max(254), next: z.string().max(2048).optional() }).safeParse(await req.json().catch(() => null));
+  const email = normalizeEmail(input.data?.email ?? '');
   if (!isValidEmail(email)) return NextResponse.json({ error: 'Please enter a valid email.' }, { status: 400 });
-
-  const recent = await q1<{ n: number }>("SELECT count(*)::int AS n FROM login_tokens WHERE email = $1 AND expires_at > now() + interval '20 minutes'", [email]);
-  if ((recent?.n ?? 0) >= 3) return NextResponse.json({ error: 'We just sent you a link. Check your inbox (and spam) or try again in a few minutes.' }, { status: 429 });
-
-  const link = await createLoginLink(email, body.next || '/dashboard');
+  const source = process.env.FLY_APP_NAME ? req.headers.get('fly-client-ip') : null;
+  const link = await createLoginLink(email, input.data?.next, source);
+  if (!link) return NextResponse.json({ error: 'Too many requests. Check your inbox or try again in ten minutes.' }, { status: 429 });
   const sent = await sendEmail(loginEmail(email, link));
   if (!sent.ok) return NextResponse.json({ error: 'We couldn’t send the email. Please try again shortly.' }, { status: 502 });
   // Without an email provider in development, hand the link back so local testing works.

@@ -229,7 +229,10 @@ Return one entry in "criteria" per rubric item, in order.`,
   });
   if (userId) await recordUsage(userId, res.usage);
   const parsed = res.parsed_output;
-  if (!parsed || parsed.criteria.length === 0) throw new Error('grader returned no result');
+  if (!parsed || parsed.criteria.length !== project.rubric.length || parsed.criteria.some(c => ![0, 0.5, 1].includes(c.score))) {
+    throw new Error('Incomplete or invalid rubric scores');
+  }
+  parsed.criteria.forEach((item, i) => { item.criterion = project.rubric[i]; });
   const scores = project.rubric.map((_, i) => Math.max(0, Math.min(1, parsed.criteria[i]?.score ?? 0)));
   return { ...parsed, fraction: scores.reduce((a, b) => a + b, 0) / project.rubric.length };
 }

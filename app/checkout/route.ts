@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.redirect(appUrl('/dashboard?billing=already', req));
     }
     const url = await createCheckout(user, plan, { founding, seats: Number(sp.get('seats') || 3), teamName: sp.get('team') || undefined });
-    return NextResponse.redirect(url, 303);
+    return NextResponse.redirect(url ?? appUrl('/dashboard?billing=already', req), 303);
   } catch (e) {
     console.error('[checkout]', e);
     return NextResponse.redirect(appUrl('/pricing?unavailable=1', req));

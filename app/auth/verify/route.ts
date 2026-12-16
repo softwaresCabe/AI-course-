@@ -14,6 +14,6 @@ export async function GET(req: NextRequest) {
   const dest = appUrl(result.next, req);
   if (result.isNew) dest.searchParams.set('welcome', '1');
   const res = NextResponse.redirect(dest);
-  res.cookies.set(SESSION_COOKIE, sessionValue(result.user.id), sessionCookieOptions);
+  res.cookies.set(SESSION_COOKIE, sessionValue(result.user.id, result.user.session_version), sessionCookieOptions);
   return res;
 }

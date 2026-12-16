@@ -11,9 +11,9 @@ export default function EmailStart({ next = '/dashboard', cta = 'Email me a sign
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setState('sending');
-    const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, next }) });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
+    const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, next }) }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : {};
+    if (!res?.ok) {
       setState('error');
       setMsg(data.error || 'Something went wrong. Try again.');
       return;

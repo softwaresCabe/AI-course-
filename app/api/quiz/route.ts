@@ -1,13 +1,16 @@
 import { NextResponse } from 'next/server';
 import { getLesson } from '@/lib/content';
 import { lessonAccess } from '@/lib/access';
-import { gradeAll, type Answer } from '@/lib/grading';
+import { quizInput } from '@/lib/answers';
+import { gradeAll } from '@/lib/grading';
 import { q, track } from '@/lib/db';
 import { recordQuestionResults } from '@/lib/feedback';
 import { LESSON_PASS_PERCENT } from '@/lib/learning';
 
 export async function POST(req: Request) {
-  const { course: cs, lesson: ls, answers } = (await req.json().catch(() => ({}))) as { course?: string; lesson?: string; answers?: Record<string, Answer> };
+  const input = quizInput.safeParse(await req.json().catch(() => null));
+  if (!input.success) return NextResponse.json({error: 'Invalid quiz submission.'}, {status: 400});
+  const { course: cs, lesson: ls, answers } = input.data;
   const found = getLesson(String(cs), String(ls));
   if (!found) return NextResponse.json({ error: 'not found' }, { status: 404 });
   const { course, lesson } = found;

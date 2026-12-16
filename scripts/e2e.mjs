@@ -137,6 +137,8 @@ async function main() {
     check(lr.status >= 300 && lr.status < 400 && to.endsWith('/dashboard'), `login ignores an off-site next (${evil})`);
   }
 
+  const premature = await (await http('GET', '/dashboard?welcome=pro')).text();
+  check(premature.includes('Confirming your subscription') && !premature.includes('Welcome to Pro!'), 'unverified checkout cannot show a success banner');
   log('\nFree lesson quiz');
   const freeLesson = free.lessons[0];
   const fq = await http('POST', '/api/quiz', { course: FREE_COURSE, lesson: freeLesson.slug, answers: answerKey(freeLesson.quiz) });
@@ -195,14 +197,25 @@ async function main() {
 
   log('\nCertificate');
   const name = 'Ada E2E Tester';
-  const exam = await http('POST', '/api/assessment', {
+  const submission = {
+    requestId: crypto.randomUUID(),
     course: PAID_COURSE,
     name,
     answers: answerKey(paid.assessment.questions),
     project: 'End-to-end test submission. '.repeat(5),
-  });
+  };
+  const tooLong = await http('POST', '/api/assessment', { ...submission, project: 'x'.repeat(15001) });
+  check(tooLong.status === 400, 'oversized project rejected before grading');
+  const exam = await http('POST', '/api/assessment', submission);
   const examBody = await json(exam);
   check(exam.status === 200 && examBody.passed === true, `exam passed (${examBody.percent ?? exam.status}%)`);
+  const replay = await json(await http('POST', '/api/assessment', submission));
+  check(replay.certificateId === examBody.certificateId && replay.attemptsRemaining === 2, 'retry recovers the original grade without a second attempt');
+  const attempt = () => http('POST', '/api/assessment', { ...submission, answers: {}, requestId: crypto.randomUUID() });
+  check((await attempt()).status === 200, 'second attempt accepted');
+  const race = await Promise.all([attempt(), attempt(), attempt()]);
+  check(race.filter(r => r.status === 200).length === 1 && race.every(r => [200, 409, 429].includes(r.status)), 'only one remaining attempt can be claimed');
+  check((await attempt()).status === 429, 'daily exam limit enforced');
   if (check(/^WS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(examBody.certificateId || ''), `certificate issued (${examBody.certificateId})`)) {
     const cert = await http('GET', `/certificates/${examBody.certificateId}`);
     const html = await cert.text();
@@ -220,6 +233,21 @@ async function main() {
     check(admin.status === 200 && adminHtml.includes('Course quality'), `admin shows the course quality section (${admin.status})`);
     check(adminHtml.includes(secret), 'admin shows the new private comment');
     check(adminHtml.includes('e2e slide report'), 'admin shows the open problem report');
+    check(admin.headers.get('x-content-type-options') === 'nosniff', 'security headers are present');
+    const previous = jar.get('ss_session');
+    await http('POST', '/api/auth/logout');
+    jar.set('ss_session', previous);
+    check((await json(await http('GET', '/api/me'))).signedIn === false, 'server invalidates signed-out session');
+    const sessions = [];
+    for (let i = 0; i < 2; i++) {
+      const link = new URL((await json(await http('POST', '/api/auth/login', { email }))).devLink);
+      await http('GET', link.pathname + link.search);
+      sessions.push(jar.get('ss_session'));
+    }
+    check((await http('POST', '/api/auth/login', {email})).status === 429, 'fourth link in ten minutes throttled');
+    await fetch(BASE + '/api/auth/logout', {method: 'POST', redirect: 'manual', headers: {cookie:cookieHeader()}, body:new URLSearchParams({everywhere:'1'})});
+    jar.set('ss_session', sessions[0]);
+    check((await json(await http('GET', '/api/me'))).signedIn === false, 'global logout invalidates other sessions');
   }
 }
 

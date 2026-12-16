@@ -22,7 +22,7 @@ export default async function Assessment({ params }: { params: Promise<{ slug: s
       <Link href={`/courses/${course.slug}`} className="text-sm font-semibold text-ink-mute hover:text-ink">← {course.title}</Link>
       <h1 className="h-display mt-3 text-3xl sm:text-4xl">Certificate exam</h1>
       <p className="mt-2 text-ink-soft">
-        {a.questions.length} scenario questions + 1 practical project. Pass mark: {a.passPercent}% overall and at least half the project points. Up to 3 attempts per day.
+        {a.questions.length} scenario questions + 1 practical project. Pass mark: {a.passPercent}% overall and at least half the project points. Up to 3 attempts in any 24 hours.
       </p>
       {cert && (
         <p className="mt-4 rounded-xl bg-mint-soft p-3 text-sm">
@@ -31,7 +31,7 @@ export default async function Assessment({ params }: { params: Promise<{ slug: s
       )}
       <div className="mt-8">
         {allowed ? (
-          <AssessmentRunner
+          <AssessmentRunner key={user.id + course.slug} owner={user.id}
             course={course.slug}
             courseTitle={course.title}
             rated={rated}

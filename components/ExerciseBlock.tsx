@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { AiText, streamText } from './ai-text';
+import { EXERCISE_LIMIT } from '@/lib/learning';
 import { useDraft } from './useDraft';
 
 export default function ExerciseBlock({
@@ -11,6 +12,7 @@ export default function ExerciseBlock({
   instructionsHtml,
   template,
   criteria,
+  owner,
   signedIn,
   teacherName,
 }: {
@@ -20,11 +22,12 @@ export default function ExerciseBlock({
   instructionsHtml: React.ReactNode;
   template?: string;
   criteria: string[];
+  owner: string;
   signedIn: boolean;
   teacherName: string;
 }) {
   const [copied, setCopied] = useState(false);
-  const [attempt, setAttempt] = useDraft(`exercise:${course}/${lesson}`, '');
+  const [attempt, setAttempt] = useDraft(`${owner}:exercise:${course}/${lesson}`, '');
   const [feedback, setFeedback] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -83,19 +86,25 @@ export default function ExerciseBlock({
           {signedIn ? (
             <>
               <textarea
+                aria-label="Work for your AI coach"
+                disabled={busy}
                 value={attempt}
                 onChange={(e) => setAttempt(e.target.value)}
                 rows={6}
                 placeholder="Paste what you made: your prompt, the AI’s output, your code…"
                 className="input mt-3 font-mono text-[13px]"
               />
-              <div className="mt-3 flex items-center gap-3">
-                <button onClick={getFeedback} disabled={busy || attempt.trim().length < 20} className="btn-primary !py-2">
+              <p className={attempt.length > EXERCISE_LIMIT ? 'text-red-600' : 'text-sm text-ink-mute'}>
+                {attempt.length.toLocaleString('en-US')} / 12,000 characters · Minimum 20
+                {attempt.length > EXERCISE_LIMIT && ' — shorten your work before submitting.'}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <button onClick={getFeedback} disabled={busy || attempt.length > EXERCISE_LIMIT || attempt.trim().length < 20} className="btn-primary !py-2">
                   {busy ? 'Reviewing…' : 'Review my work'}
                 </button>
                 <span className="text-xs text-ink-mute">Don’t paste confidential data.</span>
               </div>
-              {err && <p className="mt-3 text-sm text-red-500">{err}</p>}
+              {err && <p role="alert" className="mt-3 text-sm text-red-500">{err}</p>}
               {feedback && <AiText text={feedback} className="mt-4 rounded-xl bg-canvas p-4" />}
             </>
           ) : (

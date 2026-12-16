@@ -11,7 +11,7 @@ type Me = { signedIn: boolean; pro?: boolean };
  * can stay static (fast + cacheable).
  *
  * The header lives in the root layout, so it stays mounted across client-side navigation.
- * We re-check on navigation and when the tab regains focus until the user is Pro, so a
+ * We re-check on navigation and when the tab regains focus, so a
  * sign-in or upgrade shows up without a hard reload. Right after checkout we also poll
  * briefly, because the Stripe webhook can land a moment after the redirect.
  */
@@ -32,7 +32,6 @@ export default function SiteNav() {
   }, [signedInNow, router]);
 
   useEffect(() => {
-    if (isPro) return; // Pro is the final state; no need to keep asking.
     let cancelled = false;
     let tries = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -44,6 +43,7 @@ export default function SiteNav() {
         .catch(() => ({ signedIn: false }) as Me)
         .then((next) => {
           if (cancelled) return;
+          if (justUpgraded && next.pro && !isPro) router.refresh();
           setMe(next);
           if (justUpgraded && !next.pro && ++tries < 6) timer = setTimeout(check, 2000);
         });
@@ -55,7 +55,7 @@ export default function SiteNav() {
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [pathname, isPro]);
+  }, [pathname, isPro, router]);
 
   const signedIn = !!me?.signedIn;
   const links: [string, string][] = [

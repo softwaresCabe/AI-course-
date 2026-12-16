@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { QuestionInput, type PQ } from './QuizBlock';
 import ReportProblem from './ReportProblem';
 import CourseRating from './CourseRating';
+import { PROJECT_LIMIT } from '@/lib/learning';
 import { useDraft } from './useDraft';
 
 type Ans = number | number[] | string;
 interface Outcome {
+  attemptsRemaining: number;
   passed: boolean;
   percent: number;
   passPercent: number;
@@ -22,6 +24,7 @@ export default function AssessmentRunner({
   courseTitle,
   questions,
   project,
+  owner,
   defaultName,
   rated = false,
 }: {
@@ -29,17 +32,20 @@ export default function AssessmentRunner({
   courseTitle: string;
   questions: PQ[];
   project: { prompt: string; rubric: string[] };
+  owner: string;
   defaultName: string;
   rated?: boolean;
 }) {
   // Drafts survive a refresh or an accidental Back, so a long project answer is never lost.
-  const [answers, setAnswers, clearAnswers] = useDraft<Record<string, Ans>>(`exam:${course}:answers`, {});
-  const [submission, setSubmission, clearSubmission] = useDraft(`exam:${course}:project`, '');
-  const [name, setName] = useState(defaultName);
+  const [answers, setAnswers, clearAnswers] = useDraft<Record<string, Ans>>(`${owner}:exam:${course}:answers`, {});
+  const [submission, setSubmission, clearSubmission] = useDraft(`${owner}:exam:${course}:project`, '');
+  const [name, setName, clearName] = useDraft(`${owner}:exam:${course}:name`, defaultName);
+  const [request, setRequest] = useDraft(`${owner}:exam:${course}:request`, '');
+  const overLimit = submission.length > PROJECT_LIMIT;
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [out, setOut] = useState<Outcome | null>(null);
-  const answered = questions.filter((q) => answers[q.id] !== undefined && answers[q.id] !== '').length;
+  const answered = questions.filter((q) => answers[q.id] !== undefined && String(answers[q.id]).trim() !== '').length;
   const dirty = !out && (answered > 0 || submission.trim().length > 0);
 
   // Warn before closing the tab or reloading mid-exam (drafts are saved anyway, this is a second guard).
@@ -57,16 +63,33 @@ export default function AssessmentRunner({
     if (answered < questions.length && !confirm(`You've answered ${answered} of ${questions.length} questions. Submit anyway?`)) return;
     setBusy(true);
     setErr('');
-    const res = await fetch('/api/assessment', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ course, answers, project: submission, name }) });
-    const data = await res.json().catch(() => ({}));
-    setBusy(false);
-    if (!res.ok) return setErr(data.error || 'Could not grade your exam. Please try again.');
-    setOut(data);
-    if (data.passed) {
-      clearAnswers();
-      clearSubmission();
+    const requestId = request || crypto.randomUUID();
+    setRequest(requestId);
+    try {
+      const res = await fetch('/api/assessment', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ course, answers, project: submission, name, requestId }),
+        signal: AbortSignal.timeout(75000),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const retry = data.retryAt ? ' Try again after ' + new Date(data.retryAt).toLocaleString() + '.' : '';
+        return setErr((data.error || 'Could not grade your exam.') + retry);
+      }
+      if (typeof data.passed !== 'boolean') throw new Error('Invalid response');
+      setOut(data);
+      setRequest('');
+      if (data.passed) {
+        clearAnswers();
+        clearSubmission();
+        clearName();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      setErr('We couldn’t confirm your result. Retry without changing your work to check the same attempt.');
+    } finally {
+      setBusy(false);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   if (out)
@@ -81,6 +104,7 @@ export default function AssessmentRunner({
           {out.passed && out.certificateId && (
             <Link href={`/certificates/${out.certificateId}`} className="btn-primary mt-6">View & share your certificate →</Link>
           )}
+          {!out.passed && <p>{out.attemptsRemaining} attempts remaining in the current 24-hour window.</p>}
           {!out.passed && <button onClick={() => setOut(null)} className="btn-ghost mt-6">Try again</button>}
         </div>
         {!rated && <CourseRating course={course} courseTitle={courseTitle} />}
@@ -118,7 +142,10 @@ export default function AssessmentRunner({
         <div key={q.id} className="card p-5">
           <div className="text-xs font-bold text-ink-mute">Question {n + 1} of {questions.length}</div>
           <p className="mt-1 font-medium">{q.prompt}</p>
-          <QuestionInput q={q} value={answers[q.id]} onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))} />
+          <QuestionInput disabled={busy} q={q} value={answers[q.id]} onChange={(v) => {
+            setRequest('');
+            setAnswers((a) => ({ ...a, [q.id]: v }));
+          }} />
           <div className="mt-3">
             <ReportProblem course={course} lesson={null} target="exam_question" refId={q.id} signedIn label="Report a problem with this question" />
           </div>
@@ -133,14 +160,18 @@ export default function AssessmentRunner({
             {project.rubric.map((r) => <li key={r}>{r}</li>)}
           </ul>
         </details>
-        <textarea value={submission} onChange={(e) => setSubmission(e.target.value)} rows={12} className="input mt-4 font-mono text-[13px]" placeholder="Paste your work here…" />
+        <textarea disabled={busy} aria-label="Practical project" aria-describedby="project-length" value={submission} onChange={(e) => { setRequest(''); setSubmission(e.target.value); }} rows={12} className="input mt-4 font-mono text-[13px]" placeholder="Paste your work here…" />
+        <p id="project-length" className={overLimit ? 'text-red-600' : 'text-ink-mute'}>
+          {submission.length.toLocaleString('en-US')} / 15,000 characters · Minimum 40
+          {overLimit && ' — shorten your project before submitting.'}
+        </p>
       </div>
       <div className="card p-6">
         <label className="text-sm font-semibold" htmlFor="certname">Name on your certificate</label>
-        <input id="certname" value={name} onChange={(e) => setName(e.target.value)} className="input mt-2 max-w-md" placeholder="Your full name" />
-        <p className="mt-2 text-xs text-ink-mute">Your answers are saved on this device as you go. By submitting you confirm this is your own work. See the certificate policy.</p>
-        {err && <p className="mt-3 text-sm text-red-500">{err}</p>}
-        <button onClick={submit} disabled={busy || submission.trim().length < 40 || name.trim().length < 2} className="btn-primary mt-4">
+        <input id="certname" disabled={busy} maxLength={80} value={name} onChange={(e) => { setRequest(''); setName(e.target.value); }} className="input mt-2 max-w-md" placeholder="Your full name" />
+        <p className="mt-2 text-xs text-ink-mute">This browser keeps drafts when storage is available. Signing out clears them. By submitting you confirm this is your own work. See the certificate policy.</p>
+        {err && <p role="alert" className="mt-3 text-sm text-red-500">{err}</p>}
+        <button onClick={submit} disabled={busy || overLimit || submission.trim().length < 40 || name.trim().length < 2} className="btn-primary mt-4">
           {busy ? 'Grading… (about 20 seconds)' : 'Submit for grading'}
         </button>
       </div>
