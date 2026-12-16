@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/nextjs';
+import { isIncomingAbort } from './lib/incoming-abort';
 
 // Error and performance monitoring. Inactive unless NEXT_PUBLIC_SENTRY_DSN is set.
 export async function register() {
@@ -9,9 +10,14 @@ export async function register() {
     dsn,
     environment: process.env.SENTRY_ENVIRONMENT || process.env.NODE_ENV,
     tracesSampleRate: Number(process.env.SENTRY_TRACES_SAMPLE_RATE ?? 0.1),
-    enableLogs: true,
+    beforeSend(event, hint) {
+      const mechanism = event.exception?.values?.[0]?.mechanism;
+      if (mechanism?.type === 'auto.core.capture_console' && mechanism.handled &&
+          isIncomingAbort(hint.originalException)) return null;
+      return event;
+    },
     // Learners' emails, IPs and pasted text stay out of Sentry.
-    sendDefaultPii: false,
+    dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false },
     integrations: [
       // Our catch blocks log with console.error (Stripe webhooks, checkout, billing,
       // grading, email). This turns each of those into a Sentry issue too.

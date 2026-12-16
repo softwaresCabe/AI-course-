@@ -27,6 +27,8 @@ async function init(): Promise<Driver> {
       ...postgresOptions(process.env.DATABASE_URL),
       max: 5,
     });
+    // pg removes failed idle clients, but an unhandled pool error can exit Node.
+    pool.on('error', (error) => console.error('[db] Idle connection lost', error));
     driver = {
       query: (sql, params) => pool.query(sql, params) as never,
       async transaction(work) {
