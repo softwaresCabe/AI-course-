@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { brand, pricing, tracks } from '@/lib/brand';
 import { getCourse, liveCourses, stats } from '@/lib/content';
@@ -5,6 +6,27 @@ import CourseCard from '@/components/CourseCard';
 import TeacherAvatar from '@/components/TeacherAvatar';
 import CertificateCard from '@/components/CertificateCard';
 import EmailStart from '@/components/EmailStart';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+function siteJsonLd() {
+  const sameAs = Object.values(brand.social).filter(Boolean);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${brand.url}/#organization`,
+        name: brand.name,
+        url: brand.url,
+        logo: `${brand.url}/brand/wrenstep-logo-512.png`,
+        description: brand.description,
+        ...(sameAs.length ? { sameAs } : {}),
+      },
+      { '@type': 'WebSite', '@id': `${brand.url}/#website`, name: brand.name, url: brand.url, publisher: { '@id': `${brand.url}/#organization` } },
+    ],
+  };
+}
 
 export default function Home() {
   const quick = getCourse('ai-quickstart');
@@ -15,6 +37,7 @@ export default function Home() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }} />
       {/* HERO */}
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_0%,#DCD6FF_0%,transparent_60%),radial-gradient(40%_40%_at_0%_30%,#FFF1CF_0%,transparent_60%)]" />

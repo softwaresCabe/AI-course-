@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getCourse, liveCourses } from '@/lib/content';
+import { getCourse, guides, liveCourses } from '@/lib/content';
 import { getUser, hasPro } from '@/lib/auth';
 import { q } from '@/lib/db';
 import { brand, pricing } from '@/lib/brand';
@@ -33,6 +33,10 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const soon = course.status === 'soon';
   const nextLesson = course.lessons.find((l) => !done.has(l.slug)) ?? course.lessons[0];
   const canAll = course.free || pro;
+  const relatedGuides = guides
+    .filter((g) => g.course === course.slug)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
   const related = liveCourses(course.track).filter((c) => c.slug !== course.slug).slice(0, 3);
 
   const jsonLd = {
@@ -40,7 +44,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     '@type': 'Course',
     name: course.title,
     description: course.subtitle,
-    provider: { '@type': 'Organization', name: brand.name, sameAs: brand.url },
+    provider: { '@type': 'Organization', name: brand.name, url: brand.url },
+    url: `${brand.url}/courses/${course.slug}`,
     educationalLevel: course.level,
     teaches: course.outcomes,
     inLanguage: 'en',
@@ -201,6 +206,22 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           )}
         </aside>
       </div>
+
+      {relatedGuides.length > 0 && (
+        <section className="container-x">
+          <h2 className="font-display text-2xl font-bold">Free guides on this topic</h2>
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedGuides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="card block h-full p-5 hover:border-brand/40">
+                  <div className="font-display text-lg font-bold">{g.title}</div>
+                  <p className="mt-2 text-sm text-ink-soft">{g.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="container-x">

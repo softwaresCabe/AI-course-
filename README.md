@@ -52,6 +52,7 @@ Content commands:
 npm run content          # validate + compile content (fails on any error)
 npm run content:check    # validate only
 npm run test:e2e         # end-to-end learner journey (starts its own dev server on :3100)
+npm run test:ui          # browser UI check in Chrome: pages at desktop + phone size, form error states, a11y
 node scripts/build-content.mjs --only <course-slug>
 ```
 

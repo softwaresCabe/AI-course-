@@ -2,6 +2,11 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-16: sign-up error bug + browser UI check (interactive session)
+- Fixed: after any sign-up error (bad email, rate limit, email down), the error text shared the input's row and squeezed the email box to 34px, so it couldn't be edited. Errors now sit under the row, are announced (`role="alert"`), clear when you type, and a network failure no longer leaves the button stuck on "Sending…".
+- Added `npm run test:ui` (headless Chrome via playwright-core + axe-core): 12 pages at desktop and phone size, plus 5 forced error states on each of the 3 sign-up forms. Runs in CI on every PR; confirmed it fails on the old form (93 checks).
+- Added `ops/runbooks/ui-bug-hunt.md`, now a step of the Wednesday build sprint. Open warning for it: small tap targets in the lesson player (slide dots, ‹ ›, "Report a problem").
+
 ## 2026-12-15: first Fly deploy (interactive session)
 - Created the `wrenstep` Fly app (one machine, `sjc`) and the `wrenstep-db` Managed Postgres cluster. Public pages return 200 at wrenstep.fly.dev and the schema is applied.
 - Fixed: the Docker image left out `company/legal`, so every `/legal/*` page would have been missing.

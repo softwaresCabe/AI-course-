@@ -11,9 +11,16 @@ export default function EmailStart({ next = '/dashboard', cta = 'Email me a sign
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setState('sending');
-    const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, next }) }).catch(() => null);
-    const data = res ? await res.json().catch(() => ({})) : {};
-    if (!res?.ok) {
+    let res: Response;
+    try {
+      res = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, next }) });
+    } catch {
+      setState('error');
+      setMsg('We couldn’t reach the server. Check your connection and try again.');
+      return;
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
       setState('error');
       setMsg(data.error || 'Something went wrong. Try again.');
       return;
@@ -37,23 +44,36 @@ export default function EmailStart({ next = '/dashboard', cta = 'Email me a sign
       </div>
     );
 
+  // The error sits outside the input/button row: inside a flex row it took the full width
+  // and squeezed the email box to nothing, so people couldn't fix a typo and retry.
   return (
-    <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row">
-      <label htmlFor="email-start" className="sr-only">Email</label>
-      <input
-        id="email-start"
-        type="email"
-        required
-        autoComplete="email"
-        placeholder="you@work.com"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        className={`input flex-1 ${dark ? '!border-white/20 !bg-white/10 !text-white placeholder:!text-white/50' : ''}`}
-      />
-      <button className="btn-primary whitespace-nowrap" disabled={state === 'sending'}>
-        {state === 'sending' ? 'Sending…' : cta}
-      </button>
-      {state === 'error' && <p className="text-sm text-red-500 sm:basis-full">{msg}</p>}
+    <form onSubmit={submit}>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <label htmlFor="email-start" className="sr-only">Email</label>
+        <input
+          id="email-start"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@work.com"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (state === 'error') setState('idle');
+          }}
+          aria-invalid={state === 'error' || undefined}
+          aria-describedby={state === 'error' ? 'email-start-error' : undefined}
+          className={`input min-w-0 flex-1 ${dark ? '!border-white/20 !bg-white/10 !text-white placeholder:!text-white/50' : ''}`}
+        />
+        <button className="btn-primary whitespace-nowrap" disabled={state === 'sending'}>
+          {state === 'sending' ? 'Sending…' : cta}
+        </button>
+      </div>
+      {state === 'error' && (
+        <p id="email-start-error" role="alert" className={`mt-2 text-sm ${dark ? 'text-red-200' : 'text-red-600'}`}>
+          {msg}
+        </p>
+      )}
     </form>
   );
 }
