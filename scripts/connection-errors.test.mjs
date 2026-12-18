@@ -3,6 +3,17 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isIncomingAbort } from '../lib/incoming-abort.ts';
 import { pricingOffer } from '../lib/pricing-offer.ts';
+import { retryDatabaseDisconnect } from '../lib/database-disconnect.mjs';
+
+test('a failed retry propagates the latest disconnect', async () => {
+  const disconnect = new Error('Connection terminated unexpectedly');
+  const reset = Object.assign(new Error('reset'), { code: 'ECONNRESET' });
+  let attempts = 0;
+  await assert.rejects(retryDatabaseDisconnect(async () => {
+    throw ++attempts === 1 ? disconnect : reset;
+  }), (error) => error === reset);
+  assert.equal(attempts, 2);
+});
 
 test('pricing recovers from a disconnected founding count', async () => {
   const offer = { active: true, spotsLeft: 42 };

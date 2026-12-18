@@ -1,5 +1,7 @@
 import 'server-only';
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { randomUUID } from 'node:crypto';
+import { retryDatabaseDisconnect } from './database-disconnect.mjs';
 import { migrate } from './migrate.mjs';
 import { postgresOptions } from './postgres.mjs';
 import fs from 'node:fs';
@@ -87,7 +89,15 @@ export async function q1<T extends Row = Row>(sql: string, params: unknown[] = [
 
 export async function track(name: string, props: Record<string, unknown> = {}, userId?: string | null, anonId?: string | null) {
   try {
-    await q('INSERT INTO events (user_id, anon_id, name, props) VALUES ($1, $2, $3, $4)', [userId ?? null, anonId ?? null, name, JSON.stringify(props)]);
+    // A disconnect can happen after the insert commits but before pg gets a reply.
+    const params = [userId ?? null, anonId ?? null, name, JSON.stringify(props), randomUUID()];
+    const insert = () => q(
+      `INSERT INTO events (user_id, anon_id, name, props, write_id)
+       VALUES ($1, $2, $3, $4, $5) ON CONFLICT (write_id) DO NOTHING`,
+      params,
+    );
+    if (current.getStore()) await insert();
+    else await retryDatabaseDisconnect(insert);
   } catch (e) {
     console.error('[track]', name, e);
   }
