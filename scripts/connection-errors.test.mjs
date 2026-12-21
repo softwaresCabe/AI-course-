@@ -16,7 +16,7 @@ test('a failed retry propagates the latest disconnect', async () => {
 });
 
 test('a database that comes back within the backoff succeeds', async () => {
-  // 57P01 is what Neon sends when a compute restarts under an open connection.
+  // 57P01 is what Postgres sends when the server restarts under an open connection.
   const restart = Object.assign(new Error('terminating connection due to administrator command'), { code: '57P01' });
   let attempts = 0;
   const started = Date.now();
