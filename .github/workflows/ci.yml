@@ -40,6 +40,8 @@ jobs:
         run: node scripts/build-content.mjs
       - run: npm run typecheck
       - run: npm run lint
+      - name: Database retry tests
+        run: node --experimental-strip-types --test scripts/connection-errors.test.mjs
       - run: npm run build
       - name: End-to-end learner journey
         run: npm run test:e2e

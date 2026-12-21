@@ -1,7 +1,7 @@
 import 'server-only';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomUUID } from 'node:crypto';
-import { retryDatabaseDisconnect } from './database-disconnect.mjs';
+import { isDatabaseDisconnect, retryDatabaseDisconnect } from './database-disconnect.mjs';
 import { migrate } from './migrate.mjs';
 import { postgresOptions } from './postgres.mjs';
 import fs from 'node:fs';
@@ -19,6 +19,9 @@ interface Connection {
   query<T extends Row = Row>(sql: string, params?: unknown[]): Promise<{ rows: T[] }>;
 }
 
+// Reads that are safe to repeat after a dropped connection. Locking reads only run inside transactions.
+const READ = /^\s*select\b/i;
+
 const globalForDb = globalThis as unknown as { __db?: Promise<Driver> };
 
 async function init(): Promise<Driver> {
@@ -28,23 +31,43 @@ async function init(): Promise<Driver> {
     const pool = new Pool({
       ...postgresOptions(process.env.DATABASE_URL),
       max: 5,
+      // Fail a stuck connect instead of hanging the request, and notice dead sockets.
+      connectionTimeoutMillis: 10_000,
+      keepAlive: true,
     });
     // pg removes failed idle clients, but an unhandled pool error can exit Node.
-    pool.on('error', (error) => console.error('[db] Idle connection lost', error));
+    pool.on('error', (error) => console.warn('[db] Idle connection lost', error));
+    // A failed connect never reached the server, so it is always safe to try again.
+    const connect = () => retryDatabaseDisconnect(() => pool.connect());
     driver = {
-      query: (sql, params) => pool.query(sql, params) as never,
+      async query(sql, params) {
+        // Plain reads can be repeated. Writes run once: a disconnect after the server
+        // received one leaves its outcome unknown (see track() for an idempotent write).
+        if (READ.test(sql)) return retryDatabaseDisconnect(() => pool.query(sql, params)) as never;
+        const client = await connect();
+        try {
+          const result = await client.query(sql, params);
+          client.release();
+          return result as never;
+        } catch (error) {
+          client.release(error as Error);
+          throw error;
+        }
+      },
       async transaction(work) {
-        const client = await pool.connect();
+        const client = await connect();
+        let broken: Error | undefined;
         try {
           await client.query('BEGIN');
           const result = await work(client);
           await client.query('COMMIT');
           return result;
         } catch (error) {
-          await client.query('ROLLBACK');
+          // On a dead connection ROLLBACK fails too. Keep the original error and drop the client.
+          await client.query('ROLLBACK').catch((rollbackError: Error) => { broken = rollbackError; });
           throw error;
         } finally {
-          client.release();
+          client.release(broken);
         }
       },
     };
@@ -99,6 +122,9 @@ export async function track(name: string, props: Record<string, unknown> = {}, u
     if (current.getStore()) await insert();
     else await retryDatabaseDisconnect(insert);
   } catch (e) {
-    console.error('[track]', name, e);
+    // Analytics never blocks a page. A database outage reports itself through the
+    // page's own queries, so a lost event after retries is a warning, not a Sentry issue.
+    if (isDatabaseDisconnect(e)) console.warn('[track] Event lost to a database disconnect', name, e);
+    else console.error('[track]', name, e);
   }
 }
