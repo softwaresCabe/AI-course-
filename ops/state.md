@@ -1,6 +1,6 @@
 # Company state
 
-Updated by every run. Last update: 2026-12-14 (setup session, continued).
+Updated by every run. Last update: 2026-12-21 (Monday check-in).
 
 ## Phase
 
@@ -23,7 +23,10 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 ## Open decisions for the owner
 
-1. AI model for tutor and grader: keep Claude Opus 5.5 (best quality, about 2x the modeled cost) or switch to Sonnet 5.5. Recommendation: Sonnet 5.5 for the tutor, Opus 5.5 for project grading.
+1. Wednesday build / Friday growth runs left no trace on 12-16 and 12-18. Owner checks them at claude.ai/code/routines (check-in 2026-12-21 D1).
+2. Content bank Batch 1 approval (carried over from 2026-12-14).
+
+Defaulted on 2026-12-17 (no answer within 3 days, check-in 2026-12-14): tutor Sonnet 5.5 + grader Opus 5.5 (not yet applied in `lib/ai.ts`; Wednesday build); audio stays in git until hosting, so it can move to Fly storage now.
 
 ## Backlog (top = next)
 
@@ -55,7 +58,7 @@ Updated by every run. Last update: 2026-12-14 (setup session, continued).
 
 ## Blocked
 
-- **Scheduled runs can't push** (found 2026-12-14): the repository is not attached to the Wrenstep scheduled runs. Owner adds it at claude.ai/code/routines. Runs paste their ops/ output in the reply until then.
+- **Scheduled runs** (found 2026-12-14): the Monday run has GitHub access as of 2026-12-21. The Wednesday 12-16 and Friday 12-18 runs left no output. Owner checks them at claude.ai/code/routines.
 - Domain, company mailbox, Gmail connector, social accounts, scheduler, ElevenLabs and Stripe: waiting on the owner (`ops/access-setup.md` Stage B/C). wrenstep.com bought 2026-12-14 (Squarespace Domains, expires 2027-12-14, transfer lock on). Next owner step: Google Workspace mailbox on wrenstep.com.
 - Hosting: waiting on the owner for the Stripe webhook, the Squarespace DNS change and the smoke test (`ops/runbooks/hosting.md` steps 8, 9 and 11).
 - Legal pages are public on wrenstep.fly.dev with unfilled placeholders, and the privacy policy and `company/b2b-playbook.md` still name Neon (and, in the playbook, Vercel). Edits need owner approval.

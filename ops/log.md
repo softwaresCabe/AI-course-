@@ -2,6 +2,12 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-21: Monday check-in (scheduled)
+- Wrote `ops/checkins/2026-12-21.md`: 1 decision (Wed/Fri runs produced nothing on 12-16/12-18), Batch 1 approval carried over, launch and legal-placeholder blockers.
+- The 12-14 D1/D2 defaults went ahead (A) on 12-17. The tutor model switch is queued for the Wednesday build.
+- Content check: 21 courses (19 live, 100 lessons), 8 guides, 0 errors. KPIs and Sentry: n/a (no DB URL or connector in scheduled runs; the site is blocked by the sandbox network).
+- Left PR #45 (the owner's DB-disconnect backoff, CI green) alone.
+
 ## 2026-12-16: sign-up error bug + browser UI check (interactive session)
 - Fixed: after any sign-up error (bad email, rate limit, email down), the error text shared the input's row and squeezed the email box to 34px, so it couldn't be edited. Errors now sit under the row, are announced (`role="alert"`), clear when you type, and a network failure no longer leaves the button stuck on "Sending…".
 - Added `npm run test:ui` (headless Chrome via playwright-core + axe-core): 12 pages at desktop and phone size, plus 5 forced error states on each of the 3 sign-up forms. Runs in CI on every PR; confirmed it fails on the old form (93 checks).
