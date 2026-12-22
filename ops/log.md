@@ -2,6 +2,12 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-22: creator test setup (interactive session)
+- Owner approved a creator test capped at $500 (`ops/decisions.md`).
+- Fixed: signups lost their campaign or referral source when the sign-in email was opened in another browser. It is now saved with the login token.
+- Added a per-campaign view (signups and subscribers) to `/admin` and `npm run kpis`. Creator links use `?utm_source=youtube&utm_medium=creator&utm_campaign=<handle>`.
+- Next: owner picks creators from the shortlist and approves the outreach message.
+
 ## 2026-12-21: Monday check-in (scheduled)
 - Wrote `ops/checkins/2026-12-21.md`: 1 decision (Wed/Fri runs produced nothing on 12-16/12-18), Batch 1 approval carried over, launch and legal-placeholder blockers.
 - The 12-14 D1/D2 defaults went ahead (A) on 12-17. The tutor model switch is queued for the Wednesday build.
