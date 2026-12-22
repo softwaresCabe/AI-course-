@@ -16,7 +16,9 @@ Files: `ops/backup/` (Dockerfile, `backup.sh`, `fly.toml`). The app accepts `ssl
 
 Run everything from the repo root on the owner's Mac (`~/Developer/AI-course-`). Never paste passwords or connection strings into chat or the repo.
 
-## 1. Create the database (done: fill in date)
+## 1. Create the database (done 2026-12-22)
+
+Created: app `wrenstep-pg`, machine `7812327f367e78`, volume `vol_vzgkn08zy9j8neqr` (1 GB, sjc, snapshots kept 30 days), Postgres 17.11. Backup app `wrenstep-backup`, scheduled machine `80574df6e43418`, bucket `wrenstep-backups`. All credentials were written to `~/.config/wrenstep/db-credentials.env` on the owner's Mac (outside the repo, owner-only); move them to the password manager and delete the file.
 
 ```bash
 fly pg create --name wrenstep-pg --org personal --region sjc \
@@ -60,7 +62,7 @@ Pass `ops/backup` as the positional directory (not `--config`), so the build con
 
 Dead-man's switch (free): create an hourly check with 30 min grace on healthchecks.io, then `fly secrets set -a wrenstep-backup BACKUP_HEARTBEAT_URL=https://hc-ping.com/<uuid>`.
 
-Force one run to check it: `fly machine run registry.fly.io/wrenstep-backup:backup-latest --app wrenstep-backup --region sjc --rm --restart no`, then `fly logs -a wrenstep-backup --no-tail | tail -20`. A good run ends with `Uploaded s3://wrenstep-backups/hourly/...` and `Backup complete.` The first runs before cutover dump an empty database; that is expected.
+Force one run to check it: `fly machine run registry.fly.io/wrenstep-backup:backup-latest --app wrenstep-backup --region sjc --rm --restart no`, then `fly logs -a wrenstep-backup --no-tail | tail -20`. A good run ends with `Uploaded s3://wrenstep-backups/hourly/...` and `Backup complete.` Against an empty database the dump is under 1 KB and the script fails it on purpose, so run the first backup only after data is in.
 
 Local access to the bucket (needed for restores):
 
@@ -74,7 +76,11 @@ aws s3 ls s3://wrenstep-backups/hourly/ --profile wrenstep-backups
 
 ## 3. Copy the data (rehearsal, no downtime)
 
-Needs `pg_dump`/`pg_restore` 17 or newer on the Mac (`brew install postgresql@17`). Check the old server's version first; the new server must be the same major version or newer.
+Needs `pg_dump`/`pg_restore` 17 or newer on the Mac (`brew install postgresql@17`). Check the old server's version first; the new server must be the same major version (2026-12-22: old 17.12, new 17.11).
+
+The managed Developer-plan cluster **pauses when idle**: run a query against it (retry until it answers) before starting, and especially before a cutover. Its login comes from `fly mpg status q49ypo43p8p017ln --json`, so the live app's secrets are not needed.
+
+**Fly Managed Postgres dumps do not restore as-is** into plain Postgres. The schema carries an internal per-column setting (`pg_attver`, about 130 lines) that plain Postgres rejects, plus two managed-only extensions (`pg_stat_monitor`, `pgaudit`). So restore through a SQL script with those removed; no data lines are touched.
 
 ```bash
 fly mpg proxy q49ypo43p8p017ln            # terminal 1: old DB; note the local port it prints
@@ -83,18 +89,28 @@ OLD='postgres://<user>:<pw>@localhost:<port>/<db>?sslmode=disable'   # from the 
 NEW='postgres://wrenstep:<pw>@localhost:15433/wrenstep?sslmode=disable'
 psql "$OLD" -Atc 'show server_version'
 pg_dump --format=custom --no-owner --no-acl --file /tmp/wrenstep-copy.dump "$OLD"
-pg_restore --clean --if-exists --no-owner --no-acl --dbname "$NEW" /tmp/wrenstep-copy.dump
+pg_restore --no-owner --no-acl --file /tmp/wrenstep-copy.sql /tmp/wrenstep-copy.dump
+grep -v 'pg_attver' /tmp/wrenstep-copy.sql \
+  | grep -vE 'EXTENSION (IF NOT EXISTS )?"?(pg_stat_monitor|pgaudit)' \
+  > /tmp/wrenstep-copy.clean.sql
+diff <(grep -c '' /tmp/wrenstep-copy.sql) <(grep -c '' /tmp/wrenstep-copy.clean.sql)   # expect ~130-odd fewer lines, nothing else
+psql "$NEW" -v ON_ERROR_STOP=1 --single-transaction -f /tmp/wrenstep-copy.clean.sql
 ```
 
-Then compare exact row counts for every table on both sides; they must match. Check the `schema_migrations` rows match too. Delete `/tmp/wrenstep-copy.dump` afterwards (it holds learner data).
+The new database must be empty for this. For the cutover, recreate it first (as the `postgres` superuser on `wrenstep-pg`): `DROP DATABASE wrenstep; CREATE DATABASE wrenstep OWNER wrenstep;`.
+
+Then compare exact row counts for every table on both sides; they must match. Check the `schema_migrations` rows match too. Delete `/tmp/wrenstep-copy.*` afterwards (they hold learner data).
+
+**Rehearsal 2026-12-22:** all 20 tables matched on row count and checksum, as did index, constraint and sequence counts. The rehearsal copy is a snapshot and does not follow new activity, so the cutover copies again.
 
 ## 4. Cutover (owner approval required; about 3 minutes of downtime)
 
 The code change in `lib/postgres.mjs` must be deployed first, or the app will refuse `sslmode=disable`.
 
 ```bash
+# wake the old database first (see step 3)
 fly scale count 0 -a wrenstep --yes        # stop writes (site down)
-# repeat the dump + restore from step 3 (seconds at our size) and the row-count check
+# recreate the empty wrenstep database, repeat the dump + cleaned restore from step 3, and the row-count check
 fly secrets set -a wrenstep DATABASE_URL='postgres://wrenstep:<pw>@wrenstep-pg.flycast:5432/wrenstep?sslmode=disable'
 fly scale count 1 -a wrenstep --yes
 curl -fsS https://wrenstep.com/api/health
