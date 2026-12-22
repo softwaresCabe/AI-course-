@@ -2,6 +2,14 @@ import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
 import { stripe, syncSubscription } from '@/lib/billing';
 import { track } from '@/lib/db';
+import { confirmPurchase } from '@/lib/purchase-confirmation';
+
+/** Mirror the subscription as it is in Stripe now, then email the buyer their renewal terms if they haven't had them. */
+async function syncAndConfirm(id: string) {
+  const sub = await stripe().subscriptions.retrieve(id);
+  await syncSubscription(sub);
+  await confirmPurchase(sub.id, sub.metadata?.founding === '1');
+}
 
 export async function POST(req: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -18,7 +26,7 @@ export async function POST(req: Request) {
     switch (event.type) {
       case 'checkout.session.completed': {
         const s = event.data.object as Stripe.Checkout.Session;
-        if (s.subscription) await syncSubscription(await stripe().subscriptions.retrieve(String(s.subscription)));
+        if (s.subscription) await syncAndConfirm(String(s.subscription));
         await track('checkout_completed', { plan: s.metadata?.plan, amount: s.amount_total }, s.client_reference_id);
         break;
       }
@@ -29,7 +37,7 @@ export async function POST(req: Request) {
       case 'customer.subscription.resumed': {
         // Stripe doesn't guarantee event order, so re-read the subscription instead of trusting a possibly stale payload.
         const sub = event.data.object as Stripe.Subscription;
-        await syncSubscription(await stripe().subscriptions.retrieve(sub.id));
+        await syncAndConfirm(sub.id);
         break;
       }
       case 'invoice.payment_failed': {

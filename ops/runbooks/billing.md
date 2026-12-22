@@ -10,6 +10,7 @@ Owner rule (2026-12-15): users must be able to manage their plan easily, and can
 - **Plan changes:** monthly to yearly is charged now (prorated). Yearly to monthly, or fewer team seats, takes effect at the end of the paid period.
 - **Failed payment:** the subscription goes `past_due`, the user keeps access during Stripe's retries, and the dashboard asks them to update their card. If retries run out, the plan ends.
 - **Back from the portal:** the dashboard re-reads the subscription from Stripe, so a change shows at once. Dates are shown in UTC, like Stripe's own pages.
+- **Confirmation email:** when a plan starts, and again when someone moves to a different plan, the webhook emails the buyer the plan, renewal date and price, how to cancel, the guarantee and a link to the Terms (`lib/purchase-confirmation.ts`). If the email fails, the webhook returns an error and Stripe tries again. Stripe's own receipt is separate.
 - **Webhook:** `/api/stripe/webhook` re-reads each subscription from Stripe (events can arrive out of order) and mirrors it into `subscriptions` and `users`. A user's plan follows their best subscription, so an old canceled one never removes access.
 
 ## Setup and test (test mode)

@@ -158,6 +158,7 @@ async function main() {
   await stripe.customers.update(customerId, { invoice_settings: { default_payment_method: pm.id } });
   let sub = await stripe.subscriptions.create({ customer: customerId, items: [{ price: process.env.STRIPE_PRICE_PRO_MONTHLY }], metadata: { plan: 'pro_monthly' } });
   check(await waitFor('pro', async () => (await me()).pro === true), 'webhook unlocks Pro');
+  check(await waitFor('confirmation email', async () => /subject: Your Wrenstep plan is active[\s\S]*\$29 per month/.test(server.output()), 10_000), 'confirmation email states the renewal terms');
   let d = await dashboard();
   check(d.includes('Plan & billing') && d.includes('Pro monthly'), 'dashboard shows the Plan & billing card');
   check(/\$29\/month, renews automatically on/.test(d), 'dashboard shows price and renewal date');
