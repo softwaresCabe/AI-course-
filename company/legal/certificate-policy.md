@@ -1,6 +1,4 @@
-> Draft: not yet reviewed by a lawyer.
-
-*Last updated: December 15, 2026*
+*Effective and last updated: December 22, 2026*
 
 ## What a certificate means
 

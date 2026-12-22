@@ -29,9 +29,13 @@ Each step needs the owner. Claude never switches to live mode on its own.
 3. **Stripe Dashboard settings** (Settings → Billing): turn on **receipt emails** (the dashboard promises a receipt after checkout), Smart Retries and the emails for failed payments and expiring cards, turn on receipts and refund emails, and turn on the upcoming renewal reminder for yearly plans.
 4. **Payment methods:** Checkout currently offers card, Apple Pay, Cash App Pay, Klarna, Amazon Pay and bank. Only card has been tested. Keep the ones you want (Settings → Payment methods).
 5. **Tax:** decide on Stripe Tax (`STRIPE_AUTOMATIC_TAX=1`) before launch.
-6. **Legal check (owner decision):** California's auto-renewal law (amended July 2025) expects online cancellation (done), a yearly reminder, and notice before an introductory price ends. The Founding price ($149 → $199 in year two) is an introductory price. Have the terms and reminder emails checked before launch.
-7. **Refunds:** the 14-day guarantee is handled by hand in the Stripe Dashboard (Payments → Refund), then cancel the subscription.
-8. **Smoke test in live mode** with a real card on Pro monthly, then refund and cancel it.
+6. **Match what the Terms promise.** The Terms say customers get these emails, and only Stripe sends them:
+   - Settings → Billing → Subscriptions and emails: turn on **Send emails about upcoming renewals**, with a link to manage the subscription, and set **Upcoming renewal events** to **15 days**. California asks for 15 to 45 days before a yearly renewal and 3 to 21 days before a long introductory price ends, so 15 days fits both (Founding Members get both).
+   - Settings → Public details: set the Terms URL to `https://wrenstep.com/legal/terms` and the privacy URL to `https://wrenstep.com/legal/privacy`. Then `fly secrets set CHECKOUT_TERMS_CHECKBOX=1 -a wrenstep` adds a required "I agree" box at checkout, and Stripe keeps a record of each acceptance. California requires keeping proof of consent for at least 3 years. Run one test-mode checkout with it on first: it can move Apple Pay and Google Pay lower on the page.
+   - Before raising a price, email affected customers 7 to 30 days ahead.
+7. **Legal check (owner decision):** California's auto-renewal law (amended July 2025) expects online cancellation (done), a yearly reminder, and notice before an introductory price ends. The Founding price ($149 → $199 in year two) is an introductory price. Have the terms and reminder emails checked before launch.
+8. **Refunds:** the 14-day guarantee is handled by hand in the Stripe Dashboard (Payments → Refund), then cancel the subscription.
+9. **Smoke test in live mode** with a real card on Pro monthly, then refund and cancel it.
 
 ## Tested so far (test mode, 2026-12-15)
 
