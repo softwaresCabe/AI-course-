@@ -1,0 +1,15 @@
+app = "wrenstep-backup"
+primary_region = "sjc"
+
+# This app has no listener and is never deployed in the usual sense. It holds the
+# backup image and the scheduled Machine that runs it. The image is pushed with
+# `fly deploy ops/backup --build-only --push` and the Machine is created with
+# `fly machine run --schedule hourly`. See ops/runbooks/database.md.
+
+[build]
+dockerfile = "Dockerfile"
+
+[[vm]]
+memory = "512mb"
+cpu_kind = "shared"
+cpus = 1
