@@ -71,7 +71,7 @@ Each agent is a Claude-powered role with its own system prompt, tools, permissio
 | **Daily** | Triage errors and alerts, fix bugs from support, review dependency and security alerts, monitor AI cost per user and tutor latency |
 | **Weekly** | Ship features from the weekly priorities through PRs with tests. Run the **tutor and grader eval suite** before any prompt or model change. Keep analytics events matching `kpis.md`. |
 | **Monthly** | Dependency upgrades, backup restore test, review of access keys and permissions, cost optimization pass (caching hit rate, model routing) |
-| **Tools** | Repo, CI, Vercel preview deploys, Neon branch databases, Sentry, read-only production logs |
+| **Tools** | Repo, CI, Fly.io deploys, Fly Managed Postgres (local PGlite for dev), Sentry, read-only production logs |
 | **Needs founder approval** | Production deploys that touch billing, auth, data deletion or certificates; database migrations on production; changes to model choice or tutor caps; new vendors or subprocessors; any change to data collection (privacy impact) |
 | **KPIs** | Uptime, p95 latency, error rate, AI cost per paid seat, eval pass rate, lead time to deploy |
 
@@ -271,7 +271,7 @@ Each agent is a Claude-powered role with its own system prompt, tools, permissio
 | Function | Tool (default choice) | Est. monthly cost | Notes |
 |---|---|---|---|
 | Domain + DNS | Registrar (e.g., Cloudflare/Namecheap) | ~$1–5 (≈ $15–60/yr) **(verify)** | |
-| Hosting | **Vercel** Pro | ~$20/member + usage ≈ **$20–60** **(verify)** | Audio via Vercel Blob or another object store + CDN |
+| Hosting | **Fly.io** (one `shared-cpu-1x` 1 GB machine) | ≈ **$7–14** | A second machine adds about $7. Audio via an object store + CDN |
 | Database | **Fly Managed Postgres** (Developer plan) | **$4** | Next plan up is $38/mo |
 | Payments | **Stripe** (Billing, Tax, Checkout, Customer Portal) | **Variable** (in COGS: ~4.1% + $0.30) | Assumption, see `unit-economics.md` |
 | AI (product) | **Anthropic API**: Sonnet 5.5 tutor, Haiku 5.5 free/overflow, Opus 5.5 grading | **Variable** (COGS ≈ $0.85/Pro/month) | Usage dashboards and spend limits on |

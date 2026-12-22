@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 // One SQL code path everywhere:
-//  - DATABASE_URL set → real Postgres (Neon/Supabase/RDS…) via `pg`
+//  - DATABASE_URL set → real Postgres (production: Fly Managed Postgres) via `pg`
 //  - unset            → PGlite, an embedded Postgres persisted to ./.data/pglite (local dev / demos)
 
 type Row = Record<string, unknown>;

@@ -237,10 +237,10 @@ DPA available on request.
 No. Wrenstep is standalone. Learners practice in their own AI tools under your existing policies. We tell learners **not** to paste confidential data into the tutor or submissions.
 
 **Where is data stored and processed?**
-- Application hosting: Vercel.
-- Database: Neon (Postgres).
-- Primary region: [United States, confirm region].
-- Subprocessors are listed in our Privacy Policy, §"Who we share data with" (`legal/privacy.md`): Vercel, Neon, Stripe, Anthropic, Resend, our TTS provider (which receives lesson scripts only, never learner data), and our analytics provider.
+- Application hosting: Fly.io.
+- Database: Fly Managed Postgres (on Fly.io).
+- Primary region: United States (San Jose, California).
+- Subprocessors are listed in our Privacy Policy, §"Who we share data with" (`legal/privacy.md`): Fly.io, Stripe, Anthropic, Resend, our TTS provider (which receives lesson scripts only, never learner data), and our analytics provider.
 
 **Is data encrypted?**
 - In transit: TLS (HTTPS) on all endpoints.

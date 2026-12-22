@@ -61,11 +61,11 @@ Audio is rendered **once** and served from storage or CDN, so learners don't tri
 ### 1.4 Hosting, database, email
 
 **$0.20 per paid user per month**, a generous allowance covering:
-- Vercel functions and bandwidth (lesson audio ≈ 4 MB/lesson).
-- Neon compute and storage.
+- Fly.io machines and bandwidth (lesson audio ≈ 4 MB/lesson).
+- Fly Managed Postgres storage.
 - Resend transactional email.
 
-Platform base fees (Vercel Pro seat, Neon plan, Resend plan) are in opex. Free users carry **$0.05/MAU** in total (see 1.1).
+Platform base fees (Fly.io machines, Fly Managed Postgres plan, Resend plan) are in opex. Free users carry **$0.05/MAU** in total (see 1.1).
 
 ### 1.5 Payments (assumption)
 
