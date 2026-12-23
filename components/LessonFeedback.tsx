@@ -15,7 +15,11 @@ export default function LessonFeedback({ course, lesson, signedIn, initial }: { 
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ kind: 'lesson', course, lesson, useful: v, comment: text || undefined }),
-    });
+    }).catch(() => null);
+    if (!res) {
+      setErr('We couldn’t reach the server. Check your connection and try again.');
+      return false;
+    }
     if (!res.ok) {
       setErr((await res.json().catch(() => ({}))).error || 'Could not save your feedback.');
       return false;
@@ -73,7 +77,7 @@ export default function LessonFeedback({ course, lesson, signedIn, initial }: { 
           </div>
         </form>
       )}
-      {err && <p className="mt-2 text-sm text-red-500">{err}</p>}
+      {err && <p role="alert" className="mt-2 text-sm text-red-500">{err}</p>}
     </div>
   );
 }

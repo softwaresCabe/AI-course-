@@ -57,7 +57,7 @@ export default function Teams() {
             </div>
           ))}
         </div>
-        <h2 className="mt-16 font-display text-2xl font-bold">Popular team courses</h2>
+        <h2 className="mt-16 font-display text-2xl font-bold">Courses for your team</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {work.map((c) => (
             <Link key={c.slug} href={`/courses/${c.slug}`} className="chip hover:text-ink">{c.title}</Link>

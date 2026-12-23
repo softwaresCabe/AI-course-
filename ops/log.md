@@ -2,6 +2,15 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-23: Wednesday build (scheduled)
+- No learner data yet: not launched, and this run can't reach the database. No urgent inbox items and no owner answers in the 12-21 check-in.
+- **Wrote the Fine-tuning with LoRA course** (5 lessons, 15 quiz questions, 10-question exam, project). Still `soon`; publishing goes to the next check-in. The Python samples ran end to end on a tiny CPU model (TRL 1.20, PEFT 0.22), with only CPU settings and extra logging changed. Not run: a real GPU training run and the `vllm serve` command.
+- **UI bug hunt, fixed:** on phones, long slides were cut off in the lesson player (77 of 139 slides sampled from live courses, now 0). The waitlist form had the squeezed-email-box bug fixed on sign-up on 12-16. Lesson feedback, course rating and "Report a problem" now show an error when the connection drops, instead of hanging or failing silently.
+- Removed "Most popular", "Popular skills" and "Popular team courses" from the home and Teams pages: there are no customers yet, so nothing backs those claims.
+- Tutor now defaults to Sonnet 5.5; the grader stays on Opus 5.5 (12-14 D1 default). No live AI call was made (no key in this run).
+- `npm run test:ui` now covers slides, waitlist forms and offline feedback, and runs both screen sizes at once. `build-content.mjs --only <slug> --full` checks a `soon` course like a live one.
+- Next: ML Foundations course. PR #49 (sign-in code, owner merges) left alone.
+
 ## 2026-12-21: Monday check-in (scheduled)
 - Wrote `ops/checkins/2026-12-21.md`: 1 decision (Wed/Fri runs produced nothing on 12-16/12-18), Batch 1 approval carried over, launch and legal-placeholder blockers.
 - The 12-14 D1/D2 defaults went ahead (A) on 12-17. The tutor model switch is queued for the Wednesday build.
