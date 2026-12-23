@@ -176,8 +176,9 @@ export default function TeacherPlayer({
 
   return (
     <section aria-label={`${teacher.name} teaches this lesson`} className="overflow-hidden rounded-3xl bg-ink text-white shadow-pop">
-      <div className="relative aspect-[16/10] w-full sm:aspect-[16/9]" style={{ background: `radial-gradient(120% 90% at 85% 10%, ${teacher.color}55, transparent 55%), radial-gradient(90% 80% at 0% 100%, #5B4BF544, transparent 60%), #0F1222` }}>
-        <div key={i} className="absolute inset-0 flex flex-col justify-center gap-4 px-6 py-8 sm:px-12 animate-fadeup">
+      {/* On phones the slide sits in the flow, so the box grows past 16:10 when the text needs it instead of cutting it off. */}
+      <div className="relative grid aspect-[16/10] w-full sm:aspect-[16/9]" data-testid="slide" style={{ background: `radial-gradient(120% 90% at 85% 10%, ${teacher.color}55, transparent 55%), radial-gradient(90% 80% at 0% 100%, #5B4BF544, transparent 60%), #0F1222` }}>
+        <div key={i} className={`flex min-w-0 flex-col justify-center gap-4 px-6 pt-8 animate-fadeup sm:absolute sm:inset-0 sm:px-12 sm:pb-8 ${slide.code ? 'pb-28' : 'pb-8'}`}>
           <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/50">
             {i + 1} / {slides.length}
           </div>
@@ -193,7 +194,7 @@ export default function TeacherPlayer({
             </ul>
           )}
           {slide.code && (
-            <pre className="max-h-[45%] max-w-[85%] overflow-auto rounded-xl border border-white/10 bg-black/40 p-3 font-mono text-[11px] leading-relaxed text-[#E7E9FF] sm:text-sm">{slide.code}</pre>
+            <pre className="max-h-56 max-w-full sm:max-h-[45%] sm:max-w-[85%] overflow-auto rounded-xl border border-white/10 bg-black/40 p-3 font-mono text-[11px] leading-relaxed text-[#E7E9FF] sm:text-sm">{slide.code}</pre>
           )}
         </div>
         <div className="absolute bottom-3 right-3 sm:bottom-5 sm:right-6">

@@ -50,9 +50,10 @@ export default function ReportProblem({
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ kind: 'problem', course, lesson, target, ref: refId, category, comment: comment.trim() || undefined }),
-    });
-    if (res.ok) return setState('sent');
+    }).catch(() => null);
+    if (res?.ok) return setState('sent');
     setState('idle');
+    if (!res) return setErr('We couldn’t reach the server. Check your connection and try again.');
     setErr((await res.json().catch(() => ({}))).error || 'Could not send the report.');
   }
 
@@ -69,7 +70,7 @@ export default function ReportProblem({
             {CATEGORIES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
           <textarea value={comment} onChange={(e) => setComment(e.target.value)} maxLength={2000} rows={2} className="input mt-2" placeholder="Details (optional)" aria-label="Details" />
-          {err && <p className="mt-1 text-red-500">{err}</p>}
+          {err && <p role="alert" className="mt-1 text-red-500">{err}</p>}
         </>
       )}
       <div className="mt-2 flex gap-2">

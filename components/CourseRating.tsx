@@ -27,9 +27,10 @@ export default function CourseRating({ course, courseTitle }: { course: string; 
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ kind: 'course', course, stars, recommend, comment: comment.trim() || undefined }),
-    });
-    if (res.ok) return setState('sent');
+    }).catch(() => null);
+    if (res?.ok) return setState('sent');
     setState('idle');
+    if (!res) return setErr('We couldn’t reach the server. Check your connection and try again.');
     setErr((await res.json().catch(() => ({}))).error || 'Could not save your rating.');
   }
 
@@ -71,7 +72,7 @@ export default function CourseRating({ course, courseTitle }: { course: string; 
       <label htmlFor="course-comment" className="mt-5 block text-sm font-semibold">What’s one thing we should improve? (optional)</label>
       <textarea id="course-comment" value={comment} onChange={(e) => setComment(e.target.value)} maxLength={2000} rows={3} className="input mt-2" />
       <p className="mt-1 text-xs text-ink-mute">Only the Wrenstep team sees your rating and comment. We never publish them.</p>
-      {err && <p className="mt-2 text-sm text-red-500">{err}</p>}
+      {err && <p role="alert" className="mt-2 text-sm text-red-500">{err}</p>}
       <button type="submit" disabled={!stars || state === 'busy'} className="btn-primary mt-4">{state === 'busy' ? 'Sending…' : 'Send rating'}</button>
     </form>
   );

@@ -1,17 +1,17 @@
 # Company state
 
-Updated by every run. Last update: 2026-12-21 (Monday check-in).
+Updated by every run. Last update: 2026-12-23 (Wednesday build).
 
 ## Phase
 
-**Phase 1: pre-launch.** The site is built but not hosted. No customers, no revenue.
+**Phase 1: pre-launch.** The site is hosted at wrenstep.fly.dev but not launched. No customers, no revenue.
 
 ## Snapshot
 
 | Item | Now |
 |---|---|
 | Live courses | 19 (100 lessons) |
-| Coming-soon courses (waitlist) | 2 |
+| Coming-soon courses (waitlist) | 2: Fine-tuning with LoRA (fully written, waiting for approval to publish), ML Foundations (outline only) |
 | SEO guides | 8 |
 | Content bank (approved social posts) | 0 approved; 34 video scripts, 20 LinkedIn posts and the email sequences tracked as drafts in `marketing/content-bank.md` |
 | Teacher voice audio | AI Quickstart: generated with ElevenLabs (35 slides, 6 lessons, 2026-12-14). Other courses: browser voice fallback |
@@ -23,10 +23,11 @@ Updated by every run. Last update: 2026-12-21 (Monday check-in).
 
 ## Open decisions for the owner
 
-1. Wednesday build / Friday growth runs left no trace on 12-16 and 12-18. Owner checks them at claude.ai/code/routines (check-in 2026-12-21 D1).
+1. Friday growth run left no trace on 12-18. The Wednesday run worked on 12-23, so only Friday's still needs the owner's check at claude.ai/code/routines (check-in 2026-12-21 D1).
 2. Content bank Batch 1 approval (carried over from 2026-12-14).
+3. **For the next check-in:** publish the Fine-tuning with LoRA course? If yes: set `"status": "live"`, update course and lesson counts in the docs, and the owner runs `node scripts/gen-voice.mjs --only fine-tuning-lora` (until then it uses the browser voice).
 
-Defaulted on 2026-12-17 (no answer within 3 days, check-in 2026-12-14): tutor Sonnet 5.5 + grader Opus 5.5 (not yet applied in `lib/ai.ts`; Wednesday build); audio stays in git until hosting, so it can move to Fly storage now.
+Defaulted on 2026-12-17 (no answer within 3 days, check-in 2026-12-14): tutor Sonnet 5.5 + grader Opus 5.5 (applied in `lib/ai.ts` on 2026-12-23; a `TUTOR_MODEL` or `ANTHROPIC_MODEL` secret on Fly would override it); audio stays in git until hosting, so it can move to Fly storage now.
 
 ## Backlog (top = next)
 
@@ -51,14 +52,15 @@ Defaulted on 2026-12-17 (no answer within 3 days, check-in 2026-12-14): tutor So
     - [x] ai-agents-mcp (2026-12-14)
     - [x] evals-guardrails (2026-12-14)
     - [x] inference-cost (2026-12-14)
-2. Next courses from the coming-soon list, in this order until waitlist data exists: Fine-tuning with LoRA, ML Foundations.
+2. Next course: ML Foundations (outline only; next Wednesday build). Fine-tuning with LoRA was written 2026-12-23 and is still `soon`.
 3. Content bank: owner reviews Batch 1 in `marketing/content-bank.md` (drafts are checked and ready).
-4. Live-check code samples that call real APIs (Builder courses) once a test key is available.
-5. Launch prep from `marketing/launch-plan.md`.
+4. UI, small: the floating "Ask <teacher>" button can cover the last line of the lesson player on phones, depending on scroll (`phone-learn-…png`).
+5. Live-check code samples that call real APIs (Builder courses) once a test key is available.
+6. Launch prep from `marketing/launch-plan.md`.
 
 ## Blocked
 
-- **Scheduled runs** (found 2026-12-14): the Monday run has GitHub access as of 2026-12-21. The Wednesday 12-16 and Friday 12-18 runs left no output. Owner checks them at claude.ai/code/routines.
+- **Scheduled runs** (found 2026-12-14): the Monday run has GitHub access as of 2026-12-21, and the Wednesday run as of 2026-12-23. The Friday 12-18 run left no output. Owner checks them at claude.ai/code/routines.
 - Domain, company mailbox, Gmail connector, social accounts, scheduler, ElevenLabs and Stripe: waiting on the owner (`ops/access-setup.md` Stage B/C). wrenstep.com bought 2026-12-14 (Squarespace Domains, expires 2027-12-14, transfer lock on). Next owner step: Google Workspace mailbox on wrenstep.com.
 - Hosting: waiting on the owner for the Stripe webhook, the Squarespace DNS change and the smoke test (`ops/runbooks/hosting.md` steps 8, 9 and 11).
 - Legal pages: PR #50 (2026-12-22) updates all five and removes the "not reviewed by a lawyer" line. The owner approved publishing on 2026-12-22, with a lawyer review due before paid traffic or the founding offer. The company name, address and state are already set on the live site. Open: the Stripe settings in `ops/runbooks/billing.md` "Going live" step 6.

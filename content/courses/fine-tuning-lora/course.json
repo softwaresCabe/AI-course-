@@ -3,23 +3,25 @@
   "track": "builder",
   "status": "soon",
   "title": "Fine-Tune Open Models with LoRA & DPO",
-  "subtitle": "Know when fine-tuning beats prompting, then train and evaluate a LoRA adapter end to end.",
+  "subtitle": "Know when fine-tuning beats prompting, then build a dataset, train a LoRA adapter, tune it with DPO and ship it with an eval to back you up.",
   "level": "Advanced",
   "outcomes": [
-    "Decide between prompting, RAG and fine-tuning",
-    "Prepare a clean SFT dataset",
-    "Train a LoRA adapter",
-    "Align with DPO and evaluate"
+    "Decide between prompting, RAG and fine-tuning, with a baseline to beat",
+    "Build a clean prompt-and-completion dataset and split it without leaks",
+    "Train a LoRA adapter on one GPU and read the loss curves",
+    "Build preference pairs and run DPO without teaching length or style by accident",
+    "Compare candidates on a held-out test, then serve or merge the winner"
   ],
   "audience": [
-    "ML engineers",
-    "Backend engineers",
-    "AI engineers"
+    "Backend engineers adding a tuned model to a product",
+    "AI engineers who have hit the limits of prompting",
+    "ML engineers new to LoRA and DPO"
   ],
   "tools": [
     "Python",
-    "Hugging Face",
-    "PEFT"
+    "Hugging Face TRL",
+    "PEFT",
+    "vLLM"
   ],
   "teacher": {
     "name": "Rho",
@@ -29,45 +31,761 @@
     "color": "#4F46E5"
   },
   "seo": {
-    "title": "Fine-Tune Open Models with LoRA & DPO (Coming Soon)",
-    "description": "Know when fine-tuning beats prompting, then train and evaluate a LoRA adapter end to end. Join the waitlist for early access and a founding-member discount.",
+    "title": "LoRA Fine-Tuning Course: SFT, DPO & Evaluation",
+    "description": "Learn when to fine-tune an LLM, build a clean SFT dataset, train a LoRA adapter with TRL and PEFT, tune it with DPO, and evaluate it before you ship.",
     "keywords": [
       "lora fine tuning",
       "fine tune llm",
+      "fine tuning vs rag",
       "dpo training",
-      "peft tutorial"
+      "peft tutorial",
+      "trl sft trainer",
+      "qlora"
     ]
   },
   "lessons": [
     {
       "slug": "when-fine-tuning-is-worth-it",
-      "title": "When fine-tuning is worth it",
+      "title": "Decide whether fine-tuning is worth it",
       "minutes": 8,
-      "summary": "When fine-tuning is worth it."
+      "summary": "You'll run a four-question test, measure a strong prompt baseline and write down the number a tuned model has to beat.",
+      "slides": [
+        {
+          "title": "\"Let's just fine-tune it\"",
+          "points": [
+            "The most expensive fix for a weak prompt",
+            "The right fix for a narrow set of jobs"
+          ],
+          "narration": "I'm Rho, your model training coach, and I'm an AI. Let's start with a sentence I'd like you to be suspicious of: let's just fine-tune it. Sometimes that's exactly right. More often, a better prompt or a retrieval step would've fixed the problem by lunchtime. In this lesson you'll learn a quick test that tells the two apart, and you'll finish with a number that any tuned model has to beat."
+        },
+        {
+          "title": "Behavior, not facts",
+          "points": [
+            "Good at: format, tone, labels",
+            "Unreliable at: facts, especially changing ones"
+          ],
+          "narration": "Here's the key idea. Fine-tuning changes how a model behaves. It's good at teaching a format, a tone, or a consistent way of labeling things. It's an unreliable way to store facts. If you train on your help docs, the model learns to sound like your help docs, and it can still get the details wrong. When your product changes, those details are stale too. Facts belong in retrieval or a tool call."
+        },
+        {
+          "title": "Match the failure to the fix",
+          "points": [
+            "Vague instructions: prompting",
+            "Missing knowledge: RAG or a tool",
+            "Must be valid JSON: structured outputs",
+            "Style that's easier shown than described: fine-tuning"
+          ],
+          "narration": "So start from the failure, not from the tool. If the instructions are vague, fix the prompt. If the model needs your documents or live data, use retrieval or a tool. If the output just has to be valid JSON, use structured outputs. Fine-tuning earns its place when the behavior is easy to show with hundreds of examples but hard to describe in rules, or when you need a small, cheap model to do one narrow job."
+        },
+        {
+          "title": "The four-question test",
+          "points": [
+            "Is it behavior, not knowledge?",
+            "Did a strong prompt with examples fall short?",
+            "Can you get a few hundred good examples?",
+            "Do you have an eval?"
+          ],
+          "narration": "Ask four questions, and only continue if every answer is yes. Is this a behavior problem rather than a knowledge problem? Have you tried a strong prompt with five to ten good examples, and measured it? Can you collect at least a few hundred examples that you have the right to use? And do you have an eval? That last one stops most projects, and it should. Without an eval, you'll finish training with nothing but a feeling."
+        },
+        {
+          "title": "Set the number to beat",
+          "points": [
+            "Baseline: format spec + 8 examples",
+            "Harborlight: 83% valid, 78% correct severity",
+            "The tuned model must beat both"
+          ],
+          "narration": "Meet Harborlight, a fictional company that makes booking software for marinas. They want support tickets turned into a strict four-line triage note. A large hosted model nails it, but their contracts say tickets must stay on their own servers. So they need a small open model to do better. With a strong prompt, it gets the format right eighty-three percent of the time and the severity right seventy-eight percent. Those are the numbers to beat."
+        },
+        {
+          "title": "Your turn: a go or no-go memo",
+          "points": [
+            "Pick one real task",
+            "Run a strong baseline",
+            "Write the decision down"
+          ],
+          "narration": "Your turn. Pick one task where a model keeps falling short. Write the best prompt you can, with real examples, and run it on at least thirty inputs where you know the right answer. Then go through the four questions and write a short memo: go or no-go, and why. If the answer is no-go, that's a great result. You've just saved yourself a week."
+        }
+      ],
+      "exercise": {
+        "title": "Write a fine-tuning go/no-go memo with a real baseline",
+        "instructions": "1. Pick one narrow task where a model keeps falling short (a format, a label set, a house style).\n2. Collect at least 30 inputs with known good outputs. Remove personal data.\n3. Write a strong prompt: clear instructions plus 5–10 examples that are **not** in your 30.\n4. Run it on all 30 and score each output pass or fail with a written rule.\n5. Answer the four questions and fill in the memo.",
+        "template": "TASK: [ONE NARROW TASK]\nFAILURE TODAY: [WHAT GOES WRONG, WITH ONE EXAMPLE]\nPASS RULE: [HOW YOU SCORE ONE OUTPUT]\nBASELINE: [MODEL] + [PROMPT WITH N EXAMPLES] = [X]% on [N] inputs\n\n1. Behavior, not knowledge? [YES/NO + WHY]\n2. Strong prompt tried and measured? [YES/NO]\n3. A few hundred examples, with rights to use them? [YES/NO + SOURCE]\n4. Eval ready? [YES/NO]\n\nDECISION: [GO / NO-GO / TRY ___ FIRST]\nNUMBER TO BEAT: [METRIC AND VALUE]",
+        "successCriteria": [
+          "The task is one narrow behavior, not \"make it smarter\"",
+          "The baseline prompt includes real examples and was scored on at least 30 inputs",
+          "All four questions are answered with a reason",
+          "The memo ends with a clear decision and a number to beat"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "A support bot gives outdated answers because your refund policy changed last week. What should you try first?",
+          "options": [
+            "Fine-tune on the new policy document so the model remembers it",
+            "Retrieve the current policy and put it in the prompt at answer time",
+            "Fine-tune on last year's tickets so it learns how refunds work",
+            "Raise the temperature so the model explores more possible answers"
+          ],
+          "answer": 1,
+          "explanation": "Changing facts belong in retrieval. Fine-tuning would go stale at the next policy change."
+        },
+        {
+          "id": "l1q2",
+          "type": "mcq",
+          "prompt": "Which project is the strongest candidate for fine-tuning?",
+          "options": [
+            "A chatbot that must quote this week's inventory and prices to buyers",
+            "A one-off summary of a long contract that legal needs by tomorrow",
+            "A form filler whose only problem is that its JSON sometimes won't parse",
+            "A small self-hosted model that must write notes in a fixed house style at high volume"
+          ],
+          "answer": 3,
+          "explanation": "It's a stable, narrow behavior at high volume. The others need live data, a single prompt, or structured outputs."
+        },
+        {
+          "id": "l1q3",
+          "type": "multi",
+          "prompt": "Which of these should be true before you start a fine-tuning run?",
+          "options": [
+            "You've measured a strong prompt with examples",
+            "You have a held-out test set",
+            "You've picked the largest GPU available",
+            "You have the right to train on the data",
+            "The training data includes all your product docs"
+          ],
+          "answer": [
+            0,
+            1,
+            3
+          ],
+          "explanation": "You need a baseline, a fair test and permission to use the data. A large GPU and product docs aren't requirements."
+        }
+      ]
     },
     {
       "slug": "datasets-that-teach-the-right-thing",
-      "title": "Datasets that teach the right thing",
-      "minutes": 9,
-      "summary": "Datasets that teach the right thing."
+      "title": "Build a dataset that teaches the right thing",
+      "minutes": 10,
+      "summary": "You'll turn raw examples into clean prompt-and-completion pairs and split them so your test score means something.",
+      "slides": [
+        {
+          "title": "The model learned your mess",
+          "points": [
+            "4,000 raw notes, three formats",
+            "It signed notes as \"Dana\""
+          ],
+          "narration": "Harborlight exported four thousand old triage notes and trained on all of them. The new model sometimes wrote severity high, and sometimes wrote severity P1. Now and then it signed a note as Dana. Nothing was broken. Old formats and one person's signature were in the export, and the model copied them faithfully. A fine-tuned model learns everything in its data, including the parts you didn't notice. So this lesson is about noticing."
+        },
+        {
+          "title": "Prompt and completion",
+          "points": [
+            "Prompt: what the model sees",
+            "Completion: what it should write",
+            "Loss counts only the completion"
+          ],
+          "code": "{\"prompt\": [\n   {\"role\": \"user\",\n    \"content\": \"Ticket: Charged twice for slip B14.\"}],\n \"completion\": [\n   {\"role\": \"assistant\",\n    \"content\": \"SEVERITY: P2\\nAREA: billing\\n...\"}]}",
+          "narration": "Supervised fine-tuning shows the model an input and the exact output you want. Keep the two apart, as a prompt and a completion. With that shape, the training library grades the model only on the completion, so it learns to write the note, not to predict the customer's ticket. The library also adds the model's chat template, the special markers that show who's speaking. Use that same template when you serve the model later."
+        },
+        {
+          "title": "Clean in this order",
+          "points": [
+            "One target format",
+            "Remove personal data",
+            "Drop near-duplicates",
+            "Balance, then add hard cases"
+          ],
+          "narration": "Clean in this order. First, choose one target format, and fix or drop everything else. Second, take out personal data and secrets, because models can memorize what they see. Third, remove near-duplicates. Fourth, balance the mix, so one common category doesn't take over. Then add hard cases, like a vague ticket where the right answer is that you need more information. Finally, read fifty at random. If you'd correct one, correct it before the model learns it."
+        },
+        {
+          "title": "Split without leaks",
+          "points": [
+            "Split by customer or date",
+            "Train, validation, test",
+            "Open the test set once"
+          ],
+          "code": "# keep each customer on one side only\ncustomers = sorted({r[\"customer_id\"] for r in rows})\nrandom.Random(7).shuffle(customers)\nn = len(customers)\nheld_out = set(customers[: n // 5])\ntest_ids = set(customers[: n // 10])\n# train: not in held_out\n# val:   in held_out, not in test_ids\n# test:  in test_ids",
+          "narration": "Now split the data. Random splits are risky, because near-copies of the same ticket can land on both sides, and then your test score is flattering and meaningless. Split by something real instead, like the customer or the date. Training data teaches the model. Validation data helps you choose settings. The test set stays closed until the end, and you open it once. If you keep tuning against it, it isn't a test anymore."
+        },
+        {
+          "title": "Small and consistent wins",
+          "points": [
+            "4,000 raw became 1,000 clean",
+            "A few hundred is a fair start",
+            "Test: does doubling the data help?"
+          ],
+          "narration": "After cleaning, Harborlight kept one thousand of the four thousand notes. Throwing away three quarters feels wrong, but the smaller set teaches one thing, consistently. For a narrow format task, a few hundred careful examples is a sensible first run. To see if more would help, train on half, then on all of it. If validation results barely move, more of the same won't help. Look for different examples instead."
+        },
+        {
+          "title": "Your turn: build version one",
+          "points": [
+            "Fifty examples, one format",
+            "Redacted and deduplicated",
+            "Split by a real group"
+          ],
+          "narration": "Your turn. Take the task from your memo and build version one of the dataset. Fifty clean examples is enough to practice the whole process, and you can grow it later. Use one format, take out personal data, remove duplicates, and include at least five hard cases. Then split it by customer, author or date. Write down every rule you used, because you'll need the same rules for version two."
+        }
+      ],
+      "exercise": {
+        "title": "Build and split a clean SFT dataset",
+        "instructions": "1. Collect at least 50 examples for the task from lesson 1. Write some by hand if you have to.\n2. Apply the cleaning steps: one format, redact, deduplicate, balance, add at least 5 hard cases.\n3. Save them as JSON Lines with `prompt` and `completion` message lists.\n4. Split by a real group (customer, author, date), not at random.\n5. Read 20 random training rows aloud and fix anything you'd correct.\n6. Fill in the data card.",
+        "template": "DATA CARD: [DATASET NAME] v1\nTASK AND TARGET FORMAT: [DESCRIBE]\nSOURCE AND RIGHTS: [WHERE FROM, WHY WE MAY TRAIN ON IT]\nREDACTION: [WHAT WAS REMOVED OR REPLACED]\nCOUNTS: raw [N] -> clean [N]\nCATEGORY MIX: [CATEGORY: %, ...]\nHARD CASES: [N, WITH ONE EXAMPLE]\nSPLIT BY: [CUSTOMER / DATE / AUTHOR]\nTRAIN / VAL / TEST: [N / N / N]\nKNOWN GAPS: [WHAT'S MISSING]",
+        "successCriteria": [
+          "Every completion follows one format",
+          "No real names, emails, account numbers or secrets remain",
+          "The split uses a real group, so near-copies can't cross over",
+          "At least five hard cases are included",
+          "The data card explains source, rights and known gaps"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "mcq",
+          "prompt": "Your tuned model scores 97% on the test set but does poorly on new tickets. The split was random. What's the most likely cause?",
+          "options": [
+            "Near-identical tickets landed in both the training and test sets",
+            "The LoRA rank was too low for the model to learn the format well",
+            "The test set was opened only once, so the score is unreliable",
+            "The chat template was applied during training as well as serving"
+          ],
+          "answer": 0,
+          "explanation": "Random splits let near-copies leak across. Split by customer or date."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "Why store examples as a separate prompt and completion?",
+          "options": [
+            "It makes the files smaller, so training needs less GPU memory",
+            "It lets the model train without any chat template or special tokens",
+            "It means the loss covers only the output you want the model to write",
+            "It stops the model from ever memorizing the examples it's shown"
+          ],
+          "answer": 2,
+          "explanation": "With this shape, the model is graded on the completion, not on predicting the user's input."
+        },
+        {
+          "id": "l2q3",
+          "type": "multi",
+          "prompt": "Which steps improve a fine-tuning dataset?",
+          "options": [
+            "Keep two conflicting formats so the model is flexible",
+            "Replace customer names with realistic placeholders",
+            "Add unclear tickets where the right answer asks for more information",
+            "Cap a category that makes up most of the data",
+            "Move test examples into training to get more data"
+          ],
+          "answer": [
+            1,
+            2,
+            3
+          ],
+          "explanation": "Redact, include hard cases and balance. Mixed formats and leaked test data both hurt."
+        }
+      ]
     },
     {
       "slug": "lora-training-run",
-      "title": "LoRA training run",
-      "minutes": 10,
-      "summary": "LoRA training run."
+      "title": "Train a LoRA adapter and read the run",
+      "minutes": 11,
+      "summary": "You'll train a small adapter with TRL and PEFT, spot overfitting and pick the right checkpoint.",
+      "slides": [
+        {
+          "title": "You don't need a cluster",
+          "points": [
+            "Full fine-tuning updates every weight",
+            "LoRA trains a small add-on"
+          ],
+          "narration": "Full fine-tuning updates every weight in the model. You need memory for all the gradients and optimizer state, and you get another full copy of the model each time you try something. For a narrow behavior change, that's overkill. LoRA freezes the original model and trains a small set of extra weights beside it. A small model often fits on one GPU, and the result is a small file. Let's look at how it works, then run it."
+        },
+        {
+          "title": "Two thin matrices",
+          "points": [
+            "W stays frozen",
+            "A and B are trained",
+            "B starts at zero"
+          ],
+          "code": "W_new = W + (alpha / r) * B @ A\n\nfull layer: 2048 * 2048        = 4,194,304\nLoRA r=16:  16 * (2048 + 2048) =    65,536",
+          "narration": "Take one big weight matrix. LoRA leaves it frozen and learns a correction, made by multiplying two thin matrices called A and B. The rank, r, sets how thin they are. B starts at zero, so on step one your model behaves exactly like the original. The savings are large. For a layer that's two thousand forty-eight on each side, rank sixteen trains about one point six percent of the weights."
+        },
+        {
+          "title": "The run in one screen",
+          "points": [
+            "SFTTrainer handles template and loss",
+            "Start: rank 16, learning rate 2e-4"
+          ],
+          "code": "trainer = SFTTrainer(\n    model=BASE,\n    train_dataset=data[\"train\"],\n    eval_dataset=data[\"val\"],\n    peft_config=LoraConfig(\n        r=16, lora_alpha=32,\n        target_modules=\"all-linear\"),\n    args=SFTConfig(output_dir=\"out/sft\",\n        num_train_epochs=3, learning_rate=2e-4,\n        eval_strategy=\"epoch\"))\ntrainer.train()",
+          "narration": "Here's the heart of the training script. You give the trainer a base model, your data, a LoRA config and the training settings. Rank sixteen and a learning rate of two times ten to the minus four are reasonable starting points for LoRA, not magic numbers. The trainer applies the chat template and scores only the completions. Pin your library versions once it works, because these tools change often. The full script is in the written lesson."
+        },
+        {
+          "title": "Overfit twenty examples first",
+          "points": [
+            "Tiny run before the real run",
+            "It should memorize them",
+            "If not, the setup is broken"
+          ],
+          "narration": "Before the real run, do a tiny one. Train on just twenty examples for many epochs, and check that the model can repeat them almost perfectly. Memorizing is normally bad, but here it's a test of your plumbing. If the model can't memorize twenty examples, then something is wrong with the data format, the chat template or the learning rate. You've found that out in minutes, not after a long run on the full dataset."
+        },
+        {
+          "title": "Read the two curves",
+          "points": [
+            "Training loss: keeps falling",
+            "Validation loss: 0.58, 0.49, 0.55",
+            "Keep epoch 2"
+          ],
+          "narration": "Now the real run. Watch two numbers. Training loss will almost always keep falling, so on its own it tells you very little. Validation loss is measured on examples the model hasn't trained on. In Harborlight's run it went down, then back up in the third epoch. That's overfitting: the model has started memorizing. So keep the checkpoint from epoch two. Then generate twenty notes and actually read them, because loss is only a smoke alarm."
+        },
+        {
+          "title": "Your turn: run it",
+          "points": [
+            "Check lengths against max_length",
+            "Tiny run, then full run",
+            "Log every setting"
+          ],
+          "narration": "Your turn. First, count the tokens in your longest example and make sure it fits under the maximum length. If it doesn't, the end of your completion is silently cut off. Next, overfit twenty examples. Then do a full run on your training split and record the losses for each epoch. If you run out of memory, lower the batch size first. Finally, read twenty validation outputs and choose a checkpoint."
+        }
+      ],
+      "exercise": {
+        "title": "Run a tiny overfit test, then a real LoRA training run",
+        "instructions": "1. Choose a small instruct model you're licensed to use and set it as `BASE_MODEL`.\n2. Count tokens for your longest example and set `max_length` above it.\n3. Train on 20 examples for many epochs. Confirm the model can reproduce them.\n4. Train on the full training split with validation each epoch.\n5. Record train and validation loss per epoch and choose a checkpoint.\n6. Generate 20 validation outputs and note what's still wrong.\n\nNo GPU? Use the smallest model you can find on a hosted notebook. The process is the same.",
+        "template": "RUN LOG\nBase model + revision: [ID @ REVISION]\nDataset version: [NAME v1]\nLibraries: trl [VERSION], peft [VERSION], transformers [VERSION]\nSettings: r=[16] alpha=[32] lr=[2e-4] epochs=[3] batch=[4] x accum [4] max_length=[1024] seed=[7]\nLongest example: [N] tokens\nOverfit test on 20 examples: [PASS / FAIL]\n\nepoch | train loss | val loss\n1     | [ ]        | [ ]\n2     | [ ]        | [ ]\n3     | [ ]        | [ ]\n\nChosen checkpoint: [EPOCH] because [REASON]\nWhat's still wrong in 20 outputs: [NOTES]",
+        "successCriteria": [
+          "The longest example fits within max_length",
+          "The 20-example overfit test passed before the full run",
+          "Train and validation loss are logged for every epoch",
+          "The checkpoint was chosen from validation results and real outputs",
+          "The base model revision, settings and seed are recorded"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "numeric",
+          "prompt": "A linear layer maps 4,096 inputs to 4,096 outputs. How many trainable parameters does LoRA add with rank 8?",
+          "answer": 65536,
+          "tolerance": 0.01,
+          "explanation": "r × (d_in + d_out) = 8 × (4,096 + 4,096) = 65,536.",
+          "unit": "parameters"
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "Validation loss by epoch is 0.61, 0.48, 0.57 while training loss keeps falling. Which checkpoint should you look at first?",
+          "options": [
+            "Epoch 1, since it has had the least time to overfit the training data",
+            "Epoch 3, since its training loss is the lowest of the three epochs",
+            "An average of all three, since that cancels out the noise between them",
+            "Epoch 2, since validation loss was lowest there before it rose again"
+          ],
+          "answer": 3,
+          "explanation": "Rising validation loss with falling training loss is overfitting. Start with epoch 2, then read real outputs."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "Your model can't memorize 20 training examples, even after many epochs. What should you do?",
+          "options": [
+            "Check the data format, chat template and learning rate",
+            "Collect a few thousand more examples and train again",
+            "Move on to DPO, which fixes examples SFT can't learn",
+            "Switch to a much larger base model and a bigger GPU"
+          ],
+          "answer": 0,
+          "explanation": "Failing to memorize a tiny set points to a broken setup. More data won't fix that."
+        }
+      ]
     },
     {
       "slug": "preference-tuning-with-dpo",
-      "title": "Preference tuning with DPO",
-      "minutes": 8,
-      "summary": "Preference tuning with DPO."
+      "title": "Teach \"better\" with preference pairs and DPO",
+      "minutes": 10,
+      "summary": "You'll build chosen-and-rejected pairs from your own model's answers and run DPO without teaching length by accident.",
+      "slides": [
+        {
+          "title": "Valid, but not good",
+          "points": [
+            "\"Look into the issue\"",
+            "Right format, useless next step"
+          ],
+          "narration": "After supervised training, Harborlight's model writes valid notes. But some of them are useless. Next step: look into the issue. Compare that with: check for two charges on slip B fourteen, and refund the later one. Both pass the format check, and only one helps. It's hard to write the perfect answer every time, but it's easy to say which of two answers is better. That's the kind of signal preference tuning learns from."
+        },
+        {
+          "title": "How DPO works",
+          "points": [
+            "Chosen, rejected and a frozen reference",
+            "Raise chosen relative to rejected",
+            "Beta holds the model near the reference"
+          ],
+          "code": "margin = (logp(chosen) - ref(chosen))\n       - (logp(rejected) - ref(rejected))\n\nloss = -log(sigmoid(beta * margin))\n# at the start: margin = 0, loss = 0.693",
+          "narration": "DPO stands for direct preference optimization. Each example has a prompt, a chosen answer and a rejected answer. Training makes the chosen answer more likely relative to the rejected one, compared with a frozen reference copy of your model. At the very start the two copies are identical, so the loss is about zero point six nine. If you see something very different, check your setup. Beta controls how tightly the model is held near that reference."
+        },
+        {
+          "title": "Build pairs from your own model",
+          "points": [
+            "Sample two answers per ticket",
+            "A person picks the better one",
+            "Skip ties"
+          ],
+          "narration": "Where do pairs come from? Your own model. Sample two answers for each training ticket, with enough randomness that they differ. Then have someone who knows the work pick the better one, using a one-line rule. Harborlight's rule was: a teammate could act on the next step without asking a question. Your model's own mistakes make the most useful rejected answers. And if two answers are equally good, skip the pair. Forced choices are just noise."
+        },
+        {
+          "title": "The length trap",
+          "points": [
+            "Chosen usually longer?",
+            "Then you're teaching \"longer\"",
+            "Check before you train"
+          ],
+          "code": "longer = sum(\n  len(r[\"chosen\"][0][\"content\"])\n  > len(r[\"rejected\"][0][\"content\"])\n  for r in rows)\nprint(f\"{longer / len(rows):.0%} chosen longer\")",
+          "narration": "Here's the trap that catches many teams. If the chosen answers are nearly always longer, the model learns that longer is better. The same goes for bullets, politeness or a favorite phrase. So before you train, measure it. This snippet prints how often the chosen answer is the longer one. If it says ninety percent, add pairs where the shorter answer wins. Good pairs differ only in the quality you're trying to teach."
+        },
+        {
+          "title": "Metrics can fool you",
+          "points": [
+            "Pair accuracy up isn't the goal",
+            "Watch format and length too",
+            "Low learning rate, short run"
+          ],
+          "narration": "When you train, the logs show how often the model prefers the chosen answer. You want that to rise on validation pairs. But it isn't the goal. In Harborlight's first run that number looked great, while notes got half again as long, and some lost a required line. So after every run, check your lesson one metrics too. Use a much lower learning rate than before, and keep the run short. You're nudging a model that already works."
+        },
+        {
+          "title": "Your turn: fifty pairs",
+          "points": [
+            "Write a one-line rule",
+            "Label fifty pairs",
+            "Check for style leaks"
+          ],
+          "narration": "Your turn. Write a one-line rule for what better means in your task. Sample two answers for at least fifty training prompts, and pick a winner for each, skipping ties. Then run the length check, and look for other patterns that could leak in. If you have a GPU, run DPO on top of your adapter. If you don't, stop at the dataset. Building good pairs is the hard part, and it's where the skill is."
+        }
+      ],
+      "exercise": {
+        "title": "Build 50 preference pairs and check them for style leaks",
+        "instructions": "1. Write a one-line preference rule a colleague could apply.\n2. Sample two answers per prompt from your tuned model (or any model) for at least 50 **training** prompts.\n3. Pick the better answer in each pair. Skip ties.\n4. Ask a second person to label 20 of the same pairs, and compare.\n5. Measure how often the chosen answer is longer. Fix the balance if it's lopsided.\n6. Optional, with a GPU: run DPO from your SFT adapter and compare format validity and length before and after.",
+        "template": "PREFERENCE RULE: Prefer the answer that [ONE CLEAR QUALITY].\nIgnore: [LENGTH / TONE / ANYTHING YOU'RE NOT TEACHING]\n\nPairs labeled: [N]   Ties skipped: [N]\nAgreement with second rater: [N of 20]\nChosen is longer in: [X]%\nOther patterns checked: [BULLETS, GREETINGS, ...]\nFixes made: [WHAT YOU CHANGED]\n\nIf you ran DPO (before -> after):\nFormat valid: [X% -> Y%]\nAverage length: [X -> Y]\nMeets the preference rule: [X% -> Y%]",
+        "successCriteria": [
+          "The preference rule names one quality in a single line",
+          "Pairs come from training prompts, never from the test set",
+          "Ties were skipped rather than forced",
+          "The chosen-is-longer rate was measured and fixed if lopsided",
+          "A second person labeled a sample and disagreements were discussed"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "mcq",
+          "prompt": "After DPO, pair accuracy is high but answers are 50% longer. What's the most likely cause?",
+          "options": [
+            "Beta was set so high that the model couldn't move at all",
+            "The reference model was updated by mistake at every step",
+            "Chosen answers in the pairs were usually the longer ones",
+            "The SFT adapter was trained on too few epochs beforehand"
+          ],
+          "answer": 2,
+          "explanation": "DPO learns any consistent difference between chosen and rejected, including length."
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "What does lowering beta do in DPO?",
+          "options": [
+            "It makes the model copy the chosen answers word for word",
+            "It lets the model move further from the reference model",
+            "It shrinks the adapter, so the model needs less memory",
+            "It removes the need for rejected answers in the dataset"
+          ],
+          "answer": 1,
+          "explanation": "Beta controls how strongly the model is held near the reference. Lower beta holds it less tightly."
+        },
+        {
+          "id": "l4q3",
+          "type": "mcq",
+          "prompt": "Your SFT model still breaks the output format on 20% of tickets. What should you do before DPO?",
+          "options": [
+            "Fix the SFT data and training until the format is reliable",
+            "Label more preference pairs in which both answers have a broken format",
+            "Lower the DPO learning rate so that the format is preserved better",
+            "Drop the format check, since DPO metrics will cover it instead"
+          ],
+          "answer": 0,
+          "explanation": "DPO refines a model that already works. Teach the format with clean SFT examples first."
+        }
+      ]
     },
     {
       "slug": "evaluate-and-ship-the-adapter",
-      "title": "Evaluate and ship the adapter",
-      "minutes": 9,
-      "summary": "Evaluate and ship the adapter."
+      "title": "Prove it's better, then ship the adapter",
+      "minutes": 10,
+      "summary": "You'll compare base, SFT and DPO on a held-out test, check for regressions and deploy with a way back.",
+      "slides": [
+        {
+          "title": "Better here, worse there",
+          "points": [
+            "Great triage notes",
+            "Asked to translate, it wrote a triage note"
+          ],
+          "narration": "Harborlight's tuned model writes excellent triage notes. Then a colleague uses the same endpoint to translate a customer message, and gets back a triage note. Training on a narrow task can damage other abilities, and your task metric will never show it. So shipping takes three things: a fair comparison, a check on what got worse, and a way back if you're wrong. Let's take them in order."
+        },
+        {
+          "title": "Compare on equal terms",
+          "points": [
+            "Base model + best prompt",
+            "SFT adapter",
+            "SFT + DPO adapter"
+          ],
+          "narration": "Put every candidate through the same test set, with the same decoding settings. Include the strongest baseline you have, which is the base model with your best prompt and examples. If the baseline wins, ship the prompt and be happy about it. Let a script score the mechanical parts, like format and severity. For anything subjective, have a person compare outputs without knowing which model wrote which."
+        },
+        {
+          "title": "Is the win real?",
+          "points": [
+            "90% on 100 examples: about ±6 points",
+            "90% on 400 examples: about ±3 points",
+            "A two-point win may be noise"
+          ],
+          "code": "from math import sqrt\np, n = 0.90, 100\nse = sqrt(p * (1 - p) / n)   # 0.03\nprint(f\"+/- {1.96 * se:.0%}\") # +/- 6%",
+          "narration": "Now check that the win is real. Small test sets are noisy. If a model scores ninety percent on a hundred examples, the uncertainty is roughly six points either way. On four hundred examples, it's about three. So a two-point win on a hundred tickets isn't evidence of anything. Read the tickets where the two models disagree, or label more data. That costs far less than shipping the wrong model."
+        },
+        {
+          "title": "Look for what got worse",
+          "points": [
+            "30–50 prompts outside the task",
+            "Unclear and unsafe requests too",
+            "Harborlight: DPO fell from 47 to 38"
+          ],
+          "narration": "Next, run a regression set: thirty to fifty prompts outside your task that the endpoint still has to handle, including unclear and unsafe ones. At Harborlight, the DPO model won slightly on the blind comparison. But it passed only thirty-eight of fifty regression prompts, down from forty-seven for the base model. So the team shipped the supervised adapter, and they send it triage requests only. Everything else goes to the base model."
+        },
+        {
+          "title": "Serve it or merge it",
+          "points": [
+            "Separate: many adapters, easy rollback",
+            "Merged: one ordinary model",
+            "Re-run the eval on what you deploy"
+          ],
+          "code": "vllm serve \"$BASE_MODEL\" \\\n  --enable-lora \\\n  --lora-modules triage=out/sft/best \\\n  --max-lora-rank 16",
+          "narration": "You have two ways to deploy. Keep the adapter separate, and the server loads the base once and picks an adapter for each request. Rolling back just means calling the base model. Or merge the adapter into the base, and you get one ordinary model that any server can load. Either way, run your eval again on the exact thing you deploy. Merging, quantizing or using the wrong chat template can all change the output."
+        },
+        {
+          "title": "Your turn: the ship decision",
+          "points": [
+            "Fill in the comparison table",
+            "Name the rollback trigger",
+            "Then take the certificate exam"
+          ],
+          "narration": "Your turn, and it's the last one. Open your test set for the first time. Run every candidate, fill in the table, and check the regression prompts. Then make a call: ship it, don't ship it, or collect more data. Write down exactly what would make you roll back. After that you're ready for the certificate exam, where you'll plan a fine-tuning project from start to finish. Good luck."
+        }
+      ],
+      "exercise": {
+        "title": "Write a ship/no-ship report for your adapter",
+        "instructions": "1. Open your held-out test set for the first time.\n2. Run the base model with your best prompt, plus every adapter you trained, with the same decoding settings.\n3. Score format and correctness with a script. Compare unclear cases blind.\n4. Run at least 20 prompts outside the task and count what still works.\n5. Work out the rough margin of error for your main metric.\n6. Decide, and fill in the report.\n\nDidn't train a model? Compare two prompts or two models. The method is the same.",
+        "template": "TEST SET: [N] examples, first opened [DATE]\n\nCandidate          | Format valid | Correct | Regression set | Latency\nBase + best prompt | [ ]          | [ ]     | [ ] / [N]      | [ ]\nSFT                | [ ]          | [ ]     | [ ] / [N]      | [ ]\nSFT + DPO          | [ ]          | [ ]     | [ ] / [N]      | [ ]\n\nMargin of error: +/- 1.96 * sqrt(p * (1 - p) / n) = [ ]\nWhat got worse: [NOTES]\n\nDECISION: [SHIP / DON'T SHIP / MORE DATA] because [REASON]\nDEPLOY AS: [SEPARATE ADAPTER / MERGED]\nROLLOUT: [% OR SHADOW MODE]\nROLL BACK IF: [METRIC] falls below [VALUE]\nVERSIONS: base [ID @ REVISION], data [VERSION], adapter [PATH]",
+        "successCriteria": [
+          "The baseline is the best prompt with examples, not a bare prompt",
+          "All candidates used the same test set and decoding settings",
+          "Regression prompts outside the task were checked",
+          "The margin of error is stated next to the main result",
+          "The report names a decision, a rollback trigger and exact versions"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "mcq",
+          "prompt": "Your adapter scores 92% and the prompt baseline 90%, on 100 test examples. What's the fair conclusion?",
+          "options": [
+            "The adapter is better, so ship it to all of your traffic now",
+            "The baseline is better, since it's simpler and nearly equal",
+            "The test set must be broken, because the scores are so close",
+            "The gap is within the noise, so read disagreements or label more"
+          ],
+          "answer": 3,
+          "explanation": "With 100 examples at around 90%, the margin is roughly ±6 points. Two points proves nothing."
+        },
+        {
+          "id": "l5q2",
+          "type": "mcq",
+          "prompt": "Three teams each have a LoRA adapter for the same base model, and you have one GPU. Which setup fits best?",
+          "options": [
+            "Merge all three adapters into the base model, one after another",
+            "Serve the base once and choose an adapter for each request",
+            "Run three merged copies of the full model on the same GPU",
+            "Retrain one adapter on all the data from the three teams"
+          ],
+          "answer": 1,
+          "explanation": "Keeping adapters separate loads the base once and lets each request pick its adapter."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "A newer version of your base model comes out. What should you do with your adapter?",
+          "options": [
+            "Retrain it on the new base and run the full eval again",
+            "Load it on the new base, since adapters are portable",
+            "Merge it into the old base, then copy the weights over",
+            "Double its alpha to make up for the changed base weights"
+          ],
+          "answer": 0,
+          "explanation": "An adapter is tied to the exact base it was trained on."
+        }
+      ]
     }
-  ]
+  ],
+  "prerequisites": "Comfortable with Python and the command line. A single GPU (local or rented) helps for the training lessons; a very small model works for practice.",
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "A travel company wants a bot that answers with today's flight status in the brand's voice. Which design fits best?",
+        "options": [
+          "Fine-tune nightly on the day's flight data so the model stays up to date",
+          "Fine-tune once on past flight data, and tell users that answers may be old",
+          "Call a flight-status tool for the facts, and use prompting or tuning for the voice",
+          "Put the full flight schedule for the year in the system prompt on every request"
+        ],
+        "answer": 2,
+        "explanation": "Live facts come from a tool. Voice is a behavior, so it can be prompted or tuned."
+      },
+      {
+        "id": "a2",
+        "type": "mcq",
+        "prompt": "A team says its tuned model \"beats the base model by 25 points\". The baseline was a one-line prompt. What should you ask for?",
+        "options": [
+          "A comparison against a strong prompt that includes good examples",
+          "A higher LoRA rank, to see whether the gap grows even wider",
+          "A lower temperature on the tuned model to confirm the result",
+          "A longer training run, so the improvement has time to settle"
+        ],
+        "answer": 0,
+        "explanation": "A weak baseline inflates the result. Compare with the best prompt you can write."
+      },
+      {
+        "id": "a3",
+        "type": "multi",
+        "prompt": "Which problems in a training set are likely to show up in the tuned model's behavior?",
+        "options": [
+          "Two date formats used at random",
+          "One author's sign-off left in many examples",
+          "File rows saved in a shuffled order",
+          "Real customer emails left in the text",
+          "One category making up 80% of examples"
+        ],
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "explanation": "Inconsistent formats, signatures, private data and imbalance are all learned. Shuffled order is harmless."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "You're tuning a model on tickets from 300 customers, many of whom write in repeatedly. How should you create the test set?",
+        "options": [
+          "Pick 10% of tickets at random, whoever wrote them",
+          "Pick the shortest 10% of tickets to speed up testing",
+          "Pick tickets the current model already answers correctly",
+          "Pick 10% of customers and hold out all of their tickets"
+        ],
+        "answer": 3,
+        "explanation": "Holding out whole customers keeps near-copies from leaking into the test set."
+      },
+      {
+        "id": "a5",
+        "type": "numeric",
+        "prompt": "You have 960 training examples, a batch size of 4 and gradient accumulation of 4 on one GPU. How many optimizer steps are in 3 epochs?",
+        "answer": 180,
+        "tolerance": 0.01,
+        "explanation": "The effective batch is 16. 960 / 16 = 60 steps per epoch, times 3 = 180.",
+        "unit": "steps"
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "Your tuned model often stops in the middle of its answer. Training examples average 900 tokens, some reach 1,800, and max_length is 1,024. What's the likely cause?",
+        "options": [
+          "The LoRA rank is too small for the model to store long answers",
+          "Long examples were truncated, so it learned from cut-off completions",
+          "Validation ran too often and interrupted training part-way through",
+          "The adapter was saved separately and wasn't merged into the base"
+        ],
+        "answer": 1,
+        "explanation": "Examples over max_length are cut, usually at the end of the completion. The model learns to stop there."
+      },
+      {
+        "id": "a7",
+        "type": "mcq",
+        "prompt": "Your training job runs out of GPU memory. Which change keeps the effective batch size the same?",
+        "options": [
+          "Double the number of epochs and leave the batch size where it is",
+          "Raise the learning rate while cutting the number of examples in half",
+          "Halve the batch size and double the gradient accumulation steps",
+          "Double the LoRA rank and halve the maximum sequence length"
+        ],
+        "answer": 2,
+        "explanation": "Effective batch = batch size × accumulation steps, so halving one and doubling the other keeps it equal."
+      },
+      {
+        "id": "a8",
+        "type": "mcq",
+        "prompt": "On the first DPO training step, the logged loss is about 0.69. What does that tell you?",
+        "options": [
+          "It's expected: the model and its reference are still the same",
+          "The learning rate is too high and training has already diverged",
+          "The chosen and rejected answers were swapped in the dataset",
+          "The model has already learned the preferences in the pairs"
+        ],
+        "answer": 0,
+        "explanation": "With a margin of 0, the loss is −log(0.5) ≈ 0.693."
+      },
+      {
+        "id": "a9",
+        "type": "multi",
+        "prompt": "Which checks help you catch a DPO run that made the model worse?",
+        "options": [
+          "Average output length before and after",
+          "Format validity on held-out inputs",
+          "Pair accuracy on the training pairs alone",
+          "A regression set of prompts outside the task",
+          "A blind comparison by someone who knows the work"
+        ],
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "explanation": "Pair accuracy on training pairs can look perfect while real outputs get worse."
+      },
+      {
+        "id": "a10",
+        "type": "mcq",
+        "prompt": "Your adapter passed the eval. Before deployment, you merge it and quantize the result to 4-bit. What comes next?",
+        "options": [
+          "Deploy it, since merging and quantizing never change the outputs",
+          "Retrain the adapter from scratch on the merged 4-bit weights",
+          "Delete the original adapter, since the merged model replaces it",
+          "Run the same eval again on the merged, quantized model"
+        ],
+        "answer": 3,
+        "explanation": "Test the exact artifact you ship. Quantizing in particular can change outputs."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "Brightwater Clinics Supply (a fictional distributor) gets 3,000 product-return emails a day. Staff turn each one into a five-line return record with a fixed set of reason codes. Contracts require the emails to stay on company servers. A small self-hosted open model with a strong prompt and 8 examples gets 81% of records fully correct. The team has 12,000 past records, written by 9 people over 3 years, with two older formats mixed in, and they include customer names and phone numbers. Write a fine-tuning plan covering: (1) whether fine-tuning is justified and the number to beat; (2) how you'd clean, redact and split the data, with target sizes; (3) your first LoRA run, including key settings, a sanity check and how you'd pick a checkpoint; (4) whether you'd use DPO, and what the pairs would look like; and (5) how you'd evaluate, deploy and roll back. Include one relevant code or config snippet.",
+      "rubric": [
+        "Justifies fine-tuning (stable behavior, data must stay in-house, strong prompt already measured) and names 81% on a held-out set as the number to beat",
+        "Data plan picks one format, redacts personal data, removes duplicates, balances reason codes, and splits by customer or date rather than at random",
+        "Training plan gives sensible LoRA starting settings, a small overfit or length check, and picks the checkpoint from validation results and real outputs",
+        "DPO decision is reasoned (skipped, or used only after SFT is reliable), with pairs that isolate one quality and a check for length or style leaks",
+        "Evaluation uses an untouched test set, a regression check and some allowance for noise, plus a gradual rollout with a rollback trigger, and the snippet is correct and relevant"
+      ],
+      "modelAnswer": "1) DECISION: Go. It's a stable, narrow behavior (fixed format and reason codes), emails can't leave our servers, and a strong prompt with 8 examples has been measured. Number to beat: 81% fully correct records, re-measured on the held-out test set. If the tuned model can't clearly beat that, we keep the prompt.\n\n2) DATA: Keep only the current five-line format; convert older records when it's unambiguous, otherwise drop them. Replace names and phone numbers with realistic placeholders in both the email and the record. Remove near-duplicates. Cap the most common reason codes and look for extra examples of rare ones. Add about 50 hard cases (two items in one email, missing order number -> 'needs info'). Have one person review 100 at random. Target about 1,500 train / 200 validation / 400 test, split by customer so repeat senders never cross over. The test set stays closed until the end.\n\n3) FIRST RUN: Small instruct model whose license allows this use, pinned revision. LoRA r=16, alpha=32, dropout 0.05, lr 2e-4, up to 3 epochs, effective batch 16, max_length above the longest example (count tokens first). Sanity check: overfit 20 examples; if it can't, fix the template or format. Evaluate each epoch, keep the lowest validation loss, then read 30 generated records before choosing.\n\nSnippet:\nSFTTrainer(model=BASE, train_dataset=train, eval_dataset=val,\n  peft_config=LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, target_modules='all-linear', task_type='CAUSAL_LM'),\n  args=SFTConfig(output_dir='out/sft', num_train_epochs=3, learning_rate=2e-4, max_length=1536,\n    eval_strategy='epoch', save_strategy='epoch', load_best_model_at_end=True))\n\n4) DPO: Not at first. Records are mostly right or wrong, so SFT and better data should do most of the work. If the free-text 'details' line stays vague after SFT, sample two records per training email, have staff pick the one a warehouse worker could act on, skip ties, and match reason codes so pairs differ only in that line. Check how often chosen is longer; rebalance if it's far from half.\n\n5) EVAL AND SHIP: On the 400 test emails, compare the prompt baseline and the SFT adapter with the same decoding settings: fully correct records, per-code accuracy, latency. At around 90% on 400 the margin is about +/-3 points, so I want a win of more than that. Regression set: 40 off-task or unclear emails. Serve the adapter separately so rollback means calling the base model with the old prompt. Shadow mode for a week, then 10% of traffic, then all. Roll back if staff corrections rise above the baseline rate or format validity drops below 97%. Record base revision, data version, config, seed and results; redacted corrections feed the next version.",
+      "explanation": "Strong plans set a number to beat, treat data as the main work, test on untouched examples and keep a way back."
+    }
+  }
 }

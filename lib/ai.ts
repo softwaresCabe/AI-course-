@@ -7,8 +7,9 @@ import { pricing, brand } from './brand';
 import type { Course, Lesson, ShortAnswer } from './content/types';
 
 // AI tutor (streamed chat), exercise feedback, and rubric grading of certificate projects.
-// Model is configurable; Haiku is ~40x cheaper per token if you need to cut tutor costs.
-export const TUTOR_MODEL = process.env.TUTOR_MODEL || process.env.ANTHROPIC_MODEL || 'claude-opus-5-5';
+// Defaults (check-in 2026-12-14 D1): Sonnet for the short tutor answers, Opus where grading quality matters.
+// Both are configurable; Haiku is ~20x cheaper per token than Sonnet if you need to cut tutor costs.
+export const TUTOR_MODEL = process.env.TUTOR_MODEL || process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
 export const GRADER_MODEL = process.env.GRADER_MODEL || process.env.ANTHROPIC_MODEL || 'claude-opus-5-5';
 
 export const aiConfigured = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
