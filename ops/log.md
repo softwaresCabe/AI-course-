@@ -5,8 +5,9 @@ Newest first. One short entry per run.
 ## 2026-12-28: Monday check-in (scheduled)
 - Wrote `ops/checkins/2026-12-28.md`: 4 decisions (publish LoRA course, merge PR #49, database switch, who approves guides) and 20 items to approve (16 new, Batch 1 carried over).
 - Content check: 21 courses (19 live, 100 lessons), 8 guides, 0 errors; the LoRA course passes `--full`. KPIs, Sentry and uptime: n/a (no database access, no Sentry connector, site blocked by the sandbox network).
-- Left PR #49 (sign-in code) and PR #54 (guides) open for the owner.
-- Next: record the owner's answers; Wednesday build writes ML Foundations.
+- Next: Wednesday build writes ML Foundations.
+- **Owner answered the same day:** all recommendations for this week accepted. The scope of "no approval until paying users" is still to be confirmed. Merged PR #49 (sign-in source) and PR #54 (2 guides, prompts tried in Claude first). Published the Fine-tuning with LoRA course: now 20 live courses, 105 lessons, 10 guides. Marked Batch 1 and this week's queue Approved.
+- Not done here: the database switch (needs the owner's Mac) and LoRA teacher audio (owner's ElevenLabs key). Nobody on the LoRA waitlist was emailed.
 
 ## 2026-12-25: Friday growth (scheduled)
 - Queued next week's batch in `marketing/queue/2026-12-28/`: 6 video scripts (S35–S40) and 8 LinkedIn posts (L21–L28), numbered for Monday. All drafts; nothing posted or sent.

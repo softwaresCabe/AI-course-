@@ -1,6 +1,6 @@
 # Company state
 
-Updated by every run. Last update: 2026-12-28 (Monday check-in).
+Updated by every run. Last update: 2026-12-28 (Monday check-in, owner answered).
 
 ## Phase
 
@@ -10,11 +10,11 @@ Updated by every run. Last update: 2026-12-28 (Monday check-in).
 
 | Item | Now |
 |---|---|
-| Live courses | 19 (100 lessons) |
-| Coming-soon courses (waitlist) | 2: Fine-tuning with LoRA (fully written, waiting for approval to publish), ML Foundations (outline only) |
-| SEO guides | 8 live, 2 written and waiting for approval (open pull request "[ops] growth guides 2026-12-25") |
-| Content bank (approved social posts) | 0 approved; 34 video scripts, 20 LinkedIn posts and the email sequences tracked as drafts in `marketing/content-bank.md`. Plus 6 scripts and 8 LinkedIn posts in `marketing/queue/2026-12-28/` |
-| Teacher voice audio | AI Quickstart: generated with ElevenLabs (35 slides, 6 lessons, 2026-12-14). Other courses: browser voice fallback |
+| Live courses | 20 (105 lessons) |
+| Coming-soon courses (waitlist) | 1: ML Foundations (outline only) |
+| SEO guides | 10 live |
+| Content bank | Batch 1 and the 2026-12-28 queue are Approved (`marketing/content-bank.md`); the rest are drafts. Nothing posts before launch |
+| Teacher voice audio | 19 of 20 live courses. Fine-tuning with LoRA uses the browser voice until the owner generates it |
 | Domain | wrenstep.com (Squarespace Domains, registered 2026-12-14; turn on auto-renew) |
 | Hosting | Live at wrenstep.fly.dev with Fly Managed Postgres (2026-12-15). Not launched: wrenstep.com still points to Squarespace |
 | Email sending, AI tutor, checkout | Keys are set on Fly (2026-12-15), none tested in production yet. Sign-in waits on the wrenstep.com DNS change |
@@ -23,13 +23,11 @@ Updated by every run. Last update: 2026-12-28 (Monday check-in).
 
 ## Open decisions for the owner
 
-All asked in `ops/checkins/2026-12-28.md`; none answered yet.
+1. Confirm the scope of "You do not need my approval until we get paying users" (2026-12-28). Until confirmed, the existing approval rules apply to future runs. This week's recommendations are all accepted (`ops/decisions.md`).
 
-1. D1: publish the Fine-tuning with LoRA course? If yes: set `"status": "live"`, update course and lesson counts in the docs, and the owner runs `node scripts/gen-voice.mjs --only fine-tuning-lora` (until then it uses the browser voice).
-2. D2: merge PR #49 (signup source, touches sign-in code)? It also records the owner's 2026-12-22 creator-test decision ($500 cap).
-3. D3: switch production to the self-run database (`ops/runbooks/database.md` section 4)? No record in the repo that it has happened.
-4. D4: may runs merge guides on green CI before launch? Until answered, hold guides for Monday approval.
-5. Approve items 1–16 (`marketing/queue/2026-12-28/README.md`) and 17–20 (content bank Batch 1). Items 15 and 16 publish when PR #54 is merged.
+**Owner to do, already approved:**
+1. Database switch from their Mac (`ops/runbooks/database.md` section 4), before launch.
+2. `node scripts/gen-voice.mjs --only fine-tuning-lora` on their Mac.
 
 Defaulted on 2026-12-17 (no answer within 3 days, check-in 2026-12-14): tutor Sonnet 5.5 + grader Opus 5.5 (applied in `lib/ai.ts` on 2026-12-23; a `TUTOR_MODEL` or `ANTHROPIC_MODEL` secret on Fly would override it); audio stays in git until hosting, so it can move to Fly storage now.
 
@@ -56,8 +54,8 @@ Defaulted on 2026-12-17 (no answer within 3 days, check-in 2026-12-14): tutor So
     - [x] ai-agents-mcp (2026-12-14)
     - [x] evals-guardrails (2026-12-14)
     - [x] inference-cost (2026-12-14)
-2. Next course: ML Foundations (outline only; next Wednesday build). Fine-tuning with LoRA was written 2026-12-23 and is still `soon`.
-3. Content bank: owner reviews Batch 1 in `marketing/content-bank.md` (drafts are checked and ready).
+2. Next course: ML Foundations (outline only; next Wednesday build). Fine-tuning with LoRA was published 2026-12-28.
+3. Content bank: before posting, run the on-screen prompts for approved videos in a real assistant.
 4. UI, small: the floating "Ask <teacher>" button can cover the last line of the lesson player on phones, depending on scroll (`phone-learn-…png`).
 5. Live-check code samples that call real APIs (Builder courses) once a test key is available.
 6. Launch prep from `marketing/launch-plan.md`.

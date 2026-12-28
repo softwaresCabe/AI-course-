@@ -1,6 +1,6 @@
 # Growth batch: week of 2026-12-28
 
-**Everything here is a draft.** Approve by number in Monday's check-in ("approve all", or list the numbers to change). Approving 1–14 only marks them ready. They can't go out until launch, because the links and social accounts aren't live yet.
+**Approved by the owner on 2026-12-28** (`ops/decisions.md`). 1–14 are ready but not posted. They can't go out until launch, because the links and social accounts aren't live yet.
 
 | # | Channel | Title | File |
 |---|---|---|---|
@@ -21,11 +21,11 @@
 | 15 | SEO guide (G9) | What Not to Share with AI at Work (and What to Do Instead) | `content/guides/what-not-to-share-with-ai-at-work.md`, open pull request |
 | 16 | SEO guide (G10) | Few-Shot Prompting: Why Examples Beat Adjectives | `content/guides/few-shot-prompting-examples.md`, open pull request |
 
-**15 and 16 are different: approving them publishes them.** They sit in the open pull request "[ops] growth guides 2026-12-25". Merging it deploys them to wrenstep.fly.dev.
+**15 and 16 are published** (PR #54, merged 2026-12-28). Their prompts were run once each in Claude first, with sample text in the fill-in templates, and all gave usable results. Not tried in ChatGPT or Gemini.
 
 ## Before anything goes out
 
-- Run every on-screen prompt (1–6) and guide template (15–16) for real in at least one assistant. This run had no access to one. If the output is weak, fix the prompt.
+- Run every on-screen prompt (1–6) for real in at least one assistant. If the output is weak, fix the prompt.
 - Items 7–14 need their `[link]` filled in with the path shown under each post.
 - 7 and 3 are timed for the New Year. If launch comes later, 7 needs a new opening line, and 3 needs "this year" dropped from its hook.
 
