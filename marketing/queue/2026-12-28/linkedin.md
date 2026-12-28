@@ -1,6 +1,6 @@
 # LinkedIn posts, week of 2026-12-28 (L21–L28)
 
-**Status: Draft.** Posting rules: `marketing/linkedin-posts.md`. Replace `[link]` with the path shown, on wrenstep.com, plus `?utm_source=linkedin&utm_medium=social&utm_campaign=li-post&utm_content=lNN` (use `li-carousel` for L27).
+**Status: Approved 2026-12-28, not posted.** Posting rules: `marketing/linkedin-posts.md`. Replace `[link]` with the path shown, on wrenstep.com, plus `?utm_source=linkedin&utm_medium=social&utm_campaign=li-post&utm_content=lNN` (use `li-carousel` for L27).
 
 Founder posts contain no personal stories, because we can't write those for Kevin. Kevin can add a real one before posting.
 

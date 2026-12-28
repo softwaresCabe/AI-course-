@@ -1,6 +1,6 @@
 # Wrenstep launch catalog
 
-There are 19 live courses: 12 in AI at Work and 7 in AI Builder. Another 2 are "coming soon" with a waitlist, which we use to measure demand before writing them.
+There are 20 live courses: 12 in AI at Work and 8 in AI Builder. One more is "coming soon" with a waitlist, which we use to measure demand before writing it.
 Each course has its own **AI teacher persona**. The persona is always presented as AI-generated, with a stylized avatar and a synthetic voice, never a real person.
 
 Lesson outlines are a starting point. Authors may refine titles and order but should keep the scope.
@@ -244,9 +244,8 @@ The source material for this track is the old AIE 600 course in `legacy/aie600-s
 
 ## Coming soon (waitlist, to validate demand)
 
-`fine-tuning-lora` is fully written (5 lessons, exam) and waits for the owner's approval to publish. `ml-foundations` is only an outline.
+`ml-foundations` is only an outline. `fine-tuning-lora` left this list when it was published on 2026-12-28.
 
 | slug | title | track |
 |---|---|---|
-| fine-tuning-lora | Fine-Tune Open Models with LoRA & DPO | builder |
 | ml-foundations | ML Foundations for Software Engineers | builder |

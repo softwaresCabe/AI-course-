@@ -1,7 +1,7 @@
 {
   "slug": "fine-tuning-lora",
   "track": "builder",
-  "status": "soon",
+  "status": "live",
   "title": "Fine-Tune Open Models with LoRA & DPO",
   "subtitle": "Know when fine-tuning beats prompting, then build a dataset, train a LoRA adapter, tune it with DPO and ship it with an eval to back you up.",
   "level": "Advanced",

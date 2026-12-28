@@ -1,6 +1,6 @@
 # 60-Second Skill scripts, week of 2026-12-28 (S35–S40)
 
-**Status: Draft.** Format and rules: `marketing/short-video-scripts.md` and `marketing/social-playbook.md`.
+**Status: Approved 2026-12-28, not posted.** Format and rules: `marketing/short-video-scripts.md` and `marketing/social-playbook.md`.
 
 - **Before recording:** run every on-screen prompt for real and film the real output. None of these prompts has been run in ChatGPT, Claude or Gemini yet. Text in `[BRACKETS]` in a proof beat is filled from that run, never invented.
 - Demo data only: Northwind Outfitters (Work) and Lumen Analytics (Builder), both fictional.
