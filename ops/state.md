@@ -1,6 +1,6 @@
 # Company state
 
-Updated by every run. Last update: 2026-12-25 (Friday growth).
+Updated by every run. Last update: 2026-12-28 (Monday check-in).
 
 ## Phase
 
@@ -23,10 +23,13 @@ Updated by every run. Last update: 2026-12-25 (Friday growth).
 
 ## Open decisions for the owner
 
-1. **For the next check-in:** approve the growth batch by number, `marketing/queue/2026-12-28/README.md`. Items 15 and 16 (guides) go public on wrenstep.fly.dev when their pull request is merged.
-2. Content bank Batch 1 approval (carried over from 2026-12-14).
-3. **For the next check-in:** publish the Fine-tuning with LoRA course? If yes: set `"status": "live"`, update course and lesson counts in the docs, and the owner runs `node scripts/gen-voice.mjs --only fine-tuning-lora` (until then it uses the browser voice).
-4. **For the next check-in:** may runs merge guides on green CI before launch? The 2026-12-14 merge permission was "until we move to prod", and `main` now auto-deploys to a public site, so this run held them. Recommendation: keep approving guides on Monday, and keep merging drafts and ops notes on green CI.
+All asked in `ops/checkins/2026-12-28.md`; none answered yet.
+
+1. D1: publish the Fine-tuning with LoRA course? If yes: set `"status": "live"`, update course and lesson counts in the docs, and the owner runs `node scripts/gen-voice.mjs --only fine-tuning-lora` (until then it uses the browser voice).
+2. D2: merge PR #49 (signup source, touches sign-in code)? It also records the owner's 2026-12-22 creator-test decision ($500 cap).
+3. D3: switch production to the self-run database (`ops/runbooks/database.md` section 4)? No record in the repo that it has happened.
+4. D4: may runs merge guides on green CI before launch? Until answered, hold guides for Monday approval.
+5. Approve items 1–16 (`marketing/queue/2026-12-28/README.md`) and 17–20 (content bank Batch 1). Items 15 and 16 publish when PR #54 is merged.
 
 Defaulted on 2026-12-17 (no answer within 3 days, check-in 2026-12-14): tutor Sonnet 5.5 + grader Opus 5.5 (applied in `lib/ai.ts` on 2026-12-23; a `TUTOR_MODEL` or `ANTHROPIC_MODEL` secret on Fly would override it); audio stays in git until hosting, so it can move to Fly storage now.
 
@@ -62,7 +65,7 @@ Defaulted on 2026-12-17 (no answer within 3 days, check-in 2026-12-14): tutor So
 
 ## Blocked
 
-- **Scheduled runs:** all three work with GitHub access (Monday 2026-12-21, Wednesday 2026-12-23, Friday 2026-12-25). The 12-18 growth batch was never made.
+- **Scheduled runs:** all three work with GitHub access (Monday 2026-12-28, Wednesday 2026-12-23, Friday 2026-12-25). The 12-18 growth batch was never made.
 - Domain, company mailbox, Gmail connector, social accounts, scheduler, ElevenLabs and Stripe: waiting on the owner (`ops/access-setup.md` Stage B/C). wrenstep.com bought 2026-12-14 (Squarespace Domains, expires 2027-12-14, transfer lock on). Next owner step: Google Workspace mailbox on wrenstep.com.
 - Hosting: waiting on the owner for the Stripe webhook, the Squarespace DNS change and the smoke test (`ops/runbooks/hosting.md` steps 8, 9 and 11).
 - Legal pages: PR #50 (2026-12-22) updates all five and removes the "not reviewed by a lawyer" line. The owner approved publishing on 2026-12-22, with a lawyer review due before paid traffic or the founding offer. The company name, address and state are already set on the live site. Open: the Stripe settings in `ops/runbooks/billing.md` "Going live" step 6.
