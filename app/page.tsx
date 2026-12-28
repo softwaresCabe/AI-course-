@@ -135,7 +135,7 @@ export default function Home() {
       <section className="container-x mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="eyebrow">Popular skills</div>
+            <div className="eyebrow">Featured skills</div>
             <h2 className="h-display mt-2 text-3xl sm:text-4xl">Pick a skill. Finish it this week.</h2>
           </div>
           <Link href="/courses" className="btn-ghost">All courses</Link>
@@ -207,7 +207,7 @@ export default function Home() {
             <Link href="/courses/ai-quickstart" className="btn-ghost mt-6 w-full">Start free</Link>
           </div>
           <div className="card relative border-brand p-7 shadow-pop">
-            <span className="absolute -top-3 left-7 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">Most popular</span>
+            <span className="absolute -top-3 left-7 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">Best value</span>
             <div className="font-display text-lg font-bold">Pro</div>
             <div className="mt-2 flex items-baseline gap-2">
               <span className="font-display text-4xl font-extrabold">${(pricing.pro.annual / 12).toFixed(2)}</span>

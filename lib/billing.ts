@@ -115,6 +115,9 @@ async function openCheckout(user: User, plan: PlanKey, opts: { seats?: number; f
   // A session may have completed while the customer was changing their selection.
   if (await hasLiveSubscription({ ...user, stripe_customer_id: customer })) return null;
   if (reuse) return reuse;
+  // A required "I agree" box, which Stripe records with the purchase. Stripe rejects the session unless the
+  // Terms URL is saved in its public business details, so this stays off until that is done (ops/runbooks/billing.md).
+  const termsCheckbox = process.env.CHECKOUT_TERMS_CHECKBOX === '1';
   const session = await stripe().checkout.sessions.create({
     mode: 'subscription',
     customer,
@@ -126,7 +129,11 @@ async function openCheckout(user: User, plan: PlanKey, opts: { seats?: number; f
     subscription_data: { metadata: { user_id: user.id, plan, team_name: opts.teamName?.slice(0, 80) || '', founding: coupon ? '1' : '' } },
     metadata: { selection: key, user_id: user.id, plan, founding: coupon ? '1' : '' },
     // Plain-language renewal terms right above the pay button (auto-renewal disclosure).
-    custom_text: { submit: { message: renewalTerms(plan, !!coupon) } },
+    custom_text: {
+      submit: { message: renewalTerms(plan, !!coupon) },
+      ...(termsCheckbox ? { terms_of_service_acceptance: { message: `I agree to the [Terms of Service](${brand.url}/legal/terms), and I understand that my plan renews automatically until I cancel.` } } : {}),
+    },
+    ...(termsCheckbox ? { consent_collection: { terms_of_service: 'required' as const } } : {}),
     success_url: `${brand.url}/dashboard?welcome=${plan.startsWith('teams') ? 'teams' : 'pro'}`,
     cancel_url: `${brand.url}/pricing?canceled=1`,
   }, { idempotencyKey: 'checkout-' + crypto.randomUUID() });

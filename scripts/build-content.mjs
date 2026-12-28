@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Compiles content/courses/*/course.json + lessons/*.md and content/guides/*.md
 // into lib/generated/content.json, validating everything on the way.
-// Usage: node scripts/build-content.mjs [--check] [--only <course-slug>]
+// Usage: node scripts/build-content.mjs [--check] [--only <course-slug>] [--full]
+// --full checks a "soon" course that already has lessons as strictly as a live one (it stays "soon").
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -13,6 +14,7 @@ const legalDir = path.join(root, 'company/legal');
 const args = process.argv.slice(2);
 const checkOnly = args.includes('--check');
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
+const full = args.includes('--full'); // with --only: validate a drafted "soon" course like a live one
 const skipBroken = args.includes('--skip-broken'); // dev aid: drop courses with errors instead of failing
 
 const errors = [];
@@ -85,6 +87,7 @@ function readCourse(slug) {
     err(W, 'lessons[] missing');
     c.lessons = [];
   }
+  const strict = c.status === 'live' || (full && c.slug === only);
   const ids = new Set();
   const lessonSlugs = new Set();
   let total = 0;
@@ -98,7 +101,7 @@ function readCourse(slug) {
     total += l.minutes || 0;
     if (i === 0) l.free = true;
     if (c.free) l.free = true;
-    if (c.status === 'live') {
+    if (strict) {
       if (!Array.isArray(l.slides) || l.slides.length < 3) err(L, 'needs ≥ 3 slides');
       (l.slides || []).forEach((s, j) => {
         if (!isStr(s.title) || !isStr(s.narration)) err(L, `slide ${j + 1} needs title + narration`);
@@ -121,7 +124,7 @@ function readCourse(slug) {
       }
     }
   });
-  if (c.status === 'live') {
+  if (strict) {
     if (c.lessons.length < 3) err(W, 'live course needs ≥ 3 lessons');
     const a = c.assessment;
     if (!a) err(W, 'live course needs an assessment');

@@ -1,6 +1,4 @@
-> Draft: not yet reviewed by a lawyer.
-
-*Last updated: December 15, 2026*
+*Effective and last updated: December 22, 2026*
 
 These Terms of Service ("Terms") are an agreement between you and **[COMPANY LEGAL NAME]** ("Wrenstep," "we," "us"). They cover your use of the Wrenstep website, courses, AI tutor, certificates and related services (the "Service").
 
@@ -37,7 +35,7 @@ Prices are in US dollars and don't include taxes, which are added where required
 
 **Founding Member offer.** When this offer is available, it gives you Pro annual for **$149 for the first year**. It then **renews at the standard annual price, currently $199 per year**, unless you cancel. Availability is limited as described on the offer page.
 
-**AI messages.** Tutor messages and exercise feedback requests both count toward your daily limit, which resets at midnight UTC. We may use a different AI model after heavy use in one day. The AI features are for learning from our courses. Automated, scripted or bulk use and reselling access are not allowed.
+**AI messages.** Tutor messages and exercise feedback requests both count toward your daily limit, including any the tutor declines as off topic. The limit resets at midnight UTC. We may use a different AI model after heavy use in one day. The AI features are for learning from our courses. Automated, scripted or bulk use and reselling access are not allowed.
 
 **Changes to the Service.** We may add, change or remove courses and features. If a change significantly reduces what you get from a plan you've paid for, you may cancel and ask for a refund of the unused part of your current period.
 
@@ -45,7 +43,7 @@ Prices are in US dollars and don't include taxes, which are added where required
 
 **Your plan renews automatically** at the end of each billing period, every month for monthly plans and every year for annual plans, **until you cancel**. At each renewal we charge your saved payment method the current price for your plan, plus any taxes.
 
-- **Renewal reminders.** If you have an annual plan, we'll email you 15 to 45 days before it renews with the renewal price and how to cancel.
+- **Renewal reminders.** If you have an annual plan, we'll email you 15 to 45 days before it renews with the renewal price and how to cancel. If you joined with a first-year offer such as Founding Member, we'll send it 15 to 21 days before your first year ends, so you know the price is about to change.
 - **Price changes.** If the price of your plan goes up, we'll email you 7 to 30 days before the new price takes effect, with how to cancel. The new price applies from your next renewal. This doesn't include the end of a first-year offer, which is disclosed when you buy.
 - **How to cancel.** Sign in, go to **My learning → Plan & billing** and select **Cancel plan**, or email {{SUPPORT_EMAIL}}. There is no cancellation fee.
 - **After you cancel.** You won't be charged again. You keep access until the end of the period you've paid for, and then your account moves to the Free plan.
@@ -74,7 +72,7 @@ If your organization needs a data processing agreement, contact us before inviti
 
 ## Referral rewards
 
-When someone new signs up through your referral link and first subscribes to a paid plan, you each receive a **$29 credit** toward future Wrenstep charges. You can earn up to 12 referral credits in any 12-month period. Credits have no cash value and can't be transferred. You may not refer yourself, create fake accounts or send spam. We may cancel credits earned through abuse, and we may change or end the program for future referrals.
+When someone new signs up through your referral link and first subscribes to a paid plan, you each receive a **$29 credit** toward future Wrenstep charges. You can earn credits for up to 12 referrals in any 12-month period. If the person who referred you has already reached that limit, the referral doesn't earn a credit for either of you. If the new subscriber's first payment is refunded or charged back, we may cancel both credits. Credits have no cash value and can't be transferred. You may not refer yourself, create fake accounts or send spam. We may cancel credits earned through abuse, and we may change or end the program for future referrals.
 
 ## Acceptable use
 
@@ -144,6 +142,14 @@ If you use the Service for a business, you agree to defend and indemnify us agai
 - **Governing law.** The laws of the State of [STATE] and applicable US federal law govern these Terms, regardless of conflict-of-laws rules.
 - **Courts.** Disputes will be resolved in the state or federal courts located in [STATE]. Either of us may use small claims court for a claim that qualifies.
 - **Consumers outside the US.** You keep any mandatory protections of the country where you live, and you may bring a claim in its courts where the law allows.
+
+## Notice for California users
+
+Under California Civil Code section 1789.3, California users are entitled to this information. The Service is provided by **[COMPANY LEGAL NAME]**, [ADDRESS].
+
+- Phone: [PHONE]
+- **Charges:** current prices are listed under [Plans](#plans) and on our pricing page.
+- **Complaints:** email {{SUPPORT_EMAIL}} to resolve a complaint about the Service or to get more information about using it. You can also contact the Complaint Assistance Unit of the Division of Consumer Services of the California Department of Consumer Affairs in writing at 1625 North Market Blvd., Suite N 112, Sacramento, CA 95834, or by phone at (800) 952-5210.
 
 ## Changes to these Terms
 

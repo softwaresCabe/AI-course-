@@ -244,6 +244,8 @@ The source material for this track is the old AIE 600 course in `legacy/aie600-s
 
 ## Coming soon (waitlist, to validate demand)
 
+`fine-tuning-lora` is fully written (5 lessons, exam) and waits for the owner's approval to publish. `ml-foundations` is only an outline.
+
 | slug | title | track |
 |---|---|---|
 | fine-tuning-lora | Fine-Tune Open Models with LoRA & DPO | builder |

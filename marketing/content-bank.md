@@ -60,6 +60,12 @@ Approve these first. They cover the two weeks before public launch.
 | S33 | Video: the account brief in 10 minutes (AI for Sales) | Draft |
 | S34 | Video: read only the titles (AI for Slides, Images & Video) | Draft |
 
+## Weekly batches
+
+| Batch | What it is | Status |
+|---|---|---|
+| `marketing/queue/2026-12-28/` | Videos S35–S40, LinkedIn L21–L28 | Draft |
+
 ## How a run uses this file
 
 - **Weekly check-in:** if the owner approved anything, change its status here and note it in `ops/log.md`.

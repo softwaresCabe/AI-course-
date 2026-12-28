@@ -1,4 +1,5 @@
 import 'server-only';
+import { createHash } from 'node:crypto';
 import { brand } from './brand';
 
 // Transactional email via Resend's HTTP API. Without RESEND_API_KEY, emails are logged
@@ -9,6 +10,8 @@ export interface Mail {
   subject: string;
   html: string;
   text: string;
+  /** Resend ignores a repeat send with the same key for 24 hours. */
+  idempotencyKey?: string;
 }
 
 export const emailConfigured = () => !!process.env.RESEND_API_KEY;
@@ -20,7 +23,7 @@ export async function sendEmail(mail: Mail): Promise<{ ok: boolean; error?: stri
   }
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', ...(mail.idempotencyKey ? { 'Idempotency-Key': mail.idempotencyKey } : {}) },
     body: JSON.stringify({
       from: process.env.EMAIL_FROM || `${brand.name} <hello@example.com>`,
       to: [mail.to],
@@ -74,5 +77,35 @@ export function certificateEmail(to: string, name: string, courseTitle: string, 
       `<p style="line-height:1.6;color:#3A3F55">You passed <b>${esc(courseTitle)}</b>. Your certificate has a public verification page you can share anywhere.</p>
 ${button(certUrl, 'View your certificate')}<br/>${button(linkedinUrl, 'Add to LinkedIn')}`,
     ),
+  };
+}
+
+/** Renewal terms and how to cancel, sent when a plan starts or changes. */
+export function purchaseEmail(to: string, d: { isFirst: boolean; plan: string; renewal: string; guarantee: string | null }): Mail {
+  const billing = `${brand.url}/dashboard#billing`;
+  const terms = `${brand.url}/legal/terms`;
+  const title = d.isFirst ? `Your ${brand.name} plan is active` : `Your ${brand.name} plan has changed`;
+  const cancel = `Cancel online any time: sign in, go to My learning, then Plan & billing, and select Cancel plan. Or email ${brand.supportEmail}. There is no cancellation fee, and you keep access until the end of the period you paid for.`;
+  const row = (label: string, value: string) => `<p style="line-height:1.6;color:#3A3F55"><b>${label}</b><br/>${esc(value)}</p>`;
+  const text = [
+    `${title}. Please keep this email for your records.`,
+    `Plan: ${d.plan}`,
+    `Renewal: ${d.renewal}`,
+    `How to cancel: ${cancel}\n${billing}`,
+    ...(d.guarantee ? [`Money-back guarantee: ${d.guarantee}`] : []),
+    `Terms of Service: ${terms}`,
+  ].join('\n\n');
+  return {
+    to,
+    subject: title,
+    text,
+    html: layout(
+      title,
+      `<p style="line-height:1.6;color:#3A3F55">Please keep this email for your records.</p>
+${row('Plan', d.plan)}${row('Renewal', d.renewal)}${row('How to cancel', cancel)}${d.guarantee ? row('Money-back guarantee', d.guarantee) : ''}
+${button(billing, 'Manage or cancel your plan')}
+<p style="font-size:12px;color:#6B7089;line-height:1.5"><a href="${esc(terms)}" style="color:#6B7089">Terms of Service</a></p>`,
+    ),
+    idempotencyKey: 'purchase-' + createHash('sha256').update(to + text).digest('hex'),
   };
 }

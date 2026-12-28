@@ -27,14 +27,16 @@ export default async function Legal({ params }: P) {
   const name = process.env.COMPANY_LEGAL_NAME?.trim();
   const address = process.env.COMPANY_MAILING_ADDRESS?.trim();
   const state = process.env.COMPANY_GOVERNING_STATE?.trim();
-  // Until the owner supplies these facts, keep the policies explicitly in draft.
+  const phone = process.env.COMPANY_PHONE?.trim();
+  // Until the owner supplies the name, address and state, keep the policies explicitly in draft.
   const src = legalDocs[doc]
     .split('\n')
-    .filter(line => state || !line.includes('[STATE]'))
+    .filter(line => (state || !line.includes('[STATE]')) && (phone || !line.includes('[PHONE]')))
     .join('\n')
     .replaceAll('[COMPANY LEGAL NAME]', name || 'the operator of Wrenstep')
     .replaceAll('[ADDRESS]', address || 'Mailing address pending')
     .replaceAll('[STATE]', state || '')
+    .replaceAll('[PHONE]', phone || '')
     .replaceAll('{{SUPPORT_EMAIL}}', brand.supportEmail);
   return (
     <div className="container-x max-w-3xl py-14">

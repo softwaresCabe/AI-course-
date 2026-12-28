@@ -4,7 +4,9 @@
 //
 //   Every page × viewport: no JS errors, no sideways scroll, no squashed or zero-size form fields and
 //   buttons, no critical accessibility problems (axe-core).
-//   Every sign-up form: forces an API error, a rate limit and a network failure, then checks that the
+//   Every slide of the first lesson: no text cut off by the slide box.
+//   Lesson feedback and "Report a problem": a dropped connection shows an error and lets you try again.
+//   Every sign-up and waitlist form: forces an API error, a rate limit and a network failure, then checks that the
 //   email box stays full width, can be edited and resubmitted, and that the error is announced.
 //
 // Usage: npm run test:ui            (starts `next start` on UI_PORT, default 3101, if a build exists, else `next dev`)
@@ -14,9 +16,11 @@
 // Uses the Chrome already installed on the machine (GitHub runners have it), so no browser download.
 
 import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import pg from 'pg';
 import { chromium } from 'playwright-core';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,10 +39,17 @@ const free = JSON.parse(fs.readFileSync(path.join(root, 'content/courses/ai-quic
 const firstLesson = `/learn/${free.slug}/${free.lessons[0].slug}`;
 const guide = fs.readdirSync(path.join(root, 'content/guides')).find((f) => f.endsWith('.md'))?.replace(/\.md$/, '');
 
-const PAGES = ['/', '/login', '/pricing', '/courses', `/courses/${free.slug}`, firstLesson, '/guides', ...(guide ? [`/guides/${guide}`] : []), '/teams', '/founding', '/legal/terms', '/this-page-does-not-exist'];
-
 // Pages with the email sign-up form, and which one to use on each.
 const SIGNUP_FORMS = ['/login', '/', firstLesson];
+// Pages with the waitlist form: the founding page and a coming-soon course.
+const soonCourse = fs.readdirSync(path.join(root, 'content/courses')).find((d) => {
+  const f = path.join(root, 'content/courses', d, 'course.json');
+  return fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).status === 'soon';
+});
+const WAITLIST_FORMS = ['/founding', ...(soonCourse ? [`/courses/${soonCourse}`] : [])];
+const PAGES = ['/', '/login', '/pricing', '/courses', `/courses/${free.slug}`, firstLesson, '/guides', ...(guide ? [`/guides/${guide}`] : []), '/teams', ...WAITLIST_FORMS, '/legal/terms', '/this-page-does-not-exist'];
+const SIGNUP = { kind: 'sign-up', input: '#email-start', api: '**/api/auth/login' };
+const WAITLIST = { kind: 'waitlist', input: '#waitlist-email', api: '**/api/waitlist' };
 const FAILURES = [
   { name: 'invalid email', fulfill: { status: 400, body: { error: 'Please enter a valid email.' } } },
   { name: 'rate limited', fulfill: { status: 429, body: { error: 'We just sent you a link. Check your inbox (and spam) or try again in a few minutes.' } } },
@@ -89,6 +100,7 @@ async function startServer() {
     const db = new URL(process.env.UI_DATABASE_URL);
     if (!['127.0.0.1', 'localhost'].includes(db.hostname) || db.pathname !== '/wrenstep_ui') throw new Error('Use a local wrenstep_ui database');
     env.DATABASE_URL = db.href;
+    env.SESSION_SECRET ||= 'ui-check-only'; // the production build refuses to sign anyone in without one
   }
   const prod = !!env.DATABASE_URL && process.env.UI_DEV !== '1' && fs.existsSync(path.join(root, '.next/BUILD_ID'));
   log(`Starting next ${prod ? 'start (production build)' : 'dev'} on :${PORT}`);
@@ -181,16 +193,16 @@ async function checkPage(ctx, vp, url) {
 }
 
 // ---------- sign-up form error states ----------
-async function checkSignupForm(ctx, vp, url, failure) {
+async function checkEmailForm(ctx, vp, url, failure, target) {
   const page = await ctx.newPage();
-  const label = `${vp.name} ${url} sign-up after "${failure.name}"`;
-  await page.route('**/api/auth/login', (route) => {
+  const label = `${vp.name} ${url} ${target.kind} after "${failure.name}"`;
+  await page.route(target.api, (route) => {
     if (failure.abort) return route.abort('internetdisconnected');
     const f = failure.fulfill;
     return route.fulfill({ status: f.status, contentType: f.contentType || 'application/json', body: typeof f.body === 'string' ? f.body : JSON.stringify(f.body) });
   });
   await open(page, url);
-  const input = page.locator('#email-start');
+  const input = page.locator(target.input);
   await input.scrollIntoViewIfNeeded();
   const before = await input.boundingBox();
   const form = input.locator('xpath=ancestor::form');
@@ -229,6 +241,71 @@ async function checkSignupSuccess(ctx, vp, url) {
   await page.close();
 }
 
+// ---------- lesson slides ----------
+async function checkSlides(ctx, vp) {
+  const page = await ctx.newPage();
+  await open(page, firstLesson);
+  const slide = page.getByTestId('slide');
+  const cut = [];
+  for (let i = 1; i <= free.lessons[0].slides.length; i++) {
+    await page.getByRole('button', { name: `Slide ${i}`, exact: true }).click();
+    await page.waitForTimeout(100);
+    const over = await slide.evaluate((box) => {
+      const b = box.getBoundingClientRect();
+      return Math.round(Math.max(...[...box.firstElementChild.children].map((el) => el.getBoundingClientRect()).map((r) => Math.max(r.bottom - b.bottom, b.top - r.top, r.right - b.right))));
+    });
+    if (over > 0) cut.push(`slide ${i} by ${over}px`);
+  }
+  const ok = check(cut.length === 0, `${vp.name} ${firstLesson} slides fit their box${cut.length ? ': cut off on ' + cut.join(', ') : ''}`);
+  if (!ok) await shot(page, `${vp.name}-slides`);
+  await page.close();
+}
+
+// ---------- signed-in forms when the connection drops ----------
+/** Sign in with a one-time link: from the API in dev, or straight from the local test database in production mode. */
+async function signIn(page, email) {
+  let link;
+  if (process.env.UI_DATABASE_URL) {
+    const token = crypto.randomBytes(32).toString('base64url');
+    const db = new pg.Client({ connectionString: process.env.UI_DATABASE_URL });
+    await db.connect();
+    await db.query("INSERT INTO login_tokens(token_hash,email,next_path,expires_at) VALUES ($1,$2,'/dashboard',now()+interval '10 minutes')", [
+      crypto.createHash('sha256').update(token).digest('hex'),
+      email,
+    ]);
+    await db.end();
+    link = `/auth/verify?token=${token}`;
+  } else {
+    const res = await fetch(BASE + '/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+    const { devLink } = await res.json();
+    if (!devLink) return false; // a real server (UI_BASE_URL): never sign in there
+    const u = new URL(devLink);
+    link = u.pathname + u.search;
+  }
+  await open(page, link);
+  return true;
+}
+
+async function checkFeedbackOffline(ctx, vp) {
+  const page = await ctx.newPage();
+  if (!(await signIn(page, `ui+feedback-${vp.name}${Date.now()}@example.com`))) {
+    log(`  - ${vp.name} feedback checks skipped (can't sign in to this server)`);
+    return page.close();
+  }
+  await open(page, firstLesson);
+  await page.route('**/api/feedback', (route) => route.abort('internetdisconnected'));
+  const card = page.getByTestId('lesson-feedback');
+  await card.getByRole('button', { name: /Yes/ }).click();
+  let ok = check(await card.getByRole('alert').waitFor({ timeout: 10_000 }).then(() => true, () => false), `${vp.name} lesson feedback offline: error message shown`);
+  await page.getByRole('button', { name: /Report a problem with slide 1/ }).click();
+  const form = page.locator('form', { has: page.getByLabel('What’s wrong?') });
+  await form.getByRole('button', { name: 'Send report' }).click();
+  ok = check(await form.getByRole('alert').waitFor({ timeout: 10_000 }).then(() => true, () => false), `${vp.name} problem report offline: error message shown`) && ok;
+  ok = check(await form.getByRole('button', { name: 'Send report' }).isEnabled({ timeout: 2_000 }).catch(() => false), `${vp.name} problem report offline: can be sent again`) && ok;
+  if (!ok || ALL_SHOTS) await shot(page, `${vp.name}-feedback-offline`);
+  await page.close();
+}
+
 // ---------- main ----------
 async function main() {
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -237,15 +314,20 @@ async function main() {
   await waitForServer();
   const browser = await chromium.launch({ channel: process.env.UI_BROWSER_CHANNEL || 'chrome' });
   try {
-    for (const vp of VIEWPORTS) {
+    // Both sizes run at the same time (separate browser contexts), which roughly halves the run.
+    // Every line names its size, so the mixed output stays readable.
+    await Promise.all(VIEWPORTS.map(async (vp) => {
       const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, reducedMotion: 'reduce' });
       log(`\nPages (${vp.name} ${vp.width}×${vp.height})`);
       for (const url of PAGES) await checkPage(ctx, vp, url);
+      await checkSlides(ctx, vp);
       log(`\nSign-up form error states (${vp.name})`);
-      for (const url of SIGNUP_FORMS) for (const f of FAILURES) await checkSignupForm(ctx, vp, url, f);
+      for (const url of SIGNUP_FORMS) for (const f of FAILURES) await checkEmailForm(ctx, vp, url, f, SIGNUP);
+      for (const url of WAITLIST_FORMS) for (const f of FAILURES) await checkEmailForm(ctx, vp, url, f, WAITLIST);
       await checkSignupSuccess(ctx, vp, '/login');
+      await checkFeedbackOffline(ctx, vp); // last: it signs this browser in
       await ctx.close();
-    }
+    }));
   } finally {
     await browser.close();
   }

@@ -61,7 +61,7 @@ node scripts/build-content.mjs --only <course-slug>
 1. **Database:** Fly Managed Postgres. `fly mpg create`, then `fly mpg attach` sets `DATABASE_URL`. Any Postgres works. The schema applies itself on first request, or run `npm run db:init`.
 2. **Stripe:** `npm run stripe:setup` creates the products, the three prices (from `lib/brand.ts`), the Founding coupon and a Customer Portal configuration, then prints the env lines to add. It refuses a live key unless you pass `--live`. Add `--webhook-url https://<domain>/api/stripe/webhook` to also create the webhook endpoint with the right events. Check the whole billing flow in test mode with `npm run test:stripe` (needs the Stripe CLI; see `ops/runbooks/billing.md`).
 3. **Resend:** verify your domain and get `RESEND_API_KEY`.
-4. **Anthropic:** get `ANTHROPIC_API_KEY`. The tutor and grader default to `claude-opus-5-5`. Set `TUTOR_MODEL` and/or `TUTOR_OVERFLOW_MODEL` to cheaper models to lower costs; see `company/unit-economics.md`.
+4. **Anthropic:** get `ANTHROPIC_API_KEY`. The tutor defaults to `claude-sonnet-5-5` and the project grader to `claude-opus-5-5`. Set `TUTOR_MODEL` and/or `TUTOR_OVERFLOW_MODEL` to cheaper models to lower costs; see `company/unit-economics.md`.
 5. **Fly.io:** `fly apps create`, import the secrets, `fly deploy`, then point the domain at it. Step by step in `ops/runbooks/hosting.md` (`Dockerfile`, `fly.toml`; merges to `main` auto-deploy once `FLY_API_TOKEN` is set).
 6. **Optional:**
    - Run `npm run voice` locally with ElevenLabs keys to generate the narration MP3s, then commit `public/audio` and `content/audio-manifest.json`.
@@ -89,4 +89,4 @@ Apply the frozen baseline and numbered migrations with `npm run db:init` against
 - Add a new numbered file under `db/migrations/` for each schema change. The runner verifies checksums for the baseline and previously applied files. Run `node scripts/check-migration.mjs` with a staging DATABASE_URL to rehearse an upgrade and repeat run in a temporary schema. The transaction rolls back.
 - `node --env-file=.env.local scripts/grader-check.mjs` makes three billable model calls using synthetic work. Stop other dev servers in the same checkout first.
 - For production UI checks, set `UI_DATABASE_URL` to a disposable local database named `wrenstep_ui`. The CI job provisions one. Without it the UI suite runs in development mode.
-- Configure `COMPANY_LEGAL_NAME`, `COMPANY_MAILING_ADDRESS` and `COMPANY_GOVERNING_STATE` on the server. Only use confirmed public details. Until the state is provided, the draft omits the state-specific venue and governing-law clauses.
+- Configure `COMPANY_LEGAL_NAME`, `COMPANY_MAILING_ADDRESS` and `COMPANY_GOVERNING_STATE` on the server. Only use confirmed public details. Until all three are set, each legal page says it is an unfinished draft, and until the state is set the Terms omit the governing-law and courts clauses. `COMPANY_PHONE` is optional and appears in the California notice.

@@ -34,6 +34,8 @@ The type definitions are in `lib/content/types.ts`. **Read them.** To validate o
 node scripts/build-content.mjs --only <course-slug>
 ```
 
+A drafted course that is still `"status": "soon"` is only checked in full with `--full` added to that command. Without it, missing slides, quizzes or exam questions go unnoticed.
+
 Fix every ERROR. Treat warnings as strong suggestions.
 
 ## course.json fields

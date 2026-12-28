@@ -1,6 +1,4 @@
-> Draft: not yet reviewed by a lawyer.
-
-*Last updated: December 15, 2026*
+*Effective and last updated: December 22, 2026*
 
 Wrenstep teaches AI skills, and we use AI to do it. This page explains where AI is involved and what to watch out for.
 

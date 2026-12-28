@@ -1,6 +1,4 @@
-> Draft: not yet reviewed by a lawyer.
-
-*Last updated: December 15, 2026*
+*Effective and last updated: December 22, 2026*
 
 This Privacy Policy explains how **[COMPANY LEGAL NAME]** ("Wrenstep," "we," "us") collects, uses, shares and protects personal information when you use our website, courses, AI tutor, certificates and related services (the "Service").
 
@@ -29,6 +27,7 @@ This Privacy Policy explains how **[COMPANY LEGAL NAME]** ("Wrenstep," "we," "us
 **Information collected automatically**
 
 - **Activity records:** actions such as signing up, viewing a lesson, sending a tutor message or starting checkout, with the time, and linked to your account if you're signed in. We also count your daily AI messages to apply usage limits.
+- **Sign-in protection:** when you ask for a sign-in link, we store a scrambled (hashed) version of your IP address with the request, so we can limit abuse.
 - **Referral and campaign information:** the referral code or campaign tags in the link that brought you here.
 - **Technical data:** our hosting and error-monitoring providers process data such as IP address, browser type, the page requested and error details to deliver and protect the Service. We've set our error monitoring not to attach IP addresses or account details by default.
 
@@ -44,6 +43,8 @@ Please don't put sensitive information into the tutor, exercises, projects or fe
 | Lesson progress and drafts | Browser storage | Saves your progress while signed out, and your unsent exercise, quiz and exam answers on your device | Until submitted, moved to your account or cleared by you |
 
 The referral and campaign cookies are set only if your link contains those codes. We don't use third-party advertising or analytics cookies. You can block or clear cookies and storage in your browser, but you need the session cookie to stay signed in. Stripe sets its own cookies on its checkout and billing pages.
+
+**Do Not Track.** We don't track you across other companies' websites, and we don't let advertisers or data brokers collect information about you on ours. Because of that, the Service works the same way whether or not your browser sends a "Do Not Track" or Global Privacy Control signal.
 
 ## How we use information
 
@@ -69,7 +70,7 @@ We don't make decisions that have legal or similarly significant effects on you 
 - **Tutor chats and exercise feedback:** we don't save the text in our database. We record that a message was sent, the lesson it related to and how much AI processing it used.
 - **Certificate projects:** we save your submission and score with your exam attempt, so we can review grades and investigate misconduct.
 
-**What Anthropic keeps.** Anthropic acts as our service provider. Under its commercial terms, it doesn't train its models on this data. Its [published policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) is to delete API inputs and outputs within 30 days. It may keep them longer where the law requires or to enforce its usage policy, including up to 2 years for content flagged as a violation.
+**What Anthropic keeps.** Anthropic acts as our service provider. Under its commercial terms, it doesn't train its models on this data. Its [published policy](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) is to delete API inputs and outputs within 30 days. It may keep them longer where the law requires or to enforce its usage policy, including up to 2 years for content flagged as a violation, and up to 7 years for the related safety scores.
 
 **Running the company.** We also use AI assistants to help with work such as analyzing usage, reviewing learner feedback and drafting support replies. They may process personal information for those tasks.
 
@@ -84,6 +85,7 @@ We **don't sell** personal information, and we don't share it for cross-context 
 | Provider | What it does | Information involved |
 |---|---|---|
 | **Fly.io** | Hosts our app and database (primary region: California, US) | All data in the Service, and connection data such as IP addresses |
+| **Tigris** | Stores backup copies of our database | All data in our database |
 | **Stripe** | Payments, subscriptions, invoices and fraud prevention | Email, name, billing and payment details |
 | **Anthropic** | AI tutor, exercise feedback, project grading and internal AI assistance | Text you submit and lesson context; information needed for internal tasks |
 | **Resend** | Sends our emails | Email address and message content, including your name on certificate emails |
