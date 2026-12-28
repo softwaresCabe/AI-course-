@@ -84,7 +84,7 @@ Volumes and difficulty aren't listed here on purpose. **Pull them from a keyword
 
 ## 5. 50-article backlog
 
-G1–G8 are written and live (`content/guides/`). Priority: **P1** = next 4 weeks, **P2** = weeks 5–8, **P3** = weeks 9–13+. "Hub" marks the cluster hub.
+G1–G10 are written and live (`content/guides/`). Priority: **P1** = next 4 weeks, **P2** = weeks 5–8, **P3** = weeks 9–13+. "Hub" marks the cluster hub.
 
 | # | Slug (proposed) | Working title | Target keyword | Intent | Cluster | Funnel course | Priority |
 |---|---|---|---|---|---|---|---|
@@ -96,8 +96,8 @@ G1–G8 are written and live (`content/guides/`). Priority: **P1** = next 4 week
 | G6 | `claude-md-agents-md-guide` | CLAUDE.md and AGENTS.md: Context Files That Work | claude.md | I | 9 (Hub) | ai-coding-assistants | ✅ Live |
 | G7 | `what-is-rag` | What Is RAG? A Practical Guide with Postgres | what is rag | I | 12 (Hub) | rag-pgvector | ✅ Live |
 | G8 | `llm-structured-output-json` | Reliable JSON from LLMs: Schemas, Tools and Zod | llm structured output | I | 10 (Hub) | llm-apis-101 | ✅ Live |
-| G9 | `what-not-to-share-with-ai-at-work` | What Not to Share with AI at Work (and What to Do Instead) | what not to share with chatgpt | I | 6 | ai-quickstart | P1 |
-| G10 | `few-shot-prompting-examples` | Few-Shot Prompting: Why Examples Beat Adjectives | few shot prompting | I | 1 | prompting-that-works | P1 |
+| G9 | `what-not-to-share-with-ai-at-work` | What Not to Share with AI at Work (and What to Do Instead) | what not to share with chatgpt | I | 6 | ai-safe-at-work | ✅ Live |
+| G10 | `few-shot-prompting-examples` | Few-Shot Prompting: Why Examples Beat Adjectives | few shot prompting | I | 1 | prompting-that-works | ✅ Live |
 | G11 | `chat-with-pdf-ai` | How to Ask AI Questions About Your Own Documents | chat with pdf ai | I | 4 | ai-quickstart | P1 |
 | G12 | `what-to-automate-with-ai` | What to Automate with AI First: The 3-Question Audit | automate tasks with ai | I | 7 (Hub) | no-code-ai-automation | P1 |
 | G13 | `custom-gpt-instructions` | How to Write Custom GPT Instructions That Hold Up | custom gpt instructions | I | 8 (Hub) | custom-ai-assistants | P1 |

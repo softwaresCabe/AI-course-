@@ -98,7 +98,7 @@ Ten minutes of checking. One deck that won't fall apart when someone in the room
 - **Asking the AI to check itself.** "Are you sure?" can produce a confident yes or an unnecessary reversal. Verification needs an outside source.
 - **Trusting a link because it exists.** Real URLs can still be misquoted. Read the part that supports the claim.
 - **Checking only what looks wrong.** The most dangerous errors are the plausible ones. Use the three-category checklist, not your gut.
-- **Pasting sensitive data to "verify."** Don't paste confidential documents into tools your company hasn't approved just to fact-check them.
+- **Pasting sensitive data to "verify."** Don't paste confidential documents into tools your company hasn't approved just to fact-check them. Here's [what to keep out of AI tools at work](/guides/what-not-to-share-with-ai-at-work).
 - **Over-correcting into never using AI.** The goal isn't distrust. It's calibrated trust: use AI for drafts, structure and ideas, and verify the facts.
 
 ## Make it a habit

@@ -82,7 +82,7 @@ Here are two product descriptions in the style I want:
 Match their length, structure and tone. Write one for: [PRODUCT + KEY FACTS]
 ```
 
-This is called **few-shot prompting**. Two tips: pick examples on *different* topics so the AI copies the style rather than the content, and always supply the facts yourself.
+This is called **few-shot prompting**. Two tips: pick examples on *different* topics so the AI copies the style rather than the content, and always supply the facts yourself. Our [few-shot prompting guide](/guides/few-shot-prompting-examples) has templates for matching a style and for sorting data.
 
 ### 2. Make the AI ask you questions first
 
@@ -141,7 +141,7 @@ Keep the prompts that work in a document (a personal **prompt library**). After 
 ## Pitfalls to avoid
 
 - **Assuming the AI knows your situation.** It doesn't know your company, your boss or your project unless you tell it, or unless you're using a tool your company has set up with that context.
-- **Putting sensitive data in the context.** Context is powerful, but don't paste personal data, credentials or confidential numbers into tools your company hasn't approved. Use placeholders.
+- **Putting sensitive data in the context.** Context is powerful, but don't paste personal data, credentials or confidential numbers into tools your company hasn't approved. Use placeholders, and see [how to redact before you paste](/guides/what-not-to-share-with-ai-at-work).
 - **Trusting confident output.** A well-written answer can still contain wrong facts. Verify numbers, names and claims before you use them.
 - **Chasing magic phrases.** Tricks come and go as models change. Clear briefing keeps working.
 
