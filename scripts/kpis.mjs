@@ -52,6 +52,11 @@ const k = {
                     AND name IN ('signup','lesson_completed','paywall_view','checkout_started','subscription_started','certificate_issued','tutor_off_topic')
                   GROUP BY name`)).map((r) => [r.name, r.n]),
   ),
+  // One row per campaign link, e.g. a creator's utm_campaign. "subscribed" counts people who ever started a paid plan.
+  campaigns_90d: (await query(`SELECT u.utm->>'utm_source' AS source, u.utm->>'utm_medium' AS medium, u.utm->>'utm_campaign' AS campaign,
+                    count(*)::int AS signups, count(*) FILTER (WHERE EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = u.id))::int AS subscribed
+                  FROM users u WHERE u.created_at > now() - interval '90 days' AND u.utm->>'utm_campaign' IS NOT NULL
+                  GROUP BY 1,2,3 ORDER BY subscribed DESC, signups DESC LIMIT 50`)),
   signup_sources_30d: Object.fromEntries(
     (await query(`SELECT coalesce(utm->>'utm_source', CASE WHEN referred_by IS NOT NULL THEN 'referral' ELSE 'direct/organic' END) AS src, count(*)::int AS n
                   FROM users WHERE created_at > now() - interval '30 days' GROUP BY 1 ORDER BY n DESC`)).map((r) => [r.src, r.n]),

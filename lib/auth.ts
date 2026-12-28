@@ -5,6 +5,7 @@ import { cache } from 'react';
 import { cookies } from 'next/headers';
 import { q, q1, track, transaction } from './db';
 import { brand } from './brand';
+import type { Attribution } from './attribution';
 
 export const SESSION_COOKIE = 'ss_session';
 const SESSION_DAYS = 30;
@@ -58,7 +59,7 @@ export function safeNextPath(nextPath: string | null | undefined): string {
 }
 
 /** Create a one-time magic sign-in link (valid 30 minutes). */
-export async function createLoginLink(email: string, nextPath = '/dashboard', source?: string | null) {
+export async function createLoginLink(email: string, nextPath = '/dashboard', source?: string | null, from?: Attribution) {
   const token = crypto.randomBytes(32).toString('base64url');
   const safeNext = safeNextPath(nextPath);
   const digest = source ? hmac(source) : null;
@@ -70,28 +71,33 @@ export async function createLoginLink(email: string, nextPath = '/dashboard', so
              count(*) FILTER (WHERE source_digest=$2)::int AS source, count(*)::int AS total
       FROM login_tokens WHERE expires_at > now()+interval '20 minutes'`, [email, digest]);
     if (!recent || recent.recipient >= 3 || recent.source >= 30 || recent.total >= 1000) return null;
-    await q(`INSERT INTO login_tokens(token_hash,email,next_path,expires_at,source_digest)
-      VALUES ($1,$2,$3,now()+interval '30 minutes',$4)`, [sha256(token), email, safeNext, digest]);
+    await q(`INSERT INTO login_tokens(token_hash,email,next_path,expires_at,source_digest,referred_by,utm)
+      VALUES ($1,$2,$3,now()+interval '30 minutes',$4,$5,$6)`, [sha256(token), email, safeNext, digest, from?.ref ?? null, from?.utm ? JSON.stringify(from.utm) : null]);
     return `${brand.url}/auth/verify?token=${token}`;
   });
 }
 
-/** Consume a magic-link token; creates the user on first sign-in. */
-export async function consumeLoginToken(token: string, extras: { ref?: string | null; utm?: unknown } = {}) {
-  const row = await q1<{ email: string; next_path: string }>(
-    'UPDATE login_tokens SET used_at = now() WHERE token_hash = $1 AND used_at IS NULL AND expires_at > now() RETURNING email, next_path',
+/**
+ * Consume a magic-link token; creates the user on first sign-in. The signup source saved with the
+ * token wins; `opened` (cookies of the browser that opened the email) is only a fallback.
+ */
+export async function consumeLoginToken(token: string, opened?: Attribution) {
+  const row = await q1<{ email: string; next_path: string; referred_by: string | null; utm: Record<string, string> | null }>(
+    'UPDATE login_tokens SET used_at = now() WHERE token_hash = $1 AND used_at IS NULL AND expires_at > now() RETURNING email, next_path, referred_by, utm',
     [sha256(token)],
   );
   if (!row) return null;
+  const ref = row.referred_by ?? opened?.ref ?? null;
+  const utm = row.utm ?? opened?.utm ?? null;
   let user = await q1<User>('SELECT * FROM users WHERE email = $1', [row.email]);
   let isNew = false;
   if (!user) {
     isNew = true;
     user = await q1<User>(
       'INSERT INTO users (email, referral_code, referred_by, utm) VALUES ($1, $2, $3, $4) ON CONFLICT (email) DO UPDATE SET email = EXCLUDED.email RETURNING *',
-      [row.email, code(8), extras.ref || null, extras.utm ? JSON.stringify(extras.utm) : null],
+      [row.email, code(8), ref, utm ? JSON.stringify(utm) : null],
     );
-    await track('signup', { ref: extras.ref || null, utm: extras.utm || null }, user!.id);
+    await track('signup', { ref, utm }, user!.id);
   }
   await q('UPDATE users SET last_seen_at = now() WHERE id = $1', [user!.id]);
   return { user: user!, next: row.next_path || '/dashboard', isNew };

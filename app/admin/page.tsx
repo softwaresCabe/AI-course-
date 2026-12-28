@@ -49,6 +49,12 @@ export default async function Admin() {
   const sources = await q<{ src: string; n: number }>(
     "SELECT coalesce(utm->>'utm_source', CASE WHEN referred_by IS NOT NULL THEN 'referral' ELSE 'direct/organic' END) AS src, count(*)::int AS n FROM users WHERE created_at > now() - interval '30 days' GROUP BY 1 ORDER BY n DESC",
   );
+  const campaigns = await q<{ source: string | null; campaign: string; signups: number; subscribed: number }>(
+    `SELECT u.utm->>'utm_source' AS source, u.utm->>'utm_campaign' AS campaign, count(*)::int AS signups,
+            count(*) FILTER (WHERE EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = u.id))::int AS subscribed
+     FROM users u WHERE u.created_at > now() - interval '90 days' AND u.utm->>'utm_campaign' IS NOT NULL
+     GROUP BY 1,2 ORDER BY subscribed DESC, signups DESC LIMIT 50`,
+  );
   const [pin, pout] = [Number(process.env.AI_PRICE_IN) || PRICES[TUTOR_MODEL]?.[0] || 4, Number(process.env.AI_PRICE_OUT) || PRICES[TUTOR_MODEL]?.[1] || 20];
   const pcr = Number(process.env.AI_PRICE_CACHE_READ) || PRICES[TUTOR_MODEL]?.[2] || pin * 0.1;
   const aiCost = (n(ai30?.i) * pin + n(ai30?.o) * pout + n(ai30?.cr) * pcr + n(ai30?.cw) * pin * 1.25) / 1e6;
@@ -117,6 +123,18 @@ export default async function Admin() {
               <li key={s.src} className="flex justify-between"><span>{s.src}</span><span className="tabular-nums font-semibold">{s.n}</span></li>
             ))}
             {sources.length === 0 && <li className="text-ink-mute">No signups yet.</li>}
+          </ul>
+        </div>
+        <div className="card p-6">
+          <h2 className="font-display font-bold">Campaign links (90d)</h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            {campaigns.map((c) => (
+              <li key={`${c.source}/${c.campaign}`} className="flex justify-between gap-4">
+                <span className="truncate">{c.campaign}{c.source ? ` · ${c.source}` : ''}</span>
+                <span className="shrink-0 tabular-nums font-semibold">{c.signups} signed up · {c.subscribed} subscribed</span>
+              </li>
+            ))}
+            {campaigns.length === 0 && <li className="text-ink-mute">No campaign signups yet.</li>}
           </ul>
         </div>
         <div className="card p-6">

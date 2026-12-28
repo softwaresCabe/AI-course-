@@ -121,7 +121,10 @@ async function main() {
   }
 
   log('\nSign-up with a magic link');
+  // The visitor followed a creator's link, then opens the email in a browser without those cookies.
+  jar.set('ss_utm', encodeURIComponent(JSON.stringify({ utm_source: 'youtube', utm_medium: 'creator', utm_campaign: 'e2e-creator' })));
   const login = await http('POST', '/api/auth/login', { email });
+  jar.delete('ss_utm');
   const loginBody = await json(login);
   if (!check(login.status === 200 && loginBody.devLink, 'login link issued')) throw new Error('cannot continue without a login link');
   // The link is built from NEXT_PUBLIC_SITE_URL; follow its path on the server under test.
@@ -234,6 +237,7 @@ async function main() {
     const admin = await http('GET', '/admin');
     const adminHtml = await admin.text();
     check(admin.status === 200 && adminHtml.includes('Course quality'), `admin shows the course quality section (${admin.status})`);
+    check(adminHtml.includes('e2e-creator'), 'signup source survives opening the email in another browser');
     check(adminHtml.includes(secret), 'admin shows the new private comment');
     check(adminHtml.includes('e2e slide report'), 'admin shows the open problem report');
     check(admin.headers.get('x-content-type-options') === 'nosniff', 'security headers are present');
