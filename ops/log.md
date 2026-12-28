@@ -2,6 +2,12 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-28: Monday check-in (scheduled)
+- Wrote `ops/checkins/2026-12-28.md`: 4 decisions (publish LoRA course, merge PR #49, database switch, who approves guides) and 20 items to approve (16 new, Batch 1 carried over).
+- Content check: 21 courses (19 live, 100 lessons), 8 guides, 0 errors; the LoRA course passes `--full`. KPIs, Sentry and uptime: n/a (no database access, no Sentry connector, site blocked by the sandbox network).
+- Left PR #49 (sign-in code) and PR #54 (guides) open for the owner.
+- Next: record the owner's answers; Wednesday build writes ML Foundations.
+
 ## 2026-12-25: Friday growth (scheduled)
 - Queued next week's batch in `marketing/queue/2026-12-28/`: 6 video scripts (S35–S40) and 8 LinkedIn posts (L21–L28), numbered for Monday. All drafts; nothing posted or sent.
 - Wrote 2 SEO guides (G9 what not to share with AI at work, G10 few-shot prompting). They are in a separate open pull request, "[ops] growth guides 2026-12-25", because merging to `main` now deploys to the public site and publishing guides needs the owner's OK. The run's instructions still said the site isn't hosted.
