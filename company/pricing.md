@@ -122,10 +122,12 @@ The goal is to unlock demand in lower-income markets without cannibalizing core 
 
    | Seats | Price per seat per year | Approval |
    |---|---|---|
-   | 3–24 | $300 (list) | None needed |
+   | 3–24 | $204 (list) | None needed |
    | 25–99 | $270 (−10%) | Founder |
    | 100+ | Custom, floor $225 (−25%) | Founder |
    | 2-year prepay | Additional −5% | Founder |
+
+   **Don't quote these volume tiers yet.** They were set against the old $300 list price, so they're above today's $204. New tiers need an owner decision.
 
 8. **Price changes for existing customers:** give at least 30 days' notice by email. Annual subscribers keep their price until renewal.
 9. **No per-deal discounting by agents.** Agents may only apply the standing discounts above. Anything else needs founder approval.

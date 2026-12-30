@@ -9,7 +9,7 @@ Usage:
 """
 import csv, copy, sys, os
 
-PRICE_M=29.0; PRICE_A=199.0; PRICE_F=149.0; PRICE_T=25.0; FOUNDING_CAP=1000
+PRICE_M=29.0; PRICE_A=199.0; PRICE_F=149.0; PRICE_T=17.0; FOUNDING_CAP=1000
 
 def step(m, sched):
     for (a,b,v) in sched:

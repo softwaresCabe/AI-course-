@@ -177,11 +177,11 @@ M1 = public launch month. Planning assumption: Q1 2027. The figures are base-cas
 | M0 (pre-launch) | 14 courses live, tutor + certificates working, Stripe live, legal pages published | Waitlist ≥ 2,000 (target), 20 guides, 10+ affiliates signed | — | — | (setup costs) |
 | **M1** | Launch | ~20k visitors, ~1,200 signups | **~69** | **~$1.3k** | ~-$8.4k (incl. ~$5k one-time launch costs) |
 | **M3** | +2 courses (first waitlist winners) | Referral program live | **~116** | **~$2.1k** | ~-$2.6k |
-| **M6** | 20 courses; Teams dashboard v1 | First ~36 team seats; regional pricing test | **~253** | **~$4.9k** | ~break-even |
-| **M9** | 23 courses; lesson freshness SLA of ≤ 14 days after major product changes | Monthly net turns positive | **~460** | **~$9.1k** | ~+$0.3k |
-| **M12** | ~26 courses (14 + 1 per month minimum) | ~34k visitors/mo, ~2k signups/mo, ~216 team seats | **~747** | **~$15.1k** (≈ $181k ARR) | ~+$5.5k |
+| **M6** | 20 courses; Teams dashboard v1 | First ~36 team seats; regional pricing test | **~253** | **~$4.6k** | ~-$0.5k |
+| **M9** | 23 courses; lesson freshness SLA of ≤ 14 days after major product changes | Monthly net close to break-even (positive in M10) | **~460** | **~$8.3k** | ~-$0.5k |
+| **M12** | ~26 courses (14 + 1 per month minimum) | ~34k visitors/mo, ~2k signups/mo, ~216 team seats | **~747** | **~$13.4k** (≈ $160k ARR) | ~+$3.9k |
 
-Base-case 12-month totals: revenue ≈ **$79k**, cumulative net ≈ **-$9k** (low point of cash about -$4.4k in M3, plus pre-launch spend). The **conservative** case needs about **$17k of cumulative funding** (its cash low point) before turning positive around M18. **Recommendation: keep a $25k cash reserve before launch.**
+Base-case 12-month totals: revenue ≈ **$72k**, cumulative net ≈ **-$15k** (low point of cash about -$4.4k in M3, plus pre-launch spend). The **conservative** case needs about **$19k of cumulative funding** (its cash low point) before turning positive around M20. **Recommendation: keep a $25k cash reserve before launch.**
 
 ## 11. Key risks and mitigations
 

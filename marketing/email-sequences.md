@@ -393,7 +393,7 @@ Thanks for your interest in Wrenstep for {{company_name}}. Here's the rollout we
 - **Week 3, apply:** a 30-minute team show-and-tell. Everyone brings one workflow they've improved.
 - **Week 4, prove:** certificates, which you see in the admin dashboard.
 
-**Teams pricing:** $25 per seat per month, billed annually, minimum 3 seats. Every course, the AI tutor, all certificates, and an admin progress dashboard. The 14-day money-back guarantee applies.
+**Teams pricing:** $17 per seat per month, billed annually, minimum 3 seats. Every course, the AI tutor, all certificates, and an admin progress dashboard. The 14-day money-back guarantee applies.
 
 Want to talk it through? **→ [Book 20 minutes with me](/teams?utm_source=newsletter&utm_medium=email&utm_campaign=teams-nurture&utm_content=t1)**
 

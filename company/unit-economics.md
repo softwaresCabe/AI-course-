@@ -82,16 +82,16 @@ Platform base fees (Fly.io machines, Fly Managed Postgres plan, Resend plan) are
 
 | Per paid seat per month | **Pro monthly** | **Pro annual** | **Founding (yr 1)** | **Teams seat** |
 |---|---|---|---|---|
-| Revenue | $29.00 | $16.58 | $12.42 | $25.00 |
+| Revenue | $29.00 | $16.58 | $12.42 | $17.00 |
 | AI tutor | $0.83 | $0.83 | $0.83 | $0.50 |
 | Grading | $0.04 | $0.04 | $0.04 | $0.02 |
 | Hosting/DB/email | $0.20 | $0.20 | $0.20 | $0.20 |
-| Payments | $1.49 | $0.70 | $0.53 | $0.88 |
-| **Variable cost** | **$2.56** | **$1.77** | **$1.60** | **$1.60** |
-| **Contribution** | **$26.44** | **$14.81** | **$10.82** | **$23.40** |
-| **Contribution margin** | **91.2%** | **89.3%** | **87.1%** | **93.6%** |
+| Payments | $1.49 | $0.70 | $0.53 | $0.60 |
+| **Variable cost** | **$2.56** | **$1.77** | **$1.60** | **$1.32** |
+| **Contribution** | **$26.44** | **$14.81** | **$10.82** | **$15.68** |
+| **Contribution margin** | **91.2%** | **89.3%** | **87.1%** | **92.2%** |
 
-**Blended gross margin** in the model also includes free-user costs and refund fees. It comes to **87.6% (M3) → 90.3% (M12) → 90.9% (M24)** in the base case.
+**Blended gross margin** in the model also includes free-user costs and refund fees. It comes to **87.6% (M3) → 89.5% (M12) → 90.0% (M24)** in the base case.
 
 ---
 
@@ -130,7 +130,7 @@ Fully loaded with ~10 founder hours/week on growth (~$39k/yr at $75/h), base yea
 | Pro monthly | churn 8%/mo: $26.44 / 0.08 | **$331** | churn 11% | $240 |
 | Pro annual | renewal 55%: $177.7 / 0.45 | **$395** | renewal 40% | $296 |
 | Founding Member | yr 1 $129.8 + 55% × $395 | **$347** | renewal 40% | $248 |
-| Teams seat | renewal 85%, **capped at 3 years**: $280.8 × (1 + 0.85 + 0.85²) | **$722** (uncapped $1,872) | renewal 75%, 3-yr cap | $650 |
+| Teams seat | renewal 85%, **capped at 3 years**: $188.2 × (1 + 0.85 + 0.85²) | **$484** (uncapped $1,254) | renewal 75%, 3-yr cap | $435 |
 | **Blended self-serve** (45% monthly, 55% annual) | | **~$366** | | ~$265 |
 
 **LTV:CAC (base):**
@@ -144,9 +144,9 @@ Fully loaded with ~10 founder hours/week on growth (~$39k/yr at $75/h), base yea
 |---|---|---|
 | Pro monthly ($26.44/mo) | **1.1 mo** | 2.8 mo |
 | Pro annual ($14.81/mo normalized) | 2.0 mo on a P&L basis. **Day 0 on cash** ($199 collected upfront). | 5.1 mo (day 0 on cash) |
-| Teams seat ($23.40/mo) | ~0.2 mo | ~2.1 mo (day 0 on cash, annual invoice) |
+| Teams seat ($15.68/mo) | ~0.3 mo | ~3.2 mo (day 0 on cash, annual invoice) |
 
-**Break-even volume:** fixed opex of ~$8.0k/mo (base, M7–12, incl. a $3k founder draw) ÷ ~$18.2 blended contribution per paid seat (M12 ARPU $20.18 × 90.3%) ≈ **440 paid seats**. The base case reaches this in **month 9**.
+**Break-even volume:** fixed opex of ~$8.0k/mo (base, M7–12, incl. a $3k founder draw) ÷ ~$16.0 blended contribution per paid seat (M12 ARPU $17.87 × 89.5%) ≈ **500 paid seats**. The base case reaches this in **month 10**.
 
 ---
 
@@ -169,7 +169,7 @@ churned_t       = refunds_t + round(monthly_subs_{t−1} × monthly_churn)
                 + annual non-renewals (cohorts hitting a 12-month anniversary × (1 − annual_renewal))
                 + team non-renewals (seat cohorts at anniversary × (1 − team_renewal))
 active_paid_t   = active_paid_{t−1} + new_paid_t − churned_t
-mrr_t           = monthly_subs × $29 + Σ annual cohort × price/12 ($149 or $199) + team_seats × $25
+mrr_t           = monthly_subs × $29 + Σ annual cohort × price/12 ($149 or $199) + team_seats × $17
 arr_t           = mrr_t × 12
 cogs_t          = individual paid × (msgs × $/msg + grading) + team seats × (45 × $/msg + $0.024)
                 + active_paid × $0.20 hosting + payment fees (4.1% + $0.30 per charge, monthly-normalized; Teams 3.5%)
@@ -219,20 +219,22 @@ Revenue is **recognized monthly** (annual plans contribute price/12). Cash is be
 
 ## 5. Results summary
 
+*Re-run 2026-12-30 with Teams at $17/seat (was $25). Seat volumes are unchanged, so this shows the cost of the lower price without any extra seats it might win.*
+
 | | Conservative | **Base** | Aggressive |
 |---|---|---|---|
 | Paid seats M12 (of which Teams) | 152 (60) | **747 (216)** | 2,270 (475) |
-| MRR M12 / ARR run-rate | $3.2k / $39k | **$15.1k / $181k** | $44.8k / $538k |
+| MRR M12 / ARR run-rate | $2.8k / $33k | **$13.4k / $160k** | $41.0k / $492k |
 | Paid seats M24 (of which Teams) | 634 (403) | **2,625 (903)** | 9,095 (2,013) |
-| MRR M24 / ARR run-rate | $14.6k / $175k | **$55.9k / $671k** | $196.6k / $2.36M |
-| Revenue Y1 / Y2 | $17k / $108k | **$79k / $419k** | $225k / $1.42M |
-| Net Y1 / Y2 | −$28.5k / +$15.1k | **−$8.7k / +$164.8k** | +$28.4k / +$798.6k |
-| First month with positive net | M18 | **M9** | M6 |
-| Lowest cumulative cash (after launch) | **−$17.0k** (M9) | −$4.4k (M3) | never negative |
-| Cash at M24 (before taxes and deferred-revenue considerations) | $60k | **$404k** | $1.65M |
-| Blended ARPU M12 | $21.31 | **$20.18** | $19.75 |
+| MRR M24 / ARR run-rate | $11.4k / $136k | **$48.7k / $584k** | $180.5k / $2.17M |
+| Revenue Y1 / Y2 | $15k / $86k | **$72k / $364k** | $209k / $1.30M |
+| Net Y1 / Y2 | −$30.1k / −$6.7k | **−$15.4k / +$112.5k** | +$12.6k / +$682.6k |
+| First month with positive net | M20 | **M10** | M8 |
+| Lowest cumulative cash (after launch) | **−$19.3k** (M9) | −$4.4k (M3) | never negative |
+| Cash at M24 (before taxes and deferred-revenue considerations) | $17k | **$299k** | $1.42M |
+| Blended ARPU M12 | $18.15 | **$17.87** | $18.07 |
 
-**Funding need:** the conservative case troughs at about −$17k, plus pre-launch spend. **Recommend a $25k reserve** before launch. Note that cash includes customer prepayments. Refund exposure on annual plans is limited to the 14-day window, but **don't spend deferred revenue on fixed commitments.**
+**Funding need:** the conservative case troughs at about −$19k, plus pre-launch spend. **Recommend a $25k reserve** before launch. Note that cash includes customer prepayments. Refund exposure on annual plans is limited to the 14-day window, but **don't spend deferred revenue on fixed commitments.**
 
 ---
 
@@ -262,32 +264,32 @@ The honest expectation, given the numbers above, is that paid search/social will
 
 ## 7. Sensitivity: the levers that matter most
 
-Each lever is moved **±20%** with everything else held at base. Baseline: **M24 ARR $670.5k; 24-month cumulative net $156.1k.**
+Each lever is moved **±20%** with everything else held at base. Baseline: **M24 ARR $583.8k; 24-month cumulative net $97.1k.**
 
 | Lever (±20%) | M24 ARR at −20% / +20% | 24-mo cumulative net at −20% / +20% | Swing in cumulative net |
 |---|---|---|---|
-| **Price realized (ARPU)**: discounts, regional mix, plan mix | $591k / $750k | $98k / $215k | **$117k** |
-| **Free → paid conversion** | $580k / $760k | $104k / $210k | **$107k** |
-| **Traffic (visitors)** | $580k / $760k | $104k / $210k | **$106k** |
-| **Visitor → signup** | $580k / $760k | $104k / $210k | **$106k** |
-| **Teams seats sold** | $617k / $725k | $121k / $192k | **$71k** |
-| Monthly-plan churn (6.4% / 9.6%) | $691k / $653k | $167k / $146k | $21k |
-| Annual share of new paid (44% / 66%) | $674k / $667k | $169k / $145k | $24k (see note) |
-| Annual renewal (44% / 66%) | $663k / $678k | $153k / $159k | $7k (mostly lands after M24) |
-| AI cost per tutor message | $671k / $671k | $160k / $153k | $7k |
-| Affiliate commission volume | $671k / $671k | $159k / $153k | $6k |
+| **Price realized (ARPU)**: discounts, regional mix, plan mix | $504k / $664k | $39k / $156k | **$117k** |
+| **Free → paid conversion** | $494k / $674k | $45k / $151k | **$107k** |
+| **Traffic (visitors)** | $494k / $674k | $45k / $151k | **$106k** |
+| **Visitor → signup** | $494k / $674k | $45k / $151k | **$106k** |
+| **Teams seats sold** | $547k / $621k | $73k / $121k | **$48k** |
+| Monthly-plan churn (6.4% / 9.6%) | $604k / $566k | $108k / $87k | $21k |
+| Annual share of new paid (44% / 66%) | $588k / $580k | $110k / $86k | $24k (see note) |
+| Annual renewal (44% / 66%) | $576k / $591k | $94k / $100k | $7k (mostly lands after M24) |
+| AI cost per tutor message | $584k / $584k | $101k / $94k | $7k |
+| Affiliate commission volume | $584k / $584k | $100k / $94k | $6k |
 
 **Stress tests:**
 
 | Stress | Effect on 24-mo cumulative net |
 |---|---|
-| Tutor usage 3× (225 msgs/Pro/month) | $156k → **$129k**. Survivable. |
-| Wrong model or no caching (~$0.05/msg) | $156k → **$95k**. M24 COGS goes from $5.1k to $11.7k/mo. |
-| Founding offer gets a 90-day deadline | $156k → **$187k** (+$30k) |
+| Tutor usage 3× (225 msgs/Pro/month) | $97k → **$70k**. Survivable. |
+| Wrong model or no caching (~$0.05/msg) | $97k → **$36k**. M24 COGS goes from $4.8k to $11.5k/mo. |
+| Founding offer gets a 90-day deadline | $97k → **~$127k** (+$30k) |
 
 **What this tells us:**
 1. **Top-of-funnel × conversion × price are the business.** Traffic, signup rate, free→paid and realized price each move 24-month profit by about $100k+. The weekly operating rhythm (`kpis.md`) is built around these four.
-2. **Teams is the biggest "second engine."** ±20% of seats swings about $71k, and seats churn less.
+2. **Teams is the biggest "second engine."** ±20% of seats swings about $48k, and seats churn less.
 3. **AI cost is not a top lever** *if* routing and caching are in place. It becomes one only if they are misconfigured (stress test). Finance monitors cost per paid user weekly.
 4. **Annual share is a cash and retention lever, not a 24-month revenue lever.** Annual's normalized ARPU ($16.58) is lower than monthly ($29), so within 24 months more annual means slightly less recognized revenue. It means **more cash upfront** and better retention beyond month 24, which we only partly model. We keep promoting annual because bootstrapped cash and churn risk matter more than recognized revenue.
 5. **Discipline on discounts:** price realized is the #1 lever. Every unapproved discount comes straight out of the most sensitive line.

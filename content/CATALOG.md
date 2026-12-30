@@ -244,7 +244,7 @@ The source material for this track is the old AIE 600 course in `legacy/aie600-s
 
 ## Coming soon (waitlist, to validate demand)
 
-`ml-foundations` is only an outline. `fine-tuning-lora` left this list when it was published on 2026-12-28.
+`ml-foundations` was written on 2026-12-30 and waits for the owner's OK to publish. `fine-tuning-lora` left this list when it was published on 2026-12-28.
 
 | slug | title | track |
 |---|---|---|

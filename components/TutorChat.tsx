@@ -14,6 +14,35 @@ export default function TutorChat({ course, lesson, teacher, signedIn, suggestio
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const end = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const [tucked, setTucked] = useState(false);
+  // On phones the floating button takes a third of the width, so tuck it away while it would sit on top of
+  // something you need to tap (slide controls, "Check my answers", a sign-up button). It returns as you scroll on.
+  useEffect(() => {
+    const phone = window.matchMedia('(max-width: 639px)');
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const b = toggleRef.current?.getBoundingClientRect();
+      setTucked(!!b && phone.matches && [...document.querySelectorAll('main button, main a, main input, main textarea, main select')].some((el) => {
+        if (el === toggleRef.current || toggleRef.current?.parentElement?.contains(el)) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom;
+      }));
+    };
+    const schedule = () => { frame ||= requestAnimationFrame(measure); };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const grown = new ResizeObserver(schedule); // captions, quiz results and slides change the page height
+    grown.observe(document.body);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      grown.disconnect();
+    };
+  }, []);
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [msgs]);
@@ -82,7 +111,7 @@ export default function TutorChat({ course, lesson, teacher, signedIn, suggestio
           )}
         </div>
       )}
-      <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 rounded-full bg-ink py-2 pl-2 pr-4 text-sm font-semibold text-white shadow-pop hover:bg-ink-soft">
+      <button ref={toggleRef} data-testid="tutor-toggle" onClick={() => setOpen((o) => !o)} className={`flex items-center gap-2 rounded-full bg-ink py-2 pl-2 pr-4 text-sm font-semibold text-white shadow-pop transition-opacity hover:bg-ink-soft ${tucked && !open ? 'pointer-events-none opacity-0 focus-visible:opacity-100' : ''}`}>
         <TeacherAvatar name={teacher.name} color={teacher.color} size={32} />
         {open ? 'Close' : `Ask ${teacher.name}`}
       </button>

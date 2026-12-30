@@ -11,7 +11,7 @@
 | **Plan** | **Wrenstep Teams**: $17/seat/month **billed annually** ($204/seat/year), **minimum 3 seats** |
 | **Includes** | Everything in Pro for every seat: all courses in both tracks, AI tutor (fair use ~100 msgs/day), all certificates, new courses monthly |
 | **Plus** | **Admin dashboard:** invite/remove seats, see progress and completion by person and course, certificates earned, CSV export. Invoice billing (card, ACH, wire). Priority support (4 business hours). Onboarding call. |
-| **Volume** | 3–24 seats list. 25–99 seats: $270/seat. 100+: custom (floor $225). 2-year prepay: an extra −5%. All volume pricing needs founder approval (`pricing.md` §5). |
+| **Volume** | 3–24 seats list. 25–99 seats: $270/seat. 100+: custom (floor $225). 2-year prepay: an extra −5%. **Don't quote these volume tiers yet.** They were set against the old $300 list price, so they're above today's $204. New tiers need an owner decision. All volume pricing needs founder approval (`pricing.md` §5). |
 | **Seat changes** | Add seats anytime, prorated to the renewal date. Reassign a seat when someone leaves (their progress stays with them). Reduce seats at renewal. |
 | **Guarantee** | Full refund within 14 days of the initial invoice |
 | **Pilot** | **30-day pilot, up to 10 seats, free**, with success criteria agreed upfront and a pre-agreed conversion price (§4) |
@@ -214,7 +214,7 @@ DPA available on request.
 | **"Our people don't have time."** | "That's why lessons are 6–12 minutes and end with a task from their real job. Most pilot learners do one lesson a day with coffee. The goal is to *save* them hours each week." |
 | **"We're worried about employees pasting company data into AI."** | "So are we. It's a lesson in AI Quickstart and a theme in every AI at Work course: what never to paste, how to verify output, how to use approved tools. Many customers buy us partly for that." |
 | **"We need SSO / SOC 2 / LMS integration."** | "Honest answer: not yet. Today we use passwordless email sign-in, we can share our security overview and subprocessor list, and we sign DPAs. If SSO or SOC 2 is a hard requirement, let's start with a team that doesn't need it (e.g., a pilot outside the LMS) while we prioritize it. Your request goes straight onto the roadmap." |
-| **"Too expensive."** | "It's $25 per person per month, about the cost of one hour of an employee's time, for a skill that should save several hours a week. If budget is tight, start with 3 seats for your AI champions, and the 14-day money-back guarantee covers the first invoice." |
+| **"Too expensive."** | "It's $17 per person per month, less than an hour of an employee's time costs, for a skill that should save several hours a week. If budget is tight, start with 3 seats for your AI champions, and the 14-day money-back guarantee covers the first invoice." |
 | **"Can we pay monthly?"** | "Teams is annual so we can offer per-seat pricing below what individuals pay monthly. You can add seats anytime, prorated. If annual is a blocker, individuals can expense Pro monthly at $29 while you evaluate." |
 | **"We want custom content for our tools and processes."** | "Not as a standard offering yet. Our custom-assistant and automation courses have learners build with *your* context as the exercise, which gets most of the value. For larger teams, we'll talk about it." |
 | **"How do we know it worked?"** | "We agree success criteria before the pilot: completion, hours saved and rating. On day 30 we review the dashboard and survey with you. If it didn't work, you don't buy." |
