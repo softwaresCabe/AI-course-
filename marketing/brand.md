@@ -163,7 +163,7 @@ These are characterizations of each competitor's general model as we understand 
 
 - **Free:** The full AI Quickstart course, lesson 1 of every course, and all guides. No credit card.
 - **Pro:** $29/month, or **$199/year** (save about 43%; promote annual by default). Includes every course, the AI tutor, all certificates, and new courses monthly.
-- **Teams:** $25 per seat per month, billed annually, minimum 3 seats. Includes an admin progress dashboard.
+- **Teams:** $17 per seat per month, billed annually, minimum 3 seats. Includes an admin progress dashboard.
 - **Guarantee:** a 14-day money-back guarantee, no questions asked. We say "guarantee," never "free trial." There is no trial.
 - **Founding Member (launch):** **$149 for your first year** of Pro annual. Available to the first 1,000 annual members **or for 90 days after launch, whichever comes first**. It renews at the standard annual price unless the CEO decides otherwise. Always state the renewal terms and both limits (spots left and the close date) next to the offer.
 - **Referral, "give a month, get a month":** when a friend subscribes through your link, **you both get a $29 account credit** (one month of Pro monthly). Details are in `launch-plan.md` §7.

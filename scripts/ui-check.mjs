@@ -5,6 +5,7 @@
 //   Every page × viewport: no JS errors, no sideways scroll, no squashed or zero-size form fields and
 //   buttons, no critical accessibility problems (axe-core).
 //   Every slide of the first lesson: no text cut off by the slide box.
+//   The floating "Ask <teacher>" button never covers a control on phones, and is still there to use.
 //   Lesson feedback and "Report a problem": a dropped connection shows an error and lets you try again.
 //   Every sign-up and waitlist form: forces an API error, a rate limit and a network failure, then checks that the
 //   email box stays full width, can be edited and resubmitted, and that the error is announced.
@@ -261,6 +262,36 @@ async function checkSlides(ctx, vp) {
   await page.close();
 }
 
+// ---------- floating tutor button ----------
+/** Scroll the whole lesson: wherever the button is showing, nothing tappable may be underneath it. */
+async function checkTutorButton(ctx, vp) {
+  const page = await ctx.newPage();
+  await open(page, firstLesson);
+  const height = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  const covered = new Set();
+  let shown = 0;
+  for (let y = 0; y <= height; y += 60) {
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+    await page.waitForTimeout(40);
+    const hit = await page.evaluate(() => {
+      const toggle = document.querySelector('[data-testid="tutor-toggle"]');
+      if (getComputedStyle(toggle).pointerEvents === 'none') return null;
+      const b = toggle.getBoundingClientRect();
+      const under = [...document.querySelectorAll('main button, main a, main input')].find((el) => {
+        const r = el.getBoundingClientRect();
+        return !toggle.parentElement.contains(el) && r.width > 0 && r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom;
+      });
+      return under ? (under.getAttribute('aria-label') || under.textContent || under.id).trim().slice(0, 40) : '';
+    });
+    if (hit !== null) shown++;
+    if (hit) covered.add(hit);
+  }
+  let ok = check(!vp.isMobile || covered.size === 0, `${vp.name} ${firstLesson} tutor button covers no controls${vp.isMobile && covered.size ? ': covers ' + [...covered].join(', ') : ''}`);
+  ok = check(shown > 0, `${vp.name} ${firstLesson} tutor button is available (${shown} scroll positions)`) && ok;
+  if (!ok) await shot(page, `${vp.name}-tutor-button`);
+  await page.close();
+}
+
 // ---------- signed-in forms when the connection drops ----------
 /** Sign in with a one-time link: from the API in dev, or straight from the local test database in production mode. */
 async function signIn(page, email) {
@@ -321,6 +352,7 @@ async function main() {
       log(`\nPages (${vp.name} ${vp.width}×${vp.height})`);
       for (const url of PAGES) await checkPage(ctx, vp, url);
       await checkSlides(ctx, vp);
+      await checkTutorButton(ctx, vp);
       log(`\nSign-up form error states (${vp.name})`);
       for (const url of SIGNUP_FORMS) for (const f of FAILURES) await checkEmailForm(ctx, vp, url, f, SIGNUP);
       for (const url of WAITLIST_FORMS) for (const f of FAILURES) await checkEmailForm(ctx, vp, url, f, WAITLIST);

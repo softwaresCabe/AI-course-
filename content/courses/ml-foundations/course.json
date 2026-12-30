@@ -3,18 +3,19 @@
   "track": "builder",
   "status": "soon",
   "title": "ML Foundations for Software Engineers",
-  "subtitle": "The math and machine learning you actually need, with code instead of proofs.",
+  "subtitle": "Build, train and honestly test machine learning models in plain NumPy, with code instead of proofs.",
   "level": "Beginner",
   "outcomes": [
-    "Use vectors, matrices and gradients in code",
-    "Train a model with gradient descent",
-    "Evaluate models properly",
-    "Build a tiny neural net from scratch"
+    "Read and write NumPy code by its shapes, and catch silent broadcasting bugs",
+    "Write a gradient descent loop and fix one that diverges",
+    "Train a linear regression from scratch and beat a baseline",
+    "Choose metrics and splits that don't flatter your model",
+    "Build and train a small neural network with hand-written backpropagation"
   ],
   "audience": [
-    "Software engineers",
-    "Data analysts",
-    "Career switchers"
+    "Software engineers new to machine learning",
+    "Data analysts moving into modeling",
+    "Developers who use LLM APIs and want to know what's underneath"
   ],
   "tools": [
     "Python",
@@ -28,45 +29,752 @@
     "color": "#2563EB"
   },
   "seo": {
-    "title": "ML Foundations for Software Engineers (Coming Soon)",
-    "description": "The math and machine learning you actually need, with code instead of proofs. Join the waitlist for early access and a founding-member discount.",
+    "title": "Machine Learning for Software Engineers: NumPy Course",
+    "description": "Learn machine learning by coding it: vectors, gradient descent, linear regression, honest evaluation and a neural network from scratch in NumPy.",
     "keywords": [
       "machine learning for software engineers",
-      "ml basics",
-      "gradient descent tutorial",
-      "neural network from scratch"
+      "machine learning basics",
+      "gradient descent python",
+      "linear regression from scratch",
+      "neural network from scratch numpy",
+      "precision vs recall"
     ]
   },
   "lessons": [
     {
       "slug": "vectors-and-matrices-in-numpy",
-      "title": "Vectors and matrices in NumPy",
+      "title": "Replace loops with vectors and matrices",
       "minutes": 8,
-      "summary": "Vectors and matrices in NumPy."
+      "summary": "You'll score a whole dataset with one line of NumPy and catch the shape bug that gives wrong answers without crashing.",
+      "slides": [
+        {
+          "title": "Machine learning is mostly array math",
+          "points": [
+            "A few operations, repeated many times",
+            "Shapes tell you what's going on"
+          ],
+          "narration": "I'm Euler, your machine learning coach, and I'm an AI. If you can write a for loop, you can learn this. Most machine learning code is a small set of array operations, repeated a lot of times. What makes it look hard is that nobody tells you what the shapes mean. So that's where we'll start. By the end of this lesson, you'll replace a nested loop with one line, and you'll know how to catch a bug that never crashes."
+        },
+        {
+          "title": "Rows are examples, columns are features",
+          "points": [
+            "Vector: a list of numbers",
+            "Matrix: one row per example",
+            "Shape (3, 2): 3 examples, 2 features"
+          ],
+          "narration": "Think of a table. Each row is one example, like one customer team. Each column is one feature, like how many small changes they made this week. That table is a matrix. A single list of numbers is a vector. The shape tells you the size of each direction, rows first. So a shape of three by two means three examples with two features each. Say that out loud whenever you're lost. It helps more than you'd expect."
+        },
+        {
+          "title": "One line replaces the loop",
+          "points": [
+            "Each column gets a weight",
+            "@ multiplies and adds up each row"
+          ],
+          "code": "X = np.array([[ 3.0,  1.0, 0.0],\n              [20.0,  6.0, 2.0],\n              [90.0, 25.0, 8.0]])\nw = np.array([0.25, 1.0, 4.0])\n\nX @ w   # [ 1.75 19.   79.5 ]",
+          "narration": "Meet Millrace, a fictional company that makes code review software. They want to estimate review hours per team. A small change takes a quarter of an hour, a medium one takes an hour, and a large one takes four. Multiply each count by its weight and add up the row. The at sign does that for every row at once. That weighted sum is the heart of every model in this course. Today we picked the weights. Soon the computer will."
+        },
+        {
+          "title": "The inner sizes must match",
+          "points": [
+            "(n, d) @ (d,) gives (n,)",
+            "(n, d) @ (d, k) gives (n, k)"
+          ],
+          "narration": "Here's the rule that explains most shape errors. When you multiply, the two sizes in the middle have to match, and then they disappear. A table with a hundred rows and three columns, times three weights, gives you a hundred answers. One per row. If you ever get an error about mismatched shapes, write both shapes side by side and look at the middle. You'll usually see that one of them needs to be flipped, or that a column is missing."
+        },
+        {
+          "title": "The bug that doesn't crash",
+          "points": [
+            "(3, 1) minus (3,) gives (3, 3)",
+            "The average looks fine and is wrong",
+            "Assert shapes before you subtract"
+          ],
+          "code": "pred.shape           # (3, 1)\ny.shape              # (3,)\n(pred - y).shape     # (3, 3)  oops\n\npred = pred.ravel()\nassert pred.shape == y.shape",
+          "narration": "Now the sneaky one. NumPy stretches arrays to make shapes fit, which is called broadcasting. Usually that's handy. But subtract three targets from a column of three predictions, and you can get nine errors instead of three. Every prediction minus every target. Nothing crashes. You take the average, it looks like a sensible number, and it's wrong. The defense is one line: assert that predictions and targets have the same shape before you compare them."
+        },
+        {
+          "title": "Your turn: vectorize and verify",
+          "points": [
+            "Write the loop and the one-liner",
+            "Prove they agree",
+            "Trigger the bug on purpose"
+          ],
+          "narration": "Your turn. Take a small table from your own work, with at least four rows and three columns. Pick weights that make sense and compute a score for each row, first with a loop, then with one line. Check that the two agree. Then create the broadcasting bug on purpose, look at the wrong shape, and add the assert that catches it. Once you've seen that bug on your own screen, you'll recognize it much faster next time."
+        }
+      ],
+      "exercise": {
+        "title": "Score a real table without a loop",
+        "instructions": "1. Run `pip install numpy` and open a Python file or notebook.\n2. Type in a small table from your work: at least 4 rows and 3 numeric columns. Use made-up numbers if the data is private.\n3. Choose one weight per column and score each row with a **loop**.\n4. Do it again with `X @ w` and check that both agree with `np.allclose`.\n5. Standardize the columns and confirm each has mean 0 and standard deviation 1.\n6. Reshape your scores to `(n, 1)`, subtract a `(n,)` target and print the shape. Then add the assert that catches it.",
+        "template": "import numpy as np\n\n# rows: [WHAT ONE ROW IS]   columns: [COL 1], [COL 2], [COL 3]\nX = np.array([[ [NUMBERS] ],\n              [ [NUMBERS] ]], dtype=float)\nw = np.array([[WEIGHTS]], dtype=float).ravel()\n\nloop = [sum(x * c for x, c in zip(row, w)) for row in X]\nscores = X @ w\nassert np.allclose(scores, loop)\n\nZ = (X - X.mean(axis=0)) / X.std(axis=0)\nprint(Z.mean(axis=0).round(6), Z.std(axis=0).round(6))",
+        "successCriteria": [
+          "The loop and `X @ w` give the same scores",
+          "You can say what each axis of `X` means",
+          "Each standardized column has mean 0 and standard deviation 1",
+          "You saw the `(n, n)` result and added an assert that catches it"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l1q1",
+          "type": "mcq",
+          "prompt": "`X` has shape (500, 12): 500 orders with 12 features each. You have one weight per feature. What does `X @ w` return?",
+          "options": [
+            "12 numbers, one total for each feature",
+            "500 numbers, one score for each order",
+            "A (500, 12) table of weighted values",
+            "One number, the total for every order"
+          ],
+          "answer": 1,
+          "explanation": "The inner 12s match and disappear, leaving one weighted sum per row."
+        },
+        {
+          "id": "l1q2",
+          "type": "mcq",
+          "prompt": "You want the average of each feature across all your examples (rows are examples). Which call is right?",
+          "options": [
+            "X.mean(axis=1)",
+            "X.mean()",
+            "X.mean(axis=0)",
+            "X.T.mean(axis=0)"
+          ],
+          "answer": 2,
+          "explanation": "The axis you name disappears. Collapsing axis 0, the rows, leaves one mean per column."
+        },
+        {
+          "id": "l1q3",
+          "type": "mcq",
+          "prompt": "Your error calculation runs, but `(pred - y).shape` prints (200, 200) for 200 examples. What's the best fix?",
+          "options": [
+            "Flatten `pred` to (200,) and assert the shapes match",
+            "Take the mean, because extra errors will average out",
+            "Transpose the result so the errors line up by row",
+            "Use a smaller batch so the array takes less memory"
+          ],
+          "answer": 0,
+          "explanation": "One array is (200, 1) and the other is (200,), so broadcasting compared every pair. Make the shapes equal."
+        }
+      ]
     },
     {
       "slug": "gradients-and-gradient-descent",
-      "title": "Gradients and gradient descent",
+      "title": "Make a model improve itself with gradients",
       "minutes": 9,
-      "summary": "Gradients and gradient descent."
+      "summary": "You'll write a gradient descent loop, see what a bad learning rate does, and test your gradients with a numeric check.",
+      "slides": [
+        {
+          "title": "Too many knobs to turn by hand",
+          "points": [
+            "Three weights: you can guess",
+            "Three thousand: you need a rule"
+          ],
+          "narration": "Last time we picked three weights by hand, and it felt fine. But what if you had three thousand? You can't guess your way there. You need a rule that tells you, for every single weight, which way to move it and by how much. That rule is the gradient, and the loop that uses it trains nearly every modern neural network. The good news is that it fits in about four lines of code. Let's build it."
+        },
+        {
+          "title": "Loss: one number for wrongness",
+          "points": [
+            "Lower is better",
+            "Slope says which way is worse",
+            "So step the other way"
+          ],
+          "narration": "First you need a score for how wrong you are. That's the loss, and lower is better. Now picture the loss as a bowl. You're standing somewhere on the side, in thick fog, and you want the bottom. You can't see it, but you can feel the slope under your feet. The gradient is that slope. It points uphill, toward more wrong. So you take a small step the opposite way, feel the slope again, and repeat."
+        },
+        {
+          "title": "Gradient descent in four lines",
+          "points": [
+            "Lowest point is at 3",
+            "Steps shrink near the bottom"
+          ],
+          "code": "def grad(w):          # slope of (w - 3)**2 + 1\n    return 2 * (w - 3)\n\nw, lr = 0.0, 0.1\nfor step in range(25):\n    w -= lr * grad(w)\n\nprint(round(w, 3))    # 2.989",
+          "narration": "Here's the whole thing. The bottom of this bowl is at three, and we start at zero. Each time around the loop, we measure the slope, multiply it by a learning rate, and subtract. After twenty-five steps we're at two point nine nine. Notice that nobody told the loop where three was. It only ever used the local slope. And as the ground flattens out, the steps get smaller on their own."
+        },
+        {
+          "title": "The learning rate makes or breaks it",
+          "points": [
+            "0.01: too slow, reaches 1.19",
+            "0.1: nearly there, 2.989",
+            "1.0: bounces between 0 and 6",
+            "1.1: blows up"
+          ],
+          "narration": "The learning rate is how big a step you take, and it's the first setting to check when training goes wrong. Too small, and you crawl. Too big, and you leap across the bowl and land higher on the other side. At one point one, our example ends up near two hundred eighty-nine instead of three. So if your loss is climbing, or turns into not-a-number, cut the learning rate by ten and try again before you change anything else."
+        },
+        {
+          "title": "Test your gradients like code",
+          "points": [
+            "Nudge one weight up and down",
+            "Compare the change with your formula",
+            "For tests only: it's slow"
+          ],
+          "code": "up   = f(w + nudge)\ndown = f(w - nudge)\nslope = (up - down) / (2 * eps)\n\nassert np.isclose(slope, my_grad(w)[i],\n                  atol=1e-6)",
+          "narration": "When you write a gradient by hand, it's easy to drop a two or flip a sign. So test it, like any other code. Nudge one weight up a tiny bit and measure the loss. Nudge it down and measure again. The difference tells you the true slope, near enough. If your formula disagrees, your formula is wrong. This check is far too slow for training, but as a unit test it's excellent."
+        },
+        {
+          "title": "Your turn: break it, then fix it",
+          "points": [
+            "Run four learning rates",
+            "Find where yours blows up",
+            "Check a gradient numerically"
+          ],
+          "narration": "Your turn. Run the small loop with four different learning rates and write down where each one ends up. Then hunt for the edge: the largest rate that still settles down. After that, move to the version with three weights from the written lesson, and run the numeric check on it. Finally, flip a sign in the gradient on purpose, and make sure your check catches it. A test you've never seen fail isn't much of a test."
+        }
+      ],
+      "exercise": {
+        "title": "Break gradient descent, then prove your gradient is right",
+        "instructions": "1. Run the one-weight loop from the lesson with learning rates 0.01, 0.1, 1.0 and 1.1. Record the value after 25 steps.\n2. Find the largest learning rate, to one decimal place, that still settles near 3.\n3. Copy the three-weight version and `numeric_grad` from the lesson.\n4. Check that `mse_grad` and `numeric_grad` agree at two different values of `w`.\n5. Flip a sign in `mse_grad` and confirm that the check fails. Put it back.\n6. Train until the loss stops moving and compare the weights with the true ones.",
+        "template": "LEARNING RATE LOG\nlr   | after 25 steps | what happened\n0.01 | [ ] | [SLOW / GOOD / BOUNCES / BLOWS UP]\n0.1  | [ ] | [ ]\n1.0  | [ ] | [ ]\n1.1  | [ ] | [ ]\nLargest rate that settles: [ ]\n\nGRADIENT CHECK\nAt w = [VALUE 1]: largest difference = [ ]\nAt w = [VALUE 2]: largest difference = [ ]\nWith a flipped sign, the check: [FAILED AS EXPECTED / PASSED]\n\nFinal weights: [ ]   True weights: [2.0, -1.0, 0.5]",
+        "successCriteria": [
+          "Four learning rates are logged with what happened",
+          "The numeric and analytic gradients agree at two points",
+          "The check failed when you flipped a sign",
+          "The trained weights match the true ones to 2 decimal places"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l2q1",
+          "type": "numeric",
+          "prompt": "A weight is 5.0, its gradient is 4.0 and the learning rate is 0.1. What is the weight after one gradient descent step?",
+          "answer": 4.6,
+          "tolerance": 0.005,
+          "explanation": "5.0 - 0.1 × 4.0 = 4.6. You subtract, because the gradient points toward a higher loss."
+        },
+        {
+          "id": "l2q2",
+          "type": "mcq",
+          "prompt": "Your training loss goes 2.1, 9.8, 74, 1,100, nan. What should you try first?",
+          "options": [
+            "Train for more steps so the loss has time to settle",
+            "Collect more data, because the model is overfitting",
+            "Add another feature so the model has more to work with",
+            "Cut the learning rate by about 10 and run it again"
+          ],
+          "answer": 3,
+          "explanation": "A loss that explodes usually means the steps are too large. Change that before anything else."
+        },
+        {
+          "id": "l2q3",
+          "type": "mcq",
+          "prompt": "You've written a gradient by hand. What's the best use of a numeric gradient check?",
+          "options": [
+            "Run it in place of your formula at each training step",
+            "Run it as a test on a few points before you train",
+            "Run it on the final weights to measure accuracy",
+            "Run it only if the loss turns into not-a-number"
+          ],
+          "answer": 1,
+          "explanation": "It's slow but trustworthy, which makes it a good test and a poor training method."
+        }
+      ]
     },
     {
       "slug": "your-first-trained-model",
-      "title": "Your first trained model",
+      "title": "Train your first model and beat a baseline",
       "minutes": 10,
-      "summary": "Your first trained model."
+      "summary": "You'll train a linear regression from scratch, compare it with a no-model guess and read what its weights say.",
+      "slides": [
+        {
+          "title": "\"How long will my review take?\"",
+          "points": [
+            "400 past reviews",
+            "Files changed, has tests, hours taken"
+          ],
+          "narration": "Millrace's customers keep asking the same thing: how long will my code review take? The team has four hundred past reviews, with the number of files, whether there were tests, and the hours until approval. You've got everything you need to answer that. A weighted sum makes the prediction, and gradient descent finds the weights. In this lesson we'll join them into a real model. Then we'll ask the question people skip: is it actually better than a simple guess?"
+        },
+        {
+          "title": "Five steps, in this order",
+          "points": [
+            "Split, then scale",
+            "Train",
+            "Compare with a baseline",
+            "Read the weights"
+          ],
+          "narration": "There are five steps, and the order matters. First, split off some examples that training will never see. Second, scale the features, using only the training rows. If you scale before you split, a little information about the hidden rows leaks in. Third, train. Fourth, compare with a baseline, which is a guess that needs no model at all. And fifth, read the weights and ask whether a sensible person would believe them."
+        },
+        {
+          "title": "Why we scale the features",
+          "points": [
+            "Files: 1 to 40. Tests: 0 or 1",
+            "Unscaled, one step explodes the loss",
+            "Subtract the mean, divide by spread"
+          ],
+          "narration": "Why bother with scaling? File counts go up to forty, but the tests column is only zero or one. So the loss is very steep in one direction and nearly flat in the other. No single learning rate suits both. On this data, skipping the scaling sends the loss from about a hundred fifty-eight to nearly two million in one step. Subtract each column's mean, divide by its standard deviation, and that problem goes away."
+        },
+        {
+          "title": "The training loop",
+          "points": [
+            "w: one weight per feature",
+            "b: the starting value, or bias"
+          ],
+          "code": "w, b, lr = np.zeros(2), 0.0, 0.1\nfor step in range(201):\n    error = Z[train] @ w + b - hours[train]\n    w -= lr * 2 * Z[train].T @ error / len(train)\n    b -= lr * 2 * error.mean()",
+          "narration": "Here's the loop. It's lesson two again, with real columns. Make predictions, subtract the true hours to get the errors, then update the weights and the bias. The bias is a starting value that's added to every prediction. In our run, the loss drops from a hundred fifty-eight to three point seven three, and then it stops. That's not a failure. The data has random noise in it, and no amount of training can predict noise."
+        },
+        {
+          "title": "The baseline makes it meaningful",
+          "points": [
+            "Model: off by 1.5 hours on average",
+            "Always guess the mean: off by 5.4",
+            "Report both numbers"
+          ],
+          "narration": "On the reviews it's never seen, the model is off by about one and a half hours on average. Is that good? You can't tell from that number alone. So compare it with the laziest possible answer, which is guessing the average every time. That's off by five point four hours. Now you have a result. Whenever someone shows you a model score, ask what the simple guess would have scored. It's the most useful question in machine learning."
+        },
+        {
+          "title": "Your turn: train and explain",
+          "points": [
+            "Run the five steps",
+            "Break the scaling once",
+            "Explain a weight in plain words"
+          ],
+          "narration": "Your turn. Run the full script from the written lesson, then make it yours: change the true pattern, or use a small dataset of your own. Remove the scaling once, so you've seen what that failure looks like. Then write two sentences that a coworker could understand. One compares the model with the baseline. The other explains a weight in real units. Be careful with that one. Your model found a pattern, not a cause."
+        }
+      ],
+      "exercise": {
+        "title": "Train a model and report it against a baseline",
+        "instructions": "1. Run the full script from the lesson and confirm that you get similar numbers.\n2. Change the data: use a small dataset of your own (a number to predict and 2–4 numeric columns), or edit the true pattern in the script.\n3. Split first, then scale with training statistics only.\n4. Train until the loss stops moving. Print the loss as you go.\n5. Compute the mean absolute error for your model **and** for guessing the training mean.\n6. Remove the scaling, run it once and note what happens. Put it back.\n7. Write the two-sentence report.",
+        "template": "MODEL REPORT\nPredicting: [TARGET, IN UNITS] from [FEATURES]\nRows: [N TRAIN] train / [N TEST] test\nTraining loss: [START] -> [END], flat after step [ ]\n\nTest error (mean absolute): model [ ] vs. baseline [ ]\nWithout scaling: [WHAT HAPPENED]\n\nIn plain words:\n1. \"The model is off by about [X UNITS] on average, compared with [Y] for guessing the average.\"\n2. \"Each extra [FEATURE UNIT] goes along with about [Z] more/less [TARGET].\"\nWhat this does NOT show: [CAUSE I SHOULDN'T CLAIM]",
+        "successCriteria": [
+          "The split happens before scaling, and scaling uses training rows only",
+          "The model and the baseline are measured on the same test rows",
+          "You saw what happens without scaling",
+          "One weight is explained in real units, without claiming a cause"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l3q1",
+          "type": "mcq",
+          "prompt": "A teammate says, \"Our model predicts delivery time with an average error of 2 days.\" What should you ask first?",
+          "options": [
+            "What's the error if you always guess the average time?",
+            "How many layers does the model have in total?",
+            "Which learning rate gave you the lowest loss?",
+            "Can we train it longer to get the error to zero?"
+          ],
+          "answer": 0,
+          "explanation": "An error only means something next to a simple baseline on the same data."
+        },
+        {
+          "id": "l3q2",
+          "type": "mcq",
+          "prompt": "When should you compute the mean and standard deviation used for scaling?",
+          "options": [
+            "On all rows before splitting, so that every set matches",
+            "On each set separately, so that each has a mean of zero",
+            "On the training rows only, then reuse them everywhere",
+            "On the test rows only, because that's what you report"
+          ],
+          "answer": 2,
+          "explanation": "Using other rows leaks information, and in production you'll only have the saved training values."
+        },
+        {
+          "id": "l3q3",
+          "type": "mcq",
+          "prompt": "Training loss falls quickly, then stays flat at 3.7 for hundreds of steps. The data is known to be noisy. What's the most likely reading?",
+          "options": [
+            "The gradient has a flipped sign and needs to be fixed",
+            "The model has learned the pattern, and the rest is noise",
+            "The learning rate is too high and is about to diverge",
+            "The test set has leaked into the training rows"
+          ],
+          "answer": 1,
+          "explanation": "A flat loss at about the noise level means these features have little more to give. More steps won't help."
+        },
+        {
+          "id": "l3q4",
+          "type": "mcq",
+          "prompt": "Your model shows that changes with tests are approved 3 hours sooner. Which statement is supported?",
+          "options": [
+            "Adding tests to any change will save 3 hours of review",
+            "Reviewers prefer tests, so they approve them faster",
+            "Slow reviews happen because engineers skip the tests",
+            "In this data, having tests goes along with shorter reviews"
+          ],
+          "answer": 3,
+          "explanation": "The weight describes a pattern. Something else, such as author experience, could be behind it."
+        }
+      ]
     },
     {
       "slug": "evaluation-without-fooling-yourself",
-      "title": "Evaluation without fooling yourself",
-      "minutes": 8,
-      "summary": "Evaluation without fooling yourself."
+      "title": "Test a model without fooling yourself",
+      "minutes": 9,
+      "summary": "You'll pick a metric that fits the cost of mistakes, set up honest splits and spot leaks before they embarrass you.",
+      "slides": [
+        {
+          "title": "98% accurate and worthless",
+          "points": [
+            "1,000 deploys, 20 incidents",
+            "A model that never warns: 98% accurate",
+            "Incidents caught: zero"
+          ],
+          "narration": "Here's a model with ninety-eight percent accuracy. Impressed? Millrace wants to warn teams about risky deploys, and only twenty in a thousand cause an incident. This model never warns anyone. So it's right nine hundred eighty times, and it catches nothing. It's not a trick. It's what happens whenever the thing you care about is rare. In this lesson you'll learn which numbers to look at instead, and how to stop a good score from fooling you."
+        },
+        {
+          "title": "Precision and recall",
+          "points": [
+            "Precision: how many warnings were real?",
+            "Recall: how many incidents were caught?"
+          ],
+          "code": "               incident   fine\nwarned             15       35\nstayed quiet        5      945\n\nprecision = 15 / (15 + 35) = 0.30\nrecall    = 15 / (15 + 5)  = 0.75",
+          "narration": "You need two questions. When we warned, how often were we right? That's precision. And of all the real incidents, how many did we catch? That's recall. Here's a model that gives fifty warnings, and fifteen of them are real. Its precision is thirty percent. It caught fifteen of twenty incidents, so its recall is seventy-five percent. Its accuracy is ninety-six percent, which is lower than the useless one. Yet this is clearly the one you'd want."
+        },
+        {
+          "title": "Let costs set the threshold",
+          "points": [
+            "Lower: catch more, more false alarms",
+            "Higher: fewer alarms, miss more",
+            "Put a price on each mistake"
+          ],
+          "narration": "Most models give you a score, and you decide how high it has to be before you act. That cutoff is the threshold. Lower it, and you catch more incidents but annoy more people. Raise it, and you get the reverse. There's no correct answer in the math. It comes from the cost. If a false alarm takes ten minutes and a missed incident takes five hours, then thirty false alarms per catch is break-even. So work out the costs first."
+        },
+        {
+          "title": "Best of 200 coin flips",
+          "points": [
+            "Best on validation: 62%",
+            "Same one on new data: 46%",
+            "Try enough options, luck wins"
+          ],
+          "narration": "Let's try something silly. Make two hundred models that are pure coin flips, and keep the one with the best score. In our run, the winner got sixty-two percent. Not bad for a coin. Then we tried that same winner on new data, and it got forty-six. That's what happens when you compare lots of options on one dataset. Some of them get lucky. So choose on a validation set, and keep a separate test set that you open once, at the end."
+        },
+        {
+          "title": "Hunt for leaks",
+          "points": [
+            "Would I know this at prediction time?",
+            "Are near-copies on both sides?",
+            "Too good to be true? Check"
+          ],
+          "narration": "The last trap is a leak. That's when your data contains something you won't have in real life. A column called minutes of downtime predicts incidents perfectly, because it's filled in afterward. Another leak is when the same customer shows up in both training and test. The model recognizes the customer, not the risk. So for each column, ask whether you'd know it at prediction time. And if a score looks amazing, get suspicious before you get excited."
+        },
+        {
+          "title": "Your turn: audit a result",
+          "points": [
+            "Count the four boxes",
+            "Price the mistakes",
+            "Look for one leak"
+          ],
+          "narration": "Your turn. Take a yes-or-no prediction that you care about. It could be from a model, a rule, or an alert that your team already uses. Count the four outcomes, work out precision and recall, and compare them with doing nothing. Then put a rough cost on each kind of mistake, and decide whether the threshold is in the right place. Finish by listing one possible leak. If you don't have data, use the numbers in the lesson."
+        }
+      ],
+      "exercise": {
+        "title": "Audit a yes-or-no prediction",
+        "instructions": "1. Pick a yes-or-no prediction: a model, an alert rule or a spam filter. No data? Use the deploy example from the lesson.\n2. Count true positives, false positives, false negatives and true negatives on at least 50 cases.\n3. Compute accuracy, precision and recall with the `report` function.\n4. Compute the same numbers for always giving the common answer.\n5. Estimate the cost of one false alarm and one miss, then compute the total cost of the current setup.\n6. List every input and ask: would I know this at prediction time?\n7. Write how you'd split the data and why.",
+        "template": "PREDICTION: [WHAT, AND WHO ACTS ON IT]\nTP [ ]  FP [ ]  FN [ ]  TN [ ]\n\n                 accuracy | precision | recall\nCurrent setup    [ ]      | [ ]       | [ ]\nCommon answer    [ ]      | [ ]       | [ ]\n\nCost of a false alarm: [ ]   Cost of a miss: [ ]\nTotal cost now: [FP x COST + FN x COST]   Doing nothing: [ ]\nThreshold should go: [UP / DOWN / STAY] because [ ]\n\nPossible leak: [COLUMN OR DUPLICATE]\nSplit by: [CUSTOMER / DATE / RANDOM] because [ ]",
+        "successCriteria": [
+          "All four outcomes are counted on at least 50 cases",
+          "The setup is compared with always giving the common answer",
+          "The threshold decision follows from the two costs",
+          "At least one possible leak is named, or each input is cleared",
+          "The split method fits how the model would really be used"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l4q1",
+          "type": "numeric",
+          "prompt": "A fraud model flags 40 orders. 12 of them are really fraud. What is its precision, in percent?",
+          "answer": 30,
+          "tolerance": 0.01,
+          "explanation": "Precision = true positives ÷ everything flagged = 12 ÷ 40 = 30%.",
+          "unit": "%"
+        },
+        {
+          "id": "l4q2",
+          "type": "mcq",
+          "prompt": "A screening tool looks for a rare safety defect. A miss could injure someone. A false alarm costs one minute of a technician's time. What should you favor?",
+          "options": [
+            "High accuracy, since it sums up every kind of result",
+            "High precision, so technicians trust each alert",
+            "High recall, accepting a larger number of false alarms",
+            "Equal precision and recall, to stay fair to both sides"
+          ],
+          "answer": 2,
+          "explanation": "Misses cost far more than false alarms, so catch as many as you can and accept the extra checks."
+        },
+        {
+          "id": "l4q3",
+          "type": "mcq",
+          "prompt": "You compared 80 settings on your test set and kept the best, which scored 91%. What can you say about that 91%?",
+          "options": [
+            "It's probably too high, because the winner got some luck",
+            "It's reliable, because the test rows weren't trained on",
+            "It's probably too low, because 80 settings dilute the score",
+            "It's exact, as long as the test set was picked at random"
+          ],
+          "answer": 0,
+          "explanation": "Choosing on the test set turns it into a validation set. You need fresh data for an honest number."
+        },
+        {
+          "id": "l4q4",
+          "type": "multi",
+          "prompt": "You're predicting whether a customer will cancel next month. Which of these are leaks? Select all that apply.",
+          "options": [
+            "A \"cancellation reason\" column",
+            "Number of logins last month, recorded before the prediction",
+            "The same customer's rows appearing in both train and test",
+            "Months since the customer signed up"
+          ],
+          "answer": [
+            0,
+            2
+          ],
+          "explanation": "The reason is filled in after the event, and shared customers let the model recognize people. The other two are known at prediction time."
+        }
+      ]
     },
     {
       "slug": "a-neural-net-from-scratch",
-      "title": "A neural net from scratch",
-      "minutes": 9,
-      "summary": "A neural net from scratch."
+      "title": "Build a neural network from scratch",
+      "minutes": 10,
+      "summary": "You'll write a two-layer network in NumPy, including backpropagation, and beat a baseline that a straight line can't.",
+      "slides": [
+        {
+          "title": "When a straight line isn't enough",
+          "points": [
+            "Healthy servers sit inside a circle",
+            "A line can't separate in from out",
+            "Linear model: no better than guessing"
+          ],
+          "narration": "Millrace watches two signals on each server, traffic and memory. A server's healthy when both are near the middle, and it's in trouble when either one drifts too far. Draw that on a chart and the healthy servers make a circle. Now try to split the inside from the outside with one straight line. You can't. On this data, a linear model does no better than always guessing unhealthy. We need something that can bend."
+        },
+        {
+          "title": "Two layers and a bend",
+          "points": [
+            "Hidden layer: 16 weighted sums",
+            "ReLU: negatives become zero",
+            "Output: one probability"
+          ],
+          "code": "def forward(X):\n    h = np.maximum(0, X @ W1 + b1)\n    p = 1 / (1 + np.exp(-(h @ W2 + b2)))\n    return h, p",
+          "narration": "Here's the fix, and you already know most of it. Take sixteen weighted sums instead of one. Set any negative result to zero, which is called ReLU. Then take a weighted sum of those, and squash it into a probability. That's a neural network. The zeroing step is what matters most. Without it, stacking two layers gives you one straight line again. With it, each unit adds a fold, and sixteen folds can wrap around a circle."
+        },
+        {
+          "title": "Backpropagation is bookkeeping",
+          "points": [
+            "Error at the output: p - y",
+            "Pass it back through W2",
+            "Gradient: input times error"
+          ],
+          "code": "h, p = forward(X)\nd2 = (p - y) / len(X)\nd1 = (d2 @ W2.T) * (h > 0)\n\ngW2, gb2 = h.T @ d2, d2.sum(axis=0)\ngW1, gb1 = X.T @ d1, d1.sum(axis=0)",
+          "narration": "Backpropagation has a scary name, but it's bookkeeping. Start at the output, where the error is just the prediction minus the target. Pass that error back through the second set of weights, so each hidden unit gets its share of the blame. Units that ReLU switched off get none. Then each weight's gradient is the input to its layer times the error at its output. It's four lines of code, going backward through the same path."
+        },
+        {
+          "title": "Check it, train it, test it",
+          "points": [
+            "Numeric gradient check first",
+            "Loss: 0.645 down to 0.03",
+            "Unseen servers: 99% vs. 66% baseline"
+          ],
+          "narration": "Now use everything from this course. First, the numeric check from lesson two, because backward code is easy to get subtly wrong. Then the training loop, which hasn't changed. The loss falls from point six four five to point zero three. Finally, test on three hundred servers it has never seen. The network gets ninety-nine percent right. Always guessing unhealthy gets sixty-six. That's sixty-five trained numbers, doing something no straight line can."
+        },
+        {
+          "title": "From 65 parameters to billions",
+          "points": [
+            "Same loop: forward, loss, backward, step",
+            "Libraries write the backward pass",
+            "Small tables: try simple models first"
+          ],
+          "narration": "A large language model has billions of parameters and some cleverer layers. But it's trained with the loop you just wrote: forward, loss, backward, step. In real projects, you'll use a library like PyTorch that works out the backward pass for you. You'll still need what you learned here, because shapes, learning rates and leaks go wrong there too. And one bit of advice: for a small table of data, try a simple model first."
+        },
+        {
+          "title": "Your turn: build it and break it",
+          "points": [
+            "Run the network",
+            "Remove the ReLU",
+            "Start the weights at zero"
+          ],
+          "narration": "Your turn, and this is the fun part. Run the network from the written lesson and check that you get about ninety-nine percent. Then break it in two ways. First, remove the ReLU, in both the forward and backward steps, and watch it fall back to the baseline. Next, put it back, but start all the weights at zero, and see what happens to the hidden units. Write down why each one fails. After that, take the exam."
+        }
+      ],
+      "exercise": {
+        "title": "Train a neural network, then break it twice",
+        "instructions": "1. Run the full network from the lesson. Confirm that the gradient check passes and note the test accuracy and baseline.\n2. **Remove the ReLU:** use `h = X @ W1 + b1` and drop `* (h > 0)`. Train again and record the accuracy.\n3. Put the ReLU back. **Start `W1` and `W2` at zeros** and train again. Print `W1`. What do you notice?\n4. Put the random start back. Try 2, 4 and 16 hidden units and record the accuracy of each.\n5. Explain each result in one sentence.",
+        "template": "NETWORK LOG\nGradient check: [PASS / FAIL]\nBaseline (always the common answer): [ ]\n\nVersion                | test accuracy | why\n16 units, ReLU         | [ ]           | [ ]\nNo ReLU                | [ ]           | [ ]\nAll weights start at 0 | [ ]           | [ ]\n2 hidden units         | [ ]           | [ ]\n4 hidden units         | [ ]           | [ ]\n\nParameters with 16 units: 2*16 + 16 + 16*1 + 1 = [ ]\nWith 4 units: [ ]",
+        "successCriteria": [
+          "The gradient check passes before training",
+          "The full network clearly beats the baseline on unseen data",
+          "You can explain why removing the ReLU hurts",
+          "You can explain why starting at zero stops it from learning",
+          "The parameter counts are correct"
+        ]
+      },
+      "quiz": [
+        {
+          "id": "l5q1",
+          "type": "numeric",
+          "prompt": "A network has 3 inputs, one hidden layer of 8 units and 1 output. Counting weights and biases, how many parameters does it have?",
+          "answer": 41,
+          "tolerance": 0.001,
+          "explanation": "3 × 8 + 8 = 32 in the first layer, and 8 × 1 + 1 = 9 in the second. The total is 41."
+        },
+        {
+          "id": "l5q2",
+          "type": "mcq",
+          "prompt": "You stack three linear layers with no activation function between them. What can the network represent?",
+          "options": [
+            "Smooth curves, because three layers can bend three times",
+            "Circles and rings, but only with enough hidden units",
+            "Anything, as long as you train it for enough steps",
+            "Only what a single linear layer could already represent"
+          ],
+          "answer": 3,
+          "explanation": "A weighted sum of weighted sums is still a weighted sum. The nonlinearity is what adds the bends."
+        },
+        {
+          "id": "l5q3",
+          "type": "mcq",
+          "prompt": "Your hand-written network trains, but the loss barely moves. What's the best first step?",
+          "options": [
+            "Add more hidden layers so that it has more capacity",
+            "Compare your gradients with a numeric check on a few weights",
+            "Switch to a much larger dataset and train overnight",
+            "Lower the test threshold until the accuracy improves"
+          ],
+          "answer": 1,
+          "explanation": "A wrong backward pass often fails quietly. Rule that out before changing the design."
+        }
+      ]
     }
-  ]
+  ],
+  "prerequisites": "You can write basic Python. No math beyond high school algebra is needed.",
+  "assessment": {
+    "passPercent": 80,
+    "questions": [
+      {
+        "id": "a1",
+        "type": "mcq",
+        "prompt": "A dataset has 2,000 rows and 8 features. You multiply it by a weight matrix `W` to get 4 numbers per row. What shape must `W` have?",
+        "options": [
+          "(4, 8)",
+          "(2000, 4)",
+          "(8, 4)",
+          "(8, 2000)"
+        ],
+        "answer": 2,
+        "explanation": "(2000, 8) @ (8, 4) gives (2000, 4). The inner 8s match."
+      },
+      {
+        "id": "a2",
+        "type": "mcq",
+        "prompt": "A colleague's loss looks reasonable, but their model never improves. `pred` is (64, 1) and `y` is (64,). What's going on?",
+        "options": [
+          "The subtraction makes a (64, 64) array, so the loss is wrong",
+          "NumPy drops the extra axis, so the learning rate must be off",
+          "The subtraction fails silently and returns an array of zeros",
+          "The shapes are equivalent, so the features need scaling"
+        ],
+        "answer": 0,
+        "explanation": "Broadcasting compares every prediction with every target. Flatten `pred` and assert the shapes match."
+      },
+      {
+        "id": "a3",
+        "type": "numeric",
+        "prompt": "The loss is (w - 10)², so its slope is 2(w - 10). You start at w = 0 with a learning rate of 0.2. What is w after one step?",
+        "answer": 4,
+        "tolerance": 0.005,
+        "explanation": "The slope is -20, so w = 0 - 0.2 × (-20) = 4."
+      },
+      {
+        "id": "a4",
+        "type": "mcq",
+        "prompt": "Training loss falls steadily but very slowly: 5.00, 4.99, 4.98. The gradient check passes. What's the most sensible next move?",
+        "options": [
+          "Flip the sign of the update, because the loss should drop faster",
+          "Raise the learning rate by about 3 times and watch the loss",
+          "Remove the test set so that there are more rows to train on",
+          "Stop here, because a falling loss means training is complete"
+        ],
+        "answer": 1,
+        "explanation": "The direction is right and the steps are small. Raise the rate carefully and back off if the loss rises."
+      },
+      {
+        "id": "a5",
+        "type": "mcq",
+        "prompt": "You're predicting house prices from floor area (500–5,000) and bedrooms (1–6). Training blows up at every learning rate that isn't painfully slow. What's the best fix?",
+        "options": [
+          "Drop the bedrooms column, because its numbers are too small",
+          "Multiply the prices by 1,000 so that the errors are easier to see",
+          "Train on fewer rows so that each gradient is smaller",
+          "Standardize both columns using statistics from the training rows"
+        ],
+        "answer": 3,
+        "explanation": "Features on very different scales make the loss steep one way and flat the other. Scaling fixes that."
+      },
+      {
+        "id": "a6",
+        "type": "mcq",
+        "prompt": "A demand model has an average error of 40 units. Guessing last week's number has an average error of 38 on the same test rows. What do you report?",
+        "options": [
+          "The model works, because 40 units is a small error overall",
+          "The model is close enough, so ship it and improve it later",
+          "The model doesn't beat a simple guess yet, so don't ship it",
+          "The baseline is invalid, because it doesn't learn from data"
+        ],
+        "answer": 2,
+        "explanation": "If a free, simple rule does better, the model isn't earning its place."
+      },
+      {
+        "id": "a7",
+        "type": "numeric",
+        "prompt": "Of 50 real incidents, a model warns about 35. It also gives 65 false alarms. What is its recall, in percent?",
+        "answer": 70,
+        "tolerance": 0.01,
+        "explanation": "Recall = caught ÷ all real incidents = 35 ÷ 50 = 70%. The false alarms affect precision instead.",
+        "unit": "%"
+      },
+      {
+        "id": "a8",
+        "type": "mcq",
+        "prompt": "You're building a model to predict next month's sales from three years of history. How should you split the data?",
+        "options": [
+          "Shuffle all the rows, then hold back a random 20% for testing",
+          "Train on the earlier months and test on the most recent ones",
+          "Train on every month and test on a random sample of the same rows",
+          "Put the best months in training and the weaker ones in the test set"
+        ],
+        "answer": 1,
+        "explanation": "You'll use it to predict the future, so test it the same way. A random split lets it peek ahead."
+      },
+      {
+        "id": "a9",
+        "type": "multi",
+        "prompt": "A churn model scores 99% on its first try. Which checks should come first? Select all that apply.",
+        "options": [
+          "Whether any column is only filled in after a customer leaves",
+          "Whether the same customers appear in both train and test",
+          "Whether the network needs more hidden units to reach 100%",
+          "Whether always answering \"stays\" would score about the same"
+        ],
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "A result that good usually means a leak or a lopsided class. More capacity doesn't answer either question."
+      },
+      {
+        "id": "a10",
+        "type": "mcq",
+        "prompt": "In a two-layer ReLU network, you start every weight at zero. What happens?",
+        "options": [
+          "Training is faster, because no random start has to be undone",
+          "Only the output layer learns, which is enough for curved patterns",
+          "The loss becomes not-a-number on the very first update",
+          "Hidden units can't become different, so it can't learn a curve"
+        ],
+        "answer": 3,
+        "explanation": "Every hidden unit starts the same and gets the same gradient. A random start breaks the tie."
+      }
+    ],
+    "project": {
+      "id": "project",
+      "type": "short",
+      "points": 10,
+      "prompt": "Millrace has 2,400 customer accounts, and about 6% cancel in any given month. The customer success team can call 100 accounts a month, and wants a model that says which ones to call. You have monthly snapshots for the last 12 months with these columns: `account_id`, `month`, `active_users`, `reviews_last_30d`, `months_since_signup`, `exit_survey_score`, `cancelled_next_month` (0 or 1).\n\nPaste a plan that covers: (1) which columns you'd use as features, which you'd leave out and why, and the shape of your feature matrix; (2) how you'd split and scale the data; (3) your model and training loop, with a short NumPy snippet that shows one gradient descent update; (4) your baseline and metric, and why accuracy is the wrong choice; and (5) one thing that could make your result look better than it is, and how you'd check.",
+      "rubric": [
+        "Leaves out `exit_survey_score` as a leak (it exists only after someone leaves) and doesn't use `account_id` as a feature, and states a sensible feature matrix shape",
+        "Splits by time (older months to train, newer to validate and test) and scales with training statistics only",
+        "The NumPy snippet is a correct gradient descent update for a suitable model, with matching shapes and a subtracted gradient",
+        "Explains that always predicting \"stays\" is about 94% accurate, and uses a metric that fits 100 calls (such as precision or recall in the top 100) against a simple baseline",
+        "Names a realistic way to be fooled (a leak, tuning on the test set, repeat accounts or small counts) with a concrete check"
+      ],
+      "modelAnswer": "1) FEATURES: active_users, reviews_last_30d, months_since_signup, plus the change in reviews compared with the previous month. I leave out exit_survey_score, because it's only filled in once someone is leaving, so I wouldn't have it when choosing who to call. account_id is an identifier, not a signal. I keep it only for joining and checks. month is used for splitting. With about 2,400 accounts a month and 8 training months, X is roughly (19,200, 4).\n\n2) SPLIT AND SCALE: By time, since we'll predict the future. Months 1-8 train, 9-10 validation, 11-12 test, opened once. Mean and standard deviation come from months 1-8 and are reused everywhere, including in production.\n\n3) MODEL: Logistic regression, because it's a small table and I want to explain the weights. Z is (n, 4), y is (n,), w is (4,).\n\nimport numpy as np\n\ndef step(Z, y, w, b, lr=0.1):\n    p = 1 / (1 + np.exp(-(Z @ w + b)))   # (n,)\n    assert p.shape == y.shape\n    error = p - y\n    w = w - lr * Z.T @ error / len(y)\n    b = b - lr * error.mean()\n    return w, b\n\nI'd check the gradient numerically, repeat until validation loss stops improving, and try a few learning rates.\n\n4) BASELINE AND METRIC: About 6% cancel, so always saying 'stays' is about 94% accurate and helps nobody. The team can make 100 calls, so I rank accounts by score each month and count how many of the top 100 really cancelled (precision at 100), and what share of all cancellations that covers (recall). About 144 accounts cancel each month, so 100 random calls would reach about 6 of them. A stronger baseline is calling the 100 accounts whose reviews dropped the most. The model has to beat that rule on the test months.\n\n5) HOW I COULD BE FOOLED: The same accounts appear in many months, so the model may do well on familiar accounts. I'd also report results for accounts that signed up after the training period. I'd check that every column was recorded before the month being predicted, and treat a very high score as a sign of a leak. With only two test months the counts are small, so I'd report them ('31 of 100 calls') and not only a percentage.",
+      "explanation": "Strong plans leave out what you wouldn't know in time, split by time, and compare with a simple rule using a metric that fits 100 calls."
+    }
+  }
 }

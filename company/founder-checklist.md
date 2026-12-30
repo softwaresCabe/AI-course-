@@ -94,7 +94,7 @@ The engineering agent configures these. **You create the accounts, hold the owne
   |---|---|---|---|---|---|
   | **Wrenstep Pro** | **Pro Monthly** | **$29.00 USD** | Recurring, every 1 month | `pro_monthly_usd` | Never discounted |
   | **Wrenstep Pro** | **Pro Annual** | **$199.00 USD** | Recurring, every 1 year | `pro_annual_usd` | Promoted default |
-  | **Wrenstep Teams** | **Teams Annual (per seat)** | **$300.00 USD per seat** | Recurring, every 1 year, per-unit quantity | `teams_annual_seat_usd` | Checkout: adjustable quantity, **minimum 3**. Invoices: "send invoice," Net 30. |
+  | **Wrenstep Teams** | **Teams Annual (per seat)** | **$204.00 USD per seat** | Recurring, every 1 year, per-unit quantity | `teams_annual_seat_usd` | Checkout: adjustable quantity, **minimum 3**. Invoices: "send invoice," Net 30. |
 
   Product description (both): "Practical AI skills in short, hands-on lessons. AI tutor and verifiable certificates included."
 
@@ -109,7 +109,7 @@ The engineering agent configures these. **You create the accounts, hold the owne
   Create **later** (after approval), not now:
   - **Student & Educator:** 40% off, once, annual only.
   - Regional prices: `pro_annual_tier_b_usd` $139, `pro_annual_tier_c_usd` $89, `pro_monthly_tier_b_usd` $20, `pro_monthly_tier_c_usd` $13.
-  - Teams volume price: `teams_annual_seat_25_usd` $270.
+  - Teams volume price: $270. **On hold:** that's above today's $204 list price, so set new tiers first (`pricing.md` §5).
 
 - [ ] **4.5 Customer Portal:** *20 min*
   - Allow **cancel at period end**, update payment method, view invoices, and switch Pro Monthly ↔ Pro Annual.

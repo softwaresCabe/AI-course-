@@ -2,6 +2,13 @@
 
 Newest first. One short entry per run.
 
+## 2026-12-30: Wednesday build (scheduled)
+- No learner data yet: not launched, and this run can't reach the database. Nothing urgent in the inbox.
+- **Wrote the ML Foundations course** (5 lessons, 17 quiz questions, 10-question exam, project). Still `soon`: only its outline and description show on the waitlist page. Every Python block in the lessons was run in NumPy 2.6 and the outputs match, and the "break it" exercise results were checked too. Lesson 1's slides fit at phone and desktop size.
+- **UI bug hunt, fixed:** on phones, the floating "Ask <teacher>" button sat on top of slide controls, "Report a problem", the email box and the "Create free account" button. It now tucks away while it would cover something you can tap. New check in `npm run test:ui`, confirmed to fail with the old behavior. Looked at phone screenshots of the home, lesson, pricing and waitlist pages; nothing else stood out. No full flow was walked by hand this week.
+- **Teams price corrected to $17** in the internal docs and the unsent T1 email, as decided on 12-15. Re-ran the financial model with it: 24-month net falls from $156k to $97k if the lower price wins no extra seats.
+- Next: the check-in asks about publishing ML Foundations and about Teams volume discounts, and proposes the next course.
+
 ## 2026-12-28: Monday check-in (scheduled)
 - Wrote `ops/checkins/2026-12-28.md`: 4 decisions (publish LoRA course, merge PR #49, database switch, who approves guides) and 20 items to approve (16 new, Batch 1 carried over).
 - Content check: 21 courses (19 live, 100 lessons), 8 guides, 0 errors; the LoRA course passes `--full`. KPIs, Sentry and uptime: n/a (no database access, no Sentry connector, site blocked by the sandbox network).
