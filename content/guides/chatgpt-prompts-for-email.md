@@ -184,7 +184,7 @@ She changed one word and sent it. Total time: about 90 seconds.
 ## Pitfalls to avoid
 
 - **Pasting private data.** Remove customer details, personal information and anything confidential, or use your company's approved AI tool and follow its policy. Placeholders like "[CLIENT]" work just as well. Our [green, yellow, red check](/guides/what-not-to-share-with-ai-at-work) helps you decide.
-- **Sending without reading.** AI can invent facts, change a date or soften a "no" into a "maybe." Read every email before it goes out, especially numbers and commitments.
+- **Sending without reading.** AI can invent facts, change a date or soften a "no" into a "maybe." Read every email before it goes out, especially numbers and commitments. That still applies if you [automate part of your inbox](/guides/what-to-automate-with-ai): save drafts, don't send.
 - **Over-polishing.** If every email sounds perfectly smooth, people notice. Keep your natural phrasing. The style-guide prompt helps here.
 - **Using AI for emails that need you.** Condolences, sensitive HR conversations and anything legal deserve your own words, or at least a very careful edit.
 
