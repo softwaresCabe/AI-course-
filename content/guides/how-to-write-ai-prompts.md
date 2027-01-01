@@ -128,6 +128,8 @@ document for any number you mention.
 [PASTE]
 ```
 
+For questions about a longer file, use our [prompt for getting quoted answers from a PDF](/guides/chat-with-pdf-ai).
+
 **Brainstorm with criteria:**
 
 ```text
@@ -136,7 +138,7 @@ For each idea: one line on what it is, and one line on why it fits.
 Then pick the 3 strongest and explain your criteria.
 ```
 
-Keep the prompts that work in a document (a personal **prompt library**). After a few weeks you'll have a toolkit for most of your recurring tasks.
+Keep the prompts that work in a document (a personal **prompt library**). After a few weeks you'll have a toolkit for most of your recurring tasks. If you run one of them every day, check whether it's [worth automating](/guides/what-to-automate-with-ai).
 
 ## Pitfalls to avoid
 

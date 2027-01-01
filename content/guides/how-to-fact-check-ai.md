@@ -63,7 +63,7 @@ This is the step that actually works. **Asking the AI "are you sure?" isn't veri
 
 ### Step 4: Ground the AI in a source you trust
 
-When you have the right document, make the AI work from it instead of from memory:
+When you have the right document, make the AI work from it instead of from memory. Here's the short version; our guide to [asking AI questions about your own documents](/guides/chat-with-pdf-ai) has a fuller prompt and a worked example.
 
 ```text
 Answer using ONLY the attached document. For each point, quote the

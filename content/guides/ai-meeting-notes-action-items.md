@@ -114,7 +114,7 @@ blocked or not mentioned, with a quote. Then list new action items in the
 same table format.
 ```
 
-That last one is especially useful for weekly team meetings, because it turns notes into a running accountability log.
+That last one is especially useful for weekly team meetings, because it turns notes into a running accountability log. If you do it every week, see whether it's [a good task to automate](/guides/what-to-automate-with-ai).
 
 ## Privacy and consent
 

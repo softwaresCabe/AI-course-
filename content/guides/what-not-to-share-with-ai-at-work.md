@@ -31,7 +31,7 @@ Unless your company has cleared a specific tool for that kind of data, keep thes
 | **Confidential business information** | Unreleased results, deal terms, pricing strategy, product plans | Leave it out, or use made-up numbers in the same shape |
 | **Other people's secrets** | Anything a client or partner shared under a confidentiality agreement | Check the agreement, then ask before using any AI tool |
 
-Files count too. An uploaded document shares everything in it, including the tab you forgot about, the comments and the names in the footer.
+Files count too. An uploaded document shares everything in it, including the tab you forgot about, the comments and the names in the footer. Once a file is cleared to use, here's how to [get reliable answers from a PDF or contract](/guides/chat-with-pdf-ai).
 
 ## The green, yellow, red check
 
