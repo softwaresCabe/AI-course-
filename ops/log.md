@@ -2,6 +2,14 @@
 
 Newest first. One short entry per run.
 
+## 2027-01-01: Friday growth (scheduled)
+- Queued next week's batch in `marketing/queue/2027-01-04/`: 6 video scripts (S41–S46) and 8 LinkedIn posts (L29–L36), numbered for Monday. All drafts; nothing posted or sent.
+- Wrote 2 SEO guides (G11 asking AI about your own documents, G12 what to automate first) and linked to them from five older guides. They are in a separate open pull request, "[ops] growth guides 2027-01-01", because merging deploys to the public site and guides go to the owner on Mondays (12-28 D4). The routine's prompt still says the site isn't hosted.
+- Ran each guide's main prompt once in Claude with the guide's example; both held up. Not run: the guides' shorter prompts, the videos' on-screen prompts, and anything in ChatGPT or Gemini. Keyword volumes weren't checked.
+- Found a gap in the automation audit lesson: its scoring can put a task that moves money in "automate now". Added to the backlog.
+- No learner data yet (no database access). No newsletter (not running) and no B2B outreach (not launched).
+- Next: Monday check-in asks for approval by number. If 15 and 16 are approved, merge the guides pull request once its CI is green.
+
 ## 2026-12-30: Wednesday build (scheduled)
 - No learner data yet: not launched, and this run can't reach the database. Nothing urgent in the inbox.
 - **Wrote the ML Foundations course** (5 lessons, 17 quiz questions, 10-question exam, project). Still `soon`: only its outline and description show on the waitlist page. Every Python block in the lessons was run in NumPy 2.6 and the outputs match, and the "break it" exercise results were checked too. Lesson 1's slides fit at phone and desktop size.
