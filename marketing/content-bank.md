@@ -65,6 +65,7 @@ Approve these first. They cover the two weeks before public launch.
 | Batch | What it is | Status |
 |---|---|---|
 | `marketing/queue/2026-12-28/` | Videos S35–S40, LinkedIn L21–L28 | Approved 2026-12-28 |
+| `marketing/queue/2027-01-04/` | Videos S41–S46, LinkedIn L29–L36 | Draft |
 
 ## How a run uses this file
 

@@ -98,8 +98,8 @@ G1–G10 are written and live (`content/guides/`). Priority: **P1** = next 4 wee
 | G8 | `llm-structured-output-json` | Reliable JSON from LLMs: Schemas, Tools and Zod | llm structured output | I | 10 (Hub) | llm-apis-101 | ✅ Live |
 | G9 | `what-not-to-share-with-ai-at-work` | What Not to Share with AI at Work (and What to Do Instead) | what not to share with chatgpt | I | 6 | ai-safe-at-work | ✅ Live |
 | G10 | `few-shot-prompting-examples` | Few-Shot Prompting: Why Examples Beat Adjectives | few shot prompting | I | 1 | prompting-that-works | ✅ Live |
-| G11 | `chat-with-pdf-ai` | How to Ask AI Questions About Your Own Documents | chat with pdf ai | I | 4 | ai-quickstart | P1 |
-| G12 | `what-to-automate-with-ai` | What to Automate with AI First: The 3-Question Audit | automate tasks with ai | I | 7 (Hub) | no-code-ai-automation | P1 |
+| G11 | `chat-with-pdf-ai` | How to Ask AI Questions About Your Own Documents | chat with pdf ai | I | 4 | ai-quickstart | Written, waiting for approval |
+| G12 | `what-to-automate-with-ai` | What to Automate with AI First: The 3-Question Audit | automate tasks with ai | I | 7 (Hub) | no-code-ai-automation | Written, waiting for approval |
 | G13 | `custom-gpt-instructions` | How to Write Custom GPT Instructions That Hold Up | custom gpt instructions | I | 8 (Hub) | custom-ai-assistants | P1 |
 | G14 | `make-ai-write-like-you` | How to Make AI Write Like You (Style Guide Prompt) | make chatgpt write like me | I | 2 | ai-writing-email | P1 |
 | G15 | `ai-for-social-media-content` | One Idea, 20 Posts: AI for Social Media Content | ai for social media content | I | 5 (Hub) | ai-marketing-content | P1 |
